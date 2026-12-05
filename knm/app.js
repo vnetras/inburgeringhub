@@ -1,0 +1,1492 @@
+// KNM 2026 Inburgering Exam Trainer — Core SPA & Authentic DUO Facet Simulator
+(function () {
+  const STORAGE_KEY = "knm2026_trainer_state_v1";
+  const LANG_KEY = "ih_lang";
+
+  function getLang() {
+    try {
+      return localStorage.getItem(LANG_KEY) === "ru" ? "ru" : "en";
+    } catch (e) {
+      return "en";
+    }
+  }
+
+  function setLang(lang) {
+    const safe = lang === "ru" ? "ru" : "en";
+    try {
+      localStorage.setItem(LANG_KEY, safe);
+    } catch (e) {}
+    document.documentElement.lang = safe;
+    document.documentElement.setAttribute("data-ui-lang", safe);
+    render();
+  }
+
+  function t(en, ru) {
+    return getLang() === "ru" ? ru : en;
+  }
+
+  function pickLang(enVal, ruVal) {
+    return getLang() === "ru" ? (ruVal || enVal || "") : (enVal || ruVal || "");
+  }
+
+  function pickCheatPoints(th) {
+    if (!th) return [];
+    return getLang() === "ru"
+      ? (th.cheatPoints || th.cheatPointsEn || [])
+      : (th.cheatPointsEn || th.cheatPoints || []);
+  }
+
+  // Combine question banks
+  function getAllQuestions() {
+    const q1 = Array.isArray(window.KNM_QUESTIONS_1_4) ? window.KNM_QUESTIONS_1_4 : [];
+    const q2 = Array.isArray(window.KNM_QUESTIONS_5_8) ? window.KNM_QUESTIONS_5_8 : [];
+    const q3 = Array.isArray(window.KNM_QUESTIONS_VIDEO_EXTRA) ? window.KNM_QUESTIONS_VIDEO_EXTRA : [];
+    return [...q1, ...q2, ...q3];
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          answered: parsed.answered || {},      // { [qId]: { correct: n, wrong: n, lastCorrect: bool } }
+          mistakes: parsed.mistakes || [],      // [qId]
+          examHistory: parsed.examHistory || [],// [{ date, title, score, total, passed, durationSec }]
+          knownVocab: parsed.knownVocab || [],  // [wordNl]
+          showRu: parsed.showRu !== undefined ? parsed.showRu : true,
+          instantCheck: parsed.instantCheck !== undefined ? parsed.instantCheck : true,
+          fontScale: parsed.fontScale || 1,
+          autoRead: !!parsed.autoRead,
+        };
+      }
+    } catch (e) {}
+    return {
+      answered: {},
+      mistakes: [],
+      examHistory: [],
+      knownVocab: [],
+      showRu: true,
+      instantCheck: true,
+      fontScale: 1,
+      autoRead: false,
+    };
+  }
+
+  let userState = loadState();
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(userState));
+    } catch (e) {}
+  }
+
+  // Runtime UI state
+  const ui = {
+    view: "home", // home | facet | results | flashcards | cheatsheet
+    modal: null,  // null | overview | finish | sync
+    session: null,
+    results: null,
+    resultsFilter: "all", // all | wrong | flagged
+    flashTheme: 0,
+    flashSearch: "",
+    flashIdx: 0,
+    flashFlipped: false,
+    flashOnlyUnknown: false,
+    timerId: null,
+  };
+
+  function applyFontScale() {
+    document.documentElement.style.setProperty("--exam-font-scale", String(userState.fontScale));
+  }
+  applyFontScale();
+  document.documentElement.lang = getLang();
+  document.documentElement.setAttribute("data-ui-lang", getLang());
+
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function getTheme(id) {
+    return window.KNM_THEMES.find((th) => th.id === id) || window.KNM_THEMES[0];
+  }
+
+  function formatTimer(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+  }
+
+  // Build deterministic distinct mock exams (45 questions each, balanced across all 8 themes)
+  function buildExamVariant(variantIndex) {
+    const all = getAllQuestions();
+    const byTheme = {};
+    for (let t = 1; t <= 8; t++) byTheme[t] = all.filter((q) => q.theme === t);
+
+    // Target 45 questions across 8 themes: ~5-6 per theme
+    const selected = [];
+    const usedIds = new Set();
+
+    if (variantIndex === "new2025") {
+      const newQs = all.filter((q) => q.isNew2025);
+      return shuffle(newQs);
+    }
+
+    if (variantIndex === "smart") {
+      // Prioritize mistakes & unseen questions, balanced across all 8 themes
+      for (let t = 1; t <= 8; t++) {
+        const pool = byTheme[t].slice().sort((a, b) => {
+          const sa = userState.answered[a.id];
+          const sb = userState.answered[b.id];
+          const pa = userState.mistakes.includes(a.id) ? 0 : !sa ? 1 : sa.lastCorrect ? 3 : 2;
+          const pb = userState.mistakes.includes(b.id) ? 0 : !sb ? 1 : sb.lastCorrect ? 3 : 2;
+          return pa - pb || Math.random() - 0.5;
+        });
+        const take = t <= 5 ? 6 : 5; // 5*6 + 3*5 = 45
+        for (const q of pool.slice(0, take)) {
+          selected.push(q);
+          usedIds.add(q.id);
+        }
+      }
+      return shuffle(selected);
+    }
+
+    // Fixed Exam 1, 2, 3, 4 (slices from each theme so minimal overlap)
+    const sliceIdx = Math.max(0, Number(variantIndex) - 1);
+    for (let t = 1; t <= 8; t++) {
+      const pool = byTheme[t];
+      const take = t <= 5 ? 6 : 5; // total 45
+      for (let k = 0; k < take; k++) {
+        if (!pool.length) break;
+        const idx = (sliceIdx * take + k) % pool.length;
+        const q = pool[idx];
+        if (!usedIds.has(q.id)) {
+          selected.push(q);
+          usedIds.add(q.id);
+        }
+      }
+    }
+    // Fill up to 45 if any theme had fewer items
+    if (selected.length < 45) {
+      for (const q of all) {
+        if (selected.length >= 45) break;
+        if (!usedIds.has(q.id)) {
+          selected.push(q);
+          usedIds.add(q.id);
+        }
+      }
+    }
+    return selected;
+  }
+
+  function stopTimer() {
+    if (ui.timerId) {
+      clearInterval(ui.timerId);
+      ui.timerId = null;
+    }
+  }
+
+  function startSession({ mode, title, questions, durationMin }) {
+    window.KNMAudio.stop();
+    stopTimer();
+    if (!questions.length) {
+      alert(t("No questions available for the selected mode.", "Нет вопросов для выбранного режима."));
+      return;
+    }
+    // Shuffle answer options per session so A/B/C are never memorizable by position
+    const preparedQuestions = questions.map((q) => {
+      const tagged = q.options.map((opt, idx) => ({ opt, isRight: idx === q.correct }));
+      const mixed = shuffle(tagged);
+      return {
+        ...q,
+        options: mixed.map((x) => x.opt),
+        correct: mixed.findIndex((x) => x.isRight),
+      };
+    });
+
+    ui.session = {
+      mode, // "exam" | "study"
+      title,
+      questions: preparedQuestions,
+      index: 0,
+      answers: {},  // { [qId]: optionIndex }
+      checked: {},  // { [qId]: true }
+      flagged: {},  // { [qId]: true }
+      startedAt: Date.now(),
+      remainingSec: (durationMin || 45) * 60,
+      totalSec: (durationMin || 45) * 60,
+      instantCheck: mode === "study" ? true : userState.instantCheck,
+      studyShowRu: userState.showRu,
+    };
+    ui.modal = null;
+    ui.view = "facet";
+
+    if (mode === "exam") {
+      ui.timerId = setInterval(() => {
+        if (!ui.session || ui.view !== "facet") {
+          stopTimer();
+          return;
+        }
+        ui.session.remainingSec -= 1;
+        updateTimerDom();
+        if (ui.session.remainingSec <= 0) {
+          finishSession(true);
+        }
+      }, 1000);
+    }
+
+    render();
+    if (userState.autoRead) {
+      setTimeout(() => window.KNMAudio.speakQuestion(questions[0], false), 200);
+    }
+  }
+
+  function updateTimerDom() {
+    const el = document.getElementById("facet-timer");
+    if (!el || !ui.session) return;
+    const rem = ui.session.remainingSec;
+    el.textContent = "⏱ " + formatTimer(rem);
+    el.classList.toggle("warn", rem <= 600 && rem > 180);
+    el.classList.toggle("danger", rem <= 180);
+  }
+
+  function recordAnswerStat(q, chosenIdx) {
+    const isCorrect = chosenIdx === q.correct;
+    const prev = userState.answered[q.id] || { correct: 0, wrong: 0, lastCorrect: false };
+    if (isCorrect) {
+      prev.correct += 1;
+      prev.lastCorrect = true;
+      userState.mistakes = userState.mistakes.filter((id) => id !== q.id);
+    } else {
+      prev.wrong += 1;
+      prev.lastCorrect = false;
+      if (!userState.mistakes.includes(q.id)) userState.mistakes.push(q.id);
+    }
+    userState.answered[q.id] = prev;
+    saveState();
+  }
+
+  function selectOption(optIdx) {
+    const s = ui.session;
+    if (!s) return;
+    const q = s.questions[s.index];
+    if (s.checked[q.id]) return; // already checked
+
+    s.answers[q.id] = optIdx;
+    if (s.instantCheck) {
+      s.checked[q.id] = true;
+      recordAnswerStat(q, optIdx);
+    }
+    render();
+  }
+
+  function clearAnswer() {
+    const s = ui.session;
+    if (!s) return;
+    const q = s.questions[s.index];
+    if (s.checked[q.id]) return;
+    delete s.answers[q.id];
+    render();
+  }
+
+  function toggleFlag() {
+    const s = ui.session;
+    if (!s) return;
+    const q = s.questions[s.index];
+    if (s.flagged[q.id]) delete s.flagged[q.id];
+    else s.flagged[q.id] = true;
+    render();
+  }
+
+  function goToQuestion(idx) {
+    const s = ui.session;
+    if (!s) return;
+    if (idx < 0 || idx >= s.questions.length) return;
+    window.KNMAudio.stop();
+    s.index = idx;
+    ui.modal = null;
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (userState.autoRead) {
+      setTimeout(() => window.KNMAudio.speakQuestion(s.questions[s.index], false), 150);
+    }
+  }
+
+  function finishSession(autoTimeout = false) {
+    const s = ui.session;
+    if (!s) return;
+    window.KNMAudio.stop();
+    stopTimer();
+
+    let correctCount = 0;
+    const themeStats = {};
+    for (let t = 1; t <= 8; t++) themeStats[t] = { total: 0, correct: 0 };
+    let new2025Total = 0;
+    let new2025Correct = 0;
+
+    s.questions.forEach((q) => {
+      const chosen = s.answers[q.id];
+      const ok = chosen === q.correct;
+      if (ok) correctCount += 1;
+      themeStats[q.theme].total += 1;
+      if (ok) themeStats[q.theme].correct += 1;
+      if (q.isNew2025) {
+        new2025Total += 1;
+        if (ok) new2025Correct += 1;
+      }
+      if (!s.checked[q.id]) {
+        if (chosen !== undefined) {
+          recordAnswerStat(q, chosen);
+        } else if (s.mode === "exam") {
+          if (!userState.mistakes.includes(q.id)) userState.mistakes.push(q.id);
+        }
+      }
+    });
+
+    const total = s.questions.length;
+    const percent = Math.round((correctCount / Math.max(total, 1)) * 100);
+    const passed = percent >= window.KNM_EXAM_SPEC.passPercent;
+    const durationSec = Math.round((Date.now() - s.startedAt) / 1000);
+
+    if (s.mode === "exam") {
+      userState.examHistory.unshift({
+        date: new Date().toISOString(),
+        title: s.title,
+        score: correctCount,
+        total,
+        percent,
+        passed,
+        durationSec,
+      });
+      userState.examHistory = userState.examHistory.slice(0, 30);
+    }
+    saveState();
+
+    ui.results = {
+      mode: s.mode,
+      title: s.title,
+      questions: s.questions,
+      answers: s.answers,
+      flagged: s.flagged,
+      correctCount,
+      total,
+      percent,
+      passed,
+      durationSec,
+      autoTimeout,
+      themeStats,
+      new2025Total,
+      new2025Correct,
+    };
+    ui.resultsFilter = "all";
+    ui.modal = null;
+    ui.session = null;
+    ui.view = "results";
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // ===== RENDERING =====
+  function renderHeader() {
+    const lang = getLang();
+    return `
+      <header class="site-header">
+        <div class="header-inner">
+          <div class="brand" data-action="nav" data-view="home">
+            <div class="brand-flag" aria-hidden="true">
+              <span class="f-red"></span><span class="f-white"></span><span class="f-blue"></span>
+            </div>
+            <div>
+              <div class="brand-title">KNM 2026 Examentrainer</div>
+              <div class="brand-sub">Inburgeringsexamen • DUO Facet Simulator</div>
+            </div>
+          </div>
+          <nav class="nav-tabs">
+            <button class="nav-tab ${ui.view === "home" ? "active" : ""}" data-action="nav" data-view="home">${t("Exams & Themes", "Экзамены и темы")}</button>
+            <button class="nav-tab ${ui.view === "flashcards" ? "active" : ""}" data-action="nav" data-view="flashcards">${t("Glossary (NL↔EN)", "Словарь (NL↔RU)")}</button>
+            <button class="nav-tab ${ui.view === "cheatsheet" ? "active" : ""}" data-action="nav" data-view="cheatsheet">${t("Cheat Sheet 2026", "Шпаргалка 2026")}</button>
+          </nav>
+          <div class="header-tools">
+            <button class="lang-pill" data-action="toggle-instant" role="switch" aria-checked="${userState.instantCheck}" title="${t("Click to switch between instant feedback and checking at the end of the exam", "Нажмите, чтобы переключить: проверять ответ сразу или только в конце экзамена")}">
+              <span>${t("Check", "Проверка")}: ${userState.instantCheck ? t("instant", "сразу") : t("at end", "в конце")}</span>
+              <span class="toggle-switch ${userState.instantCheck ? "is-on" : ""}" aria-hidden="true"></span>
+            </button>
+            <button class="lang-pill" data-action="toggle-ru" role="switch" aria-checked="${userState.showRu}" title="${t("Click to show or hide English translation hints", "Нажмите, чтобы показать или скрыть русский перевод")}">
+              <span>${t("EN hints", "RU перевод")}</span>
+              <span class="toggle-switch ${userState.showRu ? "is-on" : ""}" aria-hidden="true"></span>
+            </button>
+            <div class="ui-lang-switch" role="group" aria-label="${t("Interface language", "Язык интерфейса")}">
+              <button class="ui-lang-btn ${lang === "en" ? "active" : ""}" type="button" data-action="set-ui-lang" data-lang="en" aria-pressed="${lang === "en"}">EN</button>
+              <button class="ui-lang-btn ${lang === "ru" ? "active" : ""}" type="button" data-action="set-ui-lang" data-lang="ru" aria-pressed="${lang === "ru"}">RU</button>
+            </div>
+            <button class="lang-pill" data-action="open-sync" title="${t("Transfer progress to another device", "Перенести прогресс на другой компьютер")}">
+              ⇄ ${t("Sync", "Перенос")}
+            </button>
+            <a class="lang-pill" href="/" style="text-decoration:none;" title="${t("Back to InburgeringHub", "Вернуться на главную InburgeringHub")}">
+              ← ${t("Hub", "Главная")}
+            </a>
+            <a class="lang-pill" href="/schrijven/" style="text-decoration:none;" title="${t("Go to Schrijven A2 trainer", "Перейти к тренажёру Schrijven A2")}">
+              ✍ Schrijven A2 →
+            </a>
+          </div>
+        </div>
+      </header>
+    `;
+  }
+
+  function renderSiteFooter() {
+    return `
+      <footer class="site-footer">
+        <div class="site-footer-inner">
+          <div class="site-footer-brand">
+            <strong>InburgeringHub</strong> — ${t("Free Dutch Inburgering Practice", "Бесплатная подготовка к Inburgering")}
+          </div>
+          <nav class="site-footer-links" aria-label="${t("Footer links", "Ссылки подвала")}">
+            <a href="/">${t("Hub", "Главная")}</a>
+            <a href="/schrijven/">Schrijven A2</a>
+            <a href="/guides/">${t("Guides", "Гайды")}</a>
+            <a href="/about.html">${t("About", "О проекте")}</a>
+            <a href="/privacy.html">${t("Privacy", "Конфиденциальность")}</a>
+            <a href="/contact.html">${t("Contact", "Контакты")}</a>
+          </nav>
+          <div class="site-footer-note">
+            ${t(
+              'Independent educational resource, not affiliated with DUO. Official info: <a href="https://www.inburgeren.nl/" target="_blank" rel="noopener noreferrer">inburgeren.nl</a>.',
+              'Независимый образовательный ресурс, не связан с DUO. Официальная информация: <a href="https://www.inburgeren.nl/" target="_blank" rel="noopener noreferrer">inburgeren.nl</a>.'
+            )}
+          </div>
+        </div>
+      </footer>
+    `;
+  }
+
+  function renderHome() {
+    const allQ = getAllQuestions();
+    const solvedCount = Object.keys(userState.answered).length;
+    const totalAttempts = Object.values(userState.answered).reduce((s, x) => s + x.correct + x.wrong, 0);
+    const totalCorrect = Object.values(userState.answered).reduce((s, x) => s + x.correct, 0);
+    const acc = totalAttempts ? Math.round((totalCorrect / totalAttempts) * 100) : 0;
+    const passedExams = userState.examHistory.filter((e) => e.passed).length;
+    const new2025Count = allQ.filter((q) => q.isNew2025).length;
+
+    const themeCardsHtml = window.KNM_THEMES.map((th) => {
+      const qs = allQ.filter((q) => q.theme === th.id);
+      const done = qs.filter((q) => userState.answered[q.id]?.lastCorrect).length;
+      const pct = qs.length ? Math.round((done / qs.length) * 100) : 0;
+      const barCls = pct >= 70 ? "good" : pct >= 35 ? "warn" : "";
+      return `
+        <div class="card theme-card" data-action="start-theme" data-theme="${th.id}" role="button" tabindex="0">
+          <div class="theme-card-top">
+            <div class="theme-num">${th.icon}</div>
+            <div>
+              <div class="theme-title">${th.id}. ${esc(th.nl)}</div>
+              <div class="theme-ru">${esc(pickLang(th.en, th.ru))}</div>
+            </div>
+          </div>
+          <div style="font-size:0.84rem; color:var(--text-muted); flex:1;">${esc(pickLang(th.descEn, th.descRu))}</div>
+          <div class="card-meta-row">
+            <span>${qs.length} ${t("questions", "вопросов")}</span>
+            <span>${t("Mastered", "Освоено")}: <b>${done}/${qs.length}</b> (${pct}%)</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill ${barCls}" style="width:${pct}%"></div></div>
+          <div class="theme-card-cta">
+            <span>${t("Practice theme", "Тренировать тему")}</span>
+            <span class="cta-arrow" aria-hidden="true">→</span>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    const dateLocale = getLang() === "ru" ? "ru-RU" : "en-GB";
+    const historyHtml = userState.examHistory.length
+      ? `
+        <div class="section-head">
+          <h2>${t("Mock Exam History", "История пробных экзаменов")}</h2>
+          <span class="sub">${t("Recent attempts in DUO Facet mode", "Последние попытки в режиме DUO Facet")}</span>
+        </div>
+        <div class="card" style="overflow-x:auto;">
+          <table style="width:100%; border-collapse:collapse; font-size:0.9rem;">
+            <thead>
+              <tr style="text-align:left; border-bottom:2px solid var(--border); color:var(--text-muted);">
+                <th style="padding:0.5rem;">${t("Date", "Дата")}</th>
+                <th style="padding:0.5rem;">${t("Exam", "Экзамен")}</th>
+                <th style="padding:0.5rem;">${t("Score", "Балл")}</th>
+                <th style="padding:0.5rem;">${t("Time", "Время")}</th>
+                <th style="padding:0.5rem;">${t("Result", "Итог")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${userState.examHistory.slice(0, 8).map((h) => `
+                <tr style="border-bottom:1px solid var(--border);">
+                  <td style="padding:0.5rem;">${new Date(h.date).toLocaleDateString(dateLocale)}</td>
+                  <td style="padding:0.5rem; font-weight:600;">${esc(h.title)}</td>
+                  <td style="padding:0.5rem;">${h.score}/${h.total} (${h.percent}%)</td>
+                  <td style="padding:0.5rem;">${formatTimer(h.durationSec)}</td>
+                  <td style="padding:0.5rem;">
+                    <span class="tag ${h.passed ? "tag-green" : "tag-red"}">${h.passed ? "GESLAAGD ✓" : "NIET GESLAAGD"}</span>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `
+      : "";
+
+    return `
+      ${renderHeader()}
+      <main class="container">
+        <section class="hero-card">
+          <div>
+            <div class="hero-badge">${t("✓ Updated for KNM 2025/2026 (new eindtermen since 1 July 2025)", "✓ Актуально для KNM 2025/2026 (новые eindtermen с 1 июля 2025)")}</div>
+            <h1>${t("Inburgering Exam Trainer — KNM", "Тренажёр экзамена Inburgering — KNM")}</h1>
+            <p>
+              ${t(
+                "Realistic simulation of the computer-based <b>DUO Facet</b> exam: <b>45 questions in 45 minutes</b>, 3 answer choices (A/B/C), Dutch audio read-aloud (just like the exam headphones), <i>Markeren</i> flags, <i>Vragenoverzicht</i> grid, all 8 official themes + explanations in English.",
+                "Максимально точная симуляция компьютерного экзамена <b>DUO Facet</b>: <b>45 вопросов за 45 минут</b>, 3 варианта ответа (A/B/C), озвучка на нидерландском (наушники как на экзамене), флажки <i>Markeren</i>, сетка <i>Vragenoverzicht</i>, все 8 официальных тем + разбор ошибок на русском."
+              )}
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-orange" data-action="start-exam" data-variant="1">${t("▶ Start Mock Exam #1 (45 min)", "▶ Начать Пробный Экзамен №1 (45 мин)")}</button>
+              <button class="btn btn-white" data-action="start-exam" data-variant="smart">${t("⚡ Smart Mix (weak spots)", "⚡ Умный микс (слабые места)")}</button>
+              ${userState.mistakes.length > 0
+                ? `<button class="btn btn-outline" data-action="start-mistakes">${t("🔁 My Mistakes", "🔁 Мои ошибки")} (${userState.mistakes.length})</button>`
+                : ""}
+            </div>
+          </div>
+          <div class="hero-stats-grid">
+            <div class="stat-tile">
+              <div class="val">${allQ.length}</div>
+              <div class="lbl">${t("Questions in KNM 2026 bank", "Вопросов в базе KNM 2026")}</div>
+            </div>
+            <div class="stat-tile">
+              <div class="val">${solvedCount}/${allQ.length}</div>
+              <div class="lbl">${t("Questions practiced", "Изучено вопросов")}</div>
+            </div>
+            <div class="stat-tile">
+              <div class="val">${acc}%</div>
+              <div class="lbl">${t("Overall answer accuracy", "Общая точность ответов")}</div>
+            </div>
+            <div class="stat-tile">
+              <div class="val">${passedExams}</div>
+              <div class="lbl">${t("Mock exams passed (≥60%)", "Сдано пробных (≥60%)")}</div>
+            </div>
+          </div>
+        </section>
+
+        <div class="section-head">
+          <h2>${t("Mock Exams in Strict DUO A2 Format", "Пробные экзамены в строгом формате DUO A2")}</h2>
+          <span class="sub">${t("45 questions • 45 minutes • No hints in answers • Check:", "45 вопросов • 45 минут • Без подсказок в ответах • Проверка:")} <b>${userState.instantCheck ? t("instantly after each question", "сразу после каждого вопроса") : t("at the end of the exam", "в конце экзамена")}</b></span>
+        </div>
+        <div class="cards-grid">
+          <div class="card exam-variant-card">
+            <div class="card-meta-row">
+              <span class="tag tag-blue">Proefexamen 1</span>
+              <span>${t("45 questions • 45 min", "45 вопросов • 45 мин")}</span>
+            </div>
+            <div style="font-weight:700; font-size:1.02rem; color:var(--duo-navy);">${t("Full DUO Mock Exam — Variant 1", "Полный экзамен DUO — Вариант 1")}</div>
+            <div style="font-size:0.86rem; color:var(--text-muted); flex:1;">${t("Balanced set across all 8 official themes, including practical scenarios and new 2025/2026 questions.", "Сбалансированный набор по всем 8 темам, включая практические сценарии и новые вопросы 2025/2026.")}</div>
+            <button class="btn btn-primary btn-sm" data-action="start-exam" data-variant="1">${t("Start Exam", "Запустить экзамен")}</button>
+          </div>
+
+          <div class="card exam-variant-card">
+            <div class="card-meta-row">
+              <span class="tag tag-blue">Proefexamen 2</span>
+              <span>${t("45 questions • 45 min", "45 вопросов • 45 мин")}</span>
+            </div>
+            <div style="font-weight:700; font-size:1.02rem; color:var(--duo-navy);">${t("Full DUO Mock Exam — Variant 2", "Полный экзамен DUO — Вариант 2")}</div>
+            <div style="font-size:0.86rem; color:var(--text-muted); flex:1;">${t("A second independent set of 45 questions to verify consistent passing scores before your exam.", "Другой независимый комплект из 45 вопросов для проверки стабильности результата перед экзаменом.")}</div>
+            <button class="btn btn-primary btn-sm" data-action="start-exam" data-variant="2">${t("Start Exam", "Запустить экзамен")}</button>
+          </div>
+
+          <div class="card exam-variant-card">
+            <div class="card-meta-row">
+              <span class="tag tag-blue">Proefexamen 3</span>
+              <span>${t("45 questions • 45 min", "45 вопросов • 45 мин")}</span>
+            </div>
+            <div style="font-weight:700; font-size:1.02rem; color:var(--duo-navy);">${t("Full DUO Mock Exam — Variant 3", "Полный экзамен DUO — Вариант 3")}</div>
+            <div style="font-size:0.86rem; color:var(--text-muted); flex:1;">${t("Extra focus on common DUO exam traps: tenant rights, UWV/bijstand, healthcare, and the Constitution.", "Повышенное внимание к частым ловушкам DUO: права арендаторов, UWV/bijstand, медицина и конституция.")}</div>
+            <button class="btn btn-primary btn-sm" data-action="start-exam" data-variant="3">${t("Start Exam", "Запустить экзамен")}</button>
+          </div>
+
+          <div class="card exam-variant-card">
+            <div class="card-meta-row">
+              <span class="tag tag-blue">Proefexamen 4</span>
+              <span>${t("45 questions • 45 min", "45 вопросов • 45 мин")}</span>
+            </div>
+            <div style="font-weight:700; font-size:1.02rem; color:var(--duo-navy);">${t("Full DUO Mock Exam — Variant 4", "Полный экзамен DUO — Вариант 4")}</div>
+            <div style="font-size:0.86rem; color:var(--text-muted); flex:1;">${t("Extended 2026 exam set covering Texel, Keti Koti, medical triage, ombudsman, BBL/ISK, and more.", "Вопросы из разбора KNM 2026 COMPLEET: Тексел, Keti Koti, triage, ombudsman, BBL/ISK и др.")}</div>
+            <button class="btn btn-primary btn-sm" data-action="start-exam" data-variant="4">${t("Start Exam", "Запустить экзамен")}</button>
+          </div>
+
+          <div class="card exam-variant-card new2025">
+            <div class="card-meta-row">
+              <span class="tag tag-orange">Nieuw 1 juli 2025</span>
+              <span>${new2025Count} ${t("questions • Study", "вопросов • Учебный")}</span>
+            </div>
+            <div style="font-weight:700; font-size:1.02rem; color:var(--duo-navy);">${t("Special Focus: New 2025/2026 Topics", "Спецблок: Новые темы 2025/2026")}</div>
+            <div style="font-size:0.86rem; color:var(--text-muted); flex:1;">${t("Holocaust & antisemitism, women's self-determination, Dutch law above religion/culture, DigiD & phishing.", "Холокост и антисемитизм, самоопределение женщин, закон выше религии/культуры, DigiD и фишинг.")}</div>
+            <button class="btn btn-orange btn-sm" data-action="start-new2025">${t("Practice New Topics", "Тренировать новые темы")}</button>
+          </div>
+
+          <div class="card exam-variant-card">
+            <div class="card-meta-row">
+              <span class="tag tag-green">inburgeren.nl</span>
+              <span>${t("Official DUO", "Оригинал DUO")}</span>
+            </div>
+            <div style="font-weight:700; font-size:1.02rem; color:var(--duo-navy);">${t("Official DUO Practice Exams", "Официальные пробники DUO")}</div>
+            <div style="font-size:0.86rem; color:var(--text-muted); flex:1;">${t("Public official DUO KNM sample exams (Oefenexamen 1 and 2) on the Dutch government portal.", "Открытые оригинальные экзамены DUO KNM (Oefenexamen 1 и 2) на государственном портале Нидерландов.")}</div>
+            <a class="btn btn-outline btn-sm" href="https://www.inburgeren.nl/examen-doen/oefenen.jsp" target="_blank" rel="noopener noreferrer" style="text-align:center;">${t("Open inburgeren.nl ↗", "Открыть inburgeren.nl ↗")}</a>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h2>${t("Practice by 8 Official KNM Themes (with explanations)", "Тренировка по 8 официальным темам KNM (с объяснениями)")}</h2>
+          <span class="sub">${t("Instant answer check, Dutch audio, key vocabulary, and explanations in English", "Мгновенная проверка ответа, озвучка, ключевые слова и пояснение на русском")}</span>
+        </div>
+        <div class="cards-grid">
+          ${themeCardsHtml}
+        </div>
+
+        ${historyHtml}
+      </main>
+      ${renderSiteFooter()}
+    `;
+  }
+
+  function renderFacet() {
+    const s = ui.session;
+    const q = s.questions[s.index];
+    const th = getTheme(q.theme);
+    const chosen = s.answers[q.id];
+    const isChecked = !!s.checked[q.id];
+    const isFlagged = !!s.flagged[q.id];
+    const answeredCount = Object.keys(s.answers).length;
+    const progressPct = Math.round(((s.index + 1) / s.questions.length) * 100);
+    const letters = ["A", "B", "C"];
+    const showRuNow = s.studyShowRu;
+    const audioSt = window.KNMAudio.getStatus();
+    const rate = window.KNMAudio.getRate();
+
+    const optionsHtml = q.options.map((opt, idx) => {
+      let cls = "option-card";
+      if (isChecked) {
+        cls += " locked";
+        if (idx === q.correct) cls += " correct";
+        else if (idx === chosen) cls += " wrong";
+      } else if (idx === chosen) {
+        cls += " selected";
+      }
+      const optTrans = pickLang(opt.en, opt.ru);
+      return `
+        <div class="${cls}" data-action="pick-option" data-idx="${idx}" role="button" tabindex="0">
+          <div class="option-letter">${letters[idx]}</div>
+          <div class="option-body">
+            <div class="option-nl">${esc(opt.nl)}</div>
+            ${showRuNow && optTrans ? `<div class="option-ru">${esc(optTrans)}</div>` : ""}
+          </div>
+          <button class="option-speak" data-action="speak-option" data-idx="${idx}" title="${t(`Listen to option ${letters[idx]}`, `Прослушать вариант ${letters[idx]}`)}">🔊</button>
+        </div>
+      `;
+    }).join("");
+
+    let explainHtml = "";
+    if (isChecked) {
+      const ok = chosen === q.correct;
+      const vocabHtml = Array.isArray(q.vocab) && q.vocab.length
+        ? `<div class="vocab-chips">
+            ${q.vocab.map((v) => `<button class="vocab-chip" data-action="speak-text" data-text="${esc(v.nl)}" title="${t("Click to hear pronunciation", "Нажмите, чтобы услышать произношение")}">🔊 <b>${esc(v.nl)}</b> — ${esc(pickLang(v.en, v.ru))}</button>`).join("")}
+          </div>`
+        : "";
+      explainHtml = `
+        <div class="explain-box ${ok ? "is-correct" : "is-wrong"}">
+          <div class="explain-title">${ok ? t("✅ Goed! Correct answer", "✅ Goed! Правильный ответ") : t(`❌ Fout! Correct answer: ${letters[q.correct]}`, `❌ Fout! Правильный ответ: ${letters[q.correct]}`)}</div>
+          <div class="explain-nl"><b>NL:</b> ${esc(q.explainNl)}</div>
+          <div class="explain-ru"><b>${t("EN:", "RU:")}</b> ${esc(pickLang(q.explainEn, q.explainRu))}</div>
+          ${vocabHtml}
+        </div>
+      `;
+    }
+
+    const ctxTrans = pickLang(q.contextEn, q.contextRu);
+    const qTrans = pickLang(q.questionEn, q.questionRu);
+
+    return `
+      <div class="facet-shell">
+        <div class="facet-topbar">
+          <div class="facet-left">
+            <button class="facet-btn" data-action="exit-facet">✕ ${t("Exit", "Выход")}</button>
+            <div class="facet-exam-label">${esc(s.title)}</div>
+            <div class="facet-q-counter">Vraag ${s.index + 1} van ${s.questions.length}</div>
+          </div>
+          <div class="facet-center">
+            ${s.mode === "exam"
+              ? `<div id="facet-timer" class="timer-box ${s.remainingSec <= 180 ? "danger" : s.remainingSec <= 600 ? "warn" : ""}">⏱ ${formatTimer(s.remainingSec)}</div>`
+              : `<span class="tag tag-orange">Oefenmodus • ${t("Answered", "Отвечено")}: ${answeredCount}/${s.questions.length}</span>`}
+          </div>
+          <div class="facet-controls">
+            <button class="facet-btn" data-action="font-minus" title="${t("Decrease font size", "Уменьшить шрифт")}">A-</button>
+            <button class="facet-btn" data-action="font-plus" title="${t("Increase font size", "Увеличить шрифт")}">A+</button>
+            <button class="facet-btn ${userState.autoRead ? "active" : ""}" data-action="toggle-autoread" title="${t("Automatically read each question aloud", "Автоматически зачитывать каждый вопрос")}"><span class="facet-dot"></span>🔊 ${t("Auto", "Авто")}</button>
+            ${s.mode === "exam"
+              ? `<button class="facet-btn ${s.instantCheck ? "active" : ""}" data-action="toggle-session-instant" title="${t("Click to switch between instant feedback and checking at the end", "Нажмите, чтобы переключить: проверять ответ сразу или в конце")}"><span class="facet-dot"></span>${t("Check", "Проверка")}: ${s.instantCheck ? t("instant", "сразу") : t("at end", "в конце")}</button>`
+              : ""}
+            <button class="facet-btn ${s.studyShowRu ? "active" : ""}" data-action="toggle-study-ru" title="${t("Click to show or hide translation hints", "Нажмите, чтобы показать или скрыть перевод")}"><span class="facet-dot"></span>${t("EN", "RU")}: ${s.studyShowRu ? t("ON", "ВКЛ") : t("OFF", "ВЫКЛ")}</button>
+            <button class="facet-btn" data-action="open-overview">☰ Overzicht (${answeredCount}/${s.questions.length})</button>
+          </div>
+        </div>
+        <div class="facet-progress-strip">
+          <div class="facet-progress-strip-inner" style="width:${progressPct}%"></div>
+        </div>
+
+        <main class="facet-main">
+          <div class="facet-card">
+            <section class="facet-context-col">
+              <div class="scene-visual-box">
+                ${window.KNMVisuals.render(q.visual, q.theme)}
+              </div>
+
+              <div class="audio-bar">
+                <div class="audio-bar-left">
+                  <button class="audio-play-btn ${audioSt.speaking ? "playing" : ""}" data-action="speak-q">
+                    ${audioSt.speaking ? "⏹ Stop" : "🔊 Luister vraag"}
+                  </button>
+                  <button class="audio-speed-btn" data-action="speak-all" title="${t("Listen to the question and all 3 answer options", "Прослушать вопрос и все 3 варианта ответа")}">
+                    🔊 + A/B/C
+                  </button>
+                </div>
+                <div style="display:flex; gap:0.25rem; align-items:center;">
+                  <button class="audio-speed-btn ${rate <= 0.85 ? "active" : ""}" data-action="set-rate" data-rate="0.8">0.8x</button>
+                  <button class="audio-speed-btn ${rate > 0.85 && rate < 1.0 ? "active" : ""}" data-action="set-rate" data-rate="0.92">0.9x</button>
+                  <button class="audio-speed-btn ${rate >= 1.0 ? "active" : ""}" data-action="set-rate" data-rate="1.05">1.0x</button>
+                </div>
+              </div>
+
+              ${q.contextNl ? `
+                <div class="scenario-text">
+                  <div>${esc(q.contextNl)}</div>
+                  ${showRuNow && ctxTrans ? `<div class="scenario-ru">${esc(ctxTrans)}</div>` : ""}
+                </div>
+              ` : ""}
+            </section>
+
+            <section class="facet-question-col">
+              <div class="q-badges">
+                <span class="tag tag-blue">Thema ${th.id}: ${esc(th.nl)}</span>
+                ${q.isNew2025 ? `<span class="tag tag-orange">★ Nieuw 2025/2026</span>` : ""}
+                ${isFlagged ? `<span class="tag tag-orange">⚑ Gemarkeerd</span>` : ""}
+              </div>
+
+              <h2 class="question-prompt">${esc(q.questionNl)}</h2>
+              ${showRuNow && qTrans ? `<div class="question-prompt-ru">${esc(qTrans)}</div>` : ""}
+
+              ${!isChecked ? `<div class="options-hint">${t("Click one of the options (A, B, or C):", "Нажмите на один из вариантов (A, B или C):")}</div>` : ""}
+              <div class="options-list">
+                ${optionsHtml}
+              </div>
+
+              <div class="q-inline-actions">
+                ${chosen !== undefined && !isChecked
+                  ? `<button class="btn btn-ghost btn-sm" data-action="clear-answer">↺ Antwoord wissen</button>`
+                  : `<span style="font-size:0.8rem; color:var(--text-light);">${t("Keys: 1/2/3 — select, ←/→ — navigate, F — flag", "Клавиши: 1/2/3 — выбор, ←/→ — навигация, F — флажок")}</span>`}
+              </div>
+
+              ${explainHtml}
+            </section>
+          </div>
+        </main>
+
+        <footer class="facet-footer">
+          <div class="facet-footer-inner">
+            <button class="btn btn-outline" data-action="prev-q" ${s.index === 0 ? "disabled" : ""}>← Vorige</button>
+            <div class="facet-footer-center">
+              <button class="btn btn-outline btn-flag ${isFlagged ? "flagged" : ""}" data-action="toggle-flag">
+                ⚑ ${isFlagged ? "Markering verwijderen" : "Vraag markeren"}
+              </button>
+              <button class="btn btn-outline" data-action="open-overview">Vragenoverzicht</button>
+            </div>
+            ${s.index < s.questions.length - 1
+              ? `<button class="btn btn-primary" data-action="next-q">Volgende →</button>`
+              : `<button class="btn btn-success" data-action="open-finish">Examen afronden ✓</button>`}
+          </div>
+        </footer>
+      </div>
+    `;
+  }
+
+  function renderResults() {
+    const r = ui.results;
+    const letters = ["A", "B", "C"];
+    const wrongIds = r.questions.filter((q) => r.answers[q.id] !== q.correct).map((q) => q.id);
+
+    const breakdownHtml = window.KNM_THEMES.map((th) => {
+      const st = r.themeStats[th.id];
+      if (!st || !st.total) return "";
+      const pct = Math.round((st.correct / st.total) * 100);
+      const cls = pct >= 70 ? "good" : pct >= 50 ? "warn" : "bad";
+      return `
+        <div class="card" style="padding:0.9rem 1rem;">
+          <div class="card-meta-row">
+            <b>${th.icon} ${th.id}. ${esc(th.nl)}</b>
+            <span><b>${st.correct}/${st.total}</b> (${pct}%)</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill ${cls}" style="width:${pct}%"></div></div>
+        </div>
+      `;
+    }).join("");
+
+    const filteredQs = r.questions.filter((q) => {
+      if (ui.resultsFilter === "wrong") return r.answers[q.id] !== q.correct;
+      if (ui.resultsFilter === "flagged") return !!r.flagged[q.id];
+      return true;
+    });
+
+    const reviewHtml = filteredQs.map((q) => {
+      const chosen = r.answers[q.id];
+      const ok = chosen === q.correct;
+      const th = getTheme(q.theme);
+      return `
+        <div class="review-item ${ok ? "ok" : "err"}">
+          <div class="card-meta-row" style="margin-bottom:0.45rem;">
+            <div>
+              <span class="tag ${ok ? "tag-green" : "tag-red"}">${ok ? "✓ Goed" : "✕ Fout"}</span>
+              <span class="tag tag-blue">Thema ${th.id}: ${esc(th.nl)}</span>
+              ${q.isNew2025 ? `<span class="tag tag-orange">★ Nieuw 2025/2026</span>` : ""}
+              ${r.flagged[q.id] ? `<span class="tag tag-orange">⚑ Gemarkeerd</span>` : ""}
+            </div>
+            <button class="btn btn-ghost btn-sm" data-action="speak-text" data-text="${esc((q.contextNl || "") + " " + q.questionNl)}">🔊 ${t("Listen", "Слушать")}</button>
+          </div>
+          ${q.contextNl ? `<div style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.35rem;">${esc(q.contextNl)}</div>` : ""}
+          <div style="font-weight:700; color:var(--duo-navy); margin-bottom:0.45rem;">${esc(q.questionNl)}</div>
+          <div style="font-size:0.9rem; margin-bottom:0.5rem;">
+            <div>${t("Your answer", "Ваш ответ")}: <b style="color:${ok ? "var(--duo-green)" : "var(--duo-red)"};">${chosen !== undefined ? `${letters[chosen]}. ${esc(q.options[chosen].nl)}` : t("Not answered", "Не выбран")}</b></div>
+            ${!ok ? `<div>${t("Correct answer", "Правильный ответ")}: <b style="color:var(--duo-green);">${letters[q.correct]}. ${esc(q.options[q.correct].nl)}</b></div>` : ""}
+          </div>
+          <div class="explain-box" style="padding:0.7rem 0.9rem;">
+            <div class="explain-nl"><b>NL:</b> ${esc(q.explainNl)}</div>
+            <div class="explain-ru"><b>${t("EN:", "RU:")}</b> ${esc(pickLang(q.explainEn, q.explainRu))}</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    return `
+      ${renderHeader()}
+      <main class="container">
+        <section class="result-banner ${r.passed ? "passed" : "failed"}">
+          <div>
+            <div style="font-size:0.85rem; opacity:0.9; margin-bottom:0.25rem;">
+              ${esc(r.title)} ${r.autoTimeout ? t("• Time is up (auto-submitted)", "• Время вышло (автосдача)") : ""}
+            </div>
+            <h1 style="margin:0 0 0.35rem; font-size:1.75rem;">
+              ${r.passed ? t("🎉 GESLAAGD! You passed", "🎉 GESLAAGD! Экзамен сдан") : t("NIET GESLAAGD — More practice needed", "NIET GESLAAGD — Нужна ещё практика")}
+            </h1>
+            <div style="opacity:0.94;">
+              ${t("DUO pass threshold: at least 60%", "Порог DUO: минимум 60%")} (${Math.ceil(r.total * 0.6)} ${t("of", "из")} ${r.total}).
+              ${t("Time", "Время")}: <b>${formatTimer(r.durationSec)}</b>.
+              ${r.new2025Total ? ` • ${t("New 2025/2026 topics", "Новые темы 2025/2026")}: <b>${r.new2025Correct}/${r.new2025Total}</b>` : ""}
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div class="result-score-big">${r.correctCount}/${r.total}</div>
+            <div style="font-size:1.15rem; font-weight:700;">${r.percent}%</div>
+          </div>
+        </section>
+
+        <div style="display:flex; gap:0.65rem; flex-wrap:wrap; margin-bottom:1.5rem;">
+          <button class="btn btn-primary" data-action="nav" data-view="home">← ${t("Back to Home", "На главную")}</button>
+          ${wrongIds.length
+            ? `<button class="btn btn-orange" data-action="drill-result-wrong">🔁 ${t("Practice mistakes from this test", "Отработать ошибки из этого теста")} (${wrongIds.length})</button>`
+            : ""}
+        </div>
+
+        <div class="section-head">
+          <h2>${t("Breakdown by 8 KNM Themes", "Разбивка по 8 темам KNM")}</h2>
+          <span class="sub">${t("Check which themes scored below 70%", "Смотрите, какие темы просели ниже 70%")}</span>
+        </div>
+        <div class="breakdown-grid">${breakdownHtml}</div>
+
+        <div class="section-head">
+          <h2>${t("Review All Questions", "Разбор всех вопросов")}</h2>
+          <div style="display:flex; gap:0.4rem;">
+            <button class="btn btn-sm ${ui.resultsFilter === "all" ? "btn-primary" : "btn-outline"}" data-action="res-filter" data-filter="all">${t("All", "Все")} (${r.total})</button>
+            <button class="btn btn-sm ${ui.resultsFilter === "wrong" ? "btn-danger" : "btn-outline"}" data-action="res-filter" data-filter="wrong">${t("Mistakes", "Ошибки")} (${wrongIds.length})</button>
+            <button class="btn btn-sm ${ui.resultsFilter === "flagged" ? "btn-orange" : "btn-outline"}" data-action="res-filter" data-filter="flagged">${t("Flagged", "С флажком")} (${Object.keys(r.flagged).length})</button>
+          </div>
+        </div>
+        ${reviewHtml || `<div class="card">${t("No questions match the selected filter.", "Нет вопросов в выбранном фильтре.")}</div>`}
+      </main>
+      ${renderSiteFooter()}
+    `;
+  }
+
+  function getFilteredGlossary() {
+    const list = Array.isArray(window.KNM_GLOSSARY) ? window.KNM_GLOSSARY : [];
+    const q = ui.flashSearch.trim().toLowerCase();
+    return list.filter((item) => {
+      if (ui.flashTheme && item.theme !== ui.flashTheme) return false;
+      if (ui.flashOnlyUnknown && userState.knownVocab.includes(item.nl)) return false;
+      if (
+        q &&
+        !(
+          (item.nl || "").toLowerCase().includes(q) ||
+          (item.en || "").toLowerCase().includes(q) ||
+          (item.ru || "").toLowerCase().includes(q)
+        )
+      ) {
+        return false;
+      }
+      return true;
+    });
+  }
+
+  function renderFlashcards() {
+    const items = getFilteredGlossary();
+    if (ui.flashIdx >= items.length) ui.flashIdx = 0;
+    const cur = items[ui.flashIdx];
+    const knownCount = userState.knownVocab.length;
+    const totalVocab = (window.KNM_GLOSSARY || []).length;
+
+    return `
+      ${renderHeader()}
+      <main class="container">
+        <div class="section-head">
+          <h2>${t("KNM 2026 Woordenlijst — Vocabulary Flashcards", "KNM 2026 Woordenlijst — Карточки терминов")}</h2>
+          <span class="sub">${t("Mastered", "Выучено")}: <b>${knownCount}/${totalVocab}</b> ${t("key exam terms", "ключевых слов экзамена")}</span>
+        </div>
+
+        <div class="filter-bar">
+          <select id="flash-theme-select">
+            <option value="0" ${ui.flashTheme === 0 ? "selected" : ""}>${t("All 8 themes", "Все 8 тем")} (${totalVocab})</option>
+            ${window.KNM_THEMES.map((th) => `<option value="${th.id}" ${ui.flashTheme === th.id ? "selected" : ""}>${th.id}. ${esc(th.nl)} (${esc(pickLang(th.en, th.ru))})</option>`).join("")}
+          </select>
+          <input id="flash-search-input" type="search" placeholder="${t("Search term (NL or EN)...", "Поиск слова (NL или RU)...")}" value="${esc(ui.flashSearch)}" style="min-width:220px;" />
+          <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.88rem; cursor:pointer;">
+            <input type="checkbox" id="flash-only-unknown" ${ui.flashOnlyUnknown ? "checked" : ""} />
+            ${t("Unknown terms only", "Только невыученные")}
+          </label>
+        </div>
+
+        ${cur ? `
+          <div class="flashcard-wrap">
+            <div class="card-meta-row" style="margin-bottom:0.5rem;">
+              <span class="tag tag-blue">Thema ${cur.theme}: ${esc(getTheme(cur.theme).nl)}</span>
+              <span>${t("Card", "Карточка")} <b>${ui.flashIdx + 1}</b> ${t("of", "из")} <b>${items.length}</b></span>
+            </div>
+            <div class="flashcard" data-action="flip-card">
+              <div class="flashcard-term">${esc(cur.nl)}</div>
+              <button class="btn btn-outline btn-sm" data-action="speak-text" data-text="${esc(cur.nl)}">🔊 ${t("Pronunciation", "Произношение")}</button>
+              ${ui.flashFlipped ? `
+                <div class="flashcard-ru">${esc(pickLang(cur.en, cur.ru))}</div>
+                <div class="flashcard-example">${esc(cur.exNl)}<br/><span style="color:var(--text-light);">${esc(pickLang(cur.exEn, cur.exRu))}</span></div>
+              ` : `<div style="color:var(--text-light); font-size:0.9rem;">${t("Click the card to reveal translation and example", "Нажмите на карточку, чтобы увидеть перевод и пример")}</div>`}
+            </div>
+            <div style="display:flex; justify-content:space-between; gap:0.6rem; margin-top:1rem; flex-wrap:wrap;">
+              <button class="btn btn-outline" data-action="flash-prev">← ${t("Previous", "Назад")}</button>
+              <div style="display:flex; gap:0.5rem;">
+                <button class="btn ${userState.knownVocab.includes(cur.nl) ? "btn-success" : "btn-outline"}" data-action="flash-toggle-known">
+                  ${userState.knownVocab.includes(cur.nl) ? t("✓ I know this term", "✓ Знаю это слово") : t("Mark as Known", "Отметить «Знаю»")}
+                </button>
+              </div>
+              <button class="btn btn-primary" data-action="flash-next">${t("Next", "Дальше")} →</button>
+            </div>
+          </div>
+        ` : `<div class="card">${t("No terms match your filter. Clear the search or uncheck 'Unknown terms only'.", "Нет слов по выбранному фильтру. Сбросьте поиск или снимите галочку «Только невыученные».")}</div>`}
+
+        <div class="section-head" style="margin-top:2rem;">
+          <h2>${t("Complete Glossary List", "Полный список терминов")} (${items.length})</h2>
+        </div>
+        <div class="card" style="overflow-x:auto;">
+          <table style="width:100%; border-collapse:collapse; font-size:0.9rem;">
+            <thead>
+              <tr style="text-align:left; border-bottom:2px solid var(--border); color:var(--text-muted);">
+                <th style="padding:0.45rem;">${t("Term (NL)", "Термин (NL)")}</th>
+                <th style="padding:0.45rem;">${t("Translation (EN)", "Перевод (RU)")}</th>
+                <th style="padding:0.45rem;">${t("Example", "Пример")}</th>
+                <th style="padding:0.45rem;">${t("Theme", "Тема")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${items.map((it) => `
+                <tr style="border-bottom:1px solid var(--border);">
+                  <td style="padding:0.45rem; font-weight:700; color:var(--duo-navy); white-space:nowrap;">
+                    <button class="option-speak" data-action="speak-text" data-text="${esc(it.nl)}" style="margin-right:0.35rem;">🔊</button>
+                    ${esc(it.nl)}
+                  </td>
+                  <td style="padding:0.45rem;">${esc(pickLang(it.en, it.ru))}</td>
+                  <td style="padding:0.45rem; color:var(--text-muted);">${esc(it.exNl)}</td>
+                  <td style="padding:0.45rem;"><span class="tag tag-blue">T${it.theme}</span></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      </main>
+      ${renderSiteFooter()}
+    `;
+  }
+
+  function renderCheatSheet() {
+    return `
+      ${renderHeader()}
+      <main class="container">
+        <div class="card" style="background:var(--sapphire-mist); border-color:var(--accent-border); margin-bottom:1.25rem;">
+          <div style="font-weight:700; color:var(--accent); font-size:1.05rem;">${t("★ Key Updates to the KNM Exam from 1 July 2025 (current in 2026)", "★ Главное об обновлении экзамена KNM с 1 июля 2025 (актуально в 2026)")}</div>
+          <ul class="cheat-list" style="margin-top:0.45rem;">
+            <li>${t("<b>45 questions in 45 minutes</b> on a computer at a DUO exam center (Facet software), 3 answer options (A, B, C), pass threshold ~<b>60% (27/45)</b>.", "<b>45 вопросов за 45 минут</b> на компьютере в экзаменационном центре DUO (программа Facet), 3 варианта ответа (A, B, C), проходной порог ~<b>60% (27/45)</b>.")}</li>
+            <li>${t("<b>More facts, less 'politeness':</b> the exam tests knowledge of Dutch laws, rights, obligations, and which official institution handles each issue.", "<b>Больше фактов, меньше «вежливости»:</b> проверяют знание законов, прав и обязанностей и того, какое учреждение за что отвечает.")}</li>
+            <li>${t("<b>4 new mandatory 2025/2026 focus areas:</b> (1) <b>The Holocaust</b> and prohibition of antisemitism; (2) <b>Women's self-determination</b> (<i>zelfbeschikkingsrecht</i>); (3) <b>Dutch law ALWAYS prevails over religious and cultural rules</b>; (4) <b>Digital skills</b> (DigiD, MijnOverheid, privacy, phishing).", "<b>4 новых обязательных блока 2025/2026:</b> (1) <b>Холокост</b> и запрет антисемитизма; (2) <b>Самоопределение женщин</b> (<i>zelfbeschikkingsrecht</i>); (3) <b>Нидерландский закон ВСЕГДА выше религиозных и культурных правил</b>; (4) <b>Цифровые навыки</b> (DigiD, MijnOverheid, приватность, фишинг).")}</li>
+          </ul>
+        </div>
+
+        <div class="cheat-grid">
+          ${window.KNM_THEMES.map((th) => `
+            <div class="cheat-card">
+              <h3>${th.icon} ${th.id}. ${esc(th.nl)} <span style="font-weight:400; color:var(--text-muted);">(${esc(pickLang(th.en, th.ru))})</span></h3>
+              <ul class="cheat-list">
+                ${pickCheatPoints(th).map((pt) => `<li>${pt}</li>`).join("")}
+              </ul>
+              <div style="margin-top:0.75rem;">
+                <button class="btn btn-outline btn-sm" data-action="start-theme" data-theme="${th.id}">${t(`Practice Theme ${th.id} →`, `Тренировать тему ${th.id} →`)}</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </main>
+      ${renderSiteFooter()}
+    `;
+  }
+
+  function renderModal() {
+    if (!ui.modal) return "";
+    if (ui.modal === "overview" && ui.session) {
+      const s = ui.session;
+      const answered = Object.keys(s.answers).length;
+      const flagged = Object.keys(s.flagged).length;
+      return `
+        <div class="modal-backdrop" data-action="close-modal">
+          <div class="modal-card">
+            <div class="modal-head">
+              <h3>Vragenoverzicht (${answered}/${s.questions.length} beantwoord)</h3>
+              <button class="btn btn-ghost btn-sm" data-action="close-modal">✕</button>
+            </div>
+            <div class="legend-row">
+              <span>⬜ Nog niet beantwoord (${s.questions.length - answered})</span>
+              <span style="color:var(--duo-blue); font-weight:700;">🟦 Beantwoord (${answered})</span>
+              <span style="color:#a85000; font-weight:700;">⚑ Gemarkeerd (${flagged})</span>
+            </div>
+            <div class="q-grid">
+              ${s.questions.map((q, i) => {
+                const ans = s.answers[q.id];
+                let ansCls = "";
+                if (ans !== undefined) {
+                  if (s.checked[q.id]) ansCls = ans === q.correct ? "answered-ok" : "answered-err";
+                  else ansCls = "answered";
+                }
+                const cls = [
+                  "q-dot",
+                  ansCls,
+                  i === s.index ? "current" : "",
+                  s.flagged[q.id] ? "flagged" : "",
+                ].join(" ");
+                return `<button class="${cls}" data-action="jump-q" data-idx="${i}">${i + 1}</button>`;
+              }).join("")}
+            </div>
+            <div style="display:flex; justify-content:space-between; gap:0.75rem; margin-top:1rem;">
+              <button class="btn btn-outline" data-action="close-modal">Verder met examen</button>
+              <button class="btn btn-success" data-action="open-finish">Examen afronden ✓</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    if (ui.modal === "finish" && ui.session) {
+      const s = ui.session;
+      const unanswered = s.questions.length - Object.keys(s.answers).length;
+      const flagged = Object.keys(s.flagged).length;
+      return `
+        <div class="modal-backdrop" data-action="close-modal">
+          <div class="modal-card" style="max-width:500px;">
+            <div class="modal-head">
+              <h3>Examen definitief afronden?</h3>
+              <button class="btn btn-ghost btn-sm" data-action="close-modal">✕</button>
+            </div>
+            <p style="margin-top:0;">
+              ${t(
+                `You have answered <b>${Object.keys(s.answers).length}</b> of <b>${s.questions.length}</b> questions.`,
+                `Вы ответили на <b>${Object.keys(s.answers).length}</b> из <b>${s.questions.length}</b> вопросов.`
+              )}
+              ${unanswered > 0 ? `<br/><span style="color:var(--duo-red); font-weight:700;">${t(`⚠ Unanswered questions remaining: ${unanswered}.`, `⚠ Осталось без ответа: ${unanswered}.`)}</span>` : ""}
+              ${flagged > 0 ? `<br/><span style="color:#a85000; font-weight:700;">${t(`⚑ Flagged for review: ${flagged}.`, `⚑ Отмечено флажком для проверки: ${flagged}.`)}</span>` : ""}
+            </p>
+            <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:1.25rem;">
+              <button class="btn btn-outline" data-action="close-modal">${t("Back to Questions", "Вернуться к вопросам")}</button>
+              <button class="btn btn-success" data-action="confirm-finish">${t("Yes, finish and score", "Да, завершить и проверить")}</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    if (ui.modal === "sync") {
+      const code = btoa(unescape(encodeURIComponent(JSON.stringify(userState))));
+      return `
+        <div class="modal-backdrop" data-action="close-modal">
+          <div class="modal-card" style="max-width:580px;">
+            <div class="modal-head">
+              <h3>${t("Transfer Progress Between Devices", "Перенос прогресса между компьютерами")}</h3>
+              <button class="btn btn-ghost btn-sm" data-action="close-modal">✕</button>
+            </div>
+            <p style="font-size:0.9rem; color:var(--text-muted); margin-top:0;">
+              ${t(
+                "Your statistics are saved locally in this browser. To continue from the same spot on another computer or phone, copy the code below and paste it there.",
+                "Тренажёр сохраняет вашу статистику локально в браузере. Чтобы продолжить с того же места на другом компьютере или телефоне, скопируйте код ниже и вставьте его там."
+              )}
+            </p>
+            <label style="font-weight:700; font-size:0.86rem;">${t("Your progress code (export):", "Ваш код прогресса (экспорт):")}</label>
+            <textarea id="sync-export-box" readonly rows="3" style="width:100%; margin:0.35rem 0 0.75rem; font-family:monospace; font-size:0.78rem; padding:0.5rem;">${esc(code)}</textarea>
+            <div style="margin-bottom:1rem;">
+              <button class="btn btn-primary btn-sm" data-action="copy-sync">📋 ${t("Copy Code", "Скопировать код")}</button>
+            </div>
+            <label style="font-weight:700; font-size:0.86rem;">${t("Paste code from another device (import):", "Вставить код с другого устройства (импорт):")}</label>
+            <textarea id="sync-import-box" rows="3" placeholder="${t("Paste your progress code here...", "Вставьте сюда код прогресса...")}" style="width:100%; margin:0.35rem 0 0.75rem; font-family:monospace; font-size:0.78rem; padding:0.5rem;"></textarea>
+            <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
+              <button class="btn btn-danger btn-sm" data-action="reset-progress">🗑 ${t("Reset All Progress", "Сбросить весь прогресс")}</button>
+              <button class="btn btn-success btn-sm" data-action="import-sync">${t("Import", "Импортировать")}</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    return "";
+  }
+
+  function render() {
+    const root = document.getElementById("app");
+    if (!root) return;
+    let html = "";
+    if (ui.view === "home") html = renderHome();
+    else if (ui.view === "facet") html = renderFacet();
+    else if (ui.view === "results") html = renderResults();
+    else if (ui.view === "flashcards") html = renderFlashcards();
+    else if (ui.view === "cheatsheet") html = renderCheatSheet();
+    root.innerHTML = html + renderModal();
+    bindDynamicInputs();
+  }
+
+  function bindDynamicInputs() {
+    const thSel = document.getElementById("flash-theme-select");
+    if (thSel) {
+      thSel.onchange = (e) => {
+        ui.flashTheme = Number(e.target.value);
+        ui.flashIdx = 0;
+        ui.flashFlipped = false;
+        render();
+      };
+    }
+    const searchEl = document.getElementById("flash-search-input");
+    if (searchEl) {
+      searchEl.oninput = (e) => {
+        ui.flashSearch = e.target.value;
+        ui.flashIdx = 0;
+        ui.flashFlipped = false;
+        render();
+        const again = document.getElementById("flash-search-input");
+        if (again) {
+          again.focus();
+          again.setSelectionRange(again.value.length, again.value.length);
+        }
+      };
+    }
+    const unkEl = document.getElementById("flash-only-unknown");
+    if (unkEl) {
+      unkEl.onchange = (e) => {
+        ui.flashOnlyUnknown = e.target.checked;
+        ui.flashIdx = 0;
+        ui.flashFlipped = false;
+        render();
+      };
+    }
+  }
+
+  // Event delegation
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-action]");
+    if (!btn) return;
+    const action = btn.dataset.action;
+
+    if (action === "speak-option" || action === "speak-text") {
+      e.stopPropagation();
+    }
+
+    switch (action) {
+      case "nav":
+        window.KNMAudio.stop();
+        stopTimer();
+        ui.view = btn.dataset.view;
+        ui.modal = null;
+        render();
+        window.scrollTo({ top: 0 });
+        break;
+      case "set-ui-lang":
+        setLang(btn.dataset.lang);
+        break;
+      case "toggle-ru":
+        userState.showRu = !userState.showRu;
+        saveState();
+        render();
+        break;
+      case "toggle-instant":
+        userState.instantCheck = !userState.instantCheck;
+        saveState();
+        render();
+        break;
+      case "toggle-session-instant":
+        if (ui.session) {
+          ui.session.instantCheck = !ui.session.instantCheck;
+          userState.instantCheck = ui.session.instantCheck;
+          saveState();
+          render();
+        }
+        break;
+      case "open-sync":
+        ui.modal = "sync";
+        render();
+        break;
+      case "close-modal":
+        if (btn.classList.contains("modal-backdrop") && e.target !== btn) break;
+        ui.modal = null;
+        render();
+        break;
+      case "start-exam": {
+        const v = btn.dataset.variant;
+        const qs = buildExamVariant(v);
+        const title = v === "smart" ? "KNM 2026 — Smart Mix Proefexamen" : `KNM 2026 — Officieel Proefexamen ${v}`;
+        startSession({ mode: "exam", title, questions: qs, durationMin: 45 });
+        break;
+      }
+      case "start-new2025": {
+        const qs = buildExamVariant("new2025");
+        startSession({ mode: "study", title: "Nieuw per 1 juli 2025 (2026 Focus)", questions: qs, durationMin: 45 });
+        break;
+      }
+      case "start-theme": {
+        const thId = Number(btn.dataset.theme);
+        const th = getTheme(thId);
+        const qs = getAllQuestions().filter((q) => q.theme === thId);
+        startSession({ mode: "study", title: `Thema ${th.id}: ${th.nl}`, questions: qs, durationMin: 45 });
+        break;
+      }
+      case "start-mistakes": {
+        const all = getAllQuestions();
+        const qs = all.filter((q) => userState.mistakes.includes(q.id));
+        startSession({ mode: "study", title: t("Fouten herhalen (My Mistakes)", "Fouten herhalen (Мои ошибки)"), questions: shuffle(qs), durationMin: 45 });
+        break;
+      }
+      case "drill-result-wrong": {
+        if (!ui.results) break;
+        const qs = ui.results.questions.filter((q) => ui.results.answers[q.id] !== q.correct);
+        startSession({ mode: "study", title: t("Test Mistakes Review", "Разбор ошибок теста"), questions: qs, durationMin: 45 });
+        break;
+      }
+      case "exit-facet":
+        if (ui.session?.mode === "exam" && !confirm(t("Abort mock exam? Your current attempt will not be saved.", "Прервать пробный экзамен? Текущая попытка не сохранится."))) break;
+        window.KNMAudio.stop();
+        stopTimer();
+        ui.session = null;
+        ui.modal = null;
+        ui.view = "home";
+        render();
+        break;
+      case "pick-option":
+        selectOption(Number(btn.dataset.idx));
+        break;
+      case "clear-answer":
+        clearAnswer();
+        break;
+      case "toggle-flag":
+        toggleFlag();
+        break;
+      case "prev-q":
+        goToQuestion(ui.session.index - 1);
+        break;
+      case "next-q":
+        goToQuestion(ui.session.index + 1);
+        break;
+      case "jump-q":
+        goToQuestion(Number(btn.dataset.idx));
+        break;
+      case "open-overview":
+        ui.modal = "overview";
+        render();
+        break;
+      case "open-finish":
+        ui.modal = "finish";
+        render();
+        break;
+      case "confirm-finish":
+        finishSession(false);
+        break;
+      case "font-plus":
+        userState.fontScale = Math.min(1.3, +(userState.fontScale + 0.1).toFixed(2));
+        applyFontScale();
+        saveState();
+        break;
+      case "font-minus":
+        userState.fontScale = Math.max(0.85, +(userState.fontScale - 0.1).toFixed(2));
+        applyFontScale();
+        saveState();
+        break;
+      case "toggle-autoread":
+        userState.autoRead = !userState.autoRead;
+        saveState();
+        render();
+        break;
+      case "toggle-study-ru":
+        if (ui.session) {
+          ui.session.studyShowRu = !ui.session.studyShowRu;
+          userState.showRu = ui.session.studyShowRu;
+          saveState();
+          render();
+        }
+        break;
+      case "speak-q": {
+        const st = window.KNMAudio.getStatus();
+        if (st.speaking) window.KNMAudio.stop();
+        else if (ui.session) window.KNMAudio.speakQuestion(ui.session.questions[ui.session.index], false);
+        break;
+      }
+      case "speak-all":
+        if (ui.session) window.KNMAudio.speakQuestion(ui.session.questions[ui.session.index], true);
+        break;
+      case "speak-option":
+        if (ui.session) {
+          const q = ui.session.questions[ui.session.index];
+          const opt = q.options[Number(btn.dataset.idx)];
+          if (opt) window.KNMAudio.speak(opt.nl);
+        }
+        break;
+      case "speak-text":
+        window.KNMAudio.speak(btn.dataset.text);
+        break;
+      case "set-rate":
+        window.KNMAudio.setRate(Number(btn.dataset.rate));
+        render();
+        break;
+      case "res-filter":
+        ui.resultsFilter = btn.dataset.filter;
+        render();
+        break;
+      case "flip-card":
+        ui.flashFlipped = !ui.flashFlipped;
+        render();
+        break;
+      case "flash-next": {
+        const items = getFilteredGlossary();
+        if (items.length) ui.flashIdx = (ui.flashIdx + 1) % items.length;
+        ui.flashFlipped = false;
+        render();
+        break;
+      }
+      case "flash-prev": {
+        const items = getFilteredGlossary();
+        if (items.length) ui.flashIdx = (ui.flashIdx - 1 + items.length) % items.length;
+        ui.flashFlipped = false;
+        render();
+        break;
+      }
+      case "flash-toggle-known": {
+        const items = getFilteredGlossary();
+        const cur = items[ui.flashIdx];
+        if (cur) {
+          if (userState.knownVocab.includes(cur.nl)) {
+            userState.knownVocab = userState.knownVocab.filter((w) => w !== cur.nl);
+          } else {
+            userState.knownVocab.push(cur.nl);
+          }
+          saveState();
+          render();
+        }
+        break;
+      }
+      case "copy-sync": {
+        const box = document.getElementById("sync-export-box");
+        if (box) {
+          box.select();
+          navigator.clipboard?.writeText(box.value);
+          btn.textContent = t("✓ Copied!", "✓ Скопировано!");
+        }
+        break;
+      }
+      case "import-sync": {
+        const box = document.getElementById("sync-import-box");
+        if (!box || !box.value.trim()) break;
+        try {
+          const decoded = JSON.parse(decodeURIComponent(escape(atob(box.value.trim()))));
+          if (decoded && typeof decoded === "object") {
+            userState = { ...userState, ...decoded };
+            saveState();
+            ui.modal = null;
+            render();
+            alert(t("Progress imported successfully!", "Прогресс успешно импортирован!"));
+          }
+        } catch (err) {
+          alert(t("Invalid progress code. Please make sure you copied the entire string.", "Неверный код прогресса. Проверьте, что скопировали строку полностью."));
+        }
+        break;
+      }
+      case "reset-progress":
+        if (confirm(t("Delete all statistics, exam history, and your mistakes list?", "Удалить всю статистику, историю экзаменов и список ошибок?"))) {
+          localStorage.removeItem(STORAGE_KEY);
+          userState = loadState();
+          ui.modal = null;
+          render();
+        }
+        break;
+    }
+  });
+
+  // Keyboard shortcuts during Facet exam/study & Escape to close modals
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && ui.modal) {
+      ui.modal = null;
+      render();
+      return;
+    }
+    if (ui.view !== "facet" || !ui.session || ui.modal) return;
+    if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+    const k = e.key.toLowerCase();
+    if (k === "1" || k === "a") selectOption(0);
+    else if (k === "2" || k === "b") selectOption(1);
+    else if (k === "3" || k === "c") selectOption(2);
+    else if (k === "arrowright") goToQuestion(ui.session.index + 1);
+    else if (k === "arrowleft") goToQuestion(ui.session.index - 1);
+    else if (k === "f") toggleFlag();
+    else if (k === "l") window.KNMAudio.speakQuestion(ui.session.questions[ui.session.index], false);
+  });
+
+  window.KNMAudio.subscribe(() => {
+    if (ui.view === "facet") {
+      const btn = document.querySelector('[data-action="speak-q"]');
+      if (btn) {
+        const speaking = window.KNMAudio.getStatus().speaking;
+        btn.classList.toggle("playing", speaking);
+        btn.textContent = speaking ? "⏹ Stop" : "🔊 Luister vraag";
+      }
+    }
+  });
+
+  render();
+})();
