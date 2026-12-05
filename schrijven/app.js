@@ -292,21 +292,27 @@
         </table>`;
       } else if (tk.type === "email") {
         body = `<div class="print-box">
-          <div style="border-bottom:1px solid #000; padding-bottom:3mm; margin-bottom:6mm; font-size:10pt;">
-            <strong>Van:</strong> ${esc(tk.emailMeta.from)} &nbsp;|&nbsp; <strong>Aan:</strong> ${esc(tk.emailMeta.to)}<br/>
-            <strong>Onderwerp:</strong> ${esc(tk.emailMeta.subject)}
+          <div class="print-box-top">
+            <div style="border-bottom:1px solid #000; padding-bottom:2.5mm; margin-bottom:5mm; font-size:9.8pt;">
+              <strong>Van:</strong> ${esc(tk.emailMeta.from)} &nbsp;|&nbsp; <strong>Aan:</strong> ${esc(tk.emailMeta.to)}<br/>
+              <strong>Onderwerp:</strong> ${esc(tk.emailMeta.subject)}
+            </div>
+            <p>${esc(tk.emailMeta.salutation)}</p>
           </div>
-          <p>${esc(tk.emailMeta.salutation)}</p>
-          <div style="height:82mm;"></div>
-          <p>${esc(tk.emailMeta.closing)}</p>
-          <p>____________________________</p>
+          <div class="print-box-bottom">
+            <p>${esc(tk.emailMeta.closing)}</p>
+            <p>____________________________</p>
+          </div>
         </div>`;
       } else if (tk.type === "note") {
         body = `<div class="print-box">
-          <p>${esc(tk.noteMeta.salutation)}</p>
-          <div style="height:86mm;"></div>
-          <p style="white-space:pre-line;">${esc(tk.noteMeta.closing)}</p>
-          <p>____________________________</p>
+          <div class="print-box-top">
+            <p>${esc(tk.noteMeta.salutation)}</p>
+          </div>
+          <div class="print-box-bottom">
+            <p style="white-space:pre-line;">${esc(tk.noteMeta.closing)}</p>
+            <p>____________________________</p>
+          </div>
         </div>`;
       } else {
         body = `<p><strong>${esc(tk.leadInNl || "")}</strong></p><div class="print-box"></div>`;

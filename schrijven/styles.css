@@ -557,18 +557,54 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -0.025em; line-height: 1.18; colo
 }
 
 /* ===== AUTHENTIC DUO A4 PAPER BOOKLET PRINT MODE ===== */
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
 @media print {
+  html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; }
   #app { display: none !important; }
-  .print-only { display: block !important; color: #000; font-family: Arial, Helvetica, sans-serif; }
-  .print-page { page-break-after: always; padding: 14mm 16mm; }
-  .print-page:last-child { page-break-after: auto; }
-  .print-cover { padding-top: 28mm; }
-  .print-box { border: 1.5px solid #000; min-height: 120mm; padding: 10mm; margin-top: 8mm; }
-  .print-form-table { width: 100%; border-collapse: collapse; margin-top: 6mm; }
-  .print-form-table td, .print-form-table th { border: 1px solid #000; padding: 3.5mm; text-align: left; vertical-align: top; }
-  .print-form-table .open-cell { height: 24mm; }
-  .print-pics { display: flex; gap: 8mm; margin: 5mm 0; }
-  .print-pics svg { width: 46mm; height: auto; }
+  .print-only { display: block !important; color: #000; font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.42; }
+  .print-page {
+    box-sizing: border-box;
+    height: 266mm;
+    max-height: 266mm;
+    padding: 2mm 0;
+    display: flex;
+    flex-direction: column;
+    break-after: page;
+    page-break-after: always;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    overflow: hidden;
+  }
+  .print-page:last-child { break-after: auto; page-break-after: auto; }
+  .print-cover { justify-content: flex-start; padding-top: 24mm; }
+  .print-cover h2 { margin: 0 0 6mm; font-size: 16pt; }
+  .print-cover p { margin: 0 0 4mm; }
+  .print-page h3 { margin: 0 0 2.5mm; font-size: 13pt; }
+  .print-page p { margin: 0 0 2.5mm; }
+  .print-page ul { margin: 0 0 2.5mm; padding-left: 5.5mm; }
+  .print-page li { margin-bottom: 1mm; }
+  .print-box {
+    flex: 1 1 auto;
+    min-height: 85mm;
+    border: 1.5px solid #000;
+    padding: 7mm 8mm;
+    margin-top: 4mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+  }
+  .print-box-top p, .print-box-bottom p { margin: 0 0 2mm; }
+  .print-box-bottom p:last-child { margin-bottom: 0; }
+  .print-form-table { width: 100%; border-collapse: collapse; margin-top: 3mm; font-size: 9.8pt; }
+  .print-form-table td, .print-form-table th { border: 1px solid #000; padding: 2.5mm 3mm; text-align: left; vertical-align: top; }
+  .print-form-table th { background: #f1f5f9 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .print-form-table .open-cell { height: 22mm; }
+  .print-pics { display: flex; gap: 6mm; margin: 3mm 0 3.5mm; flex-wrap: nowrap; }
+  .print-pics svg { width: 42mm; max-height: 29mm; height: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
