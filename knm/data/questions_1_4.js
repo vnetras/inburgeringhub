@@ -928,7 +928,7 @@ window.KNM_QUESTIONS_1_4 = [
     options: [
       { nl: "Alle ramen en ventilatieroosters in de winter dichthouden tegen de kou.", ru: "Держать зимой все окна и вентиляционные решётки плотно закрытыми от холода.", en: "Keep all windows and ventilation grilles closed in winter to block out the cold." },
       { nl: "Dagelijks ventileren en het huis voldoende verwarmen.", ru: "Ежедневно проветривать дом и достаточно его отапливать.", en: "Ventilate daily and heat the home sufficiently." },
-      { nl: "De verwarming overdag uitzetten en de badkamerdeur na het douchen dicht laten.", ru: "Отключать отопление днём и держать дверь ванной закрытой после душа.", en: "Turn off the heating during the day and keep the bathroom door shut after showering." }
+      { nl: "De verwarming overdag uitzetten en na het douchen de ramen en roosters dicht laten.", ru: "Отключать отопление днём и после душа держать окна и вентиляционные решётки закрытыми.", en: "Turn off the heating during the day and keep windows and air vents closed after showering." }
     ],
     correct: 1,
     explainNl: "In het vochtige Nederlandse klimaat voorkomt u schimmel door elke dag te ventileren én het huis niet te koud te laten worden.",
