@@ -458,9 +458,9 @@
             <a href="/">${t("Hub", "Главная")}</a>
             <a href="/schrijven/">Schrijven A2</a>
             <a href="/guides/">${t("Guides", "Гайды")}</a>
-            <a href="/about.html">${t("About", "О проекте")}</a>
-            <a href="/privacy.html">${t("Privacy", "Конфиденциальность")}</a>
-            <a href="/contact.html">${t("Contact", "Контакты")}</a>
+            <a href="/about">${t("About", "О проекте")}</a>
+            <a href="/privacy">${t("Privacy", "Конфиденциальность")}</a>
+            <a href="/contact">${t("Contact", "Контакты")}</a>
           </nav>
           <div class="site-footer-note">
             ${t(
