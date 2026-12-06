@@ -432,7 +432,7 @@
               <button class="ui-lang-btn ${lang === "en" ? "active" : ""}" type="button" data-action="set-ui-lang" data-lang="en" aria-pressed="${lang === "en"}">EN</button>
               <button class="ui-lang-btn ${lang === "ru" ? "active" : ""}" type="button" data-action="set-ui-lang" data-lang="ru" aria-pressed="${lang === "ru"}">RU</button>
             </div>
-            <button class="lang-pill" data-action="open-sync" title="${t("Transfer progress to another device", "Перенести прогресс на другой компьютер")}">
+            <button class="lang-pill" data-action="open-sync" title="${t("Transfer progress to another device", "Перенести прогресс на другое устройство")}">
               ⇄ ${t("Sync", "Перенос")}
             </button>
             <a class="lang-pill" href="/" style="text-decoration:none;" title="${t("Back to InburgeringHub", "Вернуться на главную InburgeringHub")}">
@@ -560,7 +560,7 @@
               )}
             </p>
             <div class="hero-actions">
-              <button class="btn btn-orange" data-action="start-exam" data-variant="1">${t("▶ Start Mock Exam #1 (45 min)", "▶ Начать Пробный Экзамен №1 (45 мин)")}</button>
+              <button class="btn btn-orange" data-action="start-exam" data-variant="1">${t("▶ Start Mock Exam #1 (45 min)", "▶ Начать пробный экзамен №1 (45 мин)")}</button>
               <button class="btn btn-white" data-action="start-exam" data-variant="smart">${t("⚡ Smart Mix (weak spots)", "⚡ Умный микс (слабые места)")}</button>
               ${userState.mistakes.length > 0
                 ? `<button class="btn btn-outline" data-action="start-mistakes">${t("🔁 My Mistakes", "🔁 Мои ошибки")} (${userState.mistakes.length})</button>`
@@ -628,7 +628,7 @@
               <span>${t("45 questions • 45 min", "45 вопросов • 45 мин")}</span>
             </div>
             <div style="font-weight:700; font-size:1.02rem; color:var(--duo-navy);">${t("Full DUO Mock Exam — Variant 4", "Полный экзамен DUO — Вариант 4")}</div>
-            <div style="font-size:0.86rem; color:var(--text-muted); flex:1;">${t("Extended 2026 exam set covering Texel, Keti Koti, medical triage, ombudsman, BBL/ISK, and more.", "Вопросы из разбора KNM 2026 COMPLEET: Тексел, Keti Koti, triage, ombudsman, BBL/ISK и др.")}</div>
+            <div style="font-size:0.86rem; color:var(--text-muted); flex:1;">${t("Extended 2026 exam set covering Texel, Keti Koti, medical triage, ombudsman, BBL/ISK, and more.", "Расширенный комплект 2026: Тексел, Keti Koti, медицинская сортировка (triage), омбудсмен, BBL/ISK и др.")}</div>
             <button class="btn btn-primary btn-sm" data-action="start-exam" data-variant="4">${t("Start Exam", "Запустить экзамен")}</button>
           </div>
 
@@ -762,7 +762,7 @@
               <div class="audio-bar">
                 <div class="audio-bar-left">
                   <button class="audio-play-btn ${audioSt.speaking ? "playing" : ""}" data-action="speak-q">
-                    ${audioSt.speaking ? "⏹ Stop" : "🔊 Luister vraag"}
+                    ${audioSt.speaking ? "⏹ Stop" : "🔊 Beluister vraag"}
                   </button>
                   <button class="audio-speed-btn" data-action="speak-all" title="${t("Listen to the question and all 3 answer options", "Прослушать вопрос и все 3 варианта ответа")}">
                     🔊 + A/B/C
@@ -1146,7 +1146,7 @@
         <div class="modal-backdrop" data-action="close-modal">
           <div class="modal-card" style="max-width:580px;">
             <div class="modal-head">
-              <h3>${t("Transfer Progress Between Devices", "Перенос прогресса между компьютерами")}</h3>
+              <h3>${t("Transfer Progress Between Devices", "Перенос прогресса между устройствами")}</h3>
               <button class="btn btn-ghost btn-sm" data-action="close-modal">✕</button>
             </div>
             <p style="font-size:0.9rem; color:var(--text-muted); margin-top:0;">
@@ -1483,7 +1483,7 @@
       if (btn) {
         const speaking = window.KNMAudio.getStatus().speaking;
         btn.classList.toggle("playing", speaking);
-        btn.textContent = speaking ? "⏹ Stop" : "🔊 Luister vraag";
+        btn.textContent = speaking ? "⏹ Stop" : "🔊 Beluister vraag";
       }
     }
   });

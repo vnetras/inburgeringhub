@@ -82,7 +82,7 @@ window.SchrijvenEvaluator = (function () {
       case "phone":
         return v.replace(/\D/g, "").length >= 8
           ? { ok: true, msg: isRu ? "Телефон заполнен" : "Phone number filled in" }
-          : { ok: false, msg: isRu ? "Слишком короткий номер телефона (нужно от 8–10 цифр, напр. 0612345678)" : "Phone number is too short (needs 8–10 digits, e.g. 0612345678)" };
+          : { ok: false, msg: isRu ? "Слишком короткий номер телефона (нужно 8–10 цифр, напр. 0612345678)" : "Phone number is too short (needs 8–10 digits, e.g. 0612345678)" };
       case "email":
         return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
           ? { ok: true, msg: isRu ? "E-mail корректный" : "Valid email address" }
@@ -503,11 +503,11 @@ Please provide in English:
     const picHints = task.pictures?.length ? `Visuals shown to candidate: ${task.pictures.join(", ")}.` : "";
     const bulletsText = (task.bulletsNl || []).map((b) => `- ${b}`).join("\n");
     const studentBlock = imageDataUrl
-      ? "The candidate uploaded a PHOTO of their handwritten Dutch answer sheet. First transcribe the Dutch handwriting accurately, then grade it strictly by DUO A2 rubric."
+      ? "The candidate uploaded a PHOTO of their handwritten Dutch answer sheet. First transcribe the Dutch handwriting accurately, then grade it strictly by the DUO A2 rubric."
       : `Candidate typed answer:\n${formatAnswerForPrompt(task, answer, activeLang)}`;
 
     const sysPrompt = `You are a certified Dutch DUO/Cito examiner for Inburgeringsexamen Schrijven A2.
-Grade strictly according to official DUO A2 Beoordelingsmodel (A2 level, NOT B2; minor errors allowed if communication is clear).
+Grade strictly according to the official DUO A2 Beoordelingsmodel (A2 level, NOT B2; minor errors allowed if communication is clear).
 CRITICAL DUO RULE: If adequaatheid is 0 (off-topic, unreadable, or fails the task), all other scores MUST be 0.
 Write all feedback strings (noteRu, reasonRu, summaryRu) in ${feedbackLangName}.
 Return ONLY valid JSON matching this exact schema (no markdown fences):

@@ -5,7 +5,7 @@ window.SCHRIJVEN_EXAMS = [
   {
     id: 1,
     title: "Proefexamen 1 — Dagelijks leven & Wonen",
-    subtitleRu: "Перенос врача, любимая еда (Wijkkrant), формуляр ремонта по фото, записка соседке по 3 картинкам.",
+    subtitleRu: "Перенос приёма у врача, любимая еда (Wijkkrant), формуляр ремонта по фото, записка соседке по 3 картинкам.",
     subtitleEn: "Rescheduling a dentist appointment, favorite food (Wijkkrant), repair form from photos, note to a neighbor from 3 pictures.",
     durationMin: 40,
     tasks: [
@@ -119,7 +119,7 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Описана 2-я картинка: разбитое окно (raam / glas kapot)", labelEn: "Describes picture 2: broken window (raam / glas kapot)", regex: "raam|glas|kapot|gebroken|stuk|barst" },
           { labelRu: "Указано время, когда вы дома для мастера", labelEn: "States when you are home for the technician", regex: "maandag|dinsdag|woensdag|donderdag|vrijdag|ochtend|middag|uur|thuis|morgen|week" }
         ],
-        modelAnswerNl: "Wat is er kapot: De kraan in de keuken lekt veel water. Ook is een raam in de woonkamer kapot.\nWanneer thuis: Ik ben op dinsdag en donderdag de hele ochtend thuis, tussen 09.00 en 12.00 uur.",
+        modelAnswerNl: "Wat is er kapot: De kraan in de keuken lekt veel water. Ook is er een raam in de woonkamer kapot.\nWanneer thuis: Ik ben op dinsdag en donderdag de hele ochtend thuis, tussen 09.00 en 12.00 uur.",
         modelAnswerRu: "Что сломано: Кран на кухне сильно течёт. Также разбито окно в гостиной.\nКогда дома: Я дома во вторник и четверг всё утро, с 09:00 до 12:00.",
         modelAnswerEn: "What is broken: The tap in the kitchen is leaking a lot of water. Also, a window in the living room is broken.\nWhen at home: I am home all morning on Tuesday and Thursday, between 09:00 and 12:00."
       },
@@ -169,7 +169,7 @@ window.SCHRIJVEN_EXAMS = [
   {
     id: 2,
     title: "Proefexamen 2 — School, Werk & Gevonden voorwerpen",
-    subtitleRu: "Болезнь ребёнка в школу, спорт (Wijkkrant), бланк утери вещей в поезде по фото, письмо коллеге.",
+    subtitleRu: "Письмо в школу о болезни ребёнка, спорт (Wijkkrant), бланк утери вещей в поезде по фото, письмо коллеге.",
     subtitleEn: "Reporting a sick child to school, sports (Wijkkrant), lost-items train form from photos, email to a colleague.",
     durationMin: 40,
     tasks: [
@@ -263,14 +263,14 @@ window.SCHRIJVEN_EXAMS = [
         titleNl: "Formulier Verloren Voorwerpen (NS)",
         titleRu: "Бланк о потерянных вещах в поезде (по 2 фото)",
         titleEn: "Lost Property Form (NS train, from 2 photos)",
-        contextNl: "U reisde gisteren met de trein naar Amsterdam. U bent twee spullen vergeten in de trein. Kijk naar de plaatjes en vul het formulier in. Sommige gegevens moet u zelf bedenken.",
+        contextNl: "U reisde gisteren met de trein naar Amsterdam. U bent twee dingen vergeten in de trein. Kijk naar de plaatjes en vul het formulier in. Sommige gegevens moet u zelf bedenken.",
         contextRu: "Вчера вы ехали поездом в Амстердам и забыли в поезде две вещи. Посмотрите на картинки и заполните бланк утери.",
         contextEn: "Yesterday you traveled by train to Amsterdam and left two items on the train. Look at the pictures and fill out the lost property form (make up some details yourself).",
         pictures: ["red_backpack", "black_phone"],
         instructionNl: "Vul het formulier in. Kijk naar de plaatjes.",
         formTitleNl: "Formulier Verloren Voorwerpen",
         formFields: [
-          { id: "wat", labelNl: "Welke twee spullen bent u verloren? (Kijk naar de plaatjes)", labelRu: "Какие две вещи вы потеряли? (Смотрите на картинки)", labelEn: "Which two items did you lose? (Look at the pictures)", kind: "textarea", placeholder: "Schrijf uw antwoord in het Nederlands...", validator: "open" },
+          { id: "wat", labelNl: "Welke twee dingen bent u verloren? (Kijk naar de plaatjes)", labelRu: "Какие две вещи вы потеряли? (Смотрите на картинки)", labelEn: "Which two items did you lose? (Look at the pictures)", kind: "textarea", placeholder: "Schrijf uw antwoord in het Nederlands...", validator: "open" },
           { id: "uiterlijk", labelNl: "Hoe zien de spullen eruit? (kleur / vorm)", labelRu: "Как выглядят вещи? (цвет / вид)", labelEn: "What do the items look like? (color / shape)", kind: "textarea", placeholder: "Schrijf uw antwoord in het Nederlands...", validator: "open" },
           { id: "waar", labelNl: "Waar en wanneer bent u ze vergeten?", labelRu: "Где и когда вы их забыли?", labelEn: "Where and when did you leave them?", kind: "textarea", placeholder: "Schrijf uw antwoord in het Nederlands...", validator: "open" },
           { id: "naam", labelNl: "Voor- en achternaam", labelRu: "Имя и фамилия", labelEn: "First and last name", kind: "text", placeholder: "", validator: "name" },
@@ -383,7 +383,7 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Указаны доступные дни (maandag..zaterdag / elke dag / dagen)", labelEn: "Lists available days (maandag..zaterdag / elke dag / dagen)", regex: "maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|elke\\s+dag|dagen|beschikbaar|uur" }
         ],
         modelAnswerNl: "Ik zag uw vacature en ik wil graag solliciteren op de baan bij bakkerij De Zon. Ik heb twee jaar ervaring in een winkel en ik ben heel vriendelijk voor klanten. Ik kan werken op maandag, dinsdag, donderdag en zaterdag. Ik kom graag langs voor een gesprek.\n\n[Uw naam]",
-        modelAnswerRu: "Я увидел(а) Вашу вакансию и хотел(а) бы откликнуться на работу в пекарне De Zon. У меня два года опыта работы в магазине, и я очень дружелюбен(на) с клиентами. Я могу работать в понедельник, вторник, четверг и субботу. Буду рад(а) прийти на собеседование. [Ваше имя]",
+        modelAnswerRu: "Я увидел(а) Вашу вакансию и хотел(а) бы откликнуться на работу в пекарне De Zon. У меня два года опыта работы в магазине, и я очень дружелюбен/дружелюбна с клиентами. Я могу работать в понедельник, вторник, четверг и субботу. Буду рад(а) прийти на собеседование. [Ваше имя]",
         modelAnswerEn: "I saw your job vacancy and would like to apply for the position at De Zon bakery. I have two years of experience in a store and I am very friendly with customers. I can work on Monday, Tuesday, Thursday, and Saturday. I would be happy to come in for an interview.\n\n[Your name]"
       },
       {
@@ -624,7 +624,7 @@ window.SCHRIJVEN_EXAMS = [
           { id: "onderwerp", labelNl: "Waarover wilt u graag praten in het Taalcafé?", labelRu: "На какие темы вы хотите говорить в Taalcafé?", labelEn: "What topics would you like to talk about at Taalcafé?", kind: "textarea", placeholder: "Schrijf uw antwoord in het Nederlands...", validator: "open" }
         ],
         bulletChecks: [
-          { labelRu: "Выбрана группа (радио-кнопка)", labelEn: "Group selected (radio button)", regex: "dinsdag|woensdag|vrijdag" },
+          { labelRu: "Выбрана группа (радиокнопка)", labelEn: "Group selected (radio button)", regex: "dinsdag|woensdag|vrijdag" },
           { labelRu: "Указана причина изучения языка", labelEn: "Gives reason for practicing Dutch", regex: "beter|sprek|werk|examen|buren|nederland|leren|contact|inburger" },
           { labelRu: "Указаны темы для разговора", labelEn: "Mentions conversation topics", regex: "werk|nieuws|leven|cultuur|eten|school|kinderen|hobby|sport|reizen|boek|wonen" }
         ],
@@ -808,13 +808,13 @@ window.SCHRIJVEN_EXAMS = [
           { id: "ophalen", labelNl: "Wanneer wilt u de fiets weer ophalen?", labelRu: "Когда вы хотите забрать велосипед?", labelEn: "When would you like to pick up the bicycle?", kind: "textarea", placeholder: "Schrijf uw antwoord in het Nederlands...", validator: "open" }
         ],
         bulletChecks: [
-          { labelRu: "Выбран способ уведомления (радио-кнопка)", labelEn: "Notification method selected (radio button)", regex: "sms|telefoon|e-mail" },
+          { labelRu: "Выбран способ уведомления (радиокнопка)", labelEn: "Notification method selected (radio button)", regex: "sms|telefoon|e-mail" },
           { labelRu: "Описана проблема по картинке (lekke band / wiel kapot)", labelEn: "Describes the problem from the picture (lekke band / wiel kapot)", regex: "band|lek|wiel|kapot|voorband|achterband|fiets" },
           { labelRu: "Указано, когда заберёте велосипед", labelEn: "States when you want to pick up the bike", regex: "morgen|vandaag|maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|uur|middag|avond" }
         ],
-        modelAnswerNl: "Bericht via: Via een sms-bericht.\nWat is kapot: De voorband van mijn blauwe fiets is lek.\nWanneer ophalen: Ik wil de fiets graag morgenmiddag rond 17.00 uur ophalen.",
+        modelAnswerNl: "Bericht: Via een sms-bericht.\nWat is er kapot: De voorband van mijn blauwe fiets is lek.\nWanneer ophalen: Ik wil de fiets graag morgenmiddag rond 17.00 uur ophalen.",
         modelAnswerRu: "Уведомление: Через SMS.\nЧто сломано: Проколото переднее колесо моего синего велосипеда.\nКогда забрать: Я хотел(а) бы забрать велосипед завтра днём около 17:00.",
-        modelAnswerEn: "Notify via: Via SMS message.\nWhat is broken: The front tire of my blue bicycle is flat.\nWhen to pick up: I would like to pick up the bicycle tomorrow afternoon around 17:00."
+        modelAnswerEn: "Notify via: SMS message.\nWhat is broken: The front tire of my blue bicycle is flat.\nWhen to pick up: I would like to pick up the bicycle tomorrow afternoon around 17:00."
       },
       {
         id: "e5_t4",
@@ -885,7 +885,7 @@ window.SCHRIJVEN_EXAMS = [
         ],
         bulletsRu: [
           "Напишите, что хотите расторгнуть абонемент.",
-          "Укажите дату, с которой хотите прекратить.",
+          "Укажите дату, с которой хотите прекратить абонемент.",
           "Укажите причину (придумайте сами).",
           "Попросите прислать подтверждение по e-mail."
         ],
@@ -988,7 +988,7 @@ window.SCHRIJVEN_EXAMS = [
           { id: "doel", labelNl: "Waarom wilt u meedoen?", labelRu: "Почему вы хотите участвовать?", labelEn: "Why do you want to join?", kind: "textarea", placeholder: "Schrijf uw antwoord in het Nederlands...", validator: "open" }
         ],
         bulletChecks: [
-          { labelRu: "Выбран вид спорта (радио-кнопка)", labelEn: "Sport selected (radio button)", regex: "zwemles|yoga|zaalvoetbal" },
+          { labelRu: "Выбран вид спорта (радиокнопка)", labelEn: "Sport selected (radio button)", regex: "zwemles|yoga|zaalvoetbal" },
           { labelRu: "Указан опыт (ja/nee/beginner/beetje/ervaring)", labelEn: "Mentions experience level (ja/nee/beginner/beetje/ervaring)", regex: "ja|nee|begin|beetje|ervaring|vroeger|nooit|soms|goed" },
           { labelRu: "Указана цель/причина участия", labelEn: "Gives goal/reason for joining", regex: "fit|gezond|mensen|leuk|leren|bewegen|sport|ontspan|vrienden" }
         ],
@@ -1091,7 +1091,7 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Конкретный совет (cursus / Nederlands / cv / restaurant / uitzendbureau / solliciteren)", labelEn: "Gives concrete advice (cursus / Nederlands / cv / restaurant / uitzendbureau / solliciteren)", regex: "cursus|nederlands|cv|restaurant|uitzendbureau|sollicit|internet|winkel|keuken|langsgaan|beste|kunt" },
           { labelRu: "Объяснение причины совета (want / omdat / belangrijk / helpt / sneller / meer kans)", labelEn: "Explains reason for advice (want / omdat / belangrijk / helpt / sneller / meer kans)", regex: "want|omdat|daarom|belangrijk|helpt|snel|kans|beter|goed|werkgevers" }
         ],
-        modelAnswerNl: "Wat vervelend dat je nog geen werk hebt gevonden, ik geef je graag een advies. Ik denk dat je het beste een cursus Nederlands kunt volgen en met je cv bij restaurants in de buurt kunt langsgaan. Ik geef je dit advies, want veel werkgevers vinden Nederlands belangrijk en een persoonlijk gesprek helpt vaak heel goed.\n\n[Uw naam]",
+        modelAnswerNl: "Wat vervelend dat je nog geen werk hebt gevonden! Ik geef je graag advies. Ik denk dat je het beste een cursus Nederlands kunt volgen en met je cv bij restaurants in de buurt kunt langsgaan. Ik geef je dit advies, want veel werkgevers vinden Nederlands belangrijk en een persoonlijk gesprek helpt vaak heel goed.\n\n[Uw naam]",
         modelAnswerRu: "Как жаль, что ты ещё не нашёл работу — я с радостью дам тебе совет. Думаю, лучше всего пойти на курс нидерландского и зайти с резюме в рестораны поблизости. Я даю этот совет, потому что для многих работодателей важен нидерландский, а личный разговор часто очень помогает. [Ваше имя]",
         modelAnswerEn: "What a shame that you haven't found work yet — I'm happy to give you some advice. I think your best option is to take a Dutch course and drop by nearby restaurants with your CV. I'm giving you this advice because many employers consider Dutch important and a face-to-face conversation often helps a lot.\n\n[Your name]"
       },
@@ -1263,7 +1263,7 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Заданы вопросы о курсе (wanneer / hoeveel / kost / welke dagen / ?)", labelEn: "Asks questions about the course (wanneer / hoeveel / kost / welke dagen / ?)", regex: "(wanneer|hoeveel|kost|prijs|welke\\s+dag|hoe\\s+laat|hoe\\s+lang|start|begin).*\\?" }
         ],
         modelAnswerNl: "Ik schrijf deze e-mail, want ik wil graag meer informatie over uw avondcursus Nederlands. Ik woon sinds twee jaar in Utrecht en ik wil mijn Nederlands verbeteren naar niveau A2. Wanneer begint de volgende cursus precies? En hoeveel kost de cursus per maand? Ik hoor graag van u.\n\n[Uw naam]",
-        modelAnswerRu: "Я пишу это письмо, потому что хотел(а) бы получить больше информации о вашем вечернем курсе нидерландского. Я живу в Утрехте два года и хочу улучшить нидерландский до уровня A2. Когда точно начинается следующий курс? И сколько стоит курс в месяц? Буду рад(а) Вашему ответу. [Ваше имя]",
+        modelAnswerRu: "Я пишу это письмо, потому что хотел(а) бы получить больше информации о Вашем вечернем курсе нидерландского. Я живу в Утрехте два года и хочу улучшить нидерландский до уровня A2. Когда точно начинается следующий курс? И сколько стоит курс в месяц? Буду рад(а) Вашему ответу. [Ваше имя]",
         modelAnswerEn: "I am writing this email because I would like more information about your evening Dutch course. I have lived in Utrecht for two years and want to improve my Dutch to level A2. When exactly does the next course start? And how much does the course cost per month? I look forward to hearing from you.\n\n[Your name]"
       },
       {
@@ -1352,7 +1352,7 @@ window.SCHRIJVEN_EXAMS = [
         ],
         bulletChecks: [
           { labelRu: "Указана дата выхода на работу", labelEn: "States start date", regex: "\\d{1,2}[-./]\\d{1,2}[-./]\\d{2,4}|\\d{1,2}\\s+[a-z]{3,}\\s+\\d{4}" },
-          { labelRu: "Выбраны график и способ проезда (радио-кнопки)", labelEn: "Weekend availability and commute selected (radio buttons)", regex: "(weekend|doordeweekse).*(fiets|auto|openbaar)" },
+          { labelRu: "Выбраны график и способ проезда (радиокнопки)", labelEn: "Weekend availability and commute selected (radio buttons)", regex: "(weekend|doordeweekse).*(fiets|auto|openbaar)" },
           { labelRu: "Описан опыт работы (gewerkt / winkel / café / keuken / klanten / jaar / ervaring)", labelEn: "Describes work experience (gewerkt / winkel / café / keuken / klanten / jaar / ervaring)", regex: "gewerk|werk|winkel|caf|keuken|bakker|klant|jaar|ervaring|baan|helpen|kassa" }
         ],
         modelAnswerNl: "Startdatum: 01-05-2026.\nWeekend: Ja, ik kan in het weekend werken.\nVervoer: Met de fiets of lopend.\nWerkervaring: Ik heb twee jaar in een winkel en in een café gewerkt. Ik help graag klanten en ik kan goed samenwerken.",

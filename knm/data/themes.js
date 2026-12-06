@@ -11,7 +11,7 @@ window.KNM_THEMES = [
     descEn: "Employment contract, probation period, CAO, gross/net pay, UWV, unemployment benefits (WW), sick leave, and allowances.",
     cheatPoints: [
       "<b>Brutoloon vs Nettoloon:</b> работодатель удерживает налог (<i>loonheffing</i>) и пенсию из брутто; на счёт приходит <b>нетто</b>.",
-      "<b>Proeftijd (испытательный срок):</b> при контракте до 6 месяцев включительно испытательный срок <b>не разрешён</b>; при контракте дольше 6 мес и короче 2 лет — макс. 1 мес; от 2 лет или бессрочный (<i>vast contract</i>) — макс. 2 мес.",
+      "<b>Proeftijd (испытательный срок):</b> при контракте до 6 месяцев включительно испытательный срок <b>не разрешён</b>; при контракте дольше 6 мес. и короче 2 лет — макс. 1 мес.; от 2 лет или бессрочный (<i>vast contract</i>) — макс. 2 мес.",
       "<b>Ziek melden:</b> заболели — звоните работодателю утром в первый день. Врачу-<i>bedrijfsarts</i> вы говорите о возможностях работать, работодателю <b>не обязаны</b> называть диагноз. Первые 2 года работодатель платит минимум 70% зарплаты.",
       "<b>UWV vs Gemeente:</b> потеряли работу не по своей вине → <b>WW-uitkering</b> через <b>UWV</b> (нужно быть зарегистрированным на werk.nl и активно искать работу — <i>sollicitatieplicht</i>). Нет права на WW и мало средств → <b>bijstandsuitkering</b> в <b>gemeente</b>.",
       "<b>Minimumloon & Vakantiegeld:</b> законная минимальная зарплата (зависит от возраста до 21 года) + минимум <b>8% vakantiegeld</b> (обычно в мае) и минимум 4 недели оплачиваемого отпуска в год.",
@@ -39,14 +39,14 @@ window.KNM_THEMES = [
       "<b>Op tijd komen & afspraak maken:</b> в Нидерландах почти всё по записи (<i>op afspraak</i>). Опаздываете — заранее позвоните или напишите.",
       "<b>Directheid (прямолинейность):</b> голландцы говорят прямо («нет» значит «нет»), это не грубость, а честность и ясность.",
       "<b>Gelijkwaardigheid & zelfbeschikking (2025+):</b> мужчины и женщины полностью равны; каждый сам выбирает партнёра, религию, одежду, профессию и образ жизни. Принудительный брак (<i>huwelijksdwang</i>) и домашнее насилие (<i>huiselijk geweld</i>) — преступления.",
-      "<b>LHBTIQ+ rechten:</b> однополые браки легальны с 2001 года (первая страна в мире). Дискриминация по сексуальной ориентации запрещена законом.",
-      "<b>Verjaardag & visite:</b> на дне рождения поздравляют не только именинника, но часто и его родственников/гостей (<i>gefeliciteerd met...</i>). Обычно накрывают стол заранее или приходят в гости после ужина (если не звали на ужин)."
+      "<b>LHBTIQ+-rechten:</b> однополые браки легальны с 2001 года (первая страна в мире). Дискриминация по сексуальной ориентации запрещена законом.",
+      "<b>Verjaardag & visite:</b> на дне рождения поздравляют не только именинника, но часто и его родственников/гостей (<i>gefeliciteerd met...</i>). В гости обычно приходят после ужина (или уходят до ужина), если на ужин специально не приглашали."
     ],
     cheatPointsEn: [
       "<b>Op tijd komen & afspraak maken:</b> in the Netherlands almost everything is by appointment (<i>op afspraak</i>). If you are running late, call or message in advance.",
       "<b>Directheid (directness):</b> Dutch people speak plainly ('no' means 'no'); this is not rudeness, but honesty and clarity.",
       "<b>Gelijkwaardigheid & zelfbeschikking (2025+):</b> men and women are fully equal; everyone chooses their own partner, religion, clothing, profession, and lifestyle. Forced marriage (<i>huwelijksdwang</i>) and domestic violence (<i>huiselijk geweld</i>) are crimes.",
-      "<b>LHBTIQ+ rechten:</b> same-sex marriage has been legal since 2001 (the first country in the world). Discrimination based on sexual orientation is prohibited by law.",
+      "<b>LHBTIQ+-rechten:</b> same-sex marriage has been legal since 2001 (the first country in the world). Discrimination based on sexual orientation is prohibited by law.",
       "<b>Verjaardag & visite:</b> at a birthday party, people congratulate not only the birthday person, but often also their relatives and other guests (<i>gefeliciteerd met...</i>). Guests are usually invited after dinner unless dinner was specifically mentioned."
     ]
   },
@@ -90,7 +90,7 @@ window.KNM_THEMES = [
       "<b>112 vs Huisartsenpost:</b> угроза жизни (инфаркт, сильное кровотечение, пожар, преступление прямо сейчас) → <b>112</b>. Срочно, но НЕ угроза жизни вечером, ночью или в выходные → сначала позвоните в <b>huisartsenpost (HAP)</b>.",
       "<b>Basisverzekering (обязательная страховка):</b> обязательна для всех жителей с 18 лет (дети до 18 застрахованы бесплатно с родителями). При низком доходе → <b>zorgtoeslag</b> от Belastingdienst.",
       "<b>Eigen risico (собственный риск):</b> обязательная франшиза (стандартно €385/год) на лекарства, анализы, больницу и скорую. <b>НЕ</b> применяется к huisarts, акушерке/родам (<i>verloskundige</i>) и детям до 18 лет.",
-      "<b>Tandarts (стоматолог):</b> для взрослых старше 18 лет НЕ входит в basisverzekering — нужна дополнительная страховка (<i>aanvullende verzekering</i>) или оплата самому.",
+      "<b>Tandarts (стоматолог):</b> для взрослых с 18 лет НЕ входит в basisverzekering — нужна дополнительная страховка (<i>aanvullende verzekering</i>) или оплата самому.",
       "<b>Consultatiebureau & GGD:</b> <i>consultatiebureau</i> наблюдает детей 0–4 лет и делает прививки (<i>Rijksvaccinatieprogramma</i> — добровольно и бесплатно). <i>Apotheek</i> — рецептурные лекарства, <i>drogist</i> — безрецептурные (парацетамол, витамины)."
     ],
     cheatPointsEn: [
@@ -114,14 +114,14 @@ window.KNM_THEMES = [
     cheatPoints: [
       "<b>Geografie:</b> 12 провинций. Столица — <b>Amsterdam</b>, правительство и парламент — в <b>Den Haag</b>, крупнейший порт — <b>Rotterdam</b>. <b>Randstad</b> — густонаселённый запад (Amsterdam, Rotterdam, Den Haag, Utrecht). Соседи: Бельгия (юг), Германия (восток), Северное море (запад/север).",
       "<b>Water & Deltawerken:</b> значительная часть страны ниже уровня моря (<i>polders</i>, <i>dijken</i>). После наводнения <b>Watersnoodramp (1953)</b> построили <b>Deltawerken</b> в Зеландии.",
-      "<b>Tachtigjarige Oorlog (1568–1648):</b> война за независимость от Испании. <b>Willem van Oranje</b> («Отец отечества», гимн <i>Wilhelmus</i>). 17 век — <b>VOC</b>, торговля, богатство, но также колониализм и рабство (<i>slavernijverleden</i> — отменено в 1863, память 1 июля <i>Keti Koti</i>).",
+      "<b>Tachtigjarige Oorlog (1568–1648):</b> война за независимость от Испании. <b>Willem van Oranje</b> («Отец отечества», гимн <i>Wilhelmus</i>). XVII век — <b>VOC</b>, торговля, богатство, но также колониализм и рабство (<i>slavernijverleden</i> — отменено в 1863, память 1 июля <i>Keti Koti</i>).",
       "<b>WO II & Holocaust (1940–1945) — НОВОЕ 2025/2026:</b> нацистская Германия оккупировала Нидерланды в мае 1940 (бомбардировка Роттердама). Во время <b>Холокоста (Holocaust / Sjoa)</b> систематически уничтожено около 75% нидерландских евреев (~102 000 человек, в т.ч. <b>Anne Frank</b>). Антисемитизм и отрицание/оправдание дискриминации запрещены.",
       "<b>4 en 5 mei:</b> <b>4 mei — Dodenherdenking</b> (в 20:00 — 2 минуты молчания в память о жертвах войн). <b>5 mei — Bevrijdingsdag</b> (День освобождения от оккупации 1945 года).",
       "<b>Na 1945:</b> независимость Индонезии (1949) и Суринама (1975); приезд <i>gastarbeiders</i> (1960–70-е из Турции, Марокко и др.); основание ЕС, евро с 2002 года."
     ],
     cheatPointsEn: [
       "<b>Geografie:</b> 12 provinces. Capital — <b>Amsterdam</b>; government and parliament — in <b>Den Haag</b> (The Hague); largest port — <b>Rotterdam</b>. <b>Randstad</b> — densely populated western conurbation (Amsterdam, Rotterdam, Den Haag, Utrecht). Neighbors: Belgium (south), Germany (east), North Sea (west/north).",
-      "<b>Water & Deltawerken:</b> a large part of the country lies below sea level (<i>polders</i>, <i>dijken</i>). After the North Sea flood of <b>Watersnoodramp (1953)</b>, the <b>Deltawerken</b> were built in Zeeland.",
+      "<b>Water & Deltawerken:</b> a large part of the country lies below sea level (<i>polders</i>, <i>dijken</i>). After the 1953 North Sea flood (<b>Watersnoodramp</b>), the <b>Deltawerken</b> were built in Zeeland.",
       "<b>Tachtigjarige Oorlog (1568–1648):</b> war of independence against Spain. <b>Willem van Oranje</b> ('Father of the Fatherland', national anthem <i>Wilhelmus</i>). 17th century — <b>VOC</b>, trade and wealth, but also colonialism and slavery (<i>slavernijverleden</i> — abolished in 1863, commemorated on 1 July as <i>Keti Koti</i>).",
       "<b>WO II & Holocaust (1940–1945) — NEW 2025/2026:</b> Nazi Germany occupied the Netherlands in May 1940 (bombing of Rotterdam). During the <b>Holocaust (Sjoa)</b>, roughly 75% of Dutch Jews (~102,000 people, including <b>Anne Frank</b>) were systematically murdered. Antisemitism and denying or justifying discrimination are prohibited.",
       "<b>4 en 5 mei:</b> <b>4 mei — Dodenherdenking</b> (Remembrance Day: at 20:00, 2 minutes of silence for war victims). <b>5 mei — Bevrijdingsdag</b> (Liberation Day, celebrating the end of occupation in 1945).",
@@ -139,7 +139,7 @@ window.KNM_THEMES = [
     descEn: "Gemeente (BRP/BSN), DigiD, MijnOverheid, digital safety (2025+), Belastingdienst, IND, DUO, SVB, and Juridisch Loket.",
     cheatPoints: [
       "<b>DigiD & MijnOverheid — НОВОЕ 2025/2026:</b> <b>DigiD</b> — ваш личный цифровой ключ к государству (налоги, медицина, gemeente, DUO). <b>НИКОГДА</b> не передавайте пароль/SMS-код другим! <b>Berichtenbox</b> на MijnOverheid.nl — официальные письма от государства в электронном виде. Остерегайтесь <b>phishing</b> (поддельных писем/SMS со ссылками).",
-      "<b>Gemeente (муниципалитет):</b> регистрация адреса (<b>BRP</b>), выдача <b>BSN</b>, паспорта/ID, водительских прав, регистрация рождения ребёнка (в течение 3 рабочих дней!) и брака, переезд (сообщить за 4 недели до или в течение 5 дней после), bijstand, WMO.",
+      "<b>Gemeente (муниципалитет):</b> регистрация адреса (<b>BRP</b>), выдача <b>BSN</b>, паспорта/ID, водительских прав, регистрация рождения ребёнка (в течение 3 рабочих дней!) и брака, переезд (сообщить за 4 недели до или в течение 5 дней после), bijstand, Wmo.",
       "<b>Belastingdienst:</b> налоги (<i>belastingaangifte</i> до 1 мая каждый год) и пособия-доплаты (<b>toeslagen</b>: zorgtoeslag, huurtoeslag, kinderopvangtoeslag, kindgebonden budget). Изменился доход — сразу сообщите!",
       "<b>IND:</b> вид на жительство (<i>verblijfsvergunning</i>), визы, натурализация (гражданство).",
       "<b>DUO:</b> экзамены inburgering, учебные кредиты/стипендии (<i>studiefinanciering</i>); с письмом DUO об inburgering иностранный диплом можно бесплатно оценить через <b>IDW (Nuffic/SBB)</b>.",

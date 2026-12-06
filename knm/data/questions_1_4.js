@@ -35,8 +35,8 @@ window.KNM_QUESTIONS_1_4 = [
     ],
     correct: 0,
     explainNl: "Volgens de Nederlandse wet mag er géén proeftijd staan in een tijdelijk contract van 6 maanden of korter.",
-    explainRu: "По закону Нидерландов в срочном контракте длительностью 6 месяцев и меньше испытательный срок (proeftijd) ЗАПРЕЩЁН. От >6 мес до 2 лет — макс. 1 мес; бессрочный — макс. 2 мес.",
-    explainEn: "Under Dutch law, a proeftijd (probation period) is NOT allowed in a fixed-term contract of 6 months or shorter. For contracts longer than 6 months up to 2 years, the maximum is 1 month; for permanent contracts, up to 2 months.",
+    explainRu: "По закону Нидерландов в срочном контракте длительностью 6 месяцев и меньше испытательный срок (proeftijd) ЗАПРЕЩЁН. Дольше 6 мес. и короче 2 лет — макс. 1 мес.; от 2 лет или бессрочный — макс. 2 мес.",
+    explainEn: "Under Dutch law, a proeftijd (probation period) is NOT allowed in a fixed-term contract of 6 months or shorter. For contracts longer than 6 months and shorter than 2 years, the maximum is 1 month; for contracts of 2 years or longer, or permanent contracts, up to 2 months.",
     vocab: [{ nl: "de proeftijd", ru: "испытательный срок", en: "probation period" }, { nl: "tijdelijk contract", ru: "временный контракт", en: "temporary contract" }]
   },
   {
@@ -145,7 +145,7 @@ window.KNM_QUESTIONS_1_4 = [
     options: [
       { nl: "Een diplomawaardering aanvragen via IDW.", ru: "Заказать оценку диплома через IDW.", en: "Request a diplomawaardering (credential evaluation) via IDW." },
       { nl: "Een nieuw diploma aanvragen bij de gemeente.", ru: "Запросить новый диплом в муниципалитете.", en: "Apply for a new diploma at the gemeente (municipality)." },
-      { nl: "Haar diploma zelf laten vertalen door een vriend.", ru: "Попросить знакомого перевести диплом.", en: "Have her diploma translated herself by a friend." }
+      { nl: "Haar diploma zelf laten vertalen door een vriend.", ru: "Попросить знакомого перевести диплом.", en: "Have a friend informally translate her diploma for her." }
     ],
     correct: 0,
     explainNl: "Via Internationale Diplomawaardering (IDW) kunt u uw buitenlandse diploma officieel laten vergelijken met het Nederlandse onderwijssysteem.",
@@ -481,7 +481,7 @@ window.KNM_QUESTIONS_1_4 = [
   {
     id: "t2_06", theme: 2, visual: "normen_samen", isNew2025: true,
     contextNl: "Een vrouw wil scheiden van haar man omdat zij zich niet gelukkig en niet veilig voelt in het huwelijk. Haar man zegt dat hij geen toestemming geeft.",
-    contextRu: "Женщина хочет развестись с мужем, так как чувствует себя несчастной и в небезопасности. Муж говорит, что не даёт согласия.",
+    contextRu: "Женщина хочет развестись с мужем, так как чувствует себя несчастной и не чувствует себя в безопасности. Муж говорит, что не даёт согласия.",
     contextEn: "A woman wants to divorce her husband because she feels unhappy and unsafe in the marriage. Her husband says he does not give his consent.",
     questionNl: "Kan een vrouw in Nederland scheiden zonder toestemming van haar man?",
     questionRu: "Может ли женщина в Нидерландах развестись без согласия мужа?",
@@ -679,7 +679,7 @@ window.KNM_QUESTIONS_1_4 = [
     options: [
       { nl: "Zij maakt de stoel vrij en zet haar tas op schoot.", ru: "Она освобождает сиденье и ставит сумку к себе на колени.", en: "She frees up the seat and puts her bag on her lap (or in the luggage rack)." },
       { nl: "Zij laat de tas staan, want zij zat daar als eerste.", ru: "Она оставляет сумку, потому что заняла место первой.", en: "She leaves the bag there because she sat down first." },
-      { nl: "Zij staat op voor reizigers met een eerste klas kaartje.", ru: "Она уступает место пассажирам с билетом первого класса.", en: "She gives up her seat only for passengers with a first-class ticket." }
+      { nl: "Zij staat op voor reizigers met een eersteklaskaartje.", ru: "Она уступает место пассажирам с билетом первого класса.", en: "She gives up her seat for passengers with a first-class ticket." }
     ],
     correct: 0,
     explainNl: "Zitplaatsen zijn voor reizigers, niet voor tassen. Ook is het beleefd om op te staan voor ouderen, zwangere vrouwen of mensen die slecht ter been zijn.",
@@ -701,7 +701,7 @@ window.KNM_QUESTIONS_1_4 = [
       { nl: "Een schriftelijke waarschuwing van de gemeente.", ru: "Письменное предупреждение от муниципалитета.", en: "A written warning from the gemeente (municipality)." }
     ],
     correct: 1,
-    explainNl: "In het donker en bij slecht zicht moet elke fiets goed werkende witte/gele verlichting voor en rode verlichting achter hebben. Ook vasthouden van een telefoon op de fiets is verboden.",
+    explainNl: "In het donker en bij slecht zicht moet elke fiets goed werkende witte/gele verlichting voor en rode verlichting achter hebben. Ook het vasthouden van een telefoon op de fiets is verboden.",
     explainRu: "В темноте на велосипеде обязательны передний белый/жёлтый и задний красный фонари (штраф €75 + €9 адм. сбор). Также запрещено держать телефон в руке во время езды на велосипеде!",
     explainEn: "In the dark and in poor visibility, every bicycle must have a working white or yellow front light and a red rear light (or you risk a fine). Holding a mobile phone while cycling is also illegal.",
     vocab: [{ nl: "de fietsverlichting", ru: "освещение велосипеда", en: "bicycle lights" }, { nl: "de verkeersregels", ru: "ПДД", en: "traffic rules" }]
@@ -720,7 +720,7 @@ window.KNM_QUESTIONS_1_4 = [
       { nl: "Omdat het in Nederland onbeleefd is om op woensdag koffie te drinken.", ru: "Потому что в Нидерландах не принято пить кофе по средам.", en: "Because it is impolite in the Netherlands to drink coffee on Wednesdays." }
     ],
     correct: 1,
-    explainNl: "De agenda-cultuur is sterk in Nederland: afspraken met vrienden en familie worden vaak dagen of weken vooruit gepland.",
+    explainNl: "De agendacultuur is sterk in Nederland: afspraken met vrienden en familie worden vaak dagen of weken vooruit gepland.",
     explainRu: "«Культура ежедневника» (agendacultuur) — норма в Нидерландах: визиты почти всегда планируют заранее, а не приходят без звонка.",
     explainEn: "Calendar culture (agendacultuur) is strong in the Netherlands: visits with friends and family are usually scheduled days or weeks ahead rather than dropping by unannounced.",
     vocab: [{ nl: "de agenda", ru: "ежедневник / календарь", en: "calendar / planner" }, { nl: "onaangekondigd", ru: "без предупреждения", en: "unannounced" }]
@@ -747,7 +747,7 @@ window.KNM_QUESTIONS_1_4 = [
   {
     id: "t2_20", theme: 2, visual: "normen_samen", isNew2025: false,
     contextNl: "Een nieuwe buurman verhuist naar een flat. Hij wil een groot verjaardagsfeest geven op vrijdagavond tot 01.00 uur.",
-    contextRu: "Новый сосед переехал в многоквартирный дом. Он хочет устроить большой праздник в пятницу вечером до 01:00 ночи.",
+    contextRu: "Новый сосед переехал в многоквартирный дом. Он хочет устроить большой праздник по случаю дня рождения в пятницу вечером до 01:00.",
     contextEn: "A new neighbor moves into an apartment building. He wants to throw a big birthday party on Friday evening until 1:00 AM.",
     questionNl: "Wat is de beste manier om burenoverlast te voorkomen?",
     questionRu: "Как лучше всего избежать конфликта с соседями?",
@@ -836,7 +836,7 @@ window.KNM_QUESTIONS_1_4 = [
       { nl: "In het park of langs de snelweg zetten voor de gemeente.", ru: "Выставить в парке или вдоль трассы, чтобы забрал муниципалитет.", en: "Put it in the park or along the highway for the gemeente (municipality)." }
     ],
     correct: 1,
-    explainNl: "Groot afval (grofvuil) mag u niet zomaar naast een container zetten; daar staat een hoge boete op. Breng het naar de milieustraat of maak een grofvuil-afspraak bij de gemeente.",
+    explainNl: "Groot afval (grofvuil) mag u niet zomaar naast een container zetten; daar staat een hoge boete op. Breng het naar de milieustraat of maak een grofvuilafspraak bij de gemeente.",
     explainRu: "Крупногабаритный мусор (grofvuil) нельзя бросать у контейнеров — это штраф. Его везут на milieustraat или заказывают вывоз через gemeente (а хорошую мебель отдают в kringloopwinkel).",
     explainEn: "You are not allowed to dump bulky waste (grofvuil) next to street containers — doing so carries a heavy fine. Take it to the milieustraat (recycling center) or schedule a pickup with the gemeente (and donate usable furniture to a kringloopwinkel).",
     vocab: [{ nl: "de milieustraat", ru: "пункт приёма вторсырья/мусора", en: "municipal recycling center" }, { nl: "de kringloopwinkel", ru: "комиссионный магазин", en: "thrift / charity shop" }]
@@ -850,7 +850,7 @@ window.KNM_QUESTIONS_1_4 = [
     questionRu: "Какая страховка обычно покрывает такой ущерб, причинённый другим людям?",
     questionEn: "Which insurance usually covers this kind of accidental damage caused to others?",
     options: [
-      { nl: "De basiszorgverzekering van haar dochter.", ru: "Базовая медстраховка её дочери.", en: "Her daughter's basic health insurance." },
+      { nl: "De basiszorgverzekering van haar zoontje.", ru: "Базовая медстраховка её сына.", en: "Her son's basic health insurance." },
       { nl: "De aansprakelijkheidsverzekering voor particulieren.", ru: "Страховка гражданской ответственности.", en: "Personal liability insurance (aansprakelijkheidsverzekering / AVP)." },
       { nl: "De opstalverzekering voor het dak.", ru: "Страховка конструкции здания.", en: "Building insurance (opstalverzekering) for the roof." }
     ],
@@ -889,7 +889,7 @@ window.KNM_QUESTIONS_1_4 = [
     questionEn: "When must Sonia report her new address to her new gemeente (municipality)?",
     options: [
       { nl: "Binnen één jaar na de verhuisdatum.", ru: "В течение одного года после переезда.", en: "Within one year after the moving date." },
-      { nl: "Vanaf 4 weken vóór tot 5 dagen ná de verhuizing.", ru: "За 4 недели до и не позднее 5 дней после переезда.", en: "From 4 weeks before until 5 days after the move." },
+      { nl: "Vanaf 4 weken vóór tot 5 dagen ná de verhuizing.", ru: "Не ранее чем за 4 недели до и не позднее 5 дней после переезда.", en: "From 4 weeks before until 5 days after the move." },
       { nl: "Binnen één maand na het tekenen van het huurcontract.", ru: "В течение одного месяца после подписания договора аренды.", en: "Within one month after signing the rental contract." }
     ],
     correct: 1,
@@ -984,7 +984,7 @@ window.KNM_QUESTIONS_1_4 = [
     questionEn: "What does Dutch law say about smoke detectors (rookmelders) in homes?",
     options: [
       { nl: "Op elke woonverdieping is een werkende rookmelder verplicht.", ru: "На каждом жилом этаже обязателен рабочий датчик дыма.", en: "A working smoke detector is mandatory on every residential floor." },
-      { nl: "Rookmelders zijn verplicht in scholen en grote kantoren.", ru: "Датчики дыма обязательны в школах и крупных офисах.", en: "Smoke detectors are only mandatory in schools and large offices." },
+      { nl: "Rookmelders zijn alleen verplicht in scholen en grote kantoren.", ru: "Датчики дыма обязательны только в школах и крупных офисах.", en: "Smoke detectors are only mandatory in schools and large offices." },
       { nl: "Alleen eigenaren van een koopwoning moeten een rookmelder ophangen.", ru: "Датчики дыма обязательны только в собственных домах.", en: "Only owners of purchased homes must install a smoke detector." }
     ],
     correct: 0,
@@ -1074,13 +1074,13 @@ window.KNM_QUESTIONS_1_4 = [
     contextNl: "Anas krijgt de sleutels van zijn eerste huurhuis. Hij moet zelf contracten afsluiten voor energie en water.",
     contextRu: "Анас получает ключи от своего первого съёмного дома. Ему нужно самому подключить энергию и воду.",
     contextEn: "Anas receives the keys to his first rental home. He has to arrange his own contracts for energy and water.",
-    questionNl: "Waar moet Anas opletten bij het afsluiten van gas, elektriciteit en water?",
+    questionNl: "Waar moet Anas op letten bij het afsluiten van gas, elektriciteit en water?",
     questionRu: "Что нужно знать Анасу при подключении газа, электричества и воды?",
     questionEn: "What should Anas keep in mind when setting up gas, electricity, and water?",
     options: [
       { nl: "Hij kiest zelf een energieleverancier, maar niet het waterbedrijf.", ru: "Поставщика энергии он выбирает сам, а поставщика воды — нет.", en: "He chooses his own energy supplier, but not the water company." },
       { nl: "De gemeente regelt gratis elektriciteit voor nieuwe huurders.", ru: "Муниципалитет бесплатно подключает электричество новым жильцам.", en: "The gemeente (municipality) arranges free electricity for new tenants." },
-      { nl: "De verhuurder betaalt de rekeningen voor gas, stroom en water.", ru: "Арендодатель всегда оплачивает счета за газ, свет и воду.", en: "The landlord always pays the bills for gas, electricity, and water." }
+      { nl: "De verhuurder betaalt altijd de rekeningen voor gas, stroom en water.", ru: "Арендодатель всегда оплачивает счета за газ, свет и воду.", en: "The landlord always pays the bills for gas, electricity, and water." }
     ],
     correct: 0,
     explainNl: "Op de vrije energiemarkt kiest u zelf een leverancier voor gas en elektriciteit (en noteert u de meterstanden bij intrek). Drinkwater komt altijd van het regionale waterbedrijf.",
@@ -1169,7 +1169,7 @@ window.KNM_QUESTIONS_1_4 = [
   {
     id: "t4_02", theme: 4, visual: "zorg_huisarts", isNew2025: false,
     contextNl: "Het is zaterdagavond om 22.30 uur. Het driejarige kind van Samir heeft ineens 40 graden koorts, huilt ontroostbaar en drinkt niet meer. Het is geen direct levensgevaar, maar het kan niet wachten tot maandag.",
-    contextRu: "Суббота, 22:30 вечера. У 3-летнего ребёнка Самира внезапно 40°C, он безутешно плачет и не пьёт. Прямой угрозы жизни нет, но ждать до понедельника нельзя.",
+    contextRu: "Суббота, 22:30. У 3-летнего ребёнка Самира внезапно 40°C, он безутешно плачет и не пьёт. Прямой угрозы жизни нет, но ждать до понедельника нельзя.",
     contextEn: "It is Saturday evening at 10:30 PM. Samir's three-year-old child suddenly has a 40°C fever, cries inconsolably, and refuses to drink. It is not immediately life-threatening, but it cannot wait until Monday.",
     questionNl: "Wie moet Samir bellen?",
     questionRu: "Куда Самир должен позвонить?",
@@ -1233,7 +1233,7 @@ window.KNM_QUESTIONS_1_4 = [
     questionEn: "Who pays this dentist bill?",
     options: [
       { nl: "De basisverzekering betaalt tandartskosten voor volwassenen.", ru: "Базовая страховка оплачивает стоматолога для взрослых.", en: "Basic health insurance pays dental costs for adults." },
-      { nl: "Selma betaalt zelf omdat tandarts niet in de basisverzekering zit.", ru: "Сельма платит сама, так как стоматолог не входит в базовую страховку.", en: "Selma pays herself because dental care for adults is not covered by basic health insurance." },
+      { nl: "Selma betaalt zelf omdat de tandarts niet in de basisverzekering zit.", ru: "Сельма платит сама, так как стоматолог не входит в базовую страховку.", en: "Selma pays herself because dental care for adults is not covered by basic health insurance." },
       { nl: "De gemeente betaalt de rekening voor alle inwoners.", ru: "Счёт оплачивает муниципалитет за всех жителей.", en: "The gemeente (municipality) pays the bill for all residents." }
     ],
     correct: 1,
@@ -1332,7 +1332,7 @@ window.KNM_QUESTIONS_1_4 = [
       { nl: "Ja, maar alleen als de vader de maandpremie zelf betaalt.", ru: "Да, но только если отец сам оплачивает его страховку.", en: "Yes, but only if the father pays the monthly insurance premium himself." }
     ],
     correct: 1,
-    explainNl: "Artsen hebben medisch beroepsgeheim. Vanaf 16 jaar beslist een jongere zelf over zijn medische behandeling en dossier, en mag een arts niets aan ouders delen zonder toestemming.",
+    explainNl: "Artsen hebben medisch beroepsgeheim. Vanaf 16 jaar beslist een jongere zelf over zijn medische behandeling en dossier, en mag een arts niets met ouders delen zonder toestemming.",
     explainRu: "Врачебная тайна (beroepsgeheim) строга: уже с 16 лет пациент сам распоряжается своей медкартой, и врач не вправе ничего сообщать родителям или супругу без согласия.",
     explainEn: "Doctors are bound by strict medical confidentiality (beroepsgeheim). From age 16 onward, patients decide on their own treatment and medical records, and a doctor may not share any information with parents or spouses without consent.",
     vocab: [{ nl: "het beroepsgeheim", ru: "врачебная тайна", en: "medical / professional confidentiality" }, { nl: "het medisch dossier", ru: "медицинская карта", en: "medical record" }]
@@ -1343,7 +1343,7 @@ window.KNM_QUESTIONS_1_4 = [
     contextRu: "У Ханны психологические трудности: она месяцами плохо спит, чувствует подавленность и сильный стресс.",
     contextEn: "Hanna is experiencing mental health issues: she has been sleeping poorly for months, feels depressed, and has a lot of stress.",
     questionNl: "Waar kan Hanna in Nederland het beste als eerste hulp zoeken?",
-    questionRu: "Куда Ханне лучше всего обратиться за помощью в первую очередь?",
+    questionRu: "Где Ханне лучше всего искать помощь в первую очередь?",
     questionEn: "Where is the best place for Hanna to seek help first in the Netherlands?",
     options: [
       { nl: "Bij haar huisarts.", ru: "У своего семейного врача.", en: "At her huisarts (GP)." },
@@ -1380,7 +1380,7 @@ window.KNM_QUESTIONS_1_4 = [
     contextNl: "Yassin wil van zorgverzekeraar veranderen omdat hij een goedkopere basisverzekering heeft gezien.",
     contextRu: "Яссин хочет сменить медицинскую страховую компанию, так как нашёл более выгодную базовую страховку.",
     contextEn: "Yassin wants to switch health insurance providers because he has found a cheaper basic insurance policy.",
-    questionNl: "Wanneer kun je in Nederland overstappen naar een andere zorgverzekeraar?",
+    questionNl: "Wanneer kunt u in Nederland overstappen naar een andere zorgverzekeraar?",
     questionRu: "Когда в Нидерландах можно перейти в другую медстраховую компанию?",
     questionEn: "When can you switch to another health insurer in the Netherlands?",
     options: [
@@ -1434,7 +1434,7 @@ window.KNM_QUESTIONS_1_4 = [
   },
   {
     id: "t4_16", theme: 4, visual: "zorg_huisarts", isNew2025: false,
-    contextNl: "De buurman van Peter komt net in Nederland wonen met een verblijfsvergunning. Hij heeft al 6 maanden nog geen zorgverzekering afgesloten omdat hij zich gezond voelt.",
+    contextNl: "De buurman van Peter komt net in Nederland wonen met een verblijfsvergunning. Hij heeft na 6 maanden nog geen zorgverzekering afgesloten omdat hij zich gezond voelt.",
     contextRu: "Сосед Петера недавно переехал в Нидерланды с ВНЖ. Он уже 6 месяцев не оформляет медстраховку, потому что чувствует себя здоровым.",
     contextEn: "Peter's neighbor recently moved to the Netherlands with a residence permit. After 6 months, he still has not taken out health insurance because he feels healthy.",
     questionNl: "Wat zijn de gevolgen als je in Nederland woont maar geen basisverzekering afsluit?",
@@ -1494,7 +1494,7 @@ window.KNM_QUESTIONS_1_4 = [
     contextNl: "Een patiënt wil zijn medisch dossier bekijken en online een afspraak maken bij de huisarts of het ziekenhuis.",
     contextRu: "Пациент хочет посмотреть свою электронную медкарту и записаться онлайн к врачу или в больницу.",
     contextEn: "A patient wants to view their medical record and book an appointment online with their huisarts (GP) or hospital.",
-    questionNl: "Hoe log je veilig in op het patiëntenportaal van een Nederlands ziekenhuis?",
+    questionNl: "Hoe logt u veilig in op het patiëntenportaal van een Nederlands ziekenhuis?",
     questionRu: "Как безопасно войти в личный кабинет пациента в нидерландской больнице?",
     questionEn: "How do you log in securely to a Dutch hospital's patient portal?",
     options: [

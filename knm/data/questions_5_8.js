@@ -26,12 +26,12 @@ window.KNM_QUESTIONS_5_8 = [
     contextRu: "На стене у синагоги и в соцсетях пишут оскорбительные тексты против евреев.",
     contextEn: "Insulting messages targeting Jewish people are written on a wall near a synagogue and on social media.",
     questionNl: "Hoe heet haat of discriminatie tegen Joodse mensen, en hoe reageert de Nederlandse wet hierop?",
-    questionRu: "Как называется ненависть или дискриминация против евреев, и как на неё реагирует закон Нидерландов?",
+    questionRu: "Как называется ненависть или дискриминация в отношении евреев и как на неё реагирует закон Нидерландов?",
     questionEn: "What is hatred or discrimination against Jewish people called, and how does Dutch law respond to it?",
     options: [
       { nl: "Antisemitisme, en dit is strafbaar in Nederland.", ru: "Антисемитизм, и это уголовно наказуемо в Нидерландах.", en: "Antisemitism, and it is a criminal offense in the Netherlands." },
       { nl: "Vrijheid van meningsuiting, en dit is toegestaan.", ru: "Свобода слова, и это разрешено законом.", en: "Freedom of expression, and it is permitted." },
-      { nl: "Politieke kritiek, en dit is pas verboden op 4 mei.", ru: "Политическая критика, запрещённая только 4 мая.", en: "Political criticism, and it is only prohibited on 4 May." }
+      { nl: "Politieke kritiek, en dit is alleen verboden op 4 mei.", ru: "Политическая критика, запрещённая только 4 мая.", en: "Political criticism, and it is only prohibited on 4 May." }
     ],
     correct: 0,
     explainNl: "Antisemitisme (Jodenhaat) en elke andere vorm van discriminatie of haatzaaien zijn verboden en strafbaar in Nederland (artikel 1 Grondwet en Wetboek van Strafrecht).",
@@ -45,10 +45,10 @@ window.KNM_QUESTIONS_5_8 = [
     contextRu: "4 мая в 20:00 останавливаются автобусы и поезда, а люди на улицах замирают на две минуты в полной тишине.",
     contextEn: "On 4 May at 20:00, buses and trains stop, and people in the streets stand completely silent for two minutes.",
     questionNl: "Wat herdenkt Nederland op 4 mei?",
-    questionRu: "Кого вспоминают в Нидерландах 4 мая?",
+    questionRu: "Что вспоминают в Нидерландах 4 мая?",
     questionEn: "What does the Netherlands commemorate on 4 May?",
     options: [
-      { nl: "Alle oorlogsslachtoffers sinds het begin van de Tweede Wereldoorlog.", ru: "Всех жертв войн и миротворческих миссий со времён Второй мировой.", en: "All war victims since the start of World War II." },
+      { nl: "Alle oorlogsslachtoffers sinds het begin van de Tweede Wereldoorlog.", ru: "Всех жертв войн со времён Второй мировой.", en: "All war victims since the start of World War II." },
       { nl: "De verjaardag van koning Willem-Alexander en zijn familie.", ru: "День рождения короля Виллема-Александра и его семьи.", en: "The birthday of King Willem-Alexander and his family." },
       { nl: "De officiële opening van het parlementaire jaar in Den Haag.", ru: "Официальное открытие парламентского года в Гааге.", en: "The official opening of the parliamentary year in The Hague." }
     ],
@@ -121,7 +121,7 @@ window.KNM_QUESTIONS_5_8 = [
     contextRu: "Нидерланды делятся на провинции. На западе расположен очень густонаселённый регион с четырьмя крупнейшими городами.",
     contextEn: "The Netherlands is divided into provinces. In the west lies a very densely populated area containing the four largest cities.",
     questionNl: "Hoeveel provincies heeft Nederland en hoe heet het dichtbevolkte gebied met Amsterdam, Rotterdam, Den Haag en Utrecht?",
-    questionRu: "Сколько провинций в Нидерландах, и как называется регион, объединяющий Амстердам, Роттердам, Гаагу и Утрехт?",
+    questionRu: "Сколько провинций в Нидерландах и как называется регион, объединяющий Амстердам, Роттердам, Гаагу и Утрехт?",
     questionEn: "How many provinces does the Netherlands have, and what is the densely populated region comprising Amsterdam, Rotterdam, The Hague, and Utrecht called?",
     options: [
       { nl: "10 provincies; de polder.", ru: "10 провинций; польдер.", en: "10 provinces; the polder." },
@@ -474,7 +474,7 @@ window.KNM_QUESTIONS_5_8 = [
     ],
     correct: 1,
     explainNl: "112 is uitsluitend voor spoed en direct gevaar. Voor aangifte van diefstal achteraf gebruikt u politie.nl of 0900-8844.",
-    explainRu: "Запомните два номера полиции: 112 — только экстренная угроза/преступление прямо сейчас; 0900-8844 или politie.nl — не срочные обращения и подача заявления (aangifte).",
+    explainRu: "Запомните два номера полиции: 112 — только экстренная угроза/преступление прямо сейчас; 0900-8844 или politie.nl — несрочные обращения и подача заявления (aangifte).",
     explainEn: "Remember the two police contact options: 112 is strictly for emergencies and immediate danger; for non-urgent situations or reporting a theft afterward (aangifte doen), use politie.nl or call 0900-8844.",
     vocab: [{ nl: "aangifte doen", ru: "подать заявление в полицию", en: "to file a police report" }, { nl: "geen spoed", ru: "не срочно", en: "non-emergency" }]
   },
@@ -538,7 +538,7 @@ window.KNM_QUESTIONS_5_8 = [
   {
     id: "t6_09", theme: 6, visual: "instanties_digid", isNew2025: false,
     contextNl: "De gemeente wijst een aanvraag van Hassan voor een vergunning af. Hassan is het absoluut niet eens met dit officiële besluit.",
-    contextRu: "Муниципалитет отказывает Хассану в заявлении. Хассан категорически не согласен с этим официальным решением.",
+    contextRu: "Муниципалитет отклоняет заявление Хассана на получение разрешения. Хассан категорически не согласен с этим официальным решением.",
     contextEn: "The gemeente rejects Hassan's application for a permit. Hassan strongly disagrees with this official decision.",
     questionNl: "Wat kan een burger in Nederland doen als hij het niet eens is met een besluit van een overheidsinstantie?",
     questionRu: "Что гражданин может сделать в Нидерландах, если не согласен с решением госоргана?",
@@ -652,7 +652,7 @@ window.KNM_QUESTIONS_5_8 = [
   {
     id: "t6_15", theme: 6, visual: "instanties_digid", isNew2025: true,
     contextNl: "Mevrouw Al-Mansoor heeft geen computer thuis of vindt digitale formulieren van de gemeente en Belastingdienst moeilijk om alleen in te vullen.",
-    contextRu: "Госпожа Аль-Мансур не имеет компьютера дома и ей трудно самой заполнять электронные формы муниципалитета и налоговой.",
+    contextRu: "Госпожа Аль-Мансур не имеет компьютера дома, или ей трудно самой заполнять электронные формы муниципалитета и налоговой.",
     contextEn: "Mrs. Al-Mansoor does not have a computer at home or finds it difficult to fill out digital forms from the gemeente and the Belastingdienst on her own.",
     questionNl: "Waar kan zij gratis hulp krijgen bij digitale overheidszaken?",
     questionRu: "Где она может бесплатно получить помощь с цифровыми госсервисами?",
@@ -679,7 +679,7 @@ window.KNM_QUESTIONS_5_8 = [
     options: [
       { nl: "Deel uw BSN alleen met bevoegde organisaties tegen identiteitsfraude.", ru: "Передавайте BSN только уполномоченным организациям ради защиты от мошенников.", en: "Share your BSN only with authorized organizations to prevent identity fraud." },
       { nl: "Uw BSN is openbare informatie die elke winkel of webshop mag vragen.", ru: "Ваш BSN — открытая информация, которую может требовать любой магазин.", en: "Your BSN is public information that any shop or webstore may request." },
-      { nl: "Stuur altijd een volledige foto van beide kanten zonder iets te verbergen.", ru: "Всегда отправляйте полное фото обеих сторон паспорта ничего не скрывая.", en: "Always send a full photo of both sides without covering anything." }
+      { nl: "Stuur altijd een volledige foto van beide kanten zonder iets te verbergen.", ru: "Всегда отправляйте полное фото обеих сторон паспорта, ничего не скрывая.", en: "Always send a full photo of both sides without covering anything." }
     ],
     correct: 0,
     explainNl: "Bescherm uw persoonsgegevens (AVG/privacywet). Met de officiële KopieID-app van de overheid kunt u BSN en foto doorstrepen en een watermerk zetten als u toch een kopie moet sturen.",
@@ -909,7 +909,7 @@ window.KNM_QUESTIONS_5_8 = [
     options: [
       { nl: "Ja, vreedzaam demonstreren is een grondrecht na melding bij de gemeente.", ru: "Да, мирные демонстрации разрешены Конституцией после уведомления муниципалитета.", en: "Yes, peaceful demonstration is a constitutional right after notifying the gemeente." },
       { nl: "Nee, demonstreren op straat is in Nederland altijd verboden.", ru: "Нет, уличные демонстрации в Нидерландах всегда запрещены.", en: "No, demonstrating in the street is always prohibited in the Netherlands." },
-      { nl: "Ja, maar dat geldt voor politieke partijen uit het kabinet.", ru: "Да, но это право есть у партий из правящего кабинета.", en: "Yes, but only for political parties in the governing cabinet." }
+      { nl: "Ja, maar dat geldt alleen voor politieke partijen uit het kabinet.", ru: "Да, но это право есть только у партий из правящего кабинета.", en: "Yes, but only for political parties in the governing cabinet." }
     ],
     correct: 0,
     explainNl: "Vrijheid van betoging (demonstratierecht) is een grondrecht (artikel 9). De burgemeester mag een vreedzame demonstratie niet zomaar verbieden vanwege de inhoud, alleen bij ernstige verstoring van de openbare orde of geweld.",
@@ -1004,7 +1004,7 @@ window.KNM_QUESTIONS_5_8 = [
     options: [
       { nl: "Ja, op sociale media mag iedereen zeggen wat hij wil.", ru: "Да, в соцсетях каждый может писать всё что угодно.", en: "Yes, on social media everyone may say whatever they want." },
       { nl: "Nee, aanzetten tot haat of geweld is ook online strafbaar.", ru: "Нет, разжигание ненависти и насилия наказуемо и онлайн.", en: "No, inciting hatred or violence is a criminal offense online as well." },
-      { nl: "Nee, maar het is pas strafbaar bij anonieme berichten.", ru: "Нет, но это наказуемо, только если писать анонимно.", en: "No, but it is only punishable if posted anonymously." }
+      { nl: "Nee, maar het is alleen strafbaar bij anonieme berichten.", ru: "Нет, но это наказуемо, только если писать анонимно.", en: "No, but it is only punishable if posted anonymously." }
     ],
     correct: 1,
     explainNl: "Vrijheid van meningsuiting kent duidelijke wettelijke grenzen: groepsbelediging, haatzaaien, bedreiging en oproepen tot geweld zijn strafbaar — ook op sociale media.",
@@ -1022,7 +1022,7 @@ window.KNM_QUESTIONS_5_8 = [
     questionEn: "What right does every suspect have under the Dutch rule of law?",
     options: [
       { nl: "Een eerlijk proces, een advocaat en onschuldig tot de rechter beslist.", ru: "Справедливый суд, адвокат и презумпция невиновности до приговора.", en: "A fair trial, a lawyer, and the presumption of innocence until a judge decides." },
-      { nl: "Wie geen geld heeft voor een advocaat gaat direct zonder proces vast.", ru: "У кого нет денег на адвоката, отправляется в тюрьму без суда.", en: "Anyone who cannot afford a lawyer goes straight to prison without a trial." },
+      { nl: "Wie geen geld heeft voor een advocaat gaat direct zonder proces vast.", ru: "Тот, у кого нет денег на адвоката, отправляется в тюрьму без суда.", en: "Anyone who cannot afford a lawyer goes straight to prison without a trial." },
       { nl: "De politie bepaalt zelf de gevangenisstraf zonder tussenkomst van een rechter.", ru: "Полиция сама назначает тюремный срок без участия судьи.", en: "The police decide the prison sentence themselves without a judge." }
     ],
     correct: 0,
@@ -1091,7 +1091,7 @@ window.KNM_QUESTIONS_5_8 = [
   {
     id: "t7_18", theme: 7, visual: "staat_rechtsstaat", isNew2025: false,
     contextNl: "Een Nederlander woont in Den Haag en wil meedoen aan de verkiezingen voor het Europees Parlement.",
-    contextRu: "Житель Нидерландов хочет участвовать в выборах в Европейский парламент.",
+    contextRu: "Гражданин Нидерландов живёт в Гааге и хочет участвовать в выборах в Европейский парламент.",
     contextEn: "A Dutch citizen lives in The Hague and wants to participate in the elections for the European Parliament.",
     questionNl: "Hoe vaak worden de verkiezingen voor het Europees Parlement gehouden?",
     questionRu: "Как часто проходят выборы в Европейский парламент?",
@@ -1117,7 +1117,7 @@ window.KNM_QUESTIONS_5_8 = [
     questionEn: "Who holds the legal monopoly on the use of force in the Netherlands?",
     options: [
       { nl: "De overheid, via de politie en defensie volgens de wet.", ru: "Государству, в лице полиции и армии в рамках закона.", en: "The state, through the police and armed forces in accordance with the law." },
-      { nl: "Elke burger die zichzelf of zijn spullen wil verdedigen.", ru: "Любому гражданину, желающему самому наказать обидчика.", en: "Any citizen who wants to punish an offender or take matters into their own hands." },
+      { nl: "Elke burger die zelf een dader wil straffen of eigen rechter wil spelen.", ru: "Любому гражданину, желающему самому наказать обидчика.", en: "Any citizen who wants to punish an offender or take matters into their own hands." },
       { nl: "De burgemeester samen met de wijkbewoners van een buurt.", ru: "Мэру города вместе с активными жителями района.", en: "The mayor together with neighborhood residents." }
     ],
     correct: 0,
@@ -1153,7 +1153,7 @@ window.KNM_QUESTIONS_5_8 = [
     contextRu: "Дочери Фатимы скоро исполнится 4 года. Фатима спрашивает, когда дочь может пойти в начальную школу и с какого возраста школа обязательна по закону.",
     contextEn: "Fatima's daughter is turning 4 soon. Fatima wonders when her daughter may start primary school (basisschool) and from what age school is legally compulsory.",
     questionNl: "Vanaf welke leeftijd mogen kinderen naar de basisschool, en vanaf welke leeftijd geldt de wettelijke leerplicht?",
-    questionRu: "С какого возраста дети могут идти в basisschool, и с какого возраста начинается обязательная leerplicht?",
+    questionRu: "С какого возраста дети могут идти в basisschool и с какого возраста начинается обязательная leerplicht?",
     questionEn: "From what age may children start primary school (basisschool), and from what age does compulsory education (leerplicht) apply?",
     options: [
       { nl: "Basisschool vanaf 4 jaar en leerplicht van 5 tot 16 jaar.", ru: "Начальная школа с 4 лет и обязательное обучение с 5 до 16 лет.", en: "Primary school (basisschool) from age 4 and compulsory education (leerplicht) from age 5 to 16." },
@@ -1191,7 +1191,7 @@ window.KNM_QUESTIONS_5_8 = [
     contextRu: "Семья Эль-Амрани хочет улететь в отпуск на две недели раньше школьных каникул, потому что билеты дешевле. Детям 8 и 11 лет.",
     contextEn: "The El-Amrani family wants to leave two weeks early for their summer holiday to visit relatives because plane tickets are much cheaper then. Their children, aged 8 and 11, still have regular school.",
     questionNl: "Mag de familie de kinderen twee weken van school houden voor goedkopere tickets?",
-    questionRu: "Имеют ли родители право забрать детей со школы на две недели ради дешёвых билетов?",
+    questionRu: "Имеют ли родители право забрать детей из школы на две недели ради дешёвых билетов?",
     questionEn: "May the family keep the children out of school for two weeks for cheaper plane tickets?",
     options: [
       { nl: "Ja, ouders mogen zelf bepalen wanneer het gezin op vakantie gaat.", ru: "Да, родители сами решают, когда семье ехать в отпуск.", en: "Yes, parents may decide for themselves when the family goes on vacation." },
@@ -1422,7 +1422,7 @@ window.KNM_QUESTIONS_5_8 = [
     questionRu: "Что Елене лучше всего сделать в первую очередь?",
     questionEn: "What is the best first step for Elena to take?",
     options: [
-      { nl: "Een gesprek aanvragen met de leerkracht of anti-pestcoördinator.", ru: "Договориться о беседе с учителем или координатором по травле.", en: "Request a meeting with the teacher or the school's anti-bullying coordinator." },
+      { nl: "Een gesprek aanvragen met de leerkracht of anti-pestcoördinator.", ru: "Договориться о беседе с учителем или координатором по борьбе с травлей.", en: "Request a meeting with the teacher or the school's anti-bullying coordinator." },
       { nl: "Haar zoon voorgoed thuishouden zonder de school te informeren.", ru: "Оставить сына дома навсегда, ничего не сообщая школе.", en: "Keep her son at home permanently without informing the school." },
       { nl: "Zelf de andere leerlingen op het schoolplein aanspreken en dreigen.", ru: "Самой пойти на школьный двор и пригрозить другим ученикам.", en: "Confront and threaten the other pupils herself in the schoolyard." }
     ],
@@ -1511,7 +1511,7 @@ window.KNM_QUESTIONS_5_8 = [
   {
     id: "t8_20", theme: 8, visual: "onderwijs_school", isNew2025: true,
     contextNl: "De 17-jarige dochter van een gezin wil na het vwo gaan studeren in een andere stad en op kamers gaan wonen. Haar ouders vrezen dat ze zelfstandig wordt.",
-    contextRu: "17-летняя дочь после vwo хочет поступить в университет в другом городе и переехать в студенческую комнату.",
+    contextRu: "17-летняя дочь после vwo хочет поступить в университет в другом городе и переехать в студенческую комнату. Её родители опасаются, что она станет самостоятельной.",
     contextEn: "A family's 17-year-old daughter wants to study in another city after vwo and move into student housing. Her parents worry about her becoming independent.",
     questionNl: "Wat verandert er volgens de Nederlandse wet wanneer iemand 18 jaar wordt?",
     questionRu: "Что меняется по законам Нидерландов, когда человеку исполняется 18 лет?",

@@ -268,7 +268,7 @@
         <p>Tijd: <strong>40 minuten</strong> • Aantal opdrachten: <strong>4</strong> • Geen woordenboek toegestaan.</p>
         <p>Op iedere bladzijde staat een opgave. Schrijf uw antwoorden met een <strong>blauwe pen</strong> in hele zinnen.</p>
         <br/><br/>
-        <p><strong>Kandidaat naam:</strong> __________________________________________</p>
+        <p><strong>Naam kandidaat:</strong> __________________________________________</p>
         <p><strong>Datum:</strong> ________________________</p>
       </div>`
     ];
@@ -877,7 +877,7 @@
 
             <div class="write-statusbar">
               <span id="live-counter">${t("Status", "Статус")}: <b>${wordsNow}</b></span>
-              <span>${t("Browser spellcheck disabled (just like DUO paper exam)", "Автопроверка орфографии отключена (как на бумаге DUO)")}</span>
+              <span>${t("Browser spellcheck disabled (just like on the DUO paper exam)", "Автопроверка орфографии отключена (как на бумаге DUO)")}</span>
             </div>
 
             ${photoHtml}

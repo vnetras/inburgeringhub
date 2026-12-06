@@ -23,7 +23,7 @@ window.KNM_QUESTIONS_VIDEO_EXTRA = [
   {
     id: "v5_22", theme: 5, visual: "geschiedenis_nl", isNew2025: false,
     contextNl: "Nederland is heel vlak, maar helemaal in het uiterste zuiden (Limburg, bij het Drielandenpunt) ligt het hoogste punt van Europees Nederland.",
-    contextRu: "Нидерланды очень равнинная страна, но на самом юге (в Лимбурге, у стыка трёх границ) находится самая высокая точка европейской части страны.",
+    contextRu: "Нидерланды — очень равнинная страна, но на самом юге (в Лимбурге, у стыка трёх границ) находится самая высокая точка европейской части страны.",
     contextEn: "The Netherlands is very flat, but in the far south (Limburg, near the Drielandenpunt tripoint) lies the highest point of the European Netherlands.",
     questionNl: "Hoe heet dit hoogste punt van Europees Nederland?",
     questionRu: "Как называется самая высокая точка европейской части Нидерландов?",
@@ -64,7 +64,7 @@ window.KNM_QUESTIONS_VIDEO_EXTRA = [
     contextRu: "В XVII–XVIII веках существовала так называемая «треугольная торговля» (driehoekshandel) с участием нидерландских кораблей (WIC).",
     contextEn: "In the 17th and 18th centuries, the so-called 'triangular trade' (driehoekshandel) took place, involving Dutch ships (WIC).",
     questionNl: "Tussen welke drie werelddelen vond de driehoekshandel plaats en wat wordt op 1 juli tijdens Keti Koti herdacht?",
-    questionRu: "Между какими тремя частями света велась «треугольная торговля», и что вспоминают 1 июля в день Keti Koti?",
+    questionRu: "Между какими тремя частями света велась «треугольная торговля» и что вспоминают 1 июля в день Keti Koti?",
     questionEn: "Between which three continents did the triangular trade take place, and what is commemorated on 1 July during Keti Koti?",
     options: [
       { nl: "Europa, Afrika en Amerika; op Keti Koti herdenkt men het einde van slavernij.", ru: "Европа, Африка и Америка; на Keti Koti вспоминают отмену рабства.", en: "Europe, Africa, and the Americas; on Keti Koti people commemorate the end of slavery." },
@@ -132,7 +132,7 @@ window.KNM_QUESTIONS_VIDEO_EXTRA = [
     ],
     correct: 0,
     explainNl: "Het apotheeketiket toont uw naam en persoonlijke inname-instructie (bijv. 2x daags 1 tablet). De bijsluiter geeft uitgebreide informatie over bijwerkingen en waarschuwingen.",
-    explainRu: "Запомните два слова из видео KNM: etiket (наклейка аптеки = ваша личная дозировка), bijsluiter (инструкция внутри = побочные эффекты / bijwerkingen).",
+    explainRu: "Запомните два важных слова для KNM: etiket (наклейка аптеки = ваша личная дозировка) и bijsluiter (инструкция внутри = действие и побочные эффекты / bijwerkingen).",
     explainEn: "The pharmacy label (etiket) shows your name and personal dosage instructions (e.g., 1 tablet twice daily). The package leaflet (bijsluiter) provides detailed information on side effects (bijwerkingen) and warnings.",
     vocab: [{ nl: "het etiket", ru: "этикетка с дозировкой", en: "dosage label" }, { nl: "de bijsluiter", ru: "инструкция к лекарству", en: "package leaflet" }, { nl: "de bijwerkingen", ru: "побочные эффекты", en: "side effects" }]
   },
@@ -161,7 +161,7 @@ window.KNM_QUESTIONS_VIDEO_EXTRA = [
     contextRu: "Госпоже де Врис (85 лет) бесплатно помогает по хозяйству её дочь, а для медицинских уколов приходит профессиональная медсестра.",
     contextEn: "Mrs. De Vries (85) receives unpaid weekly help with groceries and care from her daughter, and a nurse also visits for her medical injections.",
     questionNl: "Hoe heet de onbetaalde zorg door familie/vrienden, en hoe heet de professionele medische zorg aan huis?",
-    questionRu: "Как называется безвозмездный уход со стороны родных, и как — профессиональная медпомощь на дому?",
+    questionRu: "Как называется безвозмездный уход со стороны родных и как — профессиональная медпомощь на дому?",
     questionEn: "What is unpaid care by family or friends called, and what is professional medical home care called?",
     options: [
       { nl: "Mantelzorg en wijkverpleging.", ru: "Mantelzorg и wijkverpleging.", en: "Informal care (mantelzorg) and district nursing (wijkverpleging)." },
@@ -180,7 +180,7 @@ window.KNM_QUESTIONS_VIDEO_EXTRA = [
     contextRu: "У Петера короткий приём у кардиолога в больнице без ночёвки. А Нине после операции нужно остаться в больнице на две ночи.",
     contextEn: "Peter has a short appointment with a cardiologist at the hospital and can go home after an hour. A week later, Nina has to stay overnight in the hospital for two nights for surgery.",
     questionNl: "Hoe heet de afdeling voor korte afspraken zonder overnachting, en hoe heet het blijven slapen in het ziekenhuis?",
-    questionRu: "Как называется отделение для коротких приёмов без ночёвки, и как — госпитализация с ночёвкой?",
+    questionRu: "Как называется отделение для коротких приёмов без ночёвки и как — госпитализация с ночёвкой?",
     questionEn: "What is the department for short visits without an overnight stay called, and what is staying overnight in the hospital called?",
     options: [
       { nl: "Korte afspraak = polikliniek; blijven slapen = opname.", ru: "Короткий приём = polikliniek; ночёвка = opname.", en: "Short visit = outpatient clinic (polikliniek); overnight stay = hospital admission (opname)." },
@@ -244,7 +244,7 @@ window.KNM_QUESTIONS_VIDEO_EXTRA = [
     options: [
       { nl: "Ja, als hij rustig uitlegt dat hij maar één biertje op heeft.", ru: "Да, если спокойно объяснит, что выпил один бокал пива.", en: "Yes, if he calmly explains that he only had one beer." },
       { nl: "Nee, meewerken is wettelijk verplicht en weigeren is strafbaar.", ru: "Нет, пройти тест обязательно по закону, а отказ наказуем.", en: "No, cooperating is legally mandatory and refusing is a criminal offense." },
-      { nl: "Nee, maar die plicht geldt voor beginnende bestuurders.", ru: "Нет, но эта обязанность действует для начинающих водителей.", en: "No, but that obligation only applies to novice drivers." }
+      { nl: "Nee, maar die plicht geldt alleen voor beginnende bestuurders.", ru: "Нет, но эта обязанность действует только для начинающих водителей.", en: "No, but that obligation only applies to novice drivers." }
     ],
     correct: 1,
     explainNl: "Elke bestuurder (auto, scooter én fiets!) is verplicht mee te werken aan een blaastest. Weigeren is strafbaar en leidt tot een zware boete of invordering van het rijbewijs.",
@@ -471,7 +471,7 @@ window.KNM_QUESTIONS_VIDEO_EXTRA = [
     contextRu: "Надя работает 40 часов в неделю. Она хочет узнать, на сколько оплачиваемых дней отпуска в год она имеет право по закону минимум.",
     contextEn: "Nadia works 40 hours a week. She wants to know the statutory minimum number of paid vacation days per year she is entitled to.",
     questionNl: "Hoeveel wettelijke vakantiedagen heeft een fulltime werknemer minimaal per jaar?",
-    questionRu: "Сколько минимальных оплачиваемых отпускных дней в год положено сотруднику на полной ставке?",
+    questionRu: "Какое минимальное количество оплачиваемых дней отпуска в год положено сотруднику на полной ставке?",
     questionEn: "How many statutory paid vacation days is a full-time employee legally entitled to at a minimum per year?",
     options: [
       { nl: "Minimaal 20 betaalde vakantiedagen.", ru: "Минимум 20 оплачиваемых дней.", en: "At least 20 paid vacation days." },
@@ -514,7 +514,7 @@ window.KNM_QUESTIONS_VIDEO_EXTRA = [
     questionRu: "Можно ли Хассану держать телефон в руке во время езды на велосипеде?",
     questionEn: "Is Hassan allowed to hold his phone in his hand while cycling to read the message?",
     options: [
-      { nl: "Ja, het verbod geldt voor bestuurders van een auto.", ru: "Да, этот запрет действует для водителей автомобилей.", en: "Yes, the ban only applies to car drivers." },
+      { nl: "Ja, het verbod geldt alleen voor bestuurders van een auto.", ru: "Да, этот запрет действует только для водителей автомобилей.", en: "Yes, the ban only applies to car drivers." },
       { nl: "Nee, vasthouden op de fiets is verboden en hij moet eerst stilstaan.", ru: "Нет, держать телефон на велосипеде запрещено, нужно остановиться.", en: "No, holding a phone while cycling is illegal and he must stop first." },
       { nl: "Ja, zolang hij rustig op een apart fietspad blijft fietsen.", ru: "Да, если он спокойно едет по отдельной велодорожке.", en: "Yes, as long as he cycles calmly on a separate bike path." }
     ],
@@ -535,7 +535,7 @@ window.KNM_QUESTIONS_VIDEO_EXTRA = [
     options: [
       { nl: "De jarige zelf neemt taart of iets lekkers mee.", ru: "Сам именинник приносит торт или угощение.", en: "The birthday person themselves brings cake or treats." },
       { nl: "De directeur betaalt altijd een uitgebreide lunch.", ru: "Директор всегда оплачивает праздничный обед.", en: "The director always pays for an elaborate lunch." },
-      { nl: "De collega's kopen samen een groot cadeau en diner.", ru: "Коллеги всегда накрывают стол и оплачивают ужин.", en: "The colleagues buy a big gift and dinner together." }
+      { nl: "De collega's kopen samen een groot cadeau en diner.", ru: "Коллеги вместе покупают большой подарок и оплачивают ужин.", en: "The colleagues buy a big gift and dinner together." }
     ],
     correct: 0,
     explainNl: "In Nederland is de regel heel simpel: wie jarig is, trakteert! Op het werk neem je taart of gebak mee voor collega's; op de basisschool delen kinderen een kleine traktatie uit aan de klas.",
@@ -728,8 +728,8 @@ window.KNM_QUESTIONS_VIDEO_EXTRA = [
     questionEn: "What does the participation council (medezeggenschapsraad) do at a school?",
     options: [
       { nl: "Ouders en leraren praten mee over het schoolbeleid.", ru: "Родители и учителя участвуют в обсуждении политики школы.", en: "Parents and teachers have a say in school policy." },
-      { nl: "Ze geeft de rapportcijfers aan alle leerlingen op school.", ru: "Она выставляет итоговые оценки всем ученикам школы.", en: "It gives report card grades to all students at the school." },
-      { nl: "Ze regelt de verkoop van schoolboeken en laptops.", ru: "Она организует продажу школьных учебников и ноутбуков.", en: "It handles the sale of school textbooks and laptops." }
+      { nl: "Hij geeft de rapportcijfers aan alle leerlingen op school.", ru: "Он выставляет итоговые оценки всем ученикам школы.", en: "It gives report card grades to all students at the school." },
+      { nl: "Hij regelt de verkoop van schoolboeken en laptops.", ru: "Он организует продажу школьных учебников и ноутбуков.", en: "It handles the sale of school textbooks and laptops." }
     ],
     correct: 0,
     explainNl: "De medezeggenschapsraad (MR) bestaat uit ouders en leerkrachten en heeft officieel advies- en instemmingsrecht over het schoolbeleid. De ouderraad (OR) helpt vooral bij feesten en activiteiten.",
@@ -741,7 +741,7 @@ window.KNM_QUESTIONS_VIDEO_EXTRA = [
     id: "v8_24", theme: 8, visual: "onderwijs_school", isNew2025: false,
     contextNl: "Een 13-jarig meisje komt nieuw in Nederland wonen en spreekt nog geen Nederlands.",
     contextRu: "13-летняя девочка только что переехала в Нидерланды и ещё не говорит по-нидерландски.",
-    contextEn: "A 13-year-old girl newly moves to the Netherlands and does not speak Dutch yet.",
+    contextEn: "A 13-year-old girl has just moved to the Netherlands and does not speak Dutch yet.",
     questionNl: "Naar welke speciale klas gaat een nieuwkomer van 12 tot 18 jaar meestal eerst om intensief Nederlands te leren?",
     questionRu: "В какой специальный класс обычно сначала идёт подросток-новоприбывший 12–18 лет для интенсивного изучения языка?",
     questionEn: "Which special class does a newcomer aged 12 to 18 usually attend first to learn Dutch intensively?",
