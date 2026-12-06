@@ -1,5 +1,5 @@
-// 8 Complete Authentic DUO Schrijven A2 Practice Exams (32 Original Tasks)
-// Each exam matches the official DUO structure: 40 minutes, 4 tasks (1 Formulier [7 pts] + 3 Texts [10 pts each] = 37 max pts)
+// 8 Complete DUO-Style Schrijven A2 Practice Exams (32 Original Tasks)
+// Structure aligned with DUO Schrijven A2: 40 minutes, 4 tasks (1 Formulier [7 pts] + 3 Texts [10 pts each] = 37 max pts)
 window.SCHRIJVEN_EXAMS = [
   // ==================== PROEFEXAMEN 1 ====================
   {
@@ -1407,12 +1407,11 @@ window.SCHRIJVEN_EXAMS = [
   }
 ];
 
-// Official DUO Schrijven A2 Scoring Specification & Direct Links to the 3 Official DUO PDFs
+// Schrijven A2 Practice Specification & Direct Links to the 3 Official DUO PDFs on inburgeren.nl
 window.SCHRIJVEN_DUO_SPEC = {
   durationMinutes: 40,
   tasksPerExam: 4,
-  passGrade: 6.0, // Official DUO 1-10 scale
-  passRatio: 0.65, // ~65% of max points aligns with >= 6.0
+  passRatio: 0.65, // Trainer study target (~65% of max points; DUO does not publish exact cut scores)
   officialPdfs: [
     { label: "Oefenexamen Schrijven A2 — №1 (PDF DUO)", labelEn: "Official DUO Schrijven A2 — #1 (PDF)", url: "https://www.inburgeren.nl/images/oefenexamen-schrijven-1.pdf" },
     { label: "Oefenexamen Schrijven A2 — №2 (PDF DUO)", labelEn: "Official DUO Schrijven A2 — #2 (PDF)", url: "https://www.inburgeren.nl/images/oefenexamen-schrijven-2.pdf" },

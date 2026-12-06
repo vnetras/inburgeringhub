@@ -1,4 +1,4 @@
-// Official DUO KNM 2025/2026 Question Bank — Part 2: Themes 5 to 8 (80 realistic exam questions)
+// KNM 2025/2026 Question Bank — Part 2: Themes 5 to 8 (80 realistic exam questions)
 window.KNM_QUESTIONS_5_8 = [
   // ===================== THEMA 5: GESCHIEDENIS EN GEOGRAFIE (20 vragen) =====================
   {
@@ -31,7 +31,7 @@ window.KNM_QUESTIONS_5_8 = [
     options: [
       { nl: "Antisemitisme, en dit is strafbaar in Nederland.", ru: "Антисемитизм, и это уголовно наказуемо в Нидерландах.", en: "Antisemitism, and it is a criminal offense in the Netherlands." },
       { nl: "Vrijheid van meningsuiting, en dit is toegestaan.", ru: "Свобода слова, и это разрешено законом.", en: "Freedom of expression, and it is permitted." },
-      { nl: "Politieke kritiek, en dit is alleen verboden op 4 mei.", ru: "Политическая критика, запрещённая только 4 мая.", en: "Political criticism, and it is only prohibited on 4 May." }
+      { nl: "Politieke kritiek, en dit valt onder gemeenteregels in plaats van strafrecht.", ru: "Политическая критика, и это регулируется правилами муниципалитета, а не уголовным правом.", en: "Political criticism, and it is handled under municipal rules rather than criminal law." }
     ],
     correct: 0,
     explainNl: "Antisemitisme (Jodenhaat) en elke andere vorm van discriminatie of haatzaaien zijn verboden en strafbaar in Nederland (artikel 1 Grondwet en Wetboek van Strafrecht).",
@@ -106,8 +106,8 @@ window.KNM_QUESTIONS_5_8 = [
     questionEn: "What did the Netherlands build in response to the 1953 North Sea Flood (Watersnoodramp)?",
     options: [
       { nl: "De Deltawerken in Zeeland.", ru: "Систему дамб Deltawerken.", en: "The Deltawerken (Delta Works) in Zeeland." },
-      { nl: "De luchthaven Schiphol.", ru: "Аэропорт Схипхол.", en: "Schiphol Airport." },
-      { nl: "De Hoge Veluwe in Gelderland.", ru: "Национальный парк Хоге-Велюве.", en: "De Hoge Veluwe National Park in Gelderland." }
+      { nl: "De Afsluitdijk tussen Noord-Holland en Friesland.", ru: "Дамба Afsluitdijk между Северной Голландией и Фрисландией.", en: "The Afsluitdijk between North Holland and Friesland." },
+      { nl: "Het Noordzeekanaal tussen Amsterdam en IJmuiden.", ru: "Североморский канал между Амстердамом и Эймёйденом.", en: "The North Sea Canal between Amsterdam and IJmuiden." }
     ],
     correct: 0,
     explainNl: "Na de Watersnoodramp van 1953 bouwde Nederland de beroemde Deltawerken om overstromingen vanuit de Noordzee te voorkomen.",
@@ -144,8 +144,8 @@ window.KNM_QUESTIONS_5_8 = [
     questionEn: "Which country did the Netherlands fight against during the Eighty Years' War, and who led the revolt?",
     options: [
       { nl: "Tegen Spanje; onder leiding van Willem van Oranje.", ru: "Против Испании; под предводительством Вильгельма Оранского.", en: "Against Spain; led by William of Orange (Willem van Oranje)." },
-      { nl: "Tegen Duitsland; onder leiding van Napoleon.", ru: "Против Германии; под предводительством Наполеона.", en: "Against Germany; led by Napoleon." },
-      { nl: "Tegen Engeland; onder leiding van koningin Beatrix.", ru: "Против Англии; под предводительством королевы Беатрикс.", en: "Against England; led by Queen Beatrix." }
+      { nl: "Tegen Frankrijk; onder leiding van Willem I.", ru: "Против Франции; под руководством Виллема I.", en: "Against France; led by King Willem I." },
+      { nl: "Tegen Engeland; onder leiding van prins Maurits.", ru: "Против Англии; под руководством принца Морица.", en: "Against England; led by Prince Maurits." }
     ],
     correct: 0,
     explainNl: "Willem van Oranje leidde de opstand tegen de Spaanse koning Filips II. Na de Vrede van Münster (1648) werd de Republiek der Zeven Verenigde Nederlanden erkend. Het volkslied (Wilhelmus) gaat over hem.",
@@ -163,8 +163,8 @@ window.KNM_QUESTIONS_5_8 = [
     questionEn: "What was the dark side of Dutch colonial history in the 17th–19th centuries?",
     options: [
       { nl: "Geweld, uitbuiting in koloniën en de slavenhandel en slavernij.", ru: "Насилие, эксплуатация в колониях, работорговля и рабство.", en: "Violence, exploitation in colonies, and the slave trade and slavery." },
-      { nl: "Dat Nederland in de 17e eeuw geen eigen zeehavens bezat.", ru: "То, что в XVII веке у Нидерландов не было морских портов.", en: "That the Netherlands had no seaports of its own in the 17th century." },
-      { nl: "Dat Nederland in die periode werd geregeerd vanuit Duitsland.", ru: "То, что в тот период Нидерландами управляли из Германии.", en: "That the Netherlands was ruled from Germany during that period." }
+      { nl: "Dat Nederland in de 17e eeuw geen eigen handelsschepen mocht bouwen.", ru: "То, что в XVII веке Нидерландам запрещалось строить собственные торговые суда.", en: "That the Netherlands was not allowed to build its own merchant ships in the 17th century." },
+      { nl: "Dat Nederland zijn koloniën in de 17e eeuw verloor aan de Verenigde Staten.", ru: "То, что в XVII веке Нидерланды потеряли свои колонии в пользу США.", en: "That the Netherlands lost its colonies to the United States in the 17th century." }
     ],
     correct: 0,
     explainNl: "Nederland verdiende veel geld aan koloniën en slavenhandel (WIC). De slavernij in Suriname en de Antillen werd op 1 juli 1863 officieel afgeschaft (herdacht tijdens Keti Koti; in Suriname volgden nog 10 jaar staatstoezicht tot 1873).",
@@ -183,7 +183,7 @@ window.KNM_QUESTIONS_5_8 = [
     options: [
       { nl: "Gastarbeiders uit onder andere Turkije, Marokko en Spanje.", ru: "Трудовых мигрантов из Турции, Марокко, Испании и других стран.", en: "Guest workers (gastarbeiders) from Turkey, Morocco, Spain, and other countries." },
       { nl: "Jonge studenten uit de Verenigde Staten en Canada.", ru: "Молодых студентов из США и Канады.", en: "Young students from the United States and Canada." },
-      { nl: "Niemand, want de grenzen waren dicht voor buitenlandse werknemers.", ru: "Никого, ведь границы были закрыты для иностранных работников.", en: "No one, because the borders were closed to foreign workers." }
+      { nl: "Vrijwilligers uit eigen provincies via burgerdienst.", ru: "Добровольцев из провинций по гражданской повинности.", en: "Volunteers from Dutch provinces via civil service." }
     ],
     correct: 0,
     explainNl: "Gastarbeiders uit Zuid-Europa, Turkije en Marokko kwamen in de jaren 60 en 70 werken. Via gezinshereniging bleven velen permanent in Nederland, wat bijdroeg aan de multiculturele samenleving.",
@@ -220,8 +220,8 @@ window.KNM_QUESTIONS_5_8 = [
     questionEn: "What was the main goal of establishing European cooperation after World War II?",
     options: [
       { nl: "Vrede bewaren en economisch samenwerken om oorlog te voorkomen.", ru: "Сохранить мир и развивать экономику, чтобы не допустить войн.", en: "Preserving peace and cooperating economically to prevent war." },
-      { nl: "Alle verschillende Europese talen afschaffen en één taal kiezen.", ru: "Отменить все европейские языки и ввести один общий язык.", en: "Abolishing all different European languages and choosing one language." },
-      { nl: "De Europese grenzen volledig sluiten voor internationale handel.", ru: "Полностью закрыть европейские границы для мировой торговли.", en: "Completely closing European borders to international trade." }
+      { nl: "Eén gezamenlijk leger vormen onder leiding van de VN.", ru: "Создать единую армию под командованием ООН.", en: "Form one joint army under UN leadership." },
+      { nl: "Alle nationale parlementen in Europa direct opheffen.", ru: "Немедленно упразднить национальные парламенты Европы.", en: "Immediately abolish all national parliaments in Europe." }
     ],
     correct: 0,
     explainNl: "Door landen economisch nauw te laten samenwerken (kolen, staal, later de interne markt en de euro) wilde men blijvende vrede en welvaart in Europa garanderen.",
@@ -239,8 +239,8 @@ window.KNM_QUESTIONS_5_8 = [
     questionEn: "Which special democratically elected public authorities in the Netherlands are responsible for strong dikes, water levels, and clean water?",
     options: [
       { nl: "De waterschappen.", ru: "Водные советы waterschappen.", en: "The waterschappen (regional water authorities)." },
-      { nl: "De Kamer van Koophandel.", ru: "Торговая палата KvK.", en: "The Chamber of Commerce (Kamer van Koophandel / KvK)." },
-      { nl: "Het UWV.", ru: "Ведомство UWV.", en: "The UWV (Employee Insurance Agency)." }
+      { nl: "De regionale drinkwaterbedrijven.", ru: "Региональные компании питьевого водоснабжения.", en: "The regional drinking water companies." },
+      { nl: "De Kamer van Koophandel.", ru: "Торговая палата (KvK).", en: "The Chamber of Commerce (KvK)." }
     ],
     correct: 0,
     explainNl: "De waterschappen zijn de oudste democratische overheden in Nederland. Zij onderhouden dijken, gemalen en waterzuivering. Ook buitenlandse inwoners mogen voor het waterschap stemmen.",
@@ -352,9 +352,9 @@ window.KNM_QUESTIONS_5_8 = [
     questionRu: "Что характерно для климата Нидерландов?",
     questionEn: "What characterizes the Dutch climate?",
     options: [
-      { nl: "Zeer hete, droge woestijnzomers zonder enige neerslag.", ru: "Очень жаркое и сухое пустынное лето без осадков.", en: "Very hot, dry desert summers with no precipitation." },
+      { nl: "Hete, droge zomers en zachte winters zonder wind.", ru: "Жаркое сухое лето и мягкая безветренная зима.", en: "Hot, dry summers and mild winters without wind." },
       { nl: "Milde winters, gematigde zomers en regelmatig wind en regen.", ru: "Мягкие зимы, умеренное лето, частый ветер и дожди.", en: "Mild winters, moderate summers, and frequent wind and rain." },
-      { nl: "Zes maanden per jaar strenge vorst met twee meter sneeuw.", ru: "Шесть месяцев в году сильные морозы и два метра снега.", en: "Six months a year of severe frost with two meters of snow." }
+      { nl: "Lange, koude winters met veel sneeuw en hete zomers.", ru: "Долгая холодная зима со снегом и жаркое лето.", en: "Long, cold winters with snow and hot summers." }
     ],
     correct: 1,
     explainNl: "Door het zeeklimaat zijn de temperatuurverschillen relatief klein, waait het vaak en regent het het hele jaar door regelmatig.",
@@ -372,8 +372,8 @@ window.KNM_QUESTIONS_5_8 = [
     questionEn: "What does the term 'verzorgingsstaat' (welfare state) mean?",
     options: [
       { nl: "De overheid zorgt voor een sociaal vangnet uit belastingen.", ru: "Государство обеспечивает социальную защиту за счёт налогов.", en: "The government provides a social safety net funded by taxes." },
-      { nl: "De overheid geeft elke inwoner een gratis koopwoning.", ru: "Государство дарит каждому жителю бесплатный дом.", en: "The government gives every resident a free house to own." },
-      { nl: "Inwoners hoeven geen belasting meer te betalen over hun loon.", ru: "Жители больше не платят налоги со своей зарплаты.", en: "Residents no longer have to pay taxes on their wages." }
+      { nl: "De overheid regelt werk en een vast salaris voor elke volwassen inwoner.", ru: "Государство обеспечивает работой и фиксированной зарплатой каждого взрослого жителя.", en: "The government provides a job and fixed salary for every adult resident." },
+      { nl: "De overheid laat uitkeringen en zorg volledig over aan particuliere bedrijven.", ru: "Государство полностью передаёт пособия и медицину частным компаниям.", en: "The government leaves all benefits and healthcare entirely to private companies." }
     ],
     correct: 0,
     explainNl: "In een verzorgingsstaat betalen werkenden en bedrijven belasting en sociale premies, zodat mensen die ziek, werkloos of oud zijn toch kunnen rondkomen.",
@@ -413,7 +413,7 @@ window.KNM_QUESTIONS_5_8 = [
     options: [
       { nl: "Direct op de link klikken en betalen om een boete te vermijden.", ru: "Сразу перейти по ссылке и заплатить, чтобы избежать штрафа.", en: "Click the link immediately and pay to avoid a fine." },
       { nl: "Niet op de link klikken en zelf inloggen op de officiële website.", ru: "Не нажимать на ссылку и самостоятельно зайти на официальный сайт.", en: "Do not click the link and log in directly on the official website." },
-      { nl: "Een sms terugsturen met haar BSN en bankrekeningnummer.", ru: "Отправить ответное SMS со своим BSN и номером счёта.", en: "Reply by text message with her BSN and bank account number." }
+      { nl: "Het nummer in de sms bellen om gegevens te checken.", ru: "Позвонить по номеру из SMS для проверки данных.", en: "Call the number in the text message to check details." }
     ],
     correct: 1,
     explainNl: "De Belastingdienst en banken sturen nooit betaallinks via sms of WhatsApp met tijdsdruk. Controleer officiële post altijd zelf via MijnOverheid.nl of bel het officiële nummer.",
@@ -431,7 +431,7 @@ window.KNM_QUESTIONS_5_8 = [
     questionEn: "Where does Samira read her official digital government mail?",
     options: [
       { nl: "Op MijnOverheid.nl via haar persoonlijke DigiD.", ru: "На портале MijnOverheid.nl через личный DigiD.", en: "On MijnOverheid.nl using her personal DigiD." },
-      { nl: "Op haar persoonlijke pagina op Facebook of Instagram.", ru: "На своей личной странице в Facebook или Instagram.", en: "On her personal Facebook or Instagram page." },
+      { nl: "In de gewone inbox van haar persoonlijke e-mailadres bij Gmail.", ru: "В обычной папке «Входящие» её личной почты Gmail.", en: "In the regular inbox of her personal Gmail email account." },
       { nl: "Op de website van haar zorgverzekeraar of bank.", ru: "На сайте своей страховой компании или банка.", en: "On the website of her health insurer or bank." }
     ],
     correct: 0,
@@ -470,7 +470,7 @@ window.KNM_QUESTIONS_5_8 = [
     options: [
       { nl: "Door direct alarmnummer 112 te bellen voor de politie.", ru: "Сразу позвонив на экстренный номер 112 в полицию.", en: "By immediately calling the emergency number 112 for the police." },
       { nl: "Online aangifte doen op politie.nl of 0900-8844 bellen.", ru: "Подать заявление онлайн на politie.nl или позвонить 0900-8844.", en: "File a police report online at politie.nl or call 0900-8844." },
-      { nl: "Door een officiële brief te sturen naar de Belastingdienst.", ru: "Отправив официальное письмо в налоговую службу.", en: "By sending an official letter to the Belastingdienst." }
+      { nl: "Door de diefstal eerst schriftelijk te melden bij de gemeente (BRP).", ru: "Сначала письменно сообщить о краже в муниципалитет (BRP).", en: "By first reporting the theft in writing to the municipality (BRP)." }
     ],
     correct: 1,
     explainNl: "112 is uitsluitend voor spoed en direct gevaar. Voor aangifte van diefstal achteraf gebruikt u politie.nl of 0900-8844.",
@@ -525,7 +525,7 @@ window.KNM_QUESTIONS_5_8 = [
     questionRu: "Что Нур должна сразу сделать в личном кабинете Mijn Toeslagen?",
     questionEn: "What must Noor do immediately in Mijn Toeslagen?",
     options: [
-      { nl: "Niets doen, de Belastingdienst past het vanzelf gratis aan.", ru: "Ничего не делать, налоговая сама всё исправит без доплат.", en: "Do nothing; the Belastingdienst will automatically adjust it at no cost." },
+      { nl: "Wachten tot de jaarlijkse belastingaangifte in het voorjaar.", ru: "Подождать до ежегодной налоговой декларации весной.", en: "Wait until the annual tax return in the spring." },
       { nl: "Direct haar hogere inkomen doorgeven om terugbetaling te voorkomen.", ru: "Сразу сообщить о выросшем доходе, чтобы не возвращать переплату.", en: "Immediately report her higher income to avoid having to repay overpayments." },
       { nl: "Haar eigen bank bellen om de maandelijkse betaling te stoppen.", ru: "Позвонить в свой банк, чтобы остановить ежемесячные выплаты.", en: "Call her own bank to stop the monthly payments." }
     ],
@@ -545,7 +545,7 @@ window.KNM_QUESTIONS_5_8 = [
     questionEn: "What can a resident in the Netherlands do if they disagree with a decision made by a government authority?",
     options: [
       { nl: "Binnen 6 weken officieel bezwaar maken bij die instantie.", ru: "Подать официальное возражение в течение 6 недель.", en: "File a formal objection (bezwaar maken) with that authority within 6 weeks." },
-      { nl: "Niets, officiële besluiten van de overheid staan altijd vast.", ru: "Ничего, официальные решения государства нельзя обжаловать.", en: "Nothing; official government decisions are always final." },
+      { nl: "Niets, een officieel besluit van een overheidsinstantie is direct definitief.", ru: "Ничего, официальное решение государственного органа сразу является окончательным.", en: "Nothing, an official decision by a government agency is immediately final." },
       { nl: "De behandelend ambtenaar vragen om een persoonlijke uitzondering.", ru: "Попросить чиновника сделать личное исключение без документов.", en: "Ask the civil servant handling the case for a personal exception." }
     ],
     correct: 0,
@@ -660,7 +660,7 @@ window.KNM_QUESTIONS_5_8 = [
     options: [
       { nl: "Bij het Informatiepunt in de openbare bibliotheek.", ru: "В информационном пункте в публичной библиотеке.", en: "At the Information Point (IDO) in the public library." },
       { nl: "Bij een betaalde belastingadviseur of advocaat.", ru: "У платного налогового консультанта или адвоката.", en: "From a paid tax advisor or lawyer." },
-      { nl: "Bij de klantenservice van de dichtstbijzijnde supermarkt.", ru: "В службе поддержки ближайшего супермаркета.", en: "At the customer service desk of the nearest supermarket." }
+      { nl: "Bij de klantenservice van haar eigen bank of zorgverzekeraar.", ru: "В службе поддержки её банка или страховой компании.", en: "At the customer service desk of her own bank or health insurer." }
     ],
     correct: 0,
     explainNl: "In bijna elke openbare bibliotheek in Nederland zit een gratis Informatiepunt Digitale Overheid (IDO), ook als u geen lid bent van de bibliotheek.",
@@ -679,7 +679,7 @@ window.KNM_QUESTIONS_5_8 = [
     options: [
       { nl: "Deel uw BSN alleen met bevoegde organisaties tegen identiteitsfraude.", ru: "Передавайте BSN только уполномоченным организациям ради защиты от мошенников.", en: "Share your BSN only with authorized organizations to prevent identity fraud." },
       { nl: "Uw BSN is openbare informatie die elke winkel of webshop mag vragen.", ru: "Ваш BSN — открытая информация, которую может требовать любой магазин.", en: "Your BSN is public information that any shop or webstore may request." },
-      { nl: "Stuur altijd een volledige foto van beide kanten zonder iets te verbergen.", ru: "Всегда отправляйте полное фото обеих сторон паспорта, ничего не скрывая.", en: "Always send a full photo of both sides without covering anything." }
+      { nl: "Stuur altijd een kopie van beide kanten naar webshops.", ru: "Всегда отправлять интернет-магазинам копию обеих сторон.", en: "Always send webshops a copy of both sides." }
     ],
     correct: 0,
     explainNl: "Bescherm uw persoonsgegevens (AVG/privacywet). Met de officiële KopieID-app van de overheid kunt u BSN en foto doorstrepen en een watermerk zetten als u toch een kopie moet sturen.",
@@ -716,8 +716,8 @@ window.KNM_QUESTIONS_5_8 = [
     questionEn: "Which authority informs consumers about their rights and tackles unfair businesses?",
     options: [
       { nl: "ACM ConsuWijzer.", ru: "Служба ACM ConsuWijzer.", en: "ACM ConsuWijzer." },
-      { nl: "Het consultatiebureau.", ru: "Детская консультация.", en: "The child health clinic (consultatiebureau)." },
-      { nl: "De Eerste Kamer.", ru: "Первая палата парламента.", en: "The Eerste Kamer (Senate)." }
+      { nl: "De Kamer van Koophandel.", ru: "Торговая палата (KvK).", en: "The Chamber of Commerce (KvK)." },
+      { nl: "De Belastingdienst.", ru: "Налоговая служба (Belastingdienst).", en: "The Tax Administration (Belastingdienst)." }
     ],
     correct: 0,
     explainNl: "ACM ConsuWijzer is het overheidsloket voor consumentenrechten (garantie, bedenktijd van 14 dagen bij online aankopen, klachten over bedrijven).",
@@ -754,8 +754,8 @@ window.KNM_QUESTIONS_5_8 = [
     questionEn: "Which allowance can they apply for from the Belastingdienst to get part of the childcare costs reimbursed?",
     options: [
       { nl: "Kinderopvangtoeslag.", ru: "Субсидию на детский сад kinderopvangtoeslag.", en: "Childcare allowance (kinderopvangtoeslag)." },
-      { nl: "WW-uitkering.", ru: "Пособие по безработице WW.", en: "Unemployment benefit (WW-uitkering)." },
-      { nl: "AOW-uitkering.", ru: "Государственную пенсию AOW.", en: "State pension (AOW-uitkering)." }
+      { nl: "Kinderbijslag (via de Belastingdienst).", ru: "Детское пособие Kinderbijslag (через Belastingdienst).", en: "Kinderbijslag (via the Belastingdienst)." },
+      { nl: "Huurtoeslag voor gezinnen met kinderen.", ru: "Субсидия на аренду для семей с детьми.", en: "Huurtoeslag for families with children." }
     ],
     correct: 0,
     explainNl: "Werkende of studerende/inburgerende ouders kunnen via Mijn Toeslagen kinderopvangtoeslag krijgen voor geregistreerde kinderopvang (LRK).",
@@ -850,7 +850,7 @@ window.KNM_QUESTIONS_5_8 = [
     questionRu: "Имеет ли министр право отменить приговор судьи или уволить судью?",
     questionEn: "May the minister change the judge's ruling or dismiss the judge?",
     options: [
-      { nl: "Ja, een minister staat altijd boven de rechter.", ru: "Да, министр всегда стоит выше судьи.", en: "Yes, a minister always stands above a judge." },
+      { nl: "Ja, een minister van Justitie kan een rechterlijk vonnis vernietigen.", ru: "Да, министр юстиции имеет право отменить судебный приговор.", en: "Yes, a Minister of Justice can overturn a court ruling." },
       { nl: "Nee, rechters zijn volledig onafhankelijk van de regering.", ru: "Нет, судьи полностью независимы от правительства.", en: "No, judges are completely independent of the government." },
       { nl: "Ja, als de koning het met de minister eens is.", ru: "Да, если король поддержит решение министра.", en: "Yes, if the King agrees with the minister." }
     ],
@@ -908,8 +908,8 @@ window.KNM_QUESTIONS_5_8 = [
     questionEn: "Do people in the Netherlands have the right to demonstrate?",
     options: [
       { nl: "Ja, vreedzaam demonstreren is een grondrecht na melding bij de gemeente.", ru: "Да, мирные демонстрации разрешены Конституцией после уведомления муниципалитета.", en: "Yes, peaceful demonstration is a constitutional right after notifying the gemeente." },
-      { nl: "Nee, demonstreren op straat is in Nederland altijd verboden.", ru: "Нет, уличные демонстрации в Нидерландах всегда запрещены.", en: "No, demonstrating in the street is always prohibited in the Netherlands." },
-      { nl: "Ja, maar dat geldt alleen voor politieke partijen uit het kabinet.", ru: "Да, но это право есть только у партий из правящего кабинета.", en: "Yes, but only for political parties in the governing cabinet." }
+      { nl: "Nee, demonstreren mag pas na toestemming van de rechter.", ru: "Нет, демонстрации возможны лишь с разрешения суда.", en: "No, demonstrating requires prior court permission." },
+      { nl: "Ja, maar alleen voor politieke partijen en vakbonden.", ru: "Да, но только для политических партий и профсоюзов.", en: "Yes, but only for political parties and trade unions." }
     ],
     correct: 0,
     explainNl: "Vrijheid van betoging (demonstratierecht) is een grondrecht (artikel 9). De burgemeester mag een vreedzame demonstratie niet zomaar verbieden vanwege de inhoud, alleen bij ernstige verstoring van de openbare orde of geweld.",
@@ -927,8 +927,8 @@ window.KNM_QUESTIONS_5_8 = [
     questionEn: "How is a government still formed in the Netherlands in that case?",
     options: [
       { nl: "Meerdere partijen vormen samen een regeringscoalitie.", ru: "Несколько партий вместе формируют правящую коалицию.", en: "Several parties form a governing coalition together." },
-      { nl: "De koning kiest één partij uit om alleen te regeren.", ru: "Король выбирает одну партию для единоличного правления.", en: "The King chooses one party to govern alone." },
-      { nl: "Er blijft vier jaar lang geen enkele regering aan de macht.", ru: "В стране четыре года вообще нет никакого правительства.", en: "There is no government in power for four years." }
+      { nl: "De grootste partij vormt automatisch in haar eentje een meerderheidsregering.", ru: "Крупнейшая партия автоматически в одиночку формирует правительство большинства.", en: "The largest party automatically forms a majority government on its own." },
+      { nl: "De kiezers moeten binnen een maand verplicht opnieuw gaan stemmen.", ru: "Избиратели обязаны в течение месяца провести повторное голосование.", en: "Voters are required to vote again within one month." }
     ],
     correct: 0,
     explainNl: "Nederland is een coalitieland: meerdere partijen zoeken compromissen en vormen samen een coalitie (meestal een meerderheid van minstens 76 zetels). De andere partijen vormen de oppositie.",
@@ -947,7 +947,7 @@ window.KNM_QUESTIONS_5_8 = [
     options: [
       { nl: "Ze controleert wetsvoorstellen en stemt alleen voor of tegen.", ru: "Проверяет законопроекты и голосует только «за» или «против».", en: "It reviews bills and can only vote to approve or reject them." },
       { nl: "Ze schrijft zelf alle nieuwe wetten zonder de Tweede Kamer.", ru: "Сама пишет все новые законы без участия Второй палаты.", en: "It writes all new laws on its own without the Tweede Kamer." },
-      { nl: "Ze bestuurt alle basisscholen en ziekenhuizen in Nederland.", ru: "Управляет всеми начальными школами и больницами в стране.", en: "It manages all primary schools and hospitals in the Netherlands." }
+      { nl: "Ze benoemt de burgemeesters en controleert de gemeenteraden.", ru: "Она назначает мэров и контролирует муниципальные советы.", en: "It appoints mayors and oversees municipal councils." }
     ],
     correct: 0,
     explainNl: "De Eerste Kamer (indirect gekozen via Provinciale Staten) is de 'chambre de réflexion': ze toetst de kwaliteit van wetten en kan een voorstel aannemen of verwerpen.",
@@ -966,7 +966,7 @@ window.KNM_QUESTIONS_5_8 = [
     options: [
       { nl: "De plannen en de begroting van het kabinet voor het komende jaar.", ru: "Планы и бюджет правительства на предстоящий год.", en: "The cabinet's plans and national budget for the coming year." },
       { nl: "De officiële uitslag van de gemeenteraadsverkiezingen in Nederland.", ru: "Официальные итоги муниципальных выборов по всей стране.", en: "The official results of the municipal elections across the Netherlands." },
-      { nl: "De jaarlijkse lijst met alle nieuwe Nederlandse feestdagen.", ru: "Ежегодный список всех новых государственных праздников.", en: "The annual list of all new Dutch public holidays." }
+      { nl: "De nieuwe samenstelling van de rechters in de Hoge Raad.", ru: "Новый состав судей Верховного суда (Hoge Raad).", en: "The new composition of judges in the Supreme Court (Hoge Raad)." }
     ],
     correct: 0,
     explainNl: "Op Prinsjesdag (3e dinsdag van september) leest de koning de Troonrede voor (geschreven door het kabinet) en biedt de minister van Financiën de Miljoenennota en rijksbegroting aan de Tweede Kamer aan.",
@@ -1004,7 +1004,7 @@ window.KNM_QUESTIONS_5_8 = [
     options: [
       { nl: "Ja, op sociale media mag iedereen zeggen wat hij wil.", ru: "Да, в соцсетях каждый может писать всё что угодно.", en: "Yes, on social media everyone may say whatever they want." },
       { nl: "Nee, aanzetten tot haat of geweld is ook online strafbaar.", ru: "Нет, разжигание ненависти и насилия наказуемо и онлайн.", en: "No, inciting hatred or violence is a criminal offense online as well." },
-      { nl: "Nee, maar het is alleen strafbaar bij anonieme berichten.", ru: "Нет, но это наказуемо, только если писать анонимно.", en: "No, but it is only punishable if posted anonymously." }
+      { nl: "Nee, maar de politie treedt pas op als het bericht in een krant staat.", ru: "Нет, но полиция вмешивается лишь если сообщение опубликовано в печатной газете.", en: "No, but the police only take action if the statement is printed in a newspaper." }
     ],
     correct: 1,
     explainNl: "Vrijheid van meningsuiting kent duidelijke wettelijke grenzen: groepsbelediging, haatzaaien, bedreiging en oproepen tot geweld zijn strafbaar — ook op sociale media.",
@@ -1041,8 +1041,8 @@ window.KNM_QUESTIONS_5_8 = [
     questionEn: "What are the three tiers of government in the Netherlands from national to local?",
     options: [
       { nl: "Rijksoverheid — Provincies — Gemeenten.", ru: "Национальное правительство — Провинции — Муниципалитеты.", en: "Central government (Rijksoverheid) — Provinces (Provincies) — Municipalities (Gemeenten)." },
-      { nl: "Koning — Politie — Rechtbanken.", ru: "Король — Полиция — Суды.", en: "King — Police — Courts." },
-      { nl: "Belastingdienst — UWV — Ziekenhuizen.", ru: "Налоговая — UWV — Больницы.", en: "Belastingdienst — UWV — Hospitals." }
+      { nl: "Eerste Kamer — Tweede Kamer — Kabinet.", ru: "Сенат — Вторая палата — Кабинет.", en: "Senate — House of Representatives — Cabinet." },
+      { nl: "Europese Unie — Rechtbanken — Politie.", ru: "Европейский союз — Суды — Полиция.", en: "European Union — Courts — Police." }
     ],
     correct: 0,
     explainNl: "Nederland is een gedecentraliseerde eenheidsstaat met drie lagen: het Rijk (defensie, buitenland, wetten), de 12 provincies (regionale wegen, natuur, OV) en de gemeenten (paspoorten, afval, Wmo, lokale zaken) + de waterschappen.",
@@ -1061,7 +1061,7 @@ window.KNM_QUESTIONS_5_8 = [
     options: [
       { nl: "Stemmen is vrij en geheim en niemand mag uw stem bepalen.", ru: "Голосование свободное и тайное, и никто не вправе диктовать выбор.", en: "Voting is free and secret, and nobody may dictate how you vote." },
       { nl: "Stemmen is verplicht en u krijgt een boete als u niet gaat.", ru: "Голосование обязательно, и за неявку выписывают штраф.", en: "Voting is compulsory and you receive a fine if you do not vote." },
-      { nl: "De stem van het gezinshoofd telt officieel voor alle gezinsleden.", ru: "Голос главы семьи официально засчитывается за всех её членов.", en: "The vote of the head of the household officially counts for all family members." }
+      { nl: "U moet op het stembiljet uw naam en handtekening zetten voor geldigheid.", ru: "Чтобы голос засчитали, нужно написать на бюллетене своё имя и поставить подпись.", en: "You must write your name and signature on the ballot paper for it to be valid." }
     ],
     correct: 0,
     explainNl: "In Nederland geldt kiesrecht (geen opkomstplicht sinds 1970) en stemgeheim: u vult uw stembiljet alleen in het stemhokje in met een rood potlood.",
@@ -1136,8 +1136,8 @@ window.KNM_QUESTIONS_5_8 = [
     questionEn: "Which important principle of the constitutional state does this refer to?",
     options: [
       { nl: "Zelfbeschikking en lichamelijke integriteit.", ru: "Самоопределение и телесная неприкосновенность.", en: "Self-determination and bodily integrity." },
-      { nl: "De wettelijke leerplicht voor jongeren.", ru: "Законная обязанность посещать школу.", en: "Compulsory school attendance for young people." },
-      { nl: "De algemene belastingplicht voor inwoners.", ru: "Всеобщая обязанность платить налоги.", en: "The general obligation for residents to pay taxes." }
+      { nl: "Vrijheid van ondernemerschap.", ru: "Свобода предпринимательства.", en: "Freedom of enterprise." },
+      { nl: "De wettelijke identificatieplicht.", ru: "Обязанность носить удостоверение.", en: "Statutory ID obligation." }
     ],
     correct: 0,
     explainNl: "Artikel 11 van de Grondwet beschermt de onaantastbaarheid van het lichaam: iedereen beslist zelf over zijn eigen lichaam, gezondheid, relaties en toekomst.",
@@ -1214,8 +1214,8 @@ window.KNM_QUESTIONS_5_8 = [
     questionEn: "What determines which level of secondary school she will attend?",
     options: [
       { nl: "Het schooladvies van de basisschool en de doorstroomtoets.", ru: "Рекомендация начальной школы и итоговый тест.", en: "The primary school's recommendation (schooladvies) and the national progression test (doorstroomtoets)." },
-      { nl: "Het gezamenlijke jaarinkomen van beide ouders.", ru: "Совокупный годовой доход обоих родителей.", en: "The combined annual income of both parents." },
-      { nl: "Een loting door de gemeente waar het kind woont.", ru: "Жеребьёвка в муниципалитете по месту жительства ребёнка.", en: "A lottery held by the gemeente where the child lives." }
+      { nl: "De vrije keuze van ouders zonder schooladvies.", ru: "Свободный выбор родителей без школьной рекомендации.", en: "Parents' free choice without school advice." },
+      { nl: "Een toelatingsexamen dat elke middelbare school zelf afneemt.", ru: "Вступительный экзамен, который сама проводит каждая средняя школа.", en: "An entrance exam given independently by each secondary school." }
     ],
     correct: 0,
     explainNl: "In groep 8 geeft de basisschool een schooladvies en maken leerlingen de landelijke doorstroomtoets (vroeger eindtoets/Cito). Als de toets hoger uitvalt, moet de school het advies meestal naar boven bijstellen.",
@@ -1291,7 +1291,7 @@ window.KNM_QUESTIONS_5_8 = [
     options: [
       { nl: "Door de overheid, als ze voldoen aan de kwaliteitseisen.", ru: "Государством, если они соблюдают стандарты качества.", en: "By the government, provided they meet the quality standards." },
       { nl: "Volledig door de ouders via verplicht hoog schoolgeld.", ru: "Полностью родителями через высокую обязательную плату.", en: "Entirely by parents through high mandatory tuition fees." },
-      { nl: "Bijzondere scholen zijn wettelijk verboden in Nederland.", ru: "Школы с особым профилем в Нидерландах запрещены законом.", en: "Bijzondere scholen are prohibited by law in the Netherlands." }
+      { nl: "Door donaties van kerken of bedrijven, zonder geld van de overheid.", ru: "За счёт пожертвований церквей или компаний, без финансирования от государства.", en: "Through donations from churches or companies, with no government funding." }
     ],
     correct: 0,
     explainNl: "Volgens artikel 23 van de Grondwet (vrijheid van onderwijs) betaalt de overheid zowel openbare als erkende bijzondere scholen. Alle scholen worden gecontroleerd door de Onderwijsinspectie en moeten burgerschap en respect voor de rechtsstaat onderwijzen.",
@@ -1328,8 +1328,8 @@ window.KNM_QUESTIONS_5_8 = [
     questionEn: "What is the purpose of the 10-minutengesprek at school?",
     options: [
       { nl: "Samen met de leerkracht het rapport en welzijn van het kind bespreken.", ru: "Вместе с учителем обсудить успеваемость и самочувствие ребёнка.", en: "To discuss the child's school report and well-being together with the teacher." },
-      { nl: "Een korte toets om het taalniveau Nederlands van de ouders te testen.", ru: "Короткий тест для проверки уровня нидерландского у родителей.", en: "A short test to assess the parents' Dutch language level." },
-      { nl: "Een verplichte vergadering om de schoolboeken voor het jaar te betalen.", ru: "Обязательная встреча для оплаты школьных учебников на год.", en: "A mandatory meeting to pay for the year's schoolbooks." }
+      { nl: "Een jaarvergadering om nieuwe leraren te kiezen.", ru: "Ежегодное собрание для выбора новых учителей.", en: "An annual meeting to elect new teachers." },
+      { nl: "Een intake om het kind in te schrijven voor havo/vwo.", ru: "Собеседование для записи ребёнка в havo/vwo.", en: "An intake to enroll the child in havo/vwo." }
     ],
     correct: 0,
     explainNl: "In Nederland wordt actieve ouderbetrokkenheid sterk verwacht: ouders gaan naar ouderavonden en 10-minutengesprekken om samen met school de ontwikkeling van het kind te volgen.",
@@ -1347,8 +1347,8 @@ window.KNM_QUESTIONS_5_8 = [
     questionEn: "How do many working parents in the Netherlands arrange care after school hours?",
     options: [
       { nl: "Via de buitenschoolse opvang.", ru: "Через школьную продлёнку BSO.", en: "Through after-school care (buitenschoolse opvang / BSO)." },
-      { nl: "Via het consultatiebureau.", ru: "Через детскую консультацию.", en: "Through the child health clinic (consultatiebureau)." },
-      { nl: "Via de leerplichtambtenaar.", ru: "Через инспектора по образованию.", en: "Through the school attendance officer (leerplichtambtenaar)." }
+      { nl: "Via het kinderdagverblijf.", ru: "Через детский сад (0–4 года).", en: "Through a daycare center." },
+      { nl: "Via de medezeggenschapsraad.", ru: "Через школьный совет (MR).", en: "Through the participation council." }
     ],
     correct: 0,
     explainNl: "De BSO (buitenschoolse opvang) vangt basisschoolkinderen op vóór en ná schooltijd en tijdens schoolvakanties. Werkende ouders kunnen kinderopvangtoeslag krijgen.",
@@ -1367,7 +1367,7 @@ window.KNM_QUESTIONS_5_8 = [
     options: [
       { nl: "Bij DUO.", ru: "В DUO.", en: "With DUO." },
       { nl: "Bij het UWV.", ru: "В UWV.", en: "With the UWV." },
-      { nl: "Bij de woningcorporatie.", ru: "В жилищной корпорации.", en: "With the housing association (woningcorporatie)." }
+      { nl: "Bij de Belastingdienst.", ru: "В налоговой службе (Belastingdienst).", en: "At the Belastingdienst." }
     ],
     correct: 0,
     explainNl: "DUO regelt studiefinanciering (basisbeurs, eventueel aanvullende beurs, lening en studentenreisproduct) voor erkende mbo-, hbo- en wo-opleidingen.",
@@ -1404,7 +1404,7 @@ window.KNM_QUESTIONS_5_8 = [
     questionEn: "Why do Dutch schools provide mandatory lessons on relationships and sexuality?",
     options: [
       { nl: "Voor betrouwbare kennis over lichaam, grenzen en veilige keuzes.", ru: "Чтобы дать достоверные знания о теле, границах и безопасности.", en: "To provide reliable knowledge about the body, personal boundaries, and safe choices." },
-      { nl: "Omdat scholen leerlingen willen stimuleren om jong te trouwen.", ru: "Чтобы побудить учеников вступать в брак в раннем возрасте.", en: "Because schools want to encourage students to marry young." },
+      { nl: "Omdat dit een apart verplicht eindexamenvak is voor het schooldiploma.", ru: "Потому что это отдельный обязательный выпускной экзамен для школьного диплома.", en: "Because it is a separate mandatory final exam subject for the school diploma." },
       { nl: "Deze lessen zijn vrijblijvend en ouders mogen biologie schrappen.", ru: "Эти уроки необязательны, и родители могут отменить биологию.", en: "These lessons are optional and parents may opt out of biology." }
     ],
     correct: 0,
@@ -1443,7 +1443,7 @@ window.KNM_QUESTIONS_5_8 = [
     options: [
       { nl: "Peuteropvang waar jonge kinderen spelenderwijs Nederlands leren.", ru: "Дошкольная группа, где малыши в игре учат нидерландский язык.", en: "Preschool care where young children learn Dutch through play." },
       { nl: "Een verplichte vooropleiding voordat een kind naar groep 8 mag.", ru: "Обязательная подготовка перед переходом ребёнка в 8-й класс.", en: "A mandatory preparatory course before a child may enter groep 8." },
-      { nl: "Een extra strafprogramma voor ouders die thuis geen Nederlands spreken.", ru: "Специальное наказание для родителей, говорящих дома на родном языке.", en: "A penalty program for parents who do not speak Dutch at home." }
+      { nl: "Naschoolse opvang voor kinderen van 8 tot 12 jaar.", ru: "Продлёнка для детей от 8 до 12 лет.", en: "After-school care for children aged 8 to 12." }
     ],
     correct: 0,
     explainNl: "VVE helpt jonge kinderen met een mogelijke taalachterstand om spelenderwijs Nederlands te leren (vaak grotendeels vergoed door de gemeente).",
@@ -1461,7 +1461,7 @@ window.KNM_QUESTIONS_5_8 = [
     questionEn: "How is education organized in the Netherlands for children who need extra support?",
     options: [
       { nl: "Scholen hebben zorgplicht om extra hulp of speciaal onderwijs te regelen.", ru: "Школы обязаны обеспечить дополнительную помощь или место в спецшколе.", en: "Schools have a duty of care (zorgplicht) to arrange extra support or a place in special education." },
-      { nl: "Kinderen met dyslexie of een beperking mogen niet naar school.", ru: "Дети с дислексией или особенностями не допускаются в школу.", en: "Children with dyslexia or a disability are not allowed to attend school." },
+      { nl: "Ouders moeten zelf een particuliere privéschool zoeken en betalen.", ru: "Родители должны сами искать и полностью оплачивать частную школу.", en: "Parents must find and pay for a private school themselves." },
       { nl: "Ouders moeten hun kind zelf thuis lesgeven zonder steun van school.", ru: "Родители обязаны учить ребёнка дома сами без помощи школы.", en: "Parents must homeschool their child themselves without help from the school." }
     ],
     correct: 0,
@@ -1480,8 +1480,8 @@ window.KNM_QUESTIONS_5_8 = [
     questionEn: "Where can Ahmed get free and confidential parenting advice?",
     options: [
       { nl: "Bij het Centrum voor Jeugd en Gezin.", ru: "В Центре по делам молодёжи и семьи CJG.", en: "At the Center for Youth and Family (Centrum voor Jeugd en Gezin / CJG)." },
-      { nl: "Bij de Belastingdienst.", ru: "В налоговой службе Belastingdienst.", en: "At the Belastingdienst." },
-      { nl: "Bij de Kamer van Koophandel.", ru: "В Торговой палате KvK.", en: "At the Chamber of Commerce (KvK)." }
+      { nl: "Bij het UWV Werkbedrijf.", ru: "В UWV Werkbedrijf.", en: "At the UWV Werkbedrijf." },
+      { nl: "Bij de dienst DUO.", ru: "В службе DUO.", en: "At DUO." }
     ],
     correct: 0,
     explainNl: "Het CJG (Centrum voor Jeugd en Gezin) geeft ouders gratis advies over opvoeden, opgroeien en puberteit. Hulp vragen wordt in Nederland juist als verantwoordelijk gezien.",

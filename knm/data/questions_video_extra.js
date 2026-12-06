@@ -68,8 +68,8 @@ window.KNM_QUESTIONS_VIDEO_EXTRA = [
     questionEn: "Between which three continents did the triangular trade take place, and what is commemorated on 1 July during Keti Koti?",
     options: [
       { nl: "Europa, Afrika en Amerika; op Keti Koti herdenkt men het einde van slavernij.", ru: "Европа, Африка и Америка; на Keti Koti вспоминают отмену рабства.", en: "Europe, Africa, and the Americas; on Keti Koti people commemorate the end of slavery." },
-      { nl: "Nederland, België en Duitsland; op Keti Koti viert men de komst van de euro.", ru: "Нидерланды, Бельгия и Германия; на Keti Koti празднуют введение евро.", en: "The Netherlands, Belgium, and Germany; on Keti Koti people celebrate the introduction of the euro." },
-      { nl: "Drie Nederlandse provincies; op Keti Koti viert men de verjaardag van de koning.", ru: "Три провинции Нидерландов; на Keti Koti празднуют День короля.", en: "Three Dutch provinces; on Keti Koti people celebrate the King's birthday." }
+      { nl: "Nederland, Indonesië en Japan; op Keti Koti herdenkt men het einde van de oorlog in Azië.", ru: "Нидерланды, Индонезия и Япония; в Keti Koti вспоминают окончание войны в Азии.", en: "The Netherlands, Indonesia, and Japan; Keti Koti commemorates the end of the war in Asia." },
+      { nl: "Europa, Azië en Australië; op Keti Koti herdenkt men de oprichting van de VOC.", ru: "Европа, Азия и Австралия; в Keti Koti вспоминают основание компании VOC.", en: "Europe, Asia, and Australia; Keti Koti commemorates the founding of the VOC." }
     ],
     correct: 0,
     explainNl: "Bij de driehoekshandel voeren schepen met wapens en textiel van Europa naar West-Afrika, vervoerden tot slaaf gemaakte Afrikanen naar Amerika/Suriname, en brachten suiker, koffie en katoen terug. Op 1 juli 1863 werd de slavernij afgeschaft (Keti Koti = 'verbroken ketenen'; in Suriname gold daarna nog 10 jaar staatstoezicht tot 1873).",
@@ -127,8 +127,8 @@ window.KNM_QUESTIONS_VIDEO_EXTRA = [
     questionEn: "What is the difference between the label on the box and the package leaflet?",
     options: [
       { nl: "Etiket = uw persoonlijke dosering; bijsluiter = werking en bijwerkingen.", ru: "Этикетка = личная дозировка; вкладыш = действие и побочные эффекты.", en: "Label = your personal dosage; leaflet = how it works and side effects." },
-      { nl: "Etiket = de prijs van de zorgverzekering; bijsluiter = de factuur.", ru: "Этикетка = цена медстраховки; вкладыш = счёт на оплату.", en: "Label = health insurance price; leaflet = the invoice." },
-      { nl: "Etiket = adres van het ziekenhuis; bijsluiter = bonnetje voor retour.", ru: "Этикетка = адрес больницы; вкладыш = чек на возврат лекарства.", en: "Label = hospital address; leaflet = return receipt." }
+      { nl: "Etiket = naam van fabrikant; bijsluiter = uw recept van de huisarts.", ru: "Этикетка = производитель; вкладыш = ваш рецепт от домашнего врача.", en: "Label = manufacturer name; leaflet = your GP's prescription." },
+      { nl: "Etiket = bijwerkingen; bijsluiter = zorgfactuur.", ru: "Этикетка = побочные эффекты; вкладыш = счёт.", en: "Label = side effects; leaflet = insurance invoice." }
     ],
     correct: 0,
     explainNl: "Het apotheeketiket toont uw naam en persoonlijke inname-instructie (bijv. 2x daags 1 tablet). De bijsluiter geeft uitgebreide informatie over bijwerkingen en waarschuwingen.",
@@ -184,8 +184,8 @@ window.KNM_QUESTIONS_VIDEO_EXTRA = [
     questionEn: "What is the department for short visits without an overnight stay called, and what is staying overnight in the hospital called?",
     options: [
       { nl: "Korte afspraak = polikliniek; blijven slapen = opname.", ru: "Короткий приём = polikliniek; ночёвка = opname.", en: "Short visit = outpatient clinic (polikliniek); overnight stay = hospital admission (opname)." },
-      { nl: "Korte afspraak = opname; blijven slapen = drogist.", ru: "Короткий приём = opname; ночёвка = drogist.", en: "Short visit = admission (opname); overnight stay = drugstore (drogist)." },
-      { nl: "Korte afspraak = verpleeghuis; blijven slapen = consultatiebureau.", ru: "Короткий приём = verpleeghuis; ночёвка = consultatiebureau.", en: "Short visit = nursing home (verpleeghuis); overnight stay = child health clinic (consultatiebureau)." }
+      { nl: "Korte afspraak = opname; blijven slapen = polikliniek.", ru: "Короткий приём = opname; остаться на ночь = polikliniek.", en: "Short appointment = opname; staying overnight = polikliniek." },
+      { nl: "Korte afspraak = huisartsenpost; blijven slapen = dagbehandeling.", ru: "Короткий приём = huisartsenpost; остаться на ночь = dagbehandeling.", en: "Short appointment = huisartsenpost; staying overnight = dagbehandeling." }
     ],
     correct: 0,
     explainNl: "De polikliniek is voor spreekuren en korte onderzoeken zonder overnachting. Als u één of meer nachten in het ziekenhuis blijft, heet dat een opname.",
@@ -224,8 +224,8 @@ window.KNM_QUESTIONS_VIDEO_EXTRA = [
     questionEn: "Which independent body can Nina turn to now with her complaint about a government agency?",
     options: [
       { nl: "Naar de Nationale ombudsman.", ru: "К Национальному омбудсмену.", en: "To the National Ombudsman (Nationale ombudsman)." },
-      { nl: "Naar de Kamer van Koophandel.", ru: "В Торговую палату.", en: "To the Chamber of Commerce (Kamer van Koophandel)." },
-      { nl: "Naar het CBR.", ru: "В ведомство CBR.", en: "To the CBR (driving examination agency)." }
+      { nl: "Naar de Tweede Kamer.", ru: "Во Вторую палату парламента (Tweede Kamer).", en: "To the House of Representatives (Tweede Kamer)." },
+      { nl: "Naar de Huurcommissie.", ru: "В Жилищную комиссию (Huurcommissie).", en: "To the Rent Tribunal (Huurcommissie)." }
     ],
     correct: 0,
     explainNl: "De Nationale ombudsman is onafhankelijk en helpt burgers gratis bij klachten over overheidsinstanties (gemeente, Belastingdienst, UWV, politie, IND) nadat u eerst bij de instantie zelf heeft geklaagd.",
@@ -244,7 +244,7 @@ window.KNM_QUESTIONS_VIDEO_EXTRA = [
     options: [
       { nl: "Ja, als hij rustig uitlegt dat hij maar één biertje op heeft.", ru: "Да, если спокойно объяснит, что выпил один бокал пива.", en: "Yes, if he calmly explains that he only had one beer." },
       { nl: "Nee, meewerken is wettelijk verplicht en weigeren is strafbaar.", ru: "Нет, пройти тест обязательно по закону, а отказ наказуем.", en: "No, cooperating is legally mandatory and refusing is a criminal offense." },
-      { nl: "Nee, maar die plicht geldt alleen voor beginnende bestuurders.", ru: "Нет, но эта обязанность действует только для начинающих водителей.", en: "No, but that obligation only applies to novice drivers." }
+      { nl: "Nee, die plicht geldt op de snelweg, niet in de stad.", ru: "Нет, эта обязанность действует на трассе, не в городе.", en: "No, that duty applies on motorways, not in town." }
     ],
     correct: 1,
     explainNl: "Elke bestuurder (auto, scooter én fiets!) is verplicht mee te werken aan een blaastest. Weigeren is strafbaar en leidt tot een zware boete of invordering van het rijbewijs.",
@@ -262,8 +262,8 @@ window.KNM_QUESTIONS_VIDEO_EXTRA = [
     questionEn: "Where does Nora submit her application for naturalization?",
     options: [
       { nl: "Bij haar eigen gemeente.", ru: "В свой муниципалитет.", en: "At her own municipality (gemeente)." },
-      { nl: "Bij de lokale politie.", ru: "В местную полицию.", en: "At the local police." },
-      { nl: "Bij de Tweede Kamer.", ru: "Во Вторую палату парламента.", en: "At the House of Representatives (Tweede Kamer)." }
+      { nl: "Rechtstreeks bij het loket van de IND.", ru: "Напрямую в отделении миграционной службы IND.", en: "Directly at the counter of the IND." },
+      { nl: "Bij de Belastingdienst of het ministerie van Justitie.", ru: "В Belastingdienst или Министерстве юстиции.", en: "At the Belastingdienst or the Ministry of Justice." }
     ],
     correct: 0,
     explainNl: "Een aanvraag voor naturalisatie of optie doet u altijd bij uw eigen gemeente. De IND neemt de beslissing en de gemeente organiseert daarna de verplichte naturalisatieceremonie.",
@@ -281,8 +281,8 @@ window.KNM_QUESTIONS_VIDEO_EXTRA = [
     questionEn: "Who helps residents for free with difficult official letters, forms, and benefits?",
     options: [
       { nl: "Sociaal raadslieden.", ru: "Социальные консультанты.", en: "Social counselors (sociaal raadslieden)." },
-      { nl: "De eigen huisarts.", ru: "Семейный врач.", en: "Her own general practitioner." },
-      { nl: "De Huurcommissie.", ru: "Жилищная комиссия.", en: "The Rent Tribunal (Huurcommissie)." }
+      { nl: "De Kamer van Koophandel.", ru: "Торговая палата (KvK).", en: "The Chamber of Commerce (KvK)." },
+      { nl: "De Sociale Verzekeringsbank.", ru: "Sociale Verzekeringsbank (SVB).", en: "The Sociale Verzekeringsbank (SVB)." }
     ],
     correct: 0,
     explainNl: "Sociaal raadslieden bieden gratis, onafhankelijke hulp bij overheidsbrieven, toeslagen, uitkeringen, belastingen en schulden.",
@@ -360,7 +360,7 @@ window.KNM_QUESTIONS_VIDEO_EXTRA = [
     options: [
       { nl: "Een ministerie leiden en verantwoordelijk zijn voor zijn beleidsterrein.", ru: "Руководить министерством и отвечать за свою сферу политики.", en: "Leading a ministry and being responsible for their policy area." },
       { nl: "Als onafhankelijke rechter strafzaken in de rechtbank beoordelen.", ru: "Рассматривать уголовные дела в суде как независимый судья.", en: "Judging criminal cases in court as an independent judge." },
-      { nl: "De burgemeester van zijn eigen woonplaats tijdelijk vervangen.", ru: "Временно заменять мэра своего собственного города.", en: "Temporarily replacing the mayor of their own hometown." }
+      { nl: "Voorzitter zijn van de Tweede Kamer tijdens debatten over wetten.", ru: "Председательствовать во Второй палате во время дебатов по законам.", en: "Chairing the House of Representatives during debates on laws." }
     ],
     correct: 0,
     explainNl: "Elke minister leidt een ministerie en voert wetten en beleid uit; een staatssecretaris helpt een minister op een specifiek deelgebied. Samen met de koning vormen de ministers de regering.",
@@ -418,8 +418,8 @@ window.KNM_QUESTIONS_VIDEO_EXTRA = [
     questionEn: "What does the Dutch chain rule (ketenregeling) say about consecutive temporary contracts?",
     options: [
       { nl: "Na 3 tijdelijke contracten of 3 jaar wordt het volgende contract vast.", ru: "После 3 срочных контрактов или 3 лет следующий контракт становится бессрочным.", en: "After 3 temporary contracts or 3 years, the next contract becomes permanent." },
-      { nl: "Een werkgever mag 20 jaar lang elk jaar een nieuw tijdelijk contract geven.", ru: "Работодатель может 20 лет подряд каждый год выдавать новый временный контракт.", en: "An employer may issue a new temporary contract every year for 20 years." },
-      { nl: "Na één tijdelijk contract moet de werknemer verplicht van baan wisselen.", ru: "После одного временного контракта работник обязан сменить работодателя.", en: "After one temporary contract, the employee must change jobs." }
+      { nl: "Een werkgever mag onbeperkt tijdelijke contracten verlengen.", ru: "Работодатель может бесконечно продлевать временные контракты.", en: "An employer may renew temporary contracts indefinitely." },
+      { nl: "Na één tijdelijk jaarcontract wordt het contract al vast.", ru: "Уже после одного годового контракта он становится бессрочным.", en: "After one temporary one-year contract, it becomes permanent." }
     ],
     correct: 0,
     explainNl: "Volgens de ketenregeling wordt het vierde tijdelijke contract (of een contract dat de totale duur van 3 jaar overschrijdt) automatisch een vast contract.",
@@ -456,8 +456,8 @@ window.KNM_QUESTIONS_VIDEO_EXTRA = [
     questionEn: "Which body within a large company represents the staff in discussions with management?",
     options: [
       { nl: "De ondernemingsraad.", ru: "Совет работников ondernemingsraad.", en: "The works council (ondernemingsraad)." },
-      { nl: "De Tweede Kamer.", ru: "Вторая палата парламента.", en: "The House of Representatives (Tweede Kamer)." },
-      { nl: "De gemeenteraad.", ru: "Муниципальный совет.", en: "The municipal council (gemeenteraad)." }
+      { nl: "De vakbond.", ru: "Профсоюз.", en: "The trade union." },
+      { nl: "De KvK.", ru: "Торговая палата (KvK).", en: "The KvK." }
     ],
     correct: 0,
     explainNl: "Bedrijven met 50 of meer werknemers zijn wettelijk verplicht een ondernemingsraad (OR) te hebben. De OR heeft advies- en instemmingsrecht bij belangrijke besluiten zoals werktijden of reorganisatie.",
@@ -514,7 +514,7 @@ window.KNM_QUESTIONS_VIDEO_EXTRA = [
     questionRu: "Можно ли Хассану держать телефон в руке во время езды на велосипеде?",
     questionEn: "Is Hassan allowed to hold his phone in his hand while cycling to read the message?",
     options: [
-      { nl: "Ja, het verbod geldt alleen voor bestuurders van een auto.", ru: "Да, этот запрет действует только для водителей автомобилей.", en: "Yes, the ban only applies to car drivers." },
+      { nl: "Ja, het verbod op mobiel bellen geldt voor auto's en scooters, niet voor fietsen.", ru: "Да, запрет на телефон в руках действует для авто и скутеров, но не для велосипедов.", en: "Yes, the ban on holding a phone applies to cars and scooters, not to bicycles." },
       { nl: "Nee, vasthouden op de fiets is verboden en hij moet eerst stilstaan.", ru: "Нет, держать телефон на велосипеде запрещено, нужно остановиться.", en: "No, holding a phone while cycling is illegal and he must stop first." },
       { nl: "Ja, zolang hij rustig op een apart fietspad blijft fietsen.", ru: "Да, если он спокойно едет по отдельной велодорожке.", en: "Yes, as long as he cycles calmly on a separate bike path." }
     ],
@@ -534,7 +534,7 @@ window.KNM_QUESTIONS_VIDEO_EXTRA = [
     questionEn: "In the Netherlands, who usually brings treats at work when it is someone's birthday?",
     options: [
       { nl: "De jarige zelf neemt taart of iets lekkers mee.", ru: "Сам именинник приносит торт или угощение.", en: "The birthday person themselves brings cake or treats." },
-      { nl: "De directeur betaalt altijd een uitgebreide lunch.", ru: "Директор всегда оплачивает праздничный обед.", en: "The director always pays for an elaborate lunch." },
+      { nl: "De leidinggevende regelt gebruikelijk een lunch of gebak voor het team.", ru: "Руководитель обычно организует обед или угощение для всего отдела.", en: "The manager customarily arranges lunch or pastries for the whole team." },
       { nl: "De collega's kopen samen een groot cadeau en diner.", ru: "Коллеги вместе покупают большой подарок и оплачивают ужин.", en: "The colleagues buy a big gift and dinner together." }
     ],
     correct: 0,
@@ -553,8 +553,8 @@ window.KNM_QUESTIONS_VIDEO_EXTRA = [
     questionEn: "Where in the Netherlands can you officially report discrimination and receive free advice?",
     options: [
       { nl: "Bij discriminatie.nl, het College voor de Rechten van de Mens of de politie.", ru: "На discriminatie.nl, в College voor de Rechten van de Mens или в полицию.", en: "At discriminatie.nl, the Netherlands Institute for Human Rights (College voor de Rechten van de Mens), or the police." },
-      { nl: "Bij de woningcorporatie of de lokale huurdersvereniging.", ru: "В жилищную корпорацию или местный союз арендаторов.", en: "At the housing corporation or the local tenants' association." },
-      { nl: "Bij het consultatiebureau of de eigen zorgverzekeraar.", ru: "В детскую консультацию или свою страховую компанию.", en: "At the child health clinic or one's own health insurer." }
+      { nl: "Bij de Kamer van Koophandel of bij de Belastingdienst in uw regio.", ru: "В Торговой палате (KvK) или в налоговой службе (Belastingdienst) вашего региона.", en: "At the Chamber of Commerce (KvK) or the Belastingdienst in your region." },
+      { nl: "Bij het UWV Werkbedrijf of bij de Sociale Verzekeringsbank (SVB).", ru: "В UWV Werkbedrijf или в Sociale Verzekeringsbank (SVB).", en: "At the UWV Werkbedrijf or the Sociale Verzekeringsbank (SVB)." }
     ],
     correct: 0,
     explainNl: "Elke gemeente is aangesloten bij een gratis antidiscriminatievoorziening (discriminatie.nl). Daarnaast oordeelt het College voor de Rechten van de Mens over gelijke behandeling, en bij strafbare feiten doet u aangifte bij de politie.",
@@ -650,8 +650,8 @@ window.KNM_QUESTIONS_VIDEO_EXTRA = [
     questionEn: "Who can help for free as a neutral mediator in a dispute between neighbors?",
     options: [
       { nl: "Buurtbemiddeling.", ru: "Служба соседской медиации.", en: "Neighborhood mediation (Buurtbemiddeling)." },
-      { nl: "De Belastingdienst.", ru: "Налоговая служба.", en: "The Tax Administration (Belastingdienst)." },
-      { nl: "DUO.", ru: "Служба образования DUO.", en: "DUO (Education Executive Agency)." }
+      { nl: "De Huurcommissie.", ru: "Жилищная комиссия (Huurcommissie).", en: "The Rent Tribunal (Huurcommissie)." },
+      { nl: "De kantonrechter.", ru: "Участковый судья (kantonrechter).", en: "The subdistrict court judge (kantonrechter)." }
     ],
     correct: 0,
     explainNl: "Buurtbemiddeling is gratis in de meeste gemeenten: getrainde vrijwillige bemiddelaars helpen buren om samen een oplossing te vinden zonder rechtszaak.",
@@ -690,8 +690,8 @@ window.KNM_QUESTIONS_VIDEO_EXTRA = [
     questionEn: "Which municipal official checks that children between the ages of 5 and 18 attend school?",
     options: [
       { nl: "De leerplichtambtenaar.", ru: "Инспектор по образованию.", en: "The school attendance / truancy officer (leerplichtambtenaar)." },
-      { nl: "De wethouder van verkeer.", ru: "Чиновник по транспорту.", en: "The municipal alderman for traffic." },
-      { nl: "De huisarts.", ru: "Семейный врач.", en: "The general practitioner (huisarts)." }
+      { nl: "De schoolinspecteur van DUO.", ru: "Школьный инспектор DUO.", en: "The DUO school inspector." },
+      { nl: "De jeugdarts van het consultatiebureau.", ru: "Детский врач из consultatiebureau.", en: "The youth doctor from the consultatiebureau." }
     ],
     correct: 0,
     explainNl: "Scholen zijn wettelijk verplicht ongeoorloofd verzuim te melden bij de leerplichtambtenaar van de gemeente, die met ouders in gesprek gaat en bij herhaling boetes of hulpverlening kan inzetten.",
@@ -709,8 +709,8 @@ window.KNM_QUESTIONS_VIDEO_EXTRA = [
     questionEn: "Why is the Netherlands divided into three regions for school holidays?",
     options: [
       { nl: "Om grote files en overvolle vakantieparken te voorkomen.", ru: "Чтобы избежать огромных пробок и переполненности курортов.", en: "To prevent major traffic jams and overcrowded holiday parks." },
-      { nl: "Omdat leerlingen in het noorden korter naar school hoeven.", ru: "Потому что школьники на севере страны учатся меньше недель.", en: "Because students in the north have to attend school for fewer weeks." },
-      { nl: "Omdat elke regio in Nederland een andere officiële taal heeft.", ru: "Потому что в каждом регионе страны свой официальный язык.", en: "Because each region in the Netherlands has a different official language." }
+      { nl: "Omdat elke regio een ander aantal vakantieweken per jaar heeft.", ru: "Потому что в каждом регионе разное количество недель каникул в году.", en: "Because each region has a different number of holiday weeks per year." },
+      { nl: "Omdat elke provincie zelf bepaalt in welke maand het schooljaar start.", ru: "Потому что каждая провинция сама решает, в каком месяце начинать учебный год.", en: "Because each province decides for itself which month the school year starts." }
     ],
     correct: 0,
     explainNl: "Door vakantiespreiding (regio Noord, Midden en Zuid) vertrekken gezinnen verspreid over de zomer, wat files en drukte vermindert.",
@@ -767,7 +767,7 @@ window.KNM_QUESTIONS_VIDEO_EXTRA = [
     options: [
       { nl: "Ja, via deeltijdonderwijs, de werkgever of het Leerwerkloket.", ru: "Да, через заочное обучение, работодателя или Leerwerkloket.", en: "Yes, through part-time education, an employer, or the Leerwerkloket." },
       { nl: "Nee, na je 25e mag je geen erkend diploma meer halen.", ru: "Нет, после 25 лет нельзя получать официальный диплом.", en: "No, after age 25 you are no longer allowed to earn an accredited diploma." },
-      { nl: "Ja, maar alleen voor mensen zonder werk of kinderen.", ru: "Да, но только для людей без работы и детей.", en: "Yes, but only for people without a job or children." }
+      { nl: "Ja, maar na je 30e mag je geen mbo-diploma meer halen.", ru: "Да, но после 30 лет нельзя получить диплом mbo.", en: "Yes, but after 30 you can no longer earn an mbo diploma." }
     ],
     correct: 0,
     explainNl: "In Nederland geldt 'een leven lang ontwikkelen'. Via het gratis Leerwerkloket (samenwerking van UWV, gemeenten en onderwijs) krijgen volwassenen gratis loopbaan- en scholingsadvies.",

@@ -409,6 +409,7 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -0.025em; line-height: 1.18; colo
 }
 .eval-box.pass { border-left: 4px solid var(--ok); background: #f3fbf8; }
 .eval-box.fail { border-left: 4px solid var(--err); background: #fff6f6; }
+.eval-box.neutral { border-left: 4px solid var(--accent); background: #f8faff; }
 
 .rubric-grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.5rem;
@@ -490,6 +491,8 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -0.025em; line-height: 1.18; colo
 .result-banner.passed h1, .result-banner.passed .big-grade { color: var(--ok); }
 .result-banner.failed { background: #fff5f5; border-color: var(--err-border); }
 .result-banner.failed h1, .result-banner.failed .big-grade { color: var(--err); }
+.result-banner.neutral { background: var(--sapphire-mist); border-color: var(--accent-border); }
+.result-banner.neutral h1, .result-banner.neutral .big-grade { color: var(--accent); }
 .big-grade { font-size: 2.75rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
 
 /* ===== COMPACT SITE FOOTER ===== */

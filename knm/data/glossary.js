@@ -1,4 +1,4 @@
-// 116 Essential KNM 2026 Glossary Terms (NL <-> RU) across all 8 official themes
+// 116 Essential KNM 2026 Glossary Terms (NL <-> EN/RU) across all 8 KNM themes
 window.KNM_GLOSSARY = [
   // Thema 1: Werk en inkomen
   { theme: 1, nl: "het arbeidscontract", ru: "трудовой договор", en: "employment contract", exNl: "Lees uw arbeidscontract goed voordat u tekent.", exRu: "Внимательно прочитайте трудовой договор перед подписанием.", exEn: "Read your employment contract carefully before you sign." },

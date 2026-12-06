@@ -1,4 +1,4 @@
-// KNM 2026 Inburgering Exam Trainer — Core SPA & Authentic DUO Facet Simulator
+// KNM 2026 Inburgering Exam Trainer — Core SPA & DUO-Style Facet Simulator
 (function () {
   const STORAGE_KEY = "knm2026_trainer_state_v1";
   const LANG_KEY = "ih_lang";
@@ -119,6 +119,22 @@
     return a;
   }
 
+  function seededShuffle(arr, seed) {
+    const a = arr.slice();
+    let s = (Number(seed) || 1) >>> 0;
+    function nextRand() {
+      s = (s + 0x6d2b79f5) >>> 0;
+      let t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(nextRand() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
   function getTheme(id) {
     return window.KNM_THEMES.find((th) => th.id === id) || window.KNM_THEMES[0];
   }
@@ -130,13 +146,14 @@
     return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
   }
 
-  // Build deterministic distinct mock exams (45 questions each, balanced across all 8 themes)
+  // Build deterministic distinct mock exams (40 questions each, 5 per theme across all 8 themes, deterministically shuffled)
   function buildExamVariant(variantIndex) {
     const all = getAllQuestions();
     const byTheme = {};
     for (let t = 1; t <= 8; t++) byTheme[t] = all.filter((q) => q.theme === t);
 
-    // Target 45 questions across 8 themes: ~5-6 per theme
+    // Target 40 questions across 8 themes: exactly 5 per theme (8 x 5 = 40)
+    const targetCount = window.KNM_EXAM_SPEC?.totalQuestions || 40;
     const selected = [];
     const usedIds = new Set();
 
@@ -155,7 +172,7 @@
           const pb = userState.mistakes.includes(b.id) ? 0 : !sb ? 1 : sb.lastCorrect ? 3 : 2;
           return pa - pb || Math.random() - 0.5;
         });
-        const take = t <= 5 ? 6 : 5; // 5*6 + 3*5 = 45
+        const take = 5; // 8 * 5 = 40
         for (const q of pool.slice(0, take)) {
           selected.push(q);
           usedIds.add(q.id);
@@ -164,11 +181,11 @@
       return shuffle(selected);
     }
 
-    // Fixed Exam 1, 2, 3, 4 (slices from each theme so minimal overlap)
+    // Fixed Oefenexamen 1, 2, 3, 4 (disjoint slices of 5 per theme, deterministically mixed across themes)
     const sliceIdx = Math.max(0, Number(variantIndex) - 1);
     for (let t = 1; t <= 8; t++) {
       const pool = byTheme[t];
-      const take = t <= 5 ? 6 : 5; // total 45
+      const take = 5; // 8 * 5 = 40
       for (let k = 0; k < take; k++) {
         if (!pool.length) break;
         const idx = (sliceIdx * take + k) % pool.length;
@@ -179,17 +196,17 @@
         }
       }
     }
-    // Fill up to 45 if any theme had fewer items
-    if (selected.length < 45) {
+    // Fill up to targetCount if any theme had fewer items
+    if (selected.length < targetCount) {
       for (const q of all) {
-        if (selected.length >= 45) break;
+        if (selected.length >= targetCount) break;
         if (!usedIds.has(q.id)) {
           selected.push(q);
           usedIds.add(q.id);
         }
       }
     }
-    return selected;
+    return seededShuffle(selected, 202601 + sliceIdx * 1009);
   }
 
   function stopTimer() {
@@ -536,7 +553,7 @@
                   <td style="padding:0.5rem;">${h.score}/${h.total} (${h.percent}%)</td>
                   <td style="padding:0.5rem;">${formatTimer(h.durationSec)}</td>
                   <td style="padding:0.5rem;">
-                    <span class="tag ${h.passed ? "tag-green" : "tag-red"}">${h.passed ? "GESLAAGD ✓" : "NIET GESLAAGD"}</span>
+                    <span class="tag ${h.passed ? "tag-green" : "tag-red"}">${h.passed ? "≥ 60% ✓" : "< 60%"}</span>
                   </td>
                 </tr>
               `).join("")}
@@ -555,8 +572,8 @@
             <h1>${t("Inburgering Exam Trainer — KNM", "Тренажёр экзамена Inburgering — KNM")}</h1>
             <p>
               ${t(
-                "Realistic simulation of the computer-based <b>DUO Facet</b> exam: <b>45 questions in 45 minutes</b>, 3 answer choices (A/B/C), Dutch audio read-aloud (just like the exam headphones), <i>Markeren</i> flags, <i>Vragenoverzicht</i> grid, all 8 official themes + explanations in English.",
-                "Максимально точная симуляция компьютерного экзамена <b>DUO Facet</b>: <b>45 вопросов за 45 минут</b>, 3 варианта ответа (A/B/C), озвучка на нидерландском (наушники как на экзамене), флажки <i>Markeren</i>, сетка <i>Vragenoverzicht</i>, все 8 официальных тем + разбор ошибок на русском."
+                "Realistic simulation of the computer-based <b>KNM</b> exam (DUO Facet style): <b>40 questions in 45 minutes</b> (based on courses and candidates; DUO does not publish exact question counts), 3 answer choices (A/B/C), Dutch audio read-aloud, <i>Markeren</i> flags, <i>Vragenoverzicht</i> grid, all 8 KNM themes + explanations in English.",
+                "Реалистичная симуляция компьютерного экзамена <b>KNM</b> (в формате DUO Facet): <b>40 вопросов за 45 минут</b> (по данным курсов и сдающих; DUO не публикует точное число вопросов), 3 варианта ответа (A/B/C), озвучка на нидерландском, флажки <i>Markeren</i>, сетка <i>Vragenoverzicht</i>, все 8 тем программы KNM + разбор ошибок на русском."
               )}
             </p>
             <div class="hero-actions">
@@ -582,52 +599,52 @@
             </div>
             <div class="stat-tile">
               <div class="val">${passedExams}</div>
-              <div class="lbl">${t("Mock exams passed (≥60%)", "Сдано пробных (≥60%)")}</div>
+              <div class="lbl">${t("Mock exams ≥60% (study target)", "Пробных ≥60% (ориентир)")}</div>
             </div>
           </div>
         </section>
 
         <div class="section-head">
-          <h2>${t("Mock Exams in Strict DUO A2 Format", "Пробные экзамены в строгом формате DUO A2")}</h2>
-          <span class="sub">${t("45 questions • 45 minutes • No hints in answers • Check:", "45 вопросов • 45 минут • Без подсказок в ответах • Проверка:")} <b>${userState.instantCheck ? t("instantly after each question", "сразу после каждого вопроса") : t("at the end of the exam", "в конце экзамена")}</b></span>
+          <h2>${t("Practice Exams in DUO-Style Computer Format", "Пробные экзамены в формате компьютерного теста DUO")}</h2>
+          <span class="sub">${t("40 questions • 45 minutes • Mixed across all 8 themes • Check:", "40 вопросов • 45 минут • Вперемешку по всем 8 темам • Проверка:")} <b>${userState.instantCheck ? t("instantly after each question", "сразу после каждого вопроса") : t("at the end of the exam", "в конце экзамена")}</b></span>
         </div>
         <div class="cards-grid">
           <div class="card exam-variant-card">
             <div class="card-meta-row">
-              <span class="tag tag-blue">Proefexamen 1</span>
-              <span>${t("45 questions • 45 min", "45 вопросов • 45 мин")}</span>
+              <span class="tag tag-blue">Oefenexamen 1</span>
+              <span>${t("40 questions • 45 min", "40 вопросов • 45 мин")}</span>
             </div>
-            <div style="font-weight:700; font-size:1.02rem; color:var(--duo-navy);">${t("Full DUO Mock Exam — Variant 1", "Полный экзамен DUO — Вариант 1")}</div>
-            <div style="font-size:0.86rem; color:var(--text-muted); flex:1;">${t("Balanced set across all 8 official themes, including practical scenarios and new 2025/2026 questions.", "Сбалансированный набор по всем 8 темам, включая практические сценарии и новые вопросы 2025/2026.")}</div>
+            <div style="font-weight:700; font-size:1.02rem; color:var(--duo-navy);">${t("KNM Practice Exam — Variant 1", "Пробный экзамен KNM — Вариант 1")}</div>
+            <div style="font-size:0.86rem; color:var(--text-muted); flex:1;">${t("Balanced shuffled set across all 8 KNM themes, including practical scenarios and updated 2025/2026 topics.", "Сбалансированный перемешанный набор по всем 8 темам KNM, включая практические сценарии и темы 2025/2026.")}</div>
             <button class="btn btn-primary btn-sm" data-action="start-exam" data-variant="1">${t("Start Exam", "Запустить экзамен")}</button>
           </div>
 
           <div class="card exam-variant-card">
             <div class="card-meta-row">
-              <span class="tag tag-blue">Proefexamen 2</span>
-              <span>${t("45 questions • 45 min", "45 вопросов • 45 мин")}</span>
+              <span class="tag tag-blue">Oefenexamen 2</span>
+              <span>${t("40 questions • 45 min", "40 вопросов • 45 мин")}</span>
             </div>
-            <div style="font-weight:700; font-size:1.02rem; color:var(--duo-navy);">${t("Full DUO Mock Exam — Variant 2", "Полный экзамен DUO — Вариант 2")}</div>
-            <div style="font-size:0.86rem; color:var(--text-muted); flex:1;">${t("A second independent set of 45 questions to verify consistent passing scores before your exam.", "Другой независимый комплект из 45 вопросов для проверки стабильности результата перед экзаменом.")}</div>
+            <div style="font-weight:700; font-size:1.02rem; color:var(--duo-navy);">${t("KNM Practice Exam — Variant 2", "Пробный экзамен KNM — Вариант 2")}</div>
+            <div style="font-size:0.86rem; color:var(--text-muted); flex:1;">${t("A second independent set of 40 questions to verify consistent readiness before your exam.", "Второй независимый комплект из 40 вопросов для проверки стабильности результата перед экзаменом.")}</div>
             <button class="btn btn-primary btn-sm" data-action="start-exam" data-variant="2">${t("Start Exam", "Запустить экзамен")}</button>
           </div>
 
           <div class="card exam-variant-card">
             <div class="card-meta-row">
-              <span class="tag tag-blue">Proefexamen 3</span>
-              <span>${t("45 questions • 45 min", "45 вопросов • 45 мин")}</span>
+              <span class="tag tag-blue">Oefenexamen 3</span>
+              <span>${t("40 questions • 45 min", "40 вопросов • 45 мин")}</span>
             </div>
-            <div style="font-weight:700; font-size:1.02rem; color:var(--duo-navy);">${t("Full DUO Mock Exam — Variant 3", "Полный экзамен DUO — Вариант 3")}</div>
-            <div style="font-size:0.86rem; color:var(--text-muted); flex:1;">${t("Extra focus on common DUO exam traps: tenant rights, UWV/bijstand, healthcare, and the Constitution.", "Повышенное внимание к частым ловушкам DUO: права арендаторов, UWV/bijstand, медицина и конституция.")}</div>
+            <div style="font-weight:700; font-size:1.02rem; color:var(--duo-navy);">${t("KNM Practice Exam — Variant 3", "Пробный экзамен KNM — Вариант 3")}</div>
+            <div style="font-size:0.86rem; color:var(--text-muted); flex:1;">${t("Extra focus on common KNM exam traps: tenant rights, UWV/bijstand, healthcare, and the Constitution.", "Повышенное внимание к частым ловушкам KNM: права арендаторов, UWV/bijstand, медицина и конституция.")}</div>
             <button class="btn btn-primary btn-sm" data-action="start-exam" data-variant="3">${t("Start Exam", "Запустить экзамен")}</button>
           </div>
 
           <div class="card exam-variant-card">
             <div class="card-meta-row">
-              <span class="tag tag-blue">Proefexamen 4</span>
-              <span>${t("45 questions • 45 min", "45 вопросов • 45 мин")}</span>
+              <span class="tag tag-blue">Oefenexamen 4</span>
+              <span>${t("40 questions • 45 min", "40 вопросов • 45 мин")}</span>
             </div>
-            <div style="font-weight:700; font-size:1.02rem; color:var(--duo-navy);">${t("Full DUO Mock Exam — Variant 4", "Полный экзамен DUO — Вариант 4")}</div>
+            <div style="font-weight:700; font-size:1.02rem; color:var(--duo-navy);">${t("KNM Practice Exam — Variant 4", "Пробный экзамен KNM — Вариант 4")}</div>
             <div style="font-size:0.86rem; color:var(--text-muted); flex:1;">${t("Extended 2026 exam set covering Texel, Keti Koti, medical triage, ombudsman, BBL/ISK, and more.", "Расширенный комплект 2026: Тексел, Keti Koti, медицинская сортировка (triage), омбудсмен, BBL/ISK и др.")}</div>
             <button class="btn btn-primary btn-sm" data-action="start-exam" data-variant="4">${t("Start Exam", "Запустить экзамен")}</button>
           </div>
@@ -654,7 +671,7 @@
         </div>
 
         <div class="section-head">
-          <h2>${t("Practice by 8 Official KNM Themes (with explanations)", "Тренировка по 8 официальным темам KNM (с объяснениями)")}</h2>
+          <h2>${t("Practice by 8 KNM Syllabus Themes (with explanations)", "Тренировка по 8 темам программы KNM (с объяснениями)")}</h2>
           <span class="sub">${t("Instant answer check, Dutch audio, key vocabulary, and explanations in English", "Мгновенная проверка ответа, озвучка, ключевые слова и пояснение на русском")}</span>
         </div>
         <div class="cards-grid">
@@ -816,7 +833,7 @@
               <button class="btn btn-outline btn-flag ${isFlagged ? "flagged" : ""}" data-action="toggle-flag">
                 ⚑ ${isFlagged ? "Markering verwijderen" : "Vraag markeren"}
               </button>
-              <button class="btn btn-outline" data-action="open-overview">Vragenoverzicht</button>
+              <button class="btn btn-outline facet-overview-btn" data-action="open-overview">Vragenoverzicht</button>
             </div>
             ${s.index < s.questions.length - 1
               ? `<button class="btn btn-primary" data-action="next-q">Volgende →</button>`
@@ -892,10 +909,10 @@
               ${esc(r.title)} ${r.autoTimeout ? t("• Time is up (auto-submitted)", "• Время вышло (автосдача)") : ""}
             </div>
             <h1 style="margin:0 0 0.35rem; font-size:1.75rem;">
-              ${r.passed ? t("🎉 GESLAAGD! You passed", "🎉 GESLAAGD! Экзамен сдан") : t("NIET GESLAAGD — More practice needed", "NIET GESLAAGD — Нужна ещё практика")}
+              ${r.passed ? t("🎉 Study benchmark reached (≥ 60%)", "🎉 Учебный ориентир достигнут (≥ 60%)") : t("Below 60% target — More practice needed", "Ниже ориентира 60% — Нужна ещё практика")}
             </h1>
             <div style="opacity:0.94;">
-              ${t("DUO pass threshold: at least 60%", "Порог DUO: минимум 60%")} (${Math.ceil(r.total * 0.6)} ${t("of", "из")} ${r.total}).
+              ${t("Trainer study benchmark: at least 60%", "Учебный ориентир тренажёра: минимум 60%")} (${Math.ceil(r.total * 0.6)} ${t("of", "из")} ${r.total}; ${t("DUO does not publish exact cut scores", "точную цезуру DUO не публикует")}).
               ${t("Time", "Время")}: <b>${formatTimer(r.durationSec)}</b>.
               ${r.new2025Total ? ` • ${t("New 2025/2026 topics", "Новые темы 2025/2026")}: <b>${r.new2025Correct}/${r.new2025Total}</b>` : ""}
             </div>
@@ -1046,7 +1063,7 @@
         <div class="card" style="background:var(--sapphire-mist); border-color:var(--accent-border); margin-bottom:1.25rem;">
           <div style="font-weight:700; color:var(--accent); font-size:1.05rem;">${t("★ Key Updates to the KNM Exam from 1 July 2025 (current in 2026)", "★ Главное об обновлении экзамена KNM с 1 июля 2025 (актуально в 2026)")}</div>
           <ul class="cheat-list" style="margin-top:0.45rem;">
-            <li>${t("<b>45 questions in 45 minutes</b> on a computer at a DUO exam center (Facet software), 3 answer options (A, B, C), pass threshold ~<b>60% (27/45)</b>.", "<b>45 вопросов за 45 минут</b> на компьютере в экзаменационном центре DUO (программа Facet), 3 варианта ответа (A, B, C), проходной порог ~<b>60% (27/45)</b>.")}</li>
+            <li>${t("<b>40 questions in 45 minutes</b> on a computer (45 min per DUO; ~40 questions based on courses and candidates — DUO does not publish exact question counts or cut scores; trainer study target: <b>≥ 60%, 24/40</b>).", "<b>40 вопросов за 45 минут</b> на компьютере (45 минут по данным DUO; ~40 вопросов по данным курсов и сдающих — DUO не публикует точное число вопросов и цезуру; учебный ориентир тренажёра: <b>≥ 60%, 24/40</b>).")}</li>
             <li>${t("<b>More facts, less 'politeness':</b> the exam tests knowledge of Dutch laws, rights, obligations, and which official institution handles each issue.", "<b>Больше фактов, меньше «вежливости»:</b> проверяют знание законов, прав и обязанностей и того, какое учреждение за что отвечает.")}</li>
             <li>${t("<b>4 new mandatory 2025/2026 focus areas:</b> (1) <b>The Holocaust</b> and prohibition of antisemitism; (2) <b>Women's self-determination</b> (<i>zelfbeschikkingsrecht</i>); (3) <b>Dutch law ALWAYS prevails over religious and cultural rules</b>; (4) <b>Digital skills</b> (DigiD, MijnOverheid, privacy, phishing).", "<b>4 новых обязательных блока 2025/2026:</b> (1) <b>Холокост</b> и запрет антисемитизма; (2) <b>Самоопределение женщин</b> (<i>zelfbeschikkingsrecht</i>); (3) <b>Нидерландский закон ВСЕГДА выше религиозных и культурных правил</b>; (4) <b>Цифровые навыки</b> (DigiD, MijnOverheid, приватность, фишинг).")}</li>
           </ul>
@@ -1273,7 +1290,7 @@
       case "start-exam": {
         const v = btn.dataset.variant;
         const qs = buildExamVariant(v);
-        const title = v === "smart" ? "KNM 2026 — Smart Mix Proefexamen" : `KNM 2026 — Officieel Proefexamen ${v}`;
+        const title = v === "smart" ? "KNM 2026 — Smart Mix Oefenexamen" : `KNM 2026 — Oefenexamen ${v}`;
         startSession({ mode: "exam", title, questions: qs, durationMin: 45 });
         break;
       }

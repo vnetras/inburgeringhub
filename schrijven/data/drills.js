@@ -1,4 +1,4 @@
-// A2 Building Blocks: Interactive Grammar/Word-Order/Tone Drills + Safe A2 Phrase Templates + DUO Official Scoring Guide
+// A2 Building Blocks: Interactive Grammar/Word-Order/Tone Drills + Safe A2 Phrase Templates + DUO-Style Scoring Guide
 window.SCHRIJVEN_DRILLS = [
   {
     id: "d01", cat: "Порядок слов (Inversie)", catEn: "Word order (Inversion)",

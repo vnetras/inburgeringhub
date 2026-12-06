@@ -1,4 +1,4 @@
-// Schrijven A2 Examentrainer — Full DUO A2 Simulator, Offline & AI Rubric Grader, Print Booklet
+// Schrijven A2 Examentrainer — DUO-Style Simulator, Self-Check Checklist, Manual Rubric & Print Booklet
 (function () {
   const STORAGE_KEY = "schrijven_a2_trainer_v1";
   const DRAFT_KEY = "schrijven_a2_draft_v1";
@@ -18,13 +18,17 @@
     if (ui.session) {
       for (const task of ui.session.exam.tasks) {
         const ev = ui.session.evals[task.id];
-        if (ev && ev.source === "offline") {
+        if (ev && (ev.source === "offline" || ev.source === "self")) {
           const fresh = window.SchrijvenEvaluator.evaluateOffline(task, ui.session.answers[task.id], next);
           ui.session.evals[task.id] = {
             ...fresh,
+            source: ev.source,
+            graded: ev.graded,
             scores: ev.scores,
             total: ev.total,
             max: ev.max,
+            filledCount: ev.filledCount,
+            totalCriteria: ev.totalCriteria,
             zeroedByPreconditie: ev.zeroedByPreconditie
           };
         }
@@ -32,13 +36,17 @@
     }
     if (ui.results && Array.isArray(ui.results.taskSummaries)) {
       for (const ts of ui.results.taskSummaries) {
-        if (ts.eval && ts.eval.source === "offline") {
+        if (ts.eval && (ts.eval.source === "offline" || ts.eval.source === "self")) {
           const fresh = window.SchrijvenEvaluator.evaluateOffline(ts.task, ts.answer, next);
           ts.eval = {
             ...fresh,
+            source: ts.eval.source,
+            graded: ts.eval.graded,
             scores: ts.eval.scores,
             total: ts.eval.total,
             max: ts.eval.max,
+            filledCount: ts.eval.filledCount,
+            totalCriteria: ts.eval.totalCriteria,
             zeroedByPreconditie: ts.eval.zeroedByPreconditie
           };
         }
@@ -218,38 +226,46 @@
     if (!ui.session) return;
     stopTimer();
     const s = ui.session;
-    // Auto-evaluate any ungraded tasks offline so final score is always complete
+    // Generate offline checklist for any unchecked tasks (never auto-assign scores!)
     let earned = 0;
     let maxTotal = 0;
+    let gradedCount = 0;
     const taskSummaries = s.exam.tasks.map((task) => {
       let ev = s.evals[task.id];
       if (!ev) {
         ev = window.SchrijvenEvaluator.evaluateOffline(task, s.answers[task.id], getLang());
         s.evals[task.id] = ev;
       }
-      earned += ev.total;
       maxTotal += ev.max;
+      if (ev.graded && typeof ev.total === "number") {
+        earned += ev.total;
+        gradedCount += 1;
+      }
       return { task, answer: s.answers[task.id], eval: ev };
     });
 
-    const duo = window.SchrijvenEvaluator.pointsToDuoGrade(earned, maxTotal);
+    const allGraded = gradedCount === s.exam.tasks.length;
+    const bench = allGraded ? window.SchrijvenEvaluator.pointsToDuoGrade(earned, maxTotal) : { percent: null, passed: null };
     const durationSec = Math.round((Date.now() - s.startedAt) / 1000);
 
     const record = {
       date: new Date().toISOString(),
       examId: s.exam.id,
       title: s.exam.title,
-      earned,
+      earned: allGraded ? earned : null,
       maxTotal,
-      grade: duo.grade,
-      percent: duo.percent,
-      passed: duo.passed,
+      gradedCount,
+      allGraded,
+      percent: bench.percent,
+      passed: bench.passed,
       durationSec,
       autoTimeout
     };
-    state.history.unshift(record);
-    if (state.history.length > 20) state.history = state.history.slice(0, 20);
-    saveState();
+    if (allGraded) {
+      state.history.unshift(record);
+      if (state.history.length > 20) state.history = state.history.slice(0, 20);
+      saveState();
+    }
     clearDraft();
 
     ui.results = { ...record, taskSummaries };
@@ -268,7 +284,7 @@
         <h2>Inburgeringsexamen — Oefenboekje Schrijven A2</h2>
         <p><strong>${esc(exam.title)}</strong></p>
         <p>Tijd: <strong>40 minuten</strong> • Aantal opdrachten: <strong>4</strong> • Geen woordenboek toegestaan.</p>
-        <p>Op iedere bladzijde staat een opgave. Schrijf uw antwoorden met een <strong>blauwe pen</strong> in hele zinnen.</p>
+        <p>Op iedere bladzijde staat een opgave. Schrijf uw antwoorden met <strong>pen op papier</strong> in hele zinnen.</p>
         <br/><br/>
         <p><strong>Naam kandidaat:</strong> __________________________________________</p>
         <p><strong>Datum:</strong> ________________________</p>
@@ -421,14 +437,15 @@
   }
 
   function renderHome() {
-    const passedCount = state.history.filter((h) => h.passed).length;
-    const bestGrade = state.history.length ? Math.max(...state.history.map((h) => h.grade)).toFixed(1) : "—";
+    const scoredHistory = state.history.filter((h) => typeof h.percent === "number");
+    const passedCount = scoredHistory.filter((h) => h.percent >= 65).length;
+    const bestPct = scoredHistory.length ? Math.max(...scoredHistory.map((h) => h.percent)) + "%" : "—";
     const drillsOk = Object.values(state.drillSolved).filter((x) => x === true).length;
 
     const examCards = window.SCHRIJVEN_EXAMS.map((ex) => {
-      const last = state.history.find((h) => h.examId === ex.id);
+      const last = scoredHistory.find((h) => h.examId === ex.id);
       const badge = last
-        ? `<span class="tag ${last.passed ? "tag-green" : "tag-red"}">${last.passed ? "GESLAAGD" : t("NEEDS WORK", "ПОДТЯНУТЬ")} • ${last.grade.toFixed(1)}</span>`
+        ? `<span class="tag ${last.percent >= 65 ? "tag-green" : "tag-red"}">${last.percent >= 65 ? "≥ 65% ✓" : t("NEEDS WORK", "ПОДТЯНУТЬ")} • ${last.percent}%</span>`
         : `<span class="tag tag-blue">${t("4 tasks • 40 min", "4 задания • 40 мин")}</span>`;
       const typesLine = ex.tasks.map((tk, i) => `${i + 1}. ${tk.type === "form" ? "Formulier" : tk.type === "wijkkrant" ? "Wijkkrant" : tk.type === "note" ? "Briefje" : "E-mail"}`).join(" • ");
       return `
@@ -442,7 +459,7 @@
           <div style="font-size:0.75rem; color:var(--ink-3);">${esc(typesLine)}</div>
           <div class="card-actions">
             <button class="btn btn-primary btn-sm" style="flex:1;" data-action="start-exam" data-exam="${ex.id}">${t("▶ Start exam", "▶ Начать экзамен")}</button>
-            <button class="btn btn-outline btn-sm" data-action="print-exam" data-exam="${ex.id}" title="${esc(t("Print an A4 paper booklet to practice with a blue pen", "Распечатать бумажный буклет A4 для письма синей ручкой"))}">${t("🖨 Print A4", "🖨 Бланк")}</button>
+            <button class="btn btn-outline btn-sm" data-action="print-exam" data-exam="${ex.id}" title="${esc(t("Print an A4 paper booklet to practice with pen and paper", "Распечатать бумажный буклет A4 для письма ручкой на бумаге"))}">${t("🖨 Print A4", "🖨 Бланк")}</button>
           </div>
         </div>
       `;
@@ -460,10 +477,10 @@
     `).join("");
 
     const dateLocale = getLang() === "ru" ? "ru-RU" : "en-GB";
-    const historyHtml = state.history.length ? `
+    const historyHtml = scoredHistory.length ? `
       <div class="section-head">
-        <h2>${t("Your practice exam history", "История ваших пробных экзаменов")}</h2>
-        <span class="sub">${t("DUO pass threshold: ≥ 6.0 out of 10", "Проходной балл DUO: ≥ 6,0 из 10")}</span>
+        <h2>${t("Your self-assessed / AI-graded exam history", "История оценённых экзаменов (самооценка / AI)")}</h2>
+        <span class="sub">${t("Trainer study benchmark: ≥ 65% (DUO does not publish exact cut scores)", "Учебный ориентир тренажёра: ≥ 65% (точную цезуру DUO не публикует)")}</span>
       </div>
       <div class="card" style="overflow-x:auto;">
         <table style="width:100%; border-collapse:collapse; font-size:0.88rem;">
@@ -471,19 +488,17 @@
             <tr style="text-align:left; border-bottom:2px solid var(--line); color:var(--ink-2);">
               <th style="padding:0.45rem;">${t("Date", "Дата")}</th>
               <th style="padding:0.45rem;">${t("Exam", "Вариант")}</th>
-              <th style="padding:0.45rem;">${t("DUO Points", "Баллы DUO")}</th>
-              <th style="padding:0.45rem;">${t("Grade", "Оценка")}</th>
+              <th style="padding:0.45rem;">${t("Rubric Points", "Баллы рубрики")}</th>
               <th style="padding:0.45rem;">${t("Result", "Итог")}</th>
             </tr>
           </thead>
           <tbody>
-            ${state.history.slice(0, 8).map((h) => `
+            ${scoredHistory.slice(0, 8).map((h) => `
               <tr style="border-bottom:1px solid var(--line);">
                 <td style="padding:0.45rem;">${new Date(h.date).toLocaleDateString(dateLocale)}</td>
                 <td style="padding:0.45rem; font-weight:600;">${esc(h.title)}</td>
                 <td style="padding:0.45rem;">${h.earned}/${h.maxTotal} (${h.percent}%)</td>
-                <td style="padding:0.45rem; font-weight:700;">${h.grade.toFixed(1)} / 10</td>
-                <td style="padding:0.45rem;"><span class="tag ${h.passed ? "tag-green" : "tag-red"}">${h.passed ? "GESLAAGD ✓" : "NIET GESLAAGD"}</span></td>
+                <td style="padding:0.45rem;"><span class="tag ${h.percent >= 65 ? "tag-green" : "tag-red"}">${h.percent >= 65 ? t("≥ 65% target ✓", "Ориентир ≥ 65% ✓") : t("Needs work", "Нужна доработка")}</span></td>
               </tr>
             `).join("")}
           </tbody>
@@ -511,12 +526,12 @@
         ${draftBannerHtml}
         <section class="hero-card">
           <div>
-            <div class="hero-badge">${t("Updated for DUO Schrijven A2 (2026) • Official 7 / 10 point rubric", "Актуально для DUO Schrijven A2 (2026) • Официальная система 7 / 10 баллов")}</div>
+            <div class="hero-badge">${t("Updated for Schrijven A2 (2026) • DUO-style 7 / 10 rubric & self-check", "Актуально для Schrijven A2 (2026) • Рубрика формата DUO (7 / 10 б.) и самопроверка")}</div>
             <h1>${t("Inburgering Exam Trainer — Schrijven A2", "Тренажёр экзамена Inburgering — Schrijven A2")}</h1>
             <p>
               ${t(
-                "An authentic model of the official DUO writing exam: <b>4 tasks in 40 minutes</b> (E-mail, <i>Wijkkrant</i> column, picture-based form, and a note), browser spellcheck disabled, printable A4 paper booklets, and grading strictly based on the <b>DUO Beoordelingsmodel</b> with a pass threshold of <b>6.0 / 10</b>.",
-                "Точная модель официального экзамена DUO: <b>4 задания за 40 минут</b> (E-mail, колонка <i>Wijkkrant</i>, формуляр по картинкам и записка-поручение), отключённая автопроверка орфографии, распечатка бумажного бланка и оценка строго по <b>Beoordelingsmodel DUO</b> с порогом прохода <b>6,0 / 10</b>."
+                "Practice in the DUO Schrijven A2 exam format: <b>4 tasks in 40 minutes</b> (E-mail, <i>Wijkkrant</i> column, picture-based form, and a note), browser spellcheck disabled, printable A4 paper booklets, a built-in self-check checklist with model A2 answers, <b>1-click Copy for AI</b> grading, and a manual <b>Beoordelingsmodel</b> rubric calculator.",
+                "Тренировка в формате экзамена DUO Schrijven A2: <b>4 задания за 40 минут</b> (E-mail, колонка <i>Wijkkrant</i>, формуляр по картинкам и записка-поручение), отключённая автопроверка орфографии, распечатка бумажного бланка A4, чек-лист самопроверки с эталонами A2, кнопка <b>«Скопировать для AI»</b> и ручной калькулятор рубрики <b>Beoordelingsmodel</b>."
               )}
             </p>
             <div class="hero-actions">
@@ -531,12 +546,12 @@
               <div class="lbl">${totalTasks} ${t("exam tasks", "экзаменационных задания")}</div>
             </div>
             <div class="stat-tile">
-              <div class="val">${bestGrade}</div>
-              <div class="lbl">${t("Best grade (pass ≥ 6.0)", "Лучшая оценка (порог 6,0)")}</div>
+              <div class="val">${bestPct}</div>
+              <div class="lbl">${t("Best self/AI score", "Лучший итог (самооценка/AI)")}</div>
             </div>
             <div class="stat-tile">
               <div class="val">${passedCount}</div>
-              <div class="lbl">${t("Mock exams passed", "Сдано пробных экзаменов")}</div>
+              <div class="lbl">${t("Scored exams ≥ 65%", "Оценённых экзаменов ≥ 65%")}</div>
             </div>
             <div class="stat-tile">
               <div class="val">${drillsOk}/${window.SCHRIJVEN_DRILLS.length}</div>
@@ -548,15 +563,15 @@
         <div class="paper-notice">
           <div>
             ${t(
-              '<b>Important about the real DUO Schrijven A2 exam:</b> it is taken <b>with a blue pen on paper</b> (no computer and <b>no dictionary</b>). Click <b>“🖨 Print A4”</b> on any exam to print an A4 booklet, write by hand in 40 minutes, and check a photo via AI or against the model answer!',
-              '<b>Важно про реальный экзамен DUO Schrijven A2:</b> его сдают <b>синей ручкой на бумаге</b> (без компьютера и <b>без словаря</b>). Нажмите <b>«🖨 Бланк»</b> на любом варианте, чтобы распечатать лист А4, написать от руки за 40 минут и проверить фото через AI или по эталону!'
+              '<b>Important about the real DUO Schrijven A2 exam:</b> per <code>inburgeren.nl</code>, it is taken <b>with pen and paper</b> (4 tasks, 40 minutes, no computer and <b>no dictionary</b>). Click <b>“🖨 Print A4”</b> on any exam to print an A4 booklet, write by hand in 40 minutes, and compare against the model answer or check via AI.',
+              '<b>Важно про реальный экзамен DUO Schrijven A2:</b> по данным <code>inburgeren.nl</code>, его сдают <b>ручкой на бумаге</b> (4 задания, 40 минут, без компьютера и <b>без словаря</b>). Нажмите <b>«🖨 Бланк»</b> на любом варианте, чтобы распечатать лист А4, написать от руки за 40 минут и сверить с эталоном или через AI.'
             )}
           </div>
         </div>
 
         <div class="section-head">
           <h2>${t(`${totalExams} complete practice exams (DUO format: 40 min / 4 tasks)`, `${totalExams} полных вариантов экзамена (формат DUO: 40 минут / 4 задания)`)}</h2>
-          <span class="sub">${t("1 Formulier (7 pts) + 3 texts (10 pts each) = 37 points • Instant feedback after each task", "1 Formulier (7 б.) + 3 текста (по 10 б.) = 37 баллов • Проверка сразу после каждого задания")}</span>
+          <span class="sub">${t("1 Formulier (7 pts) + 3 texts (10 pts each) = 37 points • Checklist, model answer & Copy for AI", "1 Formulier (7 б.) + 3 текста (по 10 б.) = 37 баллов • Чек-лист, эталон и копирование для AI")}</span>
         </div>
         <div class="cards-grid">${examCards}</div>
 
@@ -567,8 +582,8 @@
         <div class="card">
           <div style="font-size:0.88rem; color:var(--ink-2);">
             ${t(
-              "Before your real exam, be sure to print and complete at least one of the three official DUO booklets with a blue pen (you can also grab extra free PDFs from Ad Appel):",
-              "Перед самим экзаменом обязательно распечатайте и пройдите синей ручкой хотя бы один из трёх оригинальных буклетов DUO (плюс можно взять дополнительные бесплатные PDF у Ad Appel):"
+              "Before your real exam, be sure to print and complete at least one of the three official DUO booklets with pen and paper (you can also grab extra free PDFs from Ad Appel):",
+              "Перед самим экзаменом обязательно распечатайте и пройдите ручкой на бумаге хотя бы один из трёх оригинальных буклетов DUO (плюс можно взять дополнительные бесплатные PDF у Ad Appel):"
             )}
           </div>
           <div class="card-actions">${pdfLinksHtml}${extraLinksHtml}</div>
@@ -582,7 +597,9 @@
   function renderRubricBox(task, ev) {
     if (!ev) return "";
     const isForm = task.type === "form";
-    const passTask = (ev.total / ev.max) >= 0.65;
+    const isGraded = !!(ev.graded && typeof ev.total === "number");
+    const passTask = isGraded && (ev.total / ev.max) >= 0.65;
+    const boxCls = !isGraded ? "neutral" : (passTask ? "pass" : "fail");
 
     const criteria = isForm
       ? [
@@ -599,15 +616,16 @@
         ];
 
     const rubricCells = criteria.map((c) => {
-      const val = ev.scores[c.key] ?? 0;
+      const val = ev.scores ? ev.scores[c.key] : null;
+      const hasVal = val !== null && val !== undefined;
       const btns = [];
       for (let p = 0; p <= c.max; p++) {
-        const cls = p === val ? (p === 0 && c.key === "adequaatheid" ? "active zero" : "active") : "";
+        const cls = hasVal && p === val ? (p === 0 && c.key === "adequaatheid" ? "active zero" : "active") : "";
         btns.push(`<button class="rubric-pt-btn ${cls}" data-action="set-rubric" data-key="${c.key}" data-val="${p}">${p}</button>`);
       }
       return `
         <div class="rubric-cell">
-          <div class="rubric-cell-head"><span>${c.label}</span><span>${val}/${c.max}</span></div>
+          <div class="rubric-cell-head"><span>${c.label}</span><span>${hasVal ? `${val}/${c.max}` : `—/${c.max}`}</span></div>
           <div class="rubric-btns">${btns.join("")}</div>
         </div>
       `;
@@ -644,23 +662,25 @@
         </div>`
       : "";
 
+    const headTitle = ev.source === "ai"
+      ? `${t("🤖 AI Rubric Score", "🤖 Оценка AI по рубрике")}: <span style="color:${passTask ? "var(--ok)" : "var(--err)"};">${ev.total} / ${ev.max} ${t("pts", "баллов")}</span>`
+      : isGraded
+        ? `${t("✍ Self-Assessment Score", "✍ Ваша самооценка по рубрике")}: <span style="color:${passTask ? "var(--ok)" : "var(--err)"};">${ev.total} / ${ev.max} ${t("pts", "баллов")}</span>`
+        : t("✓ Self-Check Checklist (no auto-score)", "✓ Чек-лист самопроверки (без авто-баллов)");
+
+    const headTag = isGraded
+      ? `<span class="tag ${passTask ? "tag-green" : "tag-red"}">${passTask ? t("≥ 65% study target", "Ориентир ≥ 65%") : t("Needs improvement", "Нужна доработка")}</span>`
+      : `<span class="tag tag-blue">${t("Compare with model or AI", "Сверьте с эталоном или AI")}</span>`;
+
     return `
-      <div class="eval-box ${passTask ? "pass" : "fail"}">
+      <div class="eval-box ${boxCls}">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-          <div style="font-weight:800; font-size:0.98rem;">
-            ${ev.source === "ai" ? t("🤖 DUO AI Examiner Score", "🤖 Оценка AI-экзаменатора DUO") : t("✓ Offline DUO Rubric Score", "✓ Офлайн-оценка по рубрике DUO")}:
-            <span style="color:${passTask ? "var(--ok)" : "var(--err)"};">${ev.total} / ${ev.max} ${t("pts", "баллов")}</span>
-          </div>
-          <span class="tag ${passTask ? "tag-green" : "tag-red"}">${passTask ? t("Passing (≥ 65%)", "Проходит (≥ 65%)") : t("Needs improvement", "Нужна доработка")}</span>
+          <div style="font-weight:800; font-size:0.98rem;">${headTitle}</div>
+          ${headTag}
         </div>
 
-        ${ev.zeroedByPreconditie ? `<div class="check-item err">${t("<b>DUO Preconditie rule:</b> Adequaatheid = 0 → all other criteria are automatically zeroed!", "<b>Правило DUO Preconditie:</b> Adequaatheid = 0 → остальные критерии автоматически обнулены!")}</div>` : ""}
+        ${ev.zeroedByPreconditie ? `<div class="check-item err">${t("<b>Preconditie rule:</b> Adequaatheid = 0 → all other criteria are automatically zeroed!", "<b>Правило Preconditie:</b> Adequaatheid = 0 → остальные критерии автоматически обнулены!")}</div>` : ""}
         <div style="font-size:0.88rem; color:var(--ink);">${esc(ev.summaryRu)}</div>
-
-        <div>
-          <div style="font-size:0.76rem; color:var(--ink-3); margin-bottom:0.35rem;">${t("Official DUO score table (you can adjust manually after comparing with the model answer):", "Официальная таблица баллов DUO (можно скорректировать вручную после сверки с эталоном):")}</div>
-          <div class="rubric-grid">${rubricCells}</div>
-        </div>
 
         ${transcribedHtml}
         ${aiBulletsHtml}
@@ -669,11 +689,21 @@
 
         <div class="model-box">
           <div class="model-box-head">
-            <span style="font-weight:700; color:var(--accent);">${t("Model A2 answer (100% reference example)", "Эталонный ответ уровня A2 (пример на 100%)")}</span>
+            <span style="font-weight:700; color:var(--accent);">${t("Model A2 answer (reference example)", "Эталонный ответ уровня A2 (пример)")}</span>
             <button class="btn btn-outline btn-sm" data-action="speak-text" data-text="${esc(task.modelAnswerNl)}">${t("🔊 Listen NL", "🔊 Слушать NL")}</button>
           </div>
           <div style="white-space:pre-line; font-weight:500;">${esc(task.modelAnswerNl)}</div>
           ${state.showRu ? `<div style="margin-top:0.5rem; padding-top:0.45rem; border-top:1px dashed var(--line-strong); color:var(--ink-2); font-size:0.83rem; white-space:pre-line;">${esc(pickHint(task.modelAnswerEn, task.modelAnswerRu))}</div>` : ""}
+        </div>
+
+        <div>
+          <div style="font-size:0.78rem; color:var(--ink-2); margin-bottom:0.35rem;">
+            ${t(
+              "Optional self-assessment calculator (DUO Beoordelingsmodel): compare with the model answer or paste your answer into ChatGPT/Claude/Gemini via “Copy for AI”, then click points below to calculate your score.",
+              "Опциональный калькулятор самооценки (по критериям DUO Beoordelingsmodel): сверьтесь с эталоном или проверьте текст в ChatGPT/Claude/Gemini через «Скопировать для AI», затем проставьте баллы ниже."
+            )}
+          </div>
+          <div class="rubric-grid">${rubricCells}</div>
         </div>
       </div>
     `;
@@ -687,19 +717,25 @@
 
     const stepperHtml = s.exam.tasks.map((tk, idx) => {
       const te = s.evals[tk.id];
+      const hasScore = !!(te && te.graded && typeof te.total === "number");
       const cls = [
         "step-pill",
         idx === s.index ? "current" : "",
-        te ? ((te.total / te.max) >= 0.65 ? "graded-ok" : "graded-err") : ""
+        hasScore ? ((te.total / te.max) >= 0.65 ? "graded-ok" : "graded-err") : ""
       ].join(" ");
       const typeLabel = tk.type === "form" ? "Formulier" : tk.type === "wijkkrant" ? "Wijkkrant" : tk.type === "note" ? "Briefje" : "E-mail";
+      const pillTag = hasScore
+        ? `<span class="tag ${(te.total / te.max) >= 0.65 ? "tag-green" : "tag-red"}">${te.total}/${te.max}</span>`
+        : te
+          ? `<span class="tag tag-blue">✓</span>`
+          : `<span style="font-size:0.75rem; color:var(--ink-3);">—</span>`;
       return `
         <button class="${cls}" data-action="jump-task" data-idx="${idx}">
           <div>
             <div class="step-pill-title">Opdracht ${idx + 1}</div>
             <div class="step-pill-sub">${typeLabel} • ${t(`max ${tk.maxPoints} pts`, `макс. ${tk.maxPoints} б.`)}</div>
           </div>
-          ${te ? `<span class="tag ${(te.total / te.max) >= 0.65 ? "tag-green" : "tag-red"}">${te.total}/${te.max}</span>` : `<span style="font-size:0.75rem; color:var(--ink-3);">—</span>`}
+          ${pillTag}
         </button>
       `;
     }).join("");
@@ -885,11 +921,11 @@
             ${photoHtml}
 
             <div class="check-actions">
-              <button class="btn btn-accent btn-sm" data-action="check-offline">${t("✓ Check task (DUO)", "✓ Проверить задание (DUO)")}</button>
-              <button class="btn btn-primary btn-sm" data-action="check-ai" ${ui.aiLoading ? "disabled" : ""}>
-                ${ui.aiLoading ? t("⏳ Checking via AI...", "⏳ Проверяю через AI...") : t("🤖 Check with AI", "🤖 Проверить через AI")}
+              <button class="btn btn-accent btn-sm" data-action="copy-ai-prompt">📋 ${ui.copyFeedback || t("Copy for AI (recommended)", "Скопировать для AI (лучшая проверка)")}</button>
+              <button class="btn btn-primary btn-sm" data-action="check-offline">${t("✓ Self-check & Model", "✓ Чек-лист и эталон")}</button>
+              <button class="btn btn-outline btn-sm" data-action="check-ai" ${ui.aiLoading ? "disabled" : ""}>
+                ${ui.aiLoading ? t("⏳ Checking via AI...", "⏳ Проверяю через AI...") : t("🤖 AI via API key", "🤖 AI по ключу")}
               </button>
-              <button class="btn btn-outline btn-sm" data-action="copy-ai-prompt">📋 ${ui.copyFeedback || t("Copy for AI", "Скопировать для AI")}</button>
               <label class="photo-upload-label" title="${esc(t("Take a photo of your handwritten sheet for AI checking", "Сфотографируйте написанный ручкой лист для проверки через AI"))}">
                 ${t("📷 Photo of sheet", "📷 Фото рукописи")}
                 <input type="file" accept="image/*" capture="environment" data-photo-input="1" style="display:none;" />
@@ -915,23 +951,33 @@
   function renderResults() {
     const r = ui.results;
     if (!r) return renderHome();
+    const bannerCls = !r.allGraded ? "neutral" : (r.passed ? "passed" : "failed");
+    const bannerTitle = !r.allGraded
+      ? t("Exam completed — review model answers or grade with AI", "Экзамен завершён — сверьте ответы с эталоном или через AI")
+      : (r.passed
+          ? t("🎉 Study benchmark reached (≥ 65%)", "🎉 Учебный ориентир достигнут (≥ 65%)")
+          : t("Below 65% study target — More practice needed", "Ниже ориентира 65% — Нужна ещё практика"));
+    const bannerSub = r.allGraded
+      ? t(
+          `Self/AI rubric score: <b>${r.earned} of ${r.maxTotal} points</b> (${r.percent}%) • Trainer target: <b>≥ 65%</b> (DUO does not publish exact cut scores) • Time: <b>${formatTimer(r.durationSec)}</b>`,
+          `Оценка (самооценка / AI): <b>${r.earned} из ${r.maxTotal} баллов</b> (${r.percent}%) • Учебный ориентир: <b>≥ 65%</b> (точную цезуру DUO не публикует) • Время: <b>${formatTimer(r.durationSec)}</b>`
+        )
+      : t(
+          `Time: <b>${formatTimer(r.durationSec)}</b> • Offline checklist does not calculate exam scores automatically. Compare each task against the model answer or use <b>Copy for AI</b> below.`,
+          `Время: <b>${formatTimer(r.durationSec)}</b> • Офлайн-проверка не выставляет экзаменационные баллы автоматически. Сверьте каждое задание с эталоном или нажмите <b>«Скопировать для AI»</b> ниже.`
+        );
     return `
       ${renderHeader()}
       <main class="container">
-        <section class="result-banner ${r.passed ? "passed" : "failed"}">
+        <section class="result-banner ${bannerCls}">
           <div>
             <div style="font-size:0.85rem; margin-bottom:0.25rem;">${esc(r.title)} ${r.autoTimeout ? t("• Time is up", "• Время вышло") : ""}</div>
-            <h1 style="margin:0 0 0.35rem;">${r.passed ? t("🎉 GESLAAGD! Exam passed", "🎉 GESLAAGD! Экзамен пройден") : t("NIET GESLAAGD — More practice needed", "NIET GESLAAGD — Нужна ещё практика")}</h1>
-            <div style="font-size:0.92rem;">
-              ${t(
-                `Scored <b>${r.earned} of ${r.maxTotal} points</b> (${r.percent}%) • DUO pass: <b>≥ 6.0</b> • Time: <b>${formatTimer(r.durationSec)}</b>`,
-                `Набрано <b>${r.earned} из ${r.maxTotal} баллов</b> (${r.percent}%) • Порог DUO: <b>≥ 6,0</b> • Время: <b>${formatTimer(r.durationSec)}</b>`
-              )}
-            </div>
+            <h1 style="margin:0 0 0.35rem;">${bannerTitle}</h1>
+            <div style="font-size:0.92rem;">${bannerSub}</div>
           </div>
           <div style="text-align:right;">
-            <div class="big-grade">${r.grade.toFixed(1)}</div>
-            <div style="font-size:0.9rem; font-weight:700;">${t("out of 10 (DUO scale)", "из 10 (шкала DUO)")}</div>
+            <div class="big-grade">${r.allGraded ? `${r.percent}%` : `${r.gradedCount}/4`}</div>
+            <div style="font-size:0.9rem; font-weight:700;">${r.allGraded ? `${r.earned}/${r.maxTotal} ${t("pts", "баллов")}` : t("tasks scored", "оценено заданий")}</div>
           </div>
         </section>
 
@@ -943,15 +989,24 @@
 
         <div class="cards-grid">
           ${r.taskSummaries.map((ts, i) => {
-            const ok = (ts.eval.total / ts.eval.max) >= 0.65;
+            const graded = !!(ts.eval.graded && typeof ts.eval.total === "number");
+            const ok = graded && (ts.eval.total / ts.eval.max) >= 0.65;
+            const borderCol = !graded ? "var(--accent)" : (ok ? "var(--ok)" : "var(--err)");
+            const tagHtml = graded
+              ? `<span class="tag ${ok ? "tag-green" : "tag-red"}">Opdracht ${i + 1}: ${ts.eval.total}/${ts.eval.max}</span>`
+              : `<span class="tag tag-blue">Opdracht ${i + 1}: ${t("Checklist", "Чек-лист")}</span>`;
+            const srcLabel = ts.eval.source === "ai" ? "🤖 AI" : (graded ? t("Self-scored", "Самооценка") : t("Not scored", "Без оценки"));
             return `
-              <div class="card" style="border-left:4px solid ${ok ? "var(--ok)" : "var(--err)"};">
+              <div class="card" style="border-left:4px solid ${borderCol};">
                 <div class="card-meta-row">
-                  <span class="tag ${ok ? "tag-green" : "tag-red"}">Opdracht ${i + 1}: ${ts.eval.total}/${ts.eval.max}</span>
-                  <span>${ts.eval.source === "ai" ? "🤖 AI" : t("Offline", "Офлайн")}</span>
+                  ${tagHtml}
+                  <span>${srcLabel}</span>
                 </div>
                 <div style="font-weight:700;">${esc(ts.task.titleNl)}</div>
                 <div style="font-size:0.84rem; color:var(--ink-2);">${esc(ts.eval.summaryRu)}</div>
+                <div class="card-actions" style="margin-top:0.2rem;">
+                  <button class="btn btn-accent btn-sm" data-action="copy-result-ai" data-idx="${i}">📋 ${t("Copy for AI", "Скопировать для AI")}</button>
+                </div>
                 <div class="model-box" style="margin-top:0.25rem;">
                   <div style="font-size:0.75rem; font-weight:700; color:var(--accent); margin-bottom:0.2rem;">${t("Model A2 answer:", "Эталон A2:")}</div>
                   <div style="font-size:0.82rem; white-space:pre-line;">${esc(ts.task.modelAnswerNl)}</div>
@@ -1049,8 +1104,8 @@
       ${renderHeader()}
       <main class="container">
         <div class="section-head" style="margin-top:0;">
-          <h2>${t("Official DUO Scoring System — Beoordelingsmodel Schrijven A2 (2026)", "Официальная система оценки DUO — Beoordelingsmodel Schrijven A2 (2026)")}</h2>
-          <span class="sub">${t("Based on official DUO / Cito sample exam booklets and grading criteria", "По материалам официальных экзаменационных буклетов и критериев DUO / Cito")}</span>
+          <h2>${t("DUO-Style Scoring Guide — Beoordelingsmodel Schrijven A2 (2026)", "Критерии оценки — Beoordelingsmodel Schrijven A2 (2026)")}</h2>
+          <span class="sub">${t("Aligned with public DUO sample exam booklets and grading criteria", "По материалам открытых экзаменационных буклетов и критериев DUO")}</span>
         </div>
 
         <div class="cards-grid">
@@ -1093,9 +1148,9 @@
             <h3 style="margin:0;">${t("How exam day works", "Как проходит день экзамена")}</h3>
             <ul style="margin:0; padding-left:1.15rem; font-size:0.88rem; color:var(--ink-2);">
               <li>${t("<b>40 minutes</b> for <b>4 tasks</b> (~10 minutes per task).", "<b>40 минут</b> на <b>4 задания</b> (по ~10 минут на каждое).")}</li>
-              <li>${t("Taken <b>with a blue pen on paper</b> (booklet provided at the exam center).", "Пишут <b>синей ручкой на бумаге</b> (буклет выдают на месте).")}</li>
+              <li>${t("Taken <b>with pen and paper</b> (per <code>inburgeren.nl</code>).", "Пишут <b>ручкой на бумаге</b> (по данным <code>inburgeren.nl</code>).")}</li>
               <li>${t("<b>No dictionary allowed at A2</b> (dictionaries are only permitted at B1/B2).", "<b>Словарь на A2 запрещён</b> (разрешён только на B1/B2).")}</li>
-              <li>${t("Passing grade: <b>6.0 out of 10</b> (~65% of maximum points).", "Проходная оценка: <b>6,0 из 10</b> (~65% от максимума баллов).")}</li>
+              <li>${t("<b>Pass threshold:</b> DUO does not publish exact cut scores; this trainer uses <b>≥ 65%</b> of rubric points as a study target.", "<b>Порог сдачи:</b> точную цезуру DUO не публикует; в этом тренажёре ориентиром для самооценки взято <b>≥ 65%</b> баллов рубрики.")}</li>
               <li>${t("If you make a mistake on paper, neatly cross it out with a single line and write next to it.", "Если ошиблись на бумаге — аккуратно зачеркните одной линией и напишите рядом.")}</li>
             </ul>
           </div>
@@ -1360,11 +1415,26 @@
       if (!ev) return;
       const key = btn.dataset.key;
       const val = Number(btn.dataset.val);
-      const nextRaw = { ...ev.scores, [key]: val };
+      const nextRaw = { ...(ev.scores || {}), [key]: val };
       const recomputed = window.SchrijvenEvaluator.computeRubricTotal(task.type, nextRaw);
-      ui.session.evals[task.id] = { ...ev, ...recomputed };
+      ui.session.evals[task.id] = {
+        ...ev,
+        ...recomputed,
+        source: ev.source === "ai" ? "ai" : (recomputed.graded ? "self" : "offline")
+      };
       saveDraft();
       render();
+    } else if (act === "copy-result-ai") {
+      if (!ui.results) return;
+      const ts = ui.results.taskSummaries?.[Number(btn.dataset.idx)];
+      if (!ts) return;
+      const prompt = window.SchrijvenEvaluator.buildAiPrompt(ts.task, ts.answer, getLang());
+      try {
+        await navigator.clipboard.writeText(prompt);
+        btn.textContent = "✓ " + t("Copied!", "Скопировано!");
+      } catch (err) {
+        window.prompt(t("Copy this text for AI grading (Ctrl+C):", "Скопируйте текст для AI-проверки (Ctrl+C):"), prompt);
+      }
     } else if (act === "copy-ai-prompt") {
       if (!ui.session) return;
       const task = ui.session.exam.tasks[ui.session.index];

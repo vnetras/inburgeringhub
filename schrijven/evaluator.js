@@ -1,7 +1,7 @@
-// Official DUO Schrijven A2 Grading Engine:
-// 1) Offline deterministic DUO rubric evaluator (7 pts Formulier / 10 pts Text + Preconditie rule + 1-10 grade)
-// 2) 1-Click AI Examiner Prompt Generator
-// 3) Optional direct Gemini / OpenAI API Examiner (supports typed text AND handwritten photo OCR+grading)
+// Schrijven A2 Self-Check & Rubric Engine (DUO Beoordelingsmodel format):
+// 1) Offline deterministic checklist (structure, format validation, A2 traps — no auto-scoring)
+// 2) Manual self-assessment rubric calculator (7 pts Formulier / 10 pts Text + Preconditie rule)
+// 3) 1-Click AI Examiner Prompt Generator + optional direct Gemini / OpenAI API Examiner
 window.SchrijvenEvaluator = (function () {
   function resolveLang(lang) {
     if (lang === "ru" || lang === "en") return lang;
@@ -18,56 +18,73 @@ window.SchrijvenEvaluator = (function () {
     return Math.max(lo, Math.min(hi, Math.round(n)));
   }
 
-  // Official DUO Preconditie: Adequaatheid = 0 => total = 0
+  // DUO Preconditie: Adequaatheid = 0 => total = 0. Supports empty/partial self-assessment.
   function computeRubricTotal(taskType, rawScores) {
     const isForm = taskType === "form";
-    const adeq = clamp(rawScores.adequaatheid, 0, 3);
-    if (adeq === 0) {
+    const max = isForm ? 7 : 10;
+    const keys = isForm
+      ? ["adequaatheid", "spelling", "woordgebruik"]
+      : ["adequaatheid", "grammatica", "spelling", "woordgebruik", "coherentie"];
+    const caps = { adequaatheid: 3, grammatica: 2, spelling: 2, woordgebruik: 2, coherentie: 1 };
+
+    const clean = {};
+    let filled = 0;
+    for (const k of keys) {
+      const v = rawScores ? rawScores[k] : null;
+      if (v === null || v === undefined || v === "") {
+        clean[k] = null;
+      } else {
+        clean[k] = clamp(v, 0, caps[k]);
+        filled++;
+      }
+    }
+
+    if (clean.adequaatheid === 0) {
+      const zeroed = {};
+      for (const k of keys) zeroed[k] = 0;
       return {
-        scores: isForm
-          ? { adequaatheid: 0, spelling: 0, woordgebruik: 0 }
-          : { adequaatheid: 0, grammatica: 0, spelling: 0, woordgebruik: 0, coherentie: 0 },
+        graded: true,
+        scores: zeroed,
         total: 0,
-        max: isForm ? 7 : 10,
+        max,
+        filledCount: keys.length,
+        totalCriteria: keys.length,
         zeroedByPreconditie: true
       };
     }
-    if (isForm) {
-      const s = {
-        adequaatheid: adeq,
-        spelling: clamp(rawScores.spelling, 0, 2),
-        woordgebruik: clamp(rawScores.woordgebruik, 0, 2)
+
+    if (filled < keys.length) {
+      return {
+        graded: false,
+        scores: clean,
+        total: null,
+        max,
+        filledCount: filled,
+        totalCriteria: keys.length,
+        zeroedByPreconditie: false
       };
-      return { scores: s, total: s.adequaatheid + s.spelling + s.woordgebruik, max: 7, zeroedByPreconditie: false };
     }
-    const s = {
-      adequaatheid: adeq,
-      grammatica: clamp(rawScores.grammatica, 0, 2),
-      spelling: clamp(rawScores.spelling, 0, 2),
-      woordgebruik: clamp(rawScores.woordgebruik, 0, 2),
-      coherentie: clamp(rawScores.coherentie, 0, 1)
-    };
+
+    const total = keys.reduce((acc, k) => acc + clean[k], 0);
     return {
-      scores: s,
-      total: s.adequaatheid + s.grammatica + s.spelling + s.woordgebruik + s.coherentie,
-      max: 10,
+      graded: true,
+      scores: clean,
+      total,
+      max,
+      filledCount: filled,
+      totalCriteria: keys.length,
       zeroedByPreconditie: false
     };
   }
 
-  // Piecewise Dutch DUO 1.0–10.0 grade where 65% of max points = 6.0 (pass threshold)
+  // Trainer study benchmark helper (DUO does not publish exact cut scores)
   function pointsToDuoGrade(earned, max) {
-    if (!max || earned <= 0) return { grade: 1.0, percent: 0, passed: false };
-    const ratio = Math.max(0, Math.min(1, earned / max));
-    const cut = 0.65;
-    let g;
-    if (ratio < cut) {
-      g = 1.0 + (ratio / cut) * 5.0;
-    } else {
-      g = 6.0 + ((ratio - cut) / (1 - cut)) * 4.0;
+    if (!max || earned === null || earned === undefined || earned <= 0) {
+      return { percent: 0, passed: false };
     }
-    const grade = Math.round(g * 10) / 10;
-    return { grade, percent: Math.round(ratio * 100), passed: grade >= 6.0 };
+    const ratio = Math.max(0, Math.min(1, earned / max));
+    const percent = Math.round(ratio * 100);
+    return { percent, passed: percent >= 65 };
   }
 
   function validateFormField(field, value, lang) {
@@ -170,32 +187,14 @@ window.SchrijvenEvaluator = (function () {
 
       const totalFields = task.formFields.length;
       const totalBullets = (task.bulletChecks || []).length || 1;
-      const fillRatio = validCount / totalFields;
-      const bulletRatio = bulletHits / totalBullets;
-
-      let adeq = 0;
-      if (!hasCyrillic && combinedOpen.length >= 12 && fillRatio >= 0.4) {
-        if (fillRatio >= 0.9 && bulletRatio >= 0.95) adeq = 3;
-        else if (fillRatio >= 0.7 && bulletRatio >= 0.6) adeq = 2;
-        else adeq = 1;
-      }
-
-      const capSample = combinedTextarea || combinedOpen;
-      const spelling = adeq === 0 ? 0 : (formatIssues === 0 && /^[A-ZÀ-ÿ]/.test(capSample) ? 2 : 1);
-      const woord = adeq === 0 ? 0 : (bulletRatio >= 0.9 && combinedOpen.split(/\s+/).length >= 8 ? 2 : 1);
-
-      const scored = computeRubricTotal("form", { adequaatheid: adeq, spelling, woordgebruik: woord });
+      const emptyRubric = computeRubricTotal("form", {});
       return {
         source: "offline",
-        ...scored,
+        ...emptyRubric,
         checks,
-        summaryRu: adeq === 0
-          ? (isRu
-              ? "По правилу DUO (Preconditie): формуляр почти пустой или заполнен не на нидерландском → Adequaatheid = 0, поэтому обнуляется всё задание."
-              : "Under the DUO Preconditie rule: the form is mostly empty or not written in Dutch → Adequaatheid = 0, so the entire task receives 0 points.")
-          : (isRu
-              ? `Предварительная офлайн-оценка: ${scored.total}/7. Заполнено полей: ${validCount}/${totalFields}, смысловых пунктов: ${bulletHits}/${totalBullets}. Сверьте открытые ответы с эталоном A2 ниже или запустите AI-проверку.`
-              : `Preliminary offline score: ${scored.total}/7. Valid fields: ${validCount}/${totalFields}, content points: ${bulletHits}/${totalBullets}. Compare open answers with the A2 model answer below or run an AI check.`)
+        summaryRu: isRu
+          ? `Чек-лист самопроверки: заполнено полей ${validCount}/${totalFields}, совпадений по ключевым словам ${bulletHits}/${totalBullets}. Автопроверка не выставляет баллы и не оценивает смысл — сверьте открытые поля с эталоном ниже, нажмите «Скопировать для AI» или оцените себя вручную в таблице.`
+          : `Self-check checklist: valid fields ${validCount}/${totalFields}, keyword matches ${bulletHits}/${totalBullets}. Offline check does not assign points or judge meaning — compare open answers with the model answer below, click “Copy for AI”, or score yourself manually in the rubric.`
       };
     }
 
@@ -285,7 +284,7 @@ window.SchrijvenEvaluator = (function () {
       const bcLabel = isRu ? bc.labelRu : (bc.labelEn || bc.labelRu);
       checks.push({
         level: hit ? "ok" : "warn",
-        text: `${hit ? "✓" : "?"} ${bcLabel}${hit ? "" : (isRu ? " — проверьте, раскрыт ли этот пункт задания!" : " — check whether you covered this task requirement!")}`
+        text: `${hit ? "✓" : "?"} ${bcLabel}${hit ? (isRu ? " — ключевые слова найдены (проверьте смысл по эталону)" : " — keywords matched (verify meaning against model answer)") : (isRu ? " — проверьте, раскрыт ли этот пункт задания!" : " — check whether you covered this task requirement!")}`
       });
     }
 
@@ -360,42 +359,17 @@ window.SchrijvenEvaluator = (function () {
       });
     }
 
-    // Compute suggested DUO sub-scores
-    const bulletRatio = bulletHits / totalBullets;
-    let adeq = 0;
-    if (!hasCyrillic && wordCount >= 10 && rawSentences.length >= 2) {
-      if (bulletRatio >= 0.99 && rawSentences.length >= minS && wordCount >= 16) adeq = 3;
-      else if (bulletRatio >= 0.65 && rawSentences.length >= minS - 1) adeq = 2;
-      else if (bulletRatio >= 0.3) adeq = 1;
-      else adeq = 0;
-    }
-
-    const grammatica = adeq === 0 ? 0 : (grammarTraps === 0 && properSentences.length >= minS ? 2 : grammarTraps <= 1 ? 1 : 0);
-    const spelling = adeq === 0 ? 0 : (properSentences.length === rawSentences.length && !capDays ? 2 : 1);
-    const woordgebruik = adeq === 0 ? 0 : (wordCount >= 16 && bulletRatio >= 0.75 ? 2 : 1);
-    const coherentie = adeq === 0 ? 0 : (hasConnector && (!needsSig || sig.length >= 2) ? 1 : 0);
-
-    const scored = computeRubricTotal(task.type, {
-      adequaatheid: adeq,
-      grammatica,
-      spelling,
-      woordgebruik,
-      coherentie
-    });
+    const emptyRubric = computeRubricTotal(task.type, {});
 
     return {
       source: "offline",
-      ...scored,
+      ...emptyRubric,
       checks,
       wordCount,
       sentenceCount: rawSentences.length,
-      summaryRu: adeq === 0
-        ? (isRu
-            ? "По правилу DUO (Preconditie): текст слишком короткий, не раскрывает задание или написан не на нидерландском → Adequaatheid = 0, всё задание обнуляется."
-            : "Under the DUO Preconditie rule: the text is too short, does not address the task, or is not in Dutch → Adequaatheid = 0, so the entire task receives 0 points.")
-        : (isRu
-            ? `Предварительная офлайн-оценка: ${scored.total}/10 (слов: ${wordCount}, предложений: ${rawSentences.length}, пунктов: ${bulletHits}/${totalBullets}). Для точной проверки грамматики и смысла сверьтесь с эталоном или нажмите AI-проверку.`
-            : `Preliminary offline score: ${scored.total}/10 (words: ${wordCount}, sentences: ${rawSentences.length}, points covered: ${bulletHits}/${totalBullets}). For exact grammar & meaning feedback, compare with the model answer or run an AI check.`)
+      summaryRu: isRu
+        ? `Чек-лист самопроверки: слов — ${wordCount}, предложений — ${rawSentences.length}, совпадений по пунктам — ${bulletHits}/${totalBullets}. Офлайн-проверка не выставляет баллы и не оценивает смысл или грамматику целиком — сверьте текст с эталоном ниже, нажмите «Скопировать для AI» или выставьте баллы самооценки вручную.`
+        : `Self-check checklist: ${wordCount} words, ${rawSentences.length} sentences, ${bulletHits}/${totalBullets} keyword matches. Offline check does not assign a score or evaluate full grammar and meaning — compare your text with the model answer below, click “Copy for AI”, or score yourself manually in the rubric.`
     };
   }
 
@@ -426,11 +400,11 @@ window.SchrijvenEvaluator = (function () {
 
     if (isRu) {
       const rubric = isForm
-        ? `Официальная таблица DUO для ФОРМУЛЯРА (макс. 7 баллов):
+        ? `Таблица критериев по модели DUO (Beoordelingsmodel) для ФОРМУЛЯРА (макс. 7 баллов):
 - Adequaatheid / begrijpelijkheid: 0–3 (если 0 -> всё задание = 0 по правилу Preconditie!)
 - Spelling: 0–2
 - Woordgebruik: 0–2`
-        : `Официальная таблица DUO для ПИСЬМА/ТЕКСТА (макс. 10 баллов):
+        : `Таблица критериев по модели DUO (Beoordelingsmodel) для ПИСЬМА/ТЕКСТА (макс. 10 баллов):
 - Adequaatheid / begrijpelijkheid: 0–3 (выполнены ли все буллиты? если 0 -> всё задание = 0!)
 - Grammaticale correctheid: 0–2 (уровень A2: базовый порядок слов, глаголы)
 - Spelling en interpunctie: 0–2 (орфография, заглавные буквы, точки)
@@ -439,8 +413,8 @@ window.SchrijvenEvaluator = (function () {
 
       const picNote = task.pictures?.length ? `\nНа картинках задания изображено: ${task.pictures.join(", ")}.` : "";
 
-      return `Ты — сертифицированный экзаменатор DUO / Cito по нидерландскому языку (Inburgeringsexamen Schrijven A2).
-Оцени ответ кандидата СТРОГО по официальному Beoordelingsmodel Schrijven A2 (не требуй уровня B1/B2, оценивай честно для A2!).
+      return `Ты — опытный преподаватель нидерландского языка и проверяющий по формату Inburgeringsexamen Schrijven A2.
+Оцени ответ кандидата по критериям Beoordelingsmodel Schrijven A2 (не требуй уровня B1/B2, оценивай честно для A2!).
 
 ЗАДАНИЕ (${task.titleNl}):
 ${task.contextNl}
@@ -452,18 +426,18 @@ ${rubric}
 ${formatAnswerForPrompt(task, answer, "ru")}
 
 Пожалуйста, выдай на русском языке:
-1. Баллы по каждому критерию DUO и итог (${isForm ? "X/7" : "X/10"}), с проверкой правила Preconditie.
+1. Баллы по каждому критерию и итог (${isForm ? "X/7" : "X/10"}), с проверкой правила Preconditie.
 2. По каждому пункту задания: выполнен / частично / пропущен.
 3. Конкретные исправления ошибок (было → как правильно на A2 → короткое объяснение).
-4. Вердикт: проходит ли это задание на уровень ≥ 6.0 (сдано) или нужна доработка.`;
+4. Вердикт: соответствует ли ответ уровню Schrijven A2 или нужна доработка.`;
     }
 
     const rubricEn = isForm
-      ? `Official DUO Rubric for a FORM (max 7 points):
+      ? `DUO-style Beoordelingsmodel rubric for a FORM (max 7 points):
 - Adequaatheid / begrijpelijkheid: 0–3 (if 0 -> entire task = 0 under the Preconditie rule!)
 - Spelling: 0–2
 - Woordgebruik: 0–2`
-      : `Official DUO Rubric for an EMAIL / TEXT (max 10 points):
+      : `DUO-style Beoordelingsmodel rubric for an EMAIL / TEXT (max 10 points):
 - Adequaatheid / begrijpelijkheid: 0–3 (are all bullets covered? if 0 -> entire task = 0!)
 - Grammaticale correctheid: 0–2 (A2 level: basic word order, verbs)
 - Spelling en interpunctie: 0–2 (spelling, capital letters, punctuation)
@@ -472,8 +446,8 @@ ${formatAnswerForPrompt(task, answer, "ru")}
 
     const picNoteEn = task.pictures?.length ? `\nVisuals shown in the task: ${task.pictures.join(", ")}.` : "";
 
-    return `You are a certified Dutch DUO / Cito examiner for the Inburgeringsexamen Schrijven A2.
-Grade the candidate's response STRICTLY according to the official Beoordelingsmodel Schrijven A2 (do not require B1/B2 — grade fairly at A2 level!).
+    return `You are an experienced Dutch NT2 teacher evaluating a practice response for the Inburgeringsexamen Schrijven A2.
+Grade the candidate's response according to the Beoordelingsmodel Schrijven A2 criteria (do not require B1/B2 — grade fairly at A2 level!).
 
 TASK (${task.titleNl}):
 ${task.contextNl}
@@ -485,10 +459,10 @@ CANDIDATE'S ANSWER:
 ${formatAnswerForPrompt(task, answer, "en")}
 
 Please provide in English:
-1. Points for each DUO criterion and total (${isForm ? "X/7" : "X/10"}), checking the Preconditie rule.
+1. Points for each criterion and total (${isForm ? "X/7" : "X/10"}), checking the Preconditie rule.
 2. For each required point: completed / partial / missing.
 3. Specific corrections (original → correct A2 Dutch → brief explanation).
-4. Verdict: does this task pass at ≥ 6.0 (pass) or need improvement?`;
+4. Verdict: does this answer meet the Schrijven A2 level or need improvement?`;
   }
 
   async function evaluateWithAi({ provider, apiKey, model, task, answer, imageDataUrl, lang }) {
@@ -506,8 +480,8 @@ Please provide in English:
       ? "The candidate uploaded a PHOTO of their handwritten Dutch answer sheet. First transcribe the Dutch handwriting accurately, then grade it strictly by the DUO A2 rubric."
       : `Candidate typed answer:\n${formatAnswerForPrompt(task, answer, activeLang)}`;
 
-    const sysPrompt = `You are a certified Dutch DUO/Cito examiner for Inburgeringsexamen Schrijven A2.
-Grade strictly according to the official DUO A2 Beoordelingsmodel (A2 level, NOT B2; minor errors allowed if communication is clear).
+    const sysPrompt = `You are an experienced Dutch NT2 teacher evaluating a practice response for Inburgeringsexamen Schrijven A2.
+Grade according to the Beoordelingsmodel Schrijven A2 criteria (A2 level, NOT B2; minor errors allowed if communication is clear).
 CRITICAL DUO RULE: If adequaatheid is 0 (off-topic, unreadable, or fails the task), all other scores MUST be 0.
 Write all feedback strings (noteRu, reasonRu, summaryRu) in ${feedbackLangName}.
 Return ONLY valid JSON matching this exact schema (no markdown fences):

@@ -1,4 +1,4 @@
-// Official 8 DUO KNM 2025/2026 Themes + High-Yield Cheat Sheet (aligned with 1 juli 2025 eindtermen)
+// 8 DUO KNM 2025/2026 Themes + High-Yield Cheat Sheet (aligned with 1 juli 2025 eindtermen)
 window.KNM_THEMES = [
   {
     id: 1,
@@ -209,9 +209,9 @@ window.KNM_THEMES = [
 ];
 
 window.KNM_EXAM_SPEC = {
-  totalQuestions: 45,
+  totalQuestions: 40,
   durationMinutes: 45,
-  passCount: 27, // 60% official benchmark
+  passCount: 24, // 60% trainer study benchmark (DUO does not publish exact cut scores)
   passPercent: 60,
   updatedDate: "1 juli 2025 / 2026"
 };

@@ -1,4 +1,4 @@
-// Official DUO KNM 2025/2026 Question Bank — Part 1: Themes 1 to 4 (80 realistic exam questions)
+// KNM 2025/2026 Question Bank — Part 1: Themes 1 to 4 (80 realistic exam questions)
 window.KNM_QUESTIONS_1_4 = [
   // ===================== THEMA 1: WERK EN INKOMEN (20 vragen) =====================
   {
@@ -107,7 +107,7 @@ window.KNM_QUESTIONS_1_4 = [
     options: [
       { nl: "Ze riskeert een boete en is niet verzekerd bij ziekte.", ru: "Ей грозит штраф, и она не застрахована при болезни.", en: "She risks a fine and is not insured in case of illness." },
       { nl: "Ze verliest direct haar verblijfsvergunning in Nederland.", ru: "Она сразу теряет вид на жительство в Нидерландах.", en: "She immediately loses her residence permit in the Netherlands." },
-      { nl: "Ze betaalt dubbel zoveel belasting aan de gemeente.", ru: "Она платит двойной налог в муниципалитет.", en: "She pays twice as much tax to the gemeente (municipality)." }
+      { nl: "Haar werkgever meldt haar loon automatisch bij de Belastingdienst.", ru: "Её работодатель автоматически сообщает о зарплате в Belastingdienst.", en: "Her employer automatically reports her wages to the Belastingdienst." }
     ],
     correct: 0,
     explainNl: "Zwart werken is verboden. U betaalt geen belasting en premies, bouwt geen rechten op en kunt een hoge boete krijgen.",
@@ -182,8 +182,8 @@ window.KNM_QUESTIONS_1_4 = [
     questionEn: "Where can Mariam get help or legal advice?",
     options: [
       { nl: "Bij de vakbond of bij Het Juridisch Loket.", ru: "В профсоюзе или в Het Juridisch Loket.", en: "At a vakbond (trade union) or Het Juridisch Loket." },
-      { nl: "Bij de huisarts of de apotheek in haar wijk.", ru: "У семейного врача или в аптеке по месту жительства.", en: "At the huisarts (GP) or the pharmacy in her neighborhood." },
-      { nl: "Bij de Belastingdienst of het consultatiebureau.", ru: "В налоговой службе или в детской консультации.", en: "At the Belastingdienst (Tax Administration) or the consultatiebureau." }
+      { nl: "Bij het UWV of de Kamer van Koophandel in haar regio.", ru: "В UWV или в Торговой палате (KvK) в её регионе.", en: "At the UWV or the Chamber of Commerce (KvK) in her region." },
+      { nl: "Bij de Sociale Verzekeringsbank of de Belastingdienst.", ru: "В Sociale Verzekeringsbank (SVB) или в Belastingdienst.", en: "At the Sociale Verzekeringsbank (SVB) or the Belastingdienst." }
     ],
     correct: 0,
     explainNl: "Bij een arbeidsconflict over loon kunt u hulp vragen aan uw vakbond of gratis juridisch advies inwinnen bij Het Juridisch Loket.",
@@ -220,8 +220,8 @@ window.KNM_QUESTIONS_1_4 = [
     questionEn: "What is a cao?",
     options: [
       { nl: "Een collectief contract met afspraken voor een hele beroepssector.", ru: "Коллективный договор с условиями труда для целой отрасли.", en: "A collective labor agreement setting employment terms for an entire sector." },
-      { nl: "Een verplicht jaarlijks examen voor elke nieuwe werknemer in Nederland.", ru: "Обязательный ежегодный экзамен для каждого нового работника.", en: "A mandatory annual exam for every new employee in the Netherlands." },
-      { nl: "Een extra belasting die werknemers in winkels aan de gemeente betalen.", ru: "Дополнительный налог, который работники магазинов платят муниципалитету.", en: "An extra tax that shop employees pay to the gemeente (municipality)." }
+      { nl: "Een arbeidscontract dat de gemeente voor u registreert.", ru: "Трудовой договор, который регистрирует муниципалитет.", en: "An employment contract registered by the municipality." },
+      { nl: "Een werkvergunning van het UWV voor nieuwe werknemers.", ru: "Разрешение на работу от UWV для новых сотрудников.", en: "A work permit from the UWV for new employees." }
     ],
     correct: 0,
     explainNl: "Een cao (collectieve arbeidsovereenkomst) wordt afgesproken tussen werkgeversorganisaties en vakbonden en regelt arbeidsvoorwaarden voor een hele bedrijfstak.",
@@ -257,7 +257,7 @@ window.KNM_QUESTIONS_1_4 = [
     questionRu: "Кто оплачивает её больничный при работе через uitzendbureau?",
     questionEn: "Who pays her wages or benefit during illness when she works through a temp agency?",
     options: [
-      { nl: "Niemand, uitzendkrachten krijgen nooit geld bij ziekte.", ru: "Никто, работники агентств никогда не получают выплат при болезни.", en: "Nobody; temp agency workers never receive money when sick." },
+      { nl: "Het bedrijf waar zij tijdelijk werkt betaalt haar ziekteloon.", ru: "Компания, где она временно работает, платит ей больничный.", en: "The client company where she temporarily works pays her sick pay." },
       { nl: "Het uitzendbureau of het UWV, afhankelijk van haar contract.", ru: "Кадровое агентство или UWV — в зависимости от типа контракта.", en: "The uitzendbureau (temp agency) or the UWV, depending on her contract." },
       { nl: "De gemeente betaalt het loon via de bijstandsuitkering.", ru: "Муниципалитет выплачивает зарплату через пособие bijstand.", en: "The gemeente (municipality) pays her wages through bijstandsuitkering." }
     ],
@@ -315,8 +315,8 @@ window.KNM_QUESTIONS_1_4 = [
     questionEn: "What is true about this rejection?",
     options: [
       { nl: "Dat is arbeidsmarktdiscriminatie en is verboden volgens artikel 1 van de Grondwet.", ru: "Это дискриминация на рынке труда, запрещённая статьёй 1 Конституции.", en: "That is labor market discrimination and is prohibited under Article 1 of the Constitution." },
-      { nl: "Een particulier bedrijf mag altijd zelf kiezen zonder regels.", ru: "Частная компания всегда может выбирать кого угодно без ограничений.", en: "A private company may always choose freely without any rules." },
-      { nl: "Dit is alleen verboden bij de overheid, niet bij winkels of bedrijven.", ru: "Это запрещено только в госорганах, но не в частных фирмах.", en: "This is only prohibited in government jobs, not in shops or private companies." }
+      { nl: "Een particulier bedrijf mag kandidaten op uiterlijk of afkomst selecteren.", ru: "Частная компания имеет право отбирать кандидатов по внешности или происхождению.", en: "A private company is allowed to select candidates based on appearance or origin." },
+      { nl: "De regels tegen discriminatie gelden bij de overheid, niet bij winkels.", ru: "Правила против дискриминации действуют в госорганах, но не в частных магазинах.", en: "Anti-discrimination rules apply to government bodies, not to private shops." }
     ],
     correct: 0,
     explainNl: "Discriminatie bij sollicitaties op basis van afkomst, naam, geloof, leeftijd of geslacht is streng verboden. U kunt dit melden bij het College voor de Rechten van de Mens of een antidiscriminatiebureau.",
@@ -352,7 +352,7 @@ window.KNM_QUESTIONS_1_4 = [
     questionRu: "Получит ли Омар пособие по безработице WW от UWV?",
     questionEn: "Will Omar receive a WW-uitkering (unemployment benefit) from the UWV?",
     options: [
-      { nl: "Ja, iedereen zonder baan krijgt automatisch WW.", ru: "Да, каждый человек без работы автоматически получает WW.", en: "Yes, everyone without a job automatically receives WW." },
+      { nl: "Ja, omdat hij langer dan zes maanden premie heeft betaald.", ru: "Да, потому что он платил взносы дольше шести месяцев.", en: "Yes, because he paid social security contributions for more than six months." },
       { nl: "Nee, hij is zelf gestopt met zijn werk.", ru: "Нет, он уволился по собственному желанию.", en: "No, he quit his job himself." },
       { nl: "Ja, maar hij moet eerst vier weken wachten.", ru: "Да, но сначала ему нужно подождать четыре недели.", en: "Yes, but he has to wait four weeks first." }
     ],
@@ -373,7 +373,7 @@ window.KNM_QUESTIONS_1_4 = [
     options: [
       { nl: "De AOW-uitkering.", ru: "Пенсию AOW.", en: "The AOW-uitkering (state old-age pension)." },
       { nl: "De bijstandsuitkering.", ru: "Пособие bijstand.", en: "The bijstandsuitkering (social assistance benefit)." },
-      { nl: "De zorgtoeslag.", ru: "Субсидию zorgtoeslag.", en: "Zorgtoeslag (healthcare allowance)." }
+      { nl: "De WW-uitkering.", ru: "Пособие WW.", en: "The WW unemployment benefit." }
     ],
     correct: 0,
     explainNl: "Iedereen die in Nederland heeft gewoond of gewerkt bouwt AOW op (2% per jaar in de 50 jaar vóór de AOW-leeftijd). De SVB betaalt de AOW.",
@@ -394,7 +394,7 @@ window.KNM_QUESTIONS_1_4 = [
     options: [
       { nl: "Gewoon komen wanneer de trein aankomt, want 20 minuten is niet erg.", ru: "Просто прийти, когда приедет поезд, ведь 20 минут — не страшно.", en: "Just show up whenever the train arrives, because 20 minutes is not a big deal." },
       { nl: "Zo snel mogelijk bellen of een bericht sturen om te melden dat hij later is.", ru: "Как можно скорее позвонить или написать, чтобы предупредить об опоздании.", en: "Call or send a message as soon as possible to let them know he will be late." },
-      { nl: "Niet meer gaan en een andere dag langskomen zonder bericht.", ru: "Вообще не ехать и прийти в другой день без предупреждения.", en: "Not go at all and drop by another day without notifying them." }
+      { nl: "Na de afspraak per e-mail een nieuwe datum vragen.", ru: "После времени встречи попросить по e-mail новую дату.", en: "Email after the appointment time to ask for a new date." }
     ],
     correct: 1,
     explainNl: "Op tijd komen is erg belangrijk in Nederland. Als u toch te laat komt, laat u dat altijd zo vroeg mogelijk weten.",
@@ -451,7 +451,7 @@ window.KNM_QUESTIONS_1_4 = [
     options: [
       { nl: "Ze mogen wel samenwonen, maar ze mogen niet officieel trouwen.", ru: "Они могут жить вместе, но не имеют права вступать в официальный брак.", en: "They may live together, but they are not allowed to officially marry." },
       { nl: "Ze hebben precies dezelfde rechten en mogen in Nederland trouwen.", ru: "У них точно такие же права, и они могут вступать в брак в Нидерландах.", en: "They have the exact same rights and are allowed to marry in the Netherlands." },
-      { nl: "Ze mogen alleen trouwen na speciale toestemming van de gemeente.", ru: "Они могут вступить в брак только по особому разрешению муниципалитета.", en: "They may only marry with special permission from the gemeente (municipality)." }
+      { nl: "Ze mogen een geregistreerd partnerschap sluiten, maar geen burgerlijk huwelijk.", ru: "Они могут оформить зарегистрированное партнёрство, но не официальный брак.", en: "They may enter a registered partnership, but not a civil marriage." }
     ],
     correct: 1,
     explainNl: "Nederland stelde in 2001 als eerste land ter wereld het huwelijk open voor paren van hetzelfde geslacht. Discriminatie op basis van seksuele gerichtheid is verboden.",
@@ -508,7 +508,7 @@ window.KNM_QUESTIONS_1_4 = [
     options: [
       { nl: "De jarige zelf en verder niemand anders.", ru: "Только саму именинницу и больше никого.", en: "Only the birthday person herself and nobody else." },
       { nl: "De jarige en ook haar partner en familie.", ru: "Именинницу, а также её партнёра и родных.", en: "The birthday person as well as her partner and family." },
-      { nl: "Niemand, want volwassenen feliciteer je niet.", ru: "Никого, взрослых с днём рождения не поздравляют.", en: "Nobody, because you do not congratulate adults on their birthday." }
+      { nl: "De buren en collega's, maar niet de ouders of partner van de jarige.", ru: "Соседей и коллег, но не родителей и не партнёра именинника.", en: "The neighbors and colleagues, but not the birthday person's parents or partner." }
     ],
     correct: 1,
     explainNl: "In Nederland is het typisch om op een verjaardag niet alleen de jarige, maar ook de partner, ouders en soms de hele kring te feliciteren.",
@@ -564,8 +564,8 @@ window.KNM_QUESTIONS_1_4 = [
     questionEn: "What is a very common and appreciated way to participate in Dutch society?",
     options: [
       { nl: "Vrijwilligerswerk doen, bijvoorbeeld bij een buurthuis of club.", ru: "Заняться волонтёрством, например в общественном центре или клубе.", en: "Doing vrijwilligerswerk (volunteering), for example at a community center or club." },
-      { nl: "Wachten tot de gemeente automatisch een vriendengroep aanwijst.", ru: "Ждать, пока муниципалитет автоматически подберёт круг друзей.", en: "Waiting until the gemeente (municipality) automatically assigns a group of friends." },
-      { nl: "Zwart werken bij kennissen om sneller Nederlands te oefenen.", ru: "Работать нелегально у знакомых, чтобы быстрее выучить язык.", en: "Working off the books for acquaintances to practice Dutch faster." }
+      { nl: "Een officiële aanvraag bij de gemeente indienen om lid te worden van een club.", ru: "Подать официальное заявление в муниципалитет, чтобы вступить в клуб.", en: "Submit an official application to the municipality to join a club." },
+      { nl: "Wachten op een Nederlands paspoort voordat u lid mag worden van een vereniging.", ru: "Ждать получения нидерландского паспорта, прежде чем вступать в объединения.", en: "Wait until you have a Dutch passport before joining an association." }
     ],
     correct: 0,
     explainNl: "Vrijwilligerswerk is erg populair in Nederland. Het helpt om de taal te oefenen, een netwerk op te bouwen en werkervaring op uw cv te zetten.",
@@ -601,9 +601,9 @@ window.KNM_QUESTIONS_1_4 = [
     questionRu: "Как обычно оплачивают счёт в компании друзей или коллег в Нидерландах?",
     questionEn: "How is the bill usually paid with colleagues or friends in the Netherlands?",
     options: [
-      { nl: "De oudste persoon aan tafel betaalt altijd de hele rekening.", ru: "Самый старший человек за столом всегда оплачивает весь счёт.", en: "The oldest person at the table always pays the entire bill." },
+      { nl: "De oudste persoon aan tafel betaalt altijd de hele rekening.", ru: "Старший за столом всегда оплачивает весь счёт целиком.", en: "The oldest person at the table always pays the entire bill." },
       { nl: "Meestal betaalt iedereen zijn eigen deel of splitst men de rekening.", ru: "Обычно каждый платит за себя или счёт делят между всеми.", en: "Usually everyone pays for their own share or splits the bill." },
-      { nl: "De mannen aan tafel betalen volgens gebruik altijd voor de vrouwen.", ru: "Мужчины за столом по традиции всегда платят за женщин.", en: "By custom, the men at the table always pay for the women." }
+      { nl: "Degene die het etentje voorstelde betaalt voor iedereen.", ru: "Тот, кто предложил ужин, платит за всех.", en: "Whoever suggested dinner pays for everyone." }
     ],
     correct: 1,
     explainNl: "In Nederland is het heel gewoon dat iedereen zijn eigen drankjes of een gelijk deel betaalt ('ieder voor zich' / 'going Dutch').",
@@ -641,7 +641,7 @@ window.KNM_QUESTIONS_1_4 = [
     options: [
       { nl: "Het is strafbaar en u kunt Veilig Thuis of 112 bellen.", ru: "Оно наказуемо, и можно позвонить в Veilig Thuis или 112.", en: "It is a criminal offense, and you can call Veilig Thuis or 112." },
       { nl: "De politie mag een huis niet binnen bij ruzie tussen partners.", ru: "Полиция не имеет права входить в дом при ссоре супругов.", en: "The police are not allowed to enter a home during an argument between partners." },
-      { nl: "Het is pas strafbaar als het op straat gebeurt.", ru: "Оно наказуемо, только если происходит на улице.", en: "It is only a criminal offense if it happens on the street." }
+      { nl: "De politie mag pas helpen nadat het slachtoffer een advocaat inschakelt.", ru: "Полиция может помочь только после того, как пострадавший наймёт адвоката.", en: "The police may only intervene after the victim hires a lawyer." }
     ],
     correct: 0,
     explainNl: "Geweld binnen het gezin is een misdrijf. Veilig Thuis (0800-2000) biedt gratis advies en hulp; bij acuut gevaar belt u altijd 112.",
@@ -717,7 +717,7 @@ window.KNM_QUESTIONS_1_4 = [
     options: [
       { nl: "Omdat zij Yasmin eigenlijk liever niet meer wil zien.", ru: "Потому что она на самом деле больше не хочет видеться с Ясмин.", en: "Because she actually prefers not to see Yasmin anymore." },
       { nl: "Veel Nederlanders gebruiken een agenda en plannen bezoek vooraf.", ru: "Многие голландцы ведут ежедневник и планируют визиты заранее.", en: "Many Dutch people use a calendar (agenda) and schedule visits in advance." },
-      { nl: "Omdat het in Nederland onbeleefd is om op woensdag koffie te drinken.", ru: "Потому что в Нидерландах не принято пить кофе по средам.", en: "Because it is impolite in the Netherlands to drink coffee on Wednesdays." }
+      { nl: "Omdat familie en vrienden elkaar in Nederland meestal pas in het weekend bezoeken.", ru: "Потому что родственники и друзья в Нидерландах обычно ходят в гости лишь по выходным.", en: "Because family and friends in the Netherlands usually only visit each other on weekends." }
     ],
     correct: 1,
     explainNl: "De agendacultuur is sterk in Nederland: afspraken met vrienden en familie worden vaak dagen of weken vooruit gepland.",
@@ -753,7 +753,7 @@ window.KNM_QUESTIONS_1_4 = [
     questionRu: "Как лучше всего избежать конфликта с соседями?",
     questionEn: "What is the best way to prevent causing a nuisance to neighbors?",
     options: [
-      { nl: "Niets zeggen, want op vrijdagavond mag muziek altijd heel hard staan.", ru: "Ничего не говорить, ведь в пятницу вечером громкая музыка разрешена.", en: "Say nothing, because loud music is always allowed on Friday nights." },
+      { nl: "Niets zeggen, op vrijdagavond geldt rusttijd pas na 00.00 uur.", ru: "Ничего не говорить, в пятницу режим тишины лишь с полуночи.", en: "Say nothing; Friday quiet hours only start after midnight." },
       { nl: "De buren vooraf waarschuwen en na 22.00 uur het volume zachter zetten.", ru: "Заранее предупредить соседей и после 22:00 сделать музыку тише.", en: "Warn the neighbors in advance and turn the volume down after 22:00." },
       { nl: "Eerst de politie bellen om een schriftelijke vergunning aan te vragen.", ru: "Сначала позвонить в полицию за письменным разрешением на праздник.", en: "Call the police first to request a written permit for the party." }
     ],
@@ -833,7 +833,7 @@ window.KNM_QUESTIONS_1_4 = [
     options: [
       { nl: "Naast de gewone vuilniscontainer op de stoep achterlaten.", ru: "Оставить рядом с обычным мусорным контейнером на тротуаре.", en: "Leave it on the sidewalk next to the regular garbage container." },
       { nl: "Naar de milieustraat brengen of laten ophalen als grofvuil.", ru: "Отвезти на milieustraat или заказать вывоз grofvuil.", en: "Take it to the milieustraat (recycling center) or schedule a grofvuil (bulky waste) pickup." },
-      { nl: "In het park of langs de snelweg zetten voor de gemeente.", ru: "Выставить в парке или вдоль трассы, чтобы забрал муниципалитет.", en: "Put it in the park or along the highway for the gemeente (municipality)." }
+      { nl: "Aanmelden bij de woningcorporatie zodat die oude meubels gratis ophaalt.", ru: "Сообщить в жилищную корпорацию, чтобы она бесплатно забрала старую мебель.", en: "Notify the housing corporation so they collect old furniture for free." }
     ],
     correct: 1,
     explainNl: "Groot afval (grofvuil) mag u niet zomaar naast een container zetten; daar staat een hoge boete op. Breng het naar de milieustraat of maak een grofvuilafspraak bij de gemeente.",
@@ -908,8 +908,8 @@ window.KNM_QUESTIONS_1_4 = [
     questionEn: "Which independent authority can assess the rent price and issue a ruling?",
     options: [
       { nl: "De Huurcommissie.", ru: "Комиссия по аренде Huurcommissie.", en: "The Huurcommissie (Rent Tribunal)." },
-      { nl: "De Kamer van Koophandel.", ru: "Торговая палата KvK.", en: "The Kamer van Koophandel (Chamber of Commerce)." },
-      { nl: "De GGD.", ru: "Служба здравоохранения GGD.", en: "The GGD (Municipal Health Service)." }
+      { nl: "De woningcorporatie.", ru: "Жилищная корпорация (woningcorporatie).", en: "The housing corporation." },
+      { nl: "De Belastingdienst Toeslagen.", ru: "Налоговая служба (Belastingdienst Toeslagen).", en: "The Tax Administration (Belastingdienst Toeslagen)." }
     ],
     correct: 0,
     explainNl: "De Huurcommissie is een onafhankelijke organisatie die geschillen tussen huurders en verhuurders over huurprijs, servicekosten en onderhoud beoordeelt.",
@@ -926,9 +926,9 @@ window.KNM_QUESTIONS_1_4 = [
     questionRu: "Как лучше всего предотвращать сырость и плесень в доме в Нидерландах?",
     questionEn: "What is the best way to prevent mold and dampness in a Dutch home?",
     options: [
-      { nl: "Alle ramen en ventilatieroosters altijd helemaal dichthouden.", ru: "Всегда держать все окна и вентиляционные клапаны закрытыми.", en: "Keep all windows and air vents completely closed at all times." },
+      { nl: "Alle ramen en ventilatieroosters in de winter dichthouden tegen de kou.", ru: "Держать зимой все окна и вентиляционные решётки плотно закрытыми от холода.", en: "Keep all windows and ventilation grilles closed in winter to block out the cold." },
       { nl: "Dagelijks ventileren en het huis voldoende verwarmen.", ru: "Ежедневно проветривать дом и достаточно его отапливать.", en: "Ventilate daily and heat the home sufficiently." },
-      { nl: "De verwarming in de winter nooit hoger dan 10 graden zetten.", ru: "Зимой никогда не включать отопление выше 10 градусов.", en: "Never set the heating above 10 degrees in winter." }
+      { nl: "De verwarming overdag uitzetten en de badkamerdeur na het douchen dicht laten.", ru: "Отключать отопление днём и держать дверь ванной закрытой после душа.", en: "Turn off the heating during the day and keep the bathroom door shut after showering." }
     ],
     correct: 1,
     explainNl: "In het vochtige Nederlandse klimaat voorkomt u schimmel door elke dag te ventileren én het huis niet te koud te laten worden.",
@@ -984,8 +984,8 @@ window.KNM_QUESTIONS_1_4 = [
     questionEn: "What does Dutch law say about smoke detectors (rookmelders) in homes?",
     options: [
       { nl: "Op elke woonverdieping is een werkende rookmelder verplicht.", ru: "На каждом жилом этаже обязателен рабочий датчик дыма.", en: "A working smoke detector is mandatory on every residential floor." },
-      { nl: "Rookmelders zijn alleen verplicht in scholen en grote kantoren.", ru: "Датчики дыма обязательны только в школах и крупных офисах.", en: "Smoke detectors are only mandatory in schools and large offices." },
-      { nl: "Alleen eigenaren van een koopwoning moeten een rookmelder ophangen.", ru: "Датчики дыма обязательны только в собственных домах.", en: "Only owners of purchased homes must install a smoke detector." }
+      { nl: "Rookmelders zijn alleen verplicht in nieuwbouwwoningen.", ru: "Датчики дыма обязательны только в новостройках.", en: "Smoke detectors are only mandatory in new-build homes." },
+      { nl: "Eigenaren moeten melders ophangen, verhuurders niet.", ru: "Владельцы обязаны ставить датчики, а арендодатели — нет.", en: "Homeowners must install detectors, landlords do not." }
     ],
     correct: 0,
     explainNl: "Sinds 1 juli 2022 is een rookmelder verplicht op elke verdieping met een woonruimte in álle woningen in Nederland. De verhuurder moet deze plaatsen.",
@@ -1041,8 +1041,8 @@ window.KNM_QUESTIONS_1_4 = [
     questionEn: "How do most people in the Netherlands finance buying a home?",
     options: [
       { nl: "Met een hypotheek bij een bank, via de notaris.", ru: "С помощью ипотеки в банке, через нотариуса.", en: "With a hypotheek (mortgage) from a bank, finalized through a notaris (notary)." },
-      { nl: "Met maandelijkse huurtoeslag van de Belastingdienst.", ru: "С помощью ежемесячной huurtoeslag от налоговой.", en: "With monthly huurtoeslag (rent allowance) from the Belastingdienst." },
-      { nl: "Met een langdurige uitkering van het UWV.", ru: "С помощью долгосрочного пособия от UWV.", en: "With a long-term benefit from the UWV." }
+      { nl: "Met een renteloze woonlening rechtstreeks van de gemeente of corporatie.", ru: "С помощью беспроцентного жилищного займа напрямую от муниципалитета или корпорации.", en: "With an interest-free housing loan directly from the municipality or housing corporation." },
+      { nl: "Met een maandelijkse koopsubsidie van de Belastingdienst via Mijn Toeslagen.", ru: "С помощью ежемесячной субсидии на покупку от Belastingdienst через Mijn Toeslagen.", en: "With a monthly home-purchase allowance from the Belastingdienst via Mijn Toeslagen." }
     ],
     correct: 0,
     explainNl: "Een hypotheek is een lening speciaal voor het kopen van een woning. De overdracht en hypotheekakte worden officieel getekend bij de notaris.",
@@ -1060,8 +1060,8 @@ window.KNM_QUESTIONS_1_4 = [
     questionEn: "What are these municipal taxes?",
     options: [
       { nl: "Belastingen voor afval en riolering van de gemeente.", ru: "Муниципальные налоги за вывоз мусора и канализацию.", en: "Municipal taxes for waste collection and sewage." },
-      { nl: "Een boete omdat het gezin te veel drinkwater verbruikte.", ru: "Штраф за слишком большой расход питьевой воды.", en: "A fine because the family used too much drinking water." },
-      { nl: "Vrijwillige bijdragen voor sportclubs in de gemeente.", ru: "Добровольные взносы на спортклубы в муниципалитете.", en: "Voluntary contributions for sports clubs in the municipality." }
+      { nl: "Een maandelijkse bijdrage aan de woningcorporatie voor groot onderhoud.", ru: "Ежемесячный взнос жилищной корпорации на капитальный ремонт.", en: "A monthly contribution to the housing corporation for major maintenance." },
+      { nl: "Een landelijke inkomstenbelasting die via de gemeente wordt ingehouden.", ru: "Национальный подоходный налог, удерживаемый через муниципалитет.", en: "A national income tax collected through the municipality." }
     ],
     correct: 0,
     explainNl: "Alle huishoudens betalen gemeentelijke belastingen (afval, riool) en waterschapsbelasting. Mensen op bijstandsniveau kunnen bij de gemeente kwijtschelding aanvragen.",
@@ -1079,8 +1079,8 @@ window.KNM_QUESTIONS_1_4 = [
     questionEn: "What should Anas keep in mind when setting up gas, electricity, and water?",
     options: [
       { nl: "Hij kiest zelf een energieleverancier, maar niet het waterbedrijf.", ru: "Поставщика энергии он выбирает сам, а поставщика воды — нет.", en: "He chooses his own energy supplier, but not the water company." },
-      { nl: "De gemeente regelt gratis elektriciteit voor nieuwe huurders.", ru: "Муниципалитет бесплатно подключает электричество новым жильцам.", en: "The gemeente (municipality) arranges free electricity for new tenants." },
-      { nl: "De verhuurder betaalt altijd de rekeningen voor gas, stroom en water.", ru: "Арендодатель всегда оплачивает счета за газ, свет и воду.", en: "The landlord always pays the bills for gas, electricity, and water." }
+      { nl: "Hij kiest zelf zowel zijn energieleverancier als zijn drinkwaterbedrijf.", ru: "Он сам выбирает как поставщика энергии, так и компанию питьевой воды.", en: "He chooses both his own energy supplier and his own drinking water company." },
+      { nl: "De verhuurder sluit bij elk huurcontract de contracten voor gas, stroom en water af.", ru: "Арендодатель при каждом договоре аренды сам оформляет контракты на газ, свет и воду.", en: "The landlord sets up the gas, electricity, and water contracts for every rental agreement." }
     ],
     correct: 0,
     explainNl: "Op de vrije energiemarkt kiest u zelf een leverancier voor gas en elektriciteit (en noteert u de meterstanden bij intrek). Drinkwater komt altijd van het regionale waterbedrijf.",
@@ -1099,7 +1099,7 @@ window.KNM_QUESTIONS_1_4 = [
     options: [
       { nl: "Zij krijgt het te veel betaalde bedrag terug van de leverancier.", ru: "Поставщик энергии вернёт ей переплаченную сумму.", en: "She gets the overpaid amount refunded by the supplier." },
       { nl: "Zij raakt het extra betaalde geld aan het einde van het jaar kwijt.", ru: "Переплаченные деньги сгорают в конце расчётного года.", en: "She forfeits the extra money paid at the end of the year." },
-      { nl: "Zij moet een boete betalen omdat ze minder energie verbruikte.", ru: "Она платит штраф за слишком низкое потребление энергии.", en: "She has to pay a fine for using less energy." }
+      { nl: "Het te veel betaalde bedrag blijft als verplichte borg staan voor volgend jaar.", ru: "Переплаченная сумма остаётся обязательным залогом на следующий год.", en: "The overpaid amount is kept as a mandatory deposit for the following year." }
     ],
     correct: 0,
     explainNl: "Op de jaarafrekening wordt uw werkelijke verbruik vergeleken met uw maandelijkse voorschotten: gebruikte u minder, dan krijgt u geld terug; gebruikte u meer, dan moet u bijbetalen.",
@@ -1234,7 +1234,7 @@ window.KNM_QUESTIONS_1_4 = [
     options: [
       { nl: "De basisverzekering betaalt tandartskosten voor volwassenen.", ru: "Базовая страховка оплачивает стоматолога для взрослых.", en: "Basic health insurance pays dental costs for adults." },
       { nl: "Selma betaalt zelf omdat de tandarts niet in de basisverzekering zit.", ru: "Сельма платит сама, так как стоматолог не входит в базовую страховку.", en: "Selma pays herself because dental care for adults is not covered by basic health insurance." },
-      { nl: "De gemeente betaalt de rekening voor alle inwoners.", ru: "Счёт оплачивает муниципалитет за всех жителей.", en: "The gemeente (municipality) pays the bill for all residents." }
+      { nl: "Zij betaalt eerst haar eigen risico, daarna vergoedt de basisverzekering de rest.", ru: "Сначала она платит своё eigen risico, а остальное покрывает базовая страховка.", en: "She pays her eigen risico first, and basic insurance reimburses the rest." }
     ],
     correct: 1,
     explainNl: "Voor kinderen tot 18 jaar wordt de tandarts wél vergoed uit de basisverzekering. Volwassenen (18+) moeten zelf betalen of een aanvullende tandartsverzekering afsluiten.",
@@ -1271,8 +1271,8 @@ window.KNM_QUESTIONS_1_4 = [
     questionEn: "Who normally supervises a healthy pregnancy in the Netherlands?",
     options: [
       { nl: "De verloskundige.", ru: "Акушерка verloskundige.", en: "The verloskundige (midwife)." },
-      { nl: "Een chirurg in het ziekenhuis.", ru: "Хирург в больнице.", en: "A surgeon at the hospital." },
-      { nl: "De apotheker in de wijk.", ru: "Аптекарь в районе.", en: "The local pharmacist." }
+      { nl: "De gynaecoloog in het ziekenhuis.", ru: "Гинеколог в больнице.", en: "The gynecologist at the hospital." },
+      { nl: "De jeugdarts van het consultatiebureau.", ru: "Детский врач в consultatiebureau.", en: "The youth doctor at the consultatiebureau." }
     ],
     correct: 0,
     explainNl: "Een normale zwangerschap wordt in Nederland begeleid door een verloskundige. Alleen bij medische risico's of complicaties verwijst zij naar de gynaecoloog in het ziekenhuis.",
@@ -1290,8 +1290,8 @@ window.KNM_QUESTIONS_1_4 = [
     questionEn: "Which institution monitors babies and toddlers from age 0 to 4?",
     options: [
       { nl: "Het consultatiebureau.", ru: "Детская консультация consultatiebureau.", en: "The consultatiebureau (child health clinic)." },
-      { nl: "Het UWV Werkbedrijf.", ru: "Ведомство по труду UWV.", en: "The UWV Werkbedrijf." },
-      { nl: "De openbare basisschool.", ru: "Начальная школа basisschool.", en: "The public primary school (basisschool)." }
+      { nl: "De huisartsenpost.", ru: "Дежурная клиника (HAP).", en: "The out-of-hours GP clinic." },
+      { nl: "De kraamzorg.", ru: "Послеродовый уход (kraamzorg).", en: "Maternity care (kraamzorg)." }
     ],
     correct: 0,
     explainNl: "Het consultatiebureau controleert gratis de groei en ontwikkeling van kinderen van 0 tot 4 jaar en geeft de gratis (vrijwillige) vaccinaties uit het Rijksvaccinatieprogramma.",
@@ -1327,9 +1327,9 @@ window.KNM_QUESTIONS_1_4 = [
     questionRu: "Имеет ли врач право рассказать отцу эту медицинскую информацию?",
     questionEn: "Is the huisarts (GP) allowed to share this medical information with the father?",
     options: [
-      { nl: "Ja, ouders mogen altijd het medisch dossier van hun kind inzien.", ru: "Да, родители всегда могут узнать диагноз своего ребёнка.", en: "Yes, parents may always access their child's medical record." },
+      { nl: "Ja, ouders hebben recht op inzage in het dossier van kinderen tot 21 jaar.", ru: "Да, родители имеют право видеть медицинскую карту детей до 21 года.", en: "Yes, parents have the right to view their children's medical records up to age 21." },
       { nl: "Nee, door het beroepsgeheim mag dat niet zonder toestemming.", ru: "Нет, врачебная тайна запрещает это без согласия сына.", en: "No, medical confidentiality (beroepsgeheim) forbids this without the son's permission." },
-      { nl: "Ja, maar alleen als de vader de maandpremie zelf betaalt.", ru: "Да, но только если отец сам оплачивает его страховку.", en: "Yes, but only if the father pays the monthly insurance premium himself." }
+      { nl: "Ja, zolang de vader de zorgpremie betaalt en op hetzelfde adres woont.", ru: "Да, пока отец оплачивает медицинскую страховку и живёт по тому же адресу.", en: "Yes, as long as the father pays the health insurance premium and lives at the same address." }
     ],
     correct: 1,
     explainNl: "Artsen hebben medisch beroepsgeheim. Vanaf 16 jaar beslist een jongere zelf over zijn medische behandeling en dossier, en mag een arts niets met ouders delen zonder toestemming.",
@@ -1366,8 +1366,8 @@ window.KNM_QUESTIONS_1_4 = [
     questionEn: "Where can the family apply for domestic help and home support?",
     options: [
       { nl: "Bij de gemeente.", ru: "В муниципалитет.", en: "At the gemeente (municipality)." },
-      { nl: "Bij het UWV.", ru: "В ведомство UWV.", en: "At the UWV." },
-      { nl: "Bij DUO.", ru: "В службу DUO.", en: "At DUO." }
+      { nl: "Bij de huisarts via de basiszorgverzekering.", ru: "У домашнего врача по базовой страховке.", en: "Through the GP under basic health insurance." },
+      { nl: "Bij de Sociale Verzekeringsbank (SVB).", ru: "В Sociale Verzekeringsbank (SVB).", en: "At the Sociale Verzekeringsbank (SVB)." }
     ],
     correct: 0,
     explainNl: "Via de Wet maatschappelijke ondersteuning (Wmo) helpt de gemeente ouderen en mensen met een beperking met huishoudelijke hulp, aanpassingen in huis of vervoer.",
@@ -1386,7 +1386,7 @@ window.KNM_QUESTIONS_1_4 = [
     options: [
       { nl: "Op elke willekeurige dag van het kalenderjaar.", ru: "В любой день календарного года без ограничений.", en: "On any random day of the calendar year." },
       { nl: "Eén keer per jaar aan het einde van het jaar.", ru: "Один раз в год в конце календарного года.", en: "Once a year at the end of the calendar year." },
-      { nl: "Nooit, u blijft verplicht bij uw eerste verzekeraar.", ru: "Никогда, вы привязаны к первой страховой навсегда.", en: "Never; you must stay with your first insurer permanently." }
+      { nl: "Pas na vijf jaar bij dezelfde verzekeraar of na een verhuizing.", ru: "Только через пять лет в одной страховой или после переезда.", en: "Only after five years with the same insurer or after moving house." }
     ],
     correct: 1,
     explainNl: "Overstappen van zorgverzekering kan eens per jaar tijdens het overstapseizoen (november–december, opzeggen vóór 1 januari). Voor de basisverzekering geldt acceptatieplicht.",
@@ -1404,8 +1404,8 @@ window.KNM_QUESTIONS_1_4 = [
     questionEn: "What happens if a resident aged 18 or older does NOT register a choice in the Donorregister?",
     options: [
       { nl: "Hij staat geregistreerd met 'geen bezwaar tegen orgaandonatie'.", ru: "Он регистрируется со статусом «нет возражений против донорства».", en: "They are registered as having 'no objection to organ donation' ('geen bezwaar')." },
-      { nl: "Hij krijgt automatisch een boete van € 500 van de overheid.", ru: "Ему автоматически приходит штраф €500 от государства.", en: "They automatically receive a €500 fine from the government." },
-      { nl: "Hij verliest direct het recht op zijn basiszorgverzekering.", ru: "Он сразу теряет право на базовую медицинскую страховку.", en: "They immediately lose their right to basic health insurance." }
+      { nl: "Hij staat automatisch geregistreerd als 'nee, geen toestemming'.", ru: "Он автоматически регистрируется как «нет, без согласия».", en: "He is automatically registered as 'no, no consent'." },
+      { nl: "De huisarts beslist later zelf over orgaandonatie.", ru: "Домашний врач позже сам решает вопрос о донорстве.", en: "The GP later decides on organ donation alone." }
     ],
     correct: 0,
     explainNl: "Volgens de Donorwet krijgt iedereen vanaf 18 jaar brieven om zelf een keuze vast te leggen (Ja, Nee, partner/familie beslist, of specifiek persoon). Vul je niets in, dan wordt 'geen bezwaar' geregistreerd.",
@@ -1461,8 +1461,8 @@ window.KNM_QUESTIONS_1_4 = [
     questionEn: "Why are Dutch GPs reluctant to prescribe antibiotics quickly?",
     options: [
       { nl: "Ze helpen niet tegen virussen en maken bacteriën resistent.", ru: "Они не действуют на вирусы и вызывают устойчивость бактерий.", en: "They do not work against viruses and cause bacteria to become resistant." },
-      { nl: "Omdat antibiotica in Nederland volledig bij wet verboden zijn.", ru: "Потому что антибиотики в Нидерландах полностью запрещены.", en: "Because antibiotics are completely banned by law in the Netherlands." },
-      { nl: "Omdat Nederlandse apotheken geen antibiotica mogen verkopen.", ru: "Потому что нидерландским аптекам запрещено продавать антибиотики.", en: "Because Dutch pharmacies are not allowed to sell antibiotics." }
+      { nl: "Omdat antibiotica in Nederland niet onder de basiszorgverzekering vallen.", ru: "Потому что антибиотики в Нидерландах не входят в базовую медицинскую страховку.", en: "Because antibiotics are not covered by basic health insurance in the Netherlands." },
+      { nl: "Omdat eerst een specialist in het ziekenhuis antibiotica moet voorschrijven.", ru: "Потому что выписывать антибиотики имеет право лишь специалист в больнице.", en: "Because only a hospital specialist is allowed to prescribe antibiotics first." }
     ],
     correct: 0,
     explainNl: "Nederlandse artsen zijn terughoudend met antibiotica om antibioticaresistentie te voorkomen; bij virale infecties geneest het lichaam meestal vanzelf.",
@@ -1480,8 +1480,8 @@ window.KNM_QUESTIONS_1_4 = [
     questionEn: "What is the right sequence of steps to resolve a healthcare complaint?",
     options: [
       { nl: "Eerst praten met de arts en daarna met de klachtenfunctionaris.", ru: "Сначала поговорить с врачом, затем обратиться к менеджеру по жалобам.", en: "First talk with the doctor, and then contact the klachtenfunctionaris (complaints officer)." },
-      { nl: "Direct 112 bellen om de politie te waarschuwen.", ru: "Сразу позвонить 112, чтобы вызвать полицию.", en: "Call 112 immediately to alert the police." },
-      { nl: "Direct uw inschrijving bij de gemeente opzeggen.", ru: "Сразу аннулировать регистрацию в муниципалитете.", en: "Immediately cancel your registration with the gemeente (municipality)." }
+      { nl: "Direct een klacht indienen bij de eigen gemeente.", ru: "Сразу подать жалобу в свой муниципалитет.", en: "Immediately file a complaint with the municipality." },
+      { nl: "Direct stoppen met het betalen van de zorgpremie.", ru: "Сразу прекратить оплачивать взносы страховки.", en: "Immediately stop paying the health insurance premium." }
     ],
     correct: 0,
     explainNl: "Elke zorginstelling heeft verplicht een onafhankelijke klachtenfunctionaris. Praat eerst met de zorgverlener, en schakel daarna zo nodig de klachtenfunctionaris in.",
@@ -1499,8 +1499,8 @@ window.KNM_QUESTIONS_1_4 = [
     questionEn: "How do you log in securely to a Dutch hospital's patient portal?",
     options: [
       { nl: "Met uw persoonlijke DigiD.", ru: "С помощью личного DigiD.", en: "With your personal DigiD." },
-      { nl: "Met het wachtwoord van een familielid.", ru: "С помощью пароля родственника.", en: "With a family member's password." },
-      { nl: "Door uw BSN per e-mail te sturen.", ru: "Отправив свой BSN по электронной почте.", en: "By sending your BSN (citizen service number) via email." }
+      { nl: "Met uw polisnummer van de zorgverzekeraar en geboortedatum.", ru: "С помощью номера полиса страховой компании и даты рождения.", en: "With your health insurance policy number and date of birth." },
+      { nl: "Met het algemene wachtwoord van uw huisartsenpraktijk.", ru: "С помощью общего пароля вашей клиники домашнего врача.", en: "With the general password of your GP practice." }
     ],
     correct: 0,
     explainNl: "Ziekenhuizen en veel huisartsen gebruiken beveiligde patiëntenportalen waar u veilig inlogt met uw eigen DigiD. Deel uw DigiD nooit met anderen.",
