@@ -19,10 +19,10 @@ window.SCHRIJVEN_DRILLS = [
     promptEn: "Which sentence with 'omdat' is grammatically correct?",
     options: [
       "Ik kan niet komen, omdat ik ben ziek.",
-      "Ik kan niet komen, omdat ik ziek ben.",
-      "Ik kan niet komen, omdat ben ik ziek."
+      "Ik kan niet komen, omdat ben ik ziek.",
+      "Ik kan niet komen, omdat ik ziek ben."
     ],
-    correct: 1,
+    correct: 2,
     explainRu: "После «omdat» (а также «als», «dat», «of») глагол ВСЕГДА уходит в самый конец придаточного предложения: ...omdat ik ziek BEN. С «want» порядок обычный: ...want ik ben ziek.",
     explainEn: "After 'omdat' (and also 'als', 'dat', 'of'), the verb ALWAYS moves to the very end of the subordinate clause: ...omdat ik ziek BEN. With 'want', word order stays normal: ...want ik ben ziek."
   },
@@ -58,10 +58,10 @@ window.SCHRIJVEN_DRILLS = [
     promptEn: "Which closing is appropriate for a formal email (to a teacher, landlord, or store)?",
     options: [
       "Groetjes en een dikke kus, [Имя]",
-      "Veel liefs van mij, [Имя]",
-      "Met vriendelijke groet, [Имя]"
+      "Met vriendelijke groet, [Имя Фамилия]",
+      "Veel liefs van mij, [Имя]"
     ],
-    correct: 2,
+    correct: 1,
     explainRu: "«Liefs» и «Kus» используют только для семьи и близких друзей. Для всех формальных и полуформальных писем беспроигрышно подходит «Met vriendelijke groet,» (или «Vriendelijke groet,»).",
     explainEn: "'Liefs' and 'Kus' are only for family and close friends. For all formal and semi-formal emails, 'Met vriendelijke groet,' (or 'Vriendelijke groet,') is always a safe choice."
   },
@@ -75,8 +75,8 @@ window.SCHRIJVEN_DRILLS = [
       "Iemand heeft gestolen mijn tas."
     ],
     correct: 0,
-    explainRu: "В Perfectum вспомогательный глагол (heeft) стоит на 2-м месте, а причастие (gestolen / gekocht / gewerkt) — строго в КОНЦЕ предложения.",
-    explainEn: "In the Perfectum, the auxiliary verb (heeft) goes in 2nd position, and the past participle (gestolen / gekocht / gewerkt) goes strictly at the END of the sentence."
+    explainRu: "Глагол «stelen» образует Perfectum с «hebben» (heeft), а не с «zijn» (is). Вспомогательный глагол (heeft) стоит на 2-м месте, а причастие (gestolen / gekocht / gewerkt) — в КОНЦЕ предложения.",
+    explainEn: "The verb 'stelen' forms the Perfectum with 'hebben' (heeft), not 'zijn' (is). The auxiliary verb (heeft) goes in 2nd position, and the past participle (gestolen / gekocht / gewerkt) goes at the END of the sentence."
   },
   {
     id: "d07", cat: "Модальные глаголы (kunnen / willen / moeten)", catEn: "Modal verbs (kunnen / willen / moeten)",
@@ -84,10 +84,10 @@ window.SCHRIJVEN_DRILLS = [
     promptEn: "How do you correctly ask to reschedule an appointment?",
     options: [
       "Ik wil verzetten onze afspraak.",
-      "Ik wil graag onze afspraak verzetten.",
-      "Ik wil graag verzetten onze afspraak."
+      "Ik wil graag verzetten onze afspraak.",
+      "Ik wil onze afspraak graag verzetten."
     ],
-    correct: 1,
+    correct: 2,
     explainRu: "При модальном глаголе (wil / kan / moet) второй глагол (инфинитив — verzetten, ruilen, komen) ВСЕГДА уходит в самый конец предложения.",
     explainEn: "With a modal verb (wil / kan / moet), the second verb (infinitive — verzetten, ruilen, komen) ALWAYS goes to the very end of the sentence."
   },
@@ -109,13 +109,13 @@ window.SCHRIJVEN_DRILLS = [
     promptRu: "Как правильно спросить коллегу, может ли она поменяться сменой?",
     promptEn: "How do you politely ask a colleague if they can swap shifts with you?",
     options: [
-      "Ik vraag of jij kunt met mij ruilen.",
       "Kun je misschien met mij ruilen?",
+      "Ik vraag of jij kunt met mij ruilen.",
       "Jij moet met mij ruilen."
     ],
-    correct: 1,
-    explainRu: "На экзамене A2 короткий прямой вопрос («Kun je misschien met mij ruilen?») намного проще и безопаснее, чем длинное придаточное с «of» (где глагол уходит в конец).",
-    explainEn: "On the A2 exam, a short direct question ('Kun je misschien met mij ruilen?') is much simpler and safer than a long subordinate clause with 'of' (where the verb moves to the end)."
+    correct: 0,
+    explainRu: "Короткий прямой вопрос («Kun je misschien met mij ruilen?») — вежливый и самый безопасный вариант на A2. Второй вариант ошибочен грамматически (после «of» глаголы уходят в конец: «...of je met mij kunt ruilen», а «Ik vraag of...» звучит неестественно), а «Jij moet...» — слишком грубый приказ.",
+    explainEn: "A short direct question ('Kun je misschien met mij ruilen?') is polite and the safest A2 choice. The second option is grammatically incorrect (after 'of', the verbs move to the end: '...of je met mij kunt ruilen', and 'Ik vraag of...' sounds unnatural), while 'Jij moet...' is too rude."
   },
   {
     id: "d10", cat: "Заглавные буквы и дни недели", catEn: "Capitalization & days of the week",
@@ -123,10 +123,10 @@ window.SCHRIJVEN_DRILLS = [
     promptEn: "How are days of the week and months written in the middle of a Dutch sentence?",
     options: [
       "Ik kan op Maandag 14 Mei komen.",
-      "Ik kan op maandag 14 mei komen.",
-      "Ik kan op Maandag 14 mei komen."
+      "Ik kan op Maandag 14 mei komen.",
+      "Ik kan op maandag 14 mei komen."
     ],
-    correct: 1,
+    correct: 2,
     explainRu: "В нидерландском языке дни недели (maandag, dinsdag...) и месяцы (mei, juni...) пишутся со строчной (маленькой) буквы, если они не стоят в самом начале предложения!",
     explainEn: "In Dutch, days of the week (maandag, dinsdag...) and months (mei, juni...) are written in lowercase unless they are at the very beginning of a sentence!"
   },

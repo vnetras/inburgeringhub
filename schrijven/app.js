@@ -103,6 +103,7 @@
           showRu: p.showRu !== undefined ? p.showRu : true,
           history: Array.isArray(p.history) ? p.history : [],
           drillSolved: p.drillSolved || {},
+          drillPicks: p.drillPicks && typeof p.drillPicks === "object" ? p.drillPicks : {},
           aiProvider: p.aiProvider || "gemini",
           aiModel: p.aiModel || "",
           aiKey: p.aiKey || ""
@@ -113,6 +114,7 @@
       showRu: true,
       history: [],
       drillSolved: {},
+      drillPicks: {},
       aiProvider: "gemini",
       aiModel: "",
       aiKey: ""
@@ -963,8 +965,12 @@
   }
 
   function renderDrills() {
+    const solvedCount = window.SCHRIJVEN_DRILLS.filter((d) => state.drillSolved[d.id] === true).length;
+    const answeredCount = window.SCHRIJVEN_DRILLS.filter((d) => state.drillPicks[d.id] !== undefined || state.drillSolved[d.id] === true).length;
+
     const drillsHtml = window.SCHRIJVEN_DRILLS.map((d, idx) => {
-      const chosen = ui["drillPick_" + d.id];
+      const savedPick = state.drillPicks[d.id];
+      const chosen = savedPick !== undefined ? savedPick : (state.drillSolved[d.id] === true ? d.correct : undefined);
       const answered = chosen !== undefined;
       return `
         <div class="card">
@@ -996,8 +1002,14 @@
       ${renderHeader()}
       <main class="container">
         <div class="section-head" style="margin-top:0;">
-          <h2>${t("A2 Grammar Drills: common Schrijven traps", "Тренажёр базы A2: главные ловушки Schrijven")}</h2>
-          <span class="sub">${t("Inversion, want vs omdat, email tone, Perfectum, capitalization, and form formats", "Инверсия, want vs omdat, тон письма, Perfectum, заглавные буквы и формат формуляров")}</span>
+          <div>
+            <h2>${t("A2 Grammar Drills: common Schrijven traps", "Тренажёр базы A2: главные ловушки Schrijven")}</h2>
+            <span class="sub">${t("Inversion, want vs omdat, email tone, Perfectum, capitalization, and form formats", "Инверсия, want vs omdat, тон письма, Perfectum, заглавные буквы и формат формуляров")}</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+            <span class="tag ${solvedCount === window.SCHRIJVEN_DRILLS.length ? "tag-green" : "tag-blue"}">${solvedCount}/${window.SCHRIJVEN_DRILLS.length} ${t("correct", "верно")}</span>
+            ${answeredCount > 0 ? `<button class="btn btn-outline btn-sm" data-action="reset-drills">${t("↺ Reset", "↺ Сбросить")}</button>` : ""}
+          </div>
         </div>
         <div class="cards-grid">${drillsHtml}</div>
       </main>
@@ -1131,7 +1143,7 @@
 
   function renderSyncModal() {
     if (ui.modal !== "sync") return "";
-    const exportObj = { showRu: state.showRu, history: state.history, drillSolved: state.drillSolved };
+    const exportObj = { showRu: state.showRu, history: state.history, drillSolved: state.drillSolved, drillPicks: state.drillPicks };
     const code = btoa(unescape(encodeURIComponent(JSON.stringify(exportObj))));
     return `
       <div class="modal-backdrop" data-action="close-modal">
@@ -1266,6 +1278,7 @@
         const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
         if (Array.isArray(parsed.history)) state.history = parsed.history;
         if (parsed.drillSolved) state.drillSolved = parsed.drillSolved;
+        if (parsed.drillPicks && typeof parsed.drillPicks === "object") state.drillPicks = parsed.drillPicks;
         if (parsed.showRu !== undefined) state.showRu = !!parsed.showRu;
         saveState();
         ui.modal = null;
@@ -1403,8 +1416,13 @@
       const idx = Number(btn.dataset.idx);
       const drill = window.SCHRIJVEN_DRILLS.find((d) => d.id === id);
       if (!drill) return;
-      ui["drillPick_" + id] = idx;
+      state.drillPicks[id] = idx;
       state.drillSolved[id] = idx === drill.correct;
+      saveState();
+      render();
+    } else if (act === "reset-drills") {
+      state.drillPicks = {};
+      state.drillSolved = {};
       saveState();
       render();
     }
