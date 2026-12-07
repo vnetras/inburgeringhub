@@ -85,10 +85,7 @@
           showRu: p.showRu !== undefined ? p.showRu : true,
           history: Array.isArray(p.history) ? p.history : [],
           drillSolved: p.drillSolved || {},
-          drillPicks: p.drillPicks && typeof p.drillPicks === "object" ? p.drillPicks : {},
-          aiProvider: p.aiProvider || "gemini",
-          aiModel: p.aiModel || "",
-          aiKey: p.aiKey || ""
+          drillPicks: p.drillPicks && typeof p.drillPicks === "object" ? p.drillPicks : {}
         };
       }
     } catch (e) {}
@@ -96,10 +93,7 @@
       showRu: true,
       history: [],
       drillSolved: {},
-      drillPicks: {},
-      aiProvider: "gemini",
-      aiModel: "",
-      aiKey: ""
+      drillPicks: {}
     };
   }
 
@@ -108,14 +102,122 @@
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
   }
 
+  const TURNSTILE_SITEKEY = "0x4AAAAAAGkis6Jmb6_SBa5q";
+  let turnstileLoadPromise = null;
+
+  function loadTurnstileScript() {
+    if (window.turnstile) return Promise.resolve();
+    if (turnstileLoadPromise) return turnstileLoadPromise;
+    turnstileLoadPromise = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      s.async = true;
+      s.defer = true;
+      s.onload = () => resolve();
+      s.onerror = () => {
+        turnstileLoadPromise = null;
+        reject(new Error(t("Could not load Cloudflare Turnstile verification.", "Не удалось загрузить проверку Cloudflare Turnstile.")));
+      };
+      document.head.appendChild(s);
+    });
+    return turnstileLoadPromise;
+  }
+
+  function getTurnstileToken() {
+    return loadTurnstileScript().then(() => new Promise((resolve, reject) => {
+      const existing = document.getElementById("ih-ts-host");
+      if (existing) existing.remove();
+
+      const host = document.createElement("div");
+      host.id = "ih-ts-host";
+      host.style.cssText = "position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(15,23,42,0.35);padding:1rem;";
+      host.innerHTML = `<div style="background:#fff;border-radius:12px;padding:1rem 1.15rem;box-shadow:0 16px 40px rgba(15,23,42,0.22);display:flex;flex-direction:column;align-items:center;gap:0.65rem;max-width:340px;width:100%;">
+        <div style="font-size:0.86rem;font-weight:700;color:#0f172a;">${esc(t("Quick bot check…", "Быстрая проверка…"))}</div>
+        <div id="ih-ts-widget"></div>
+        <button type="button" id="ih-ts-cancel" style="font:inherit;font-size:0.8rem;padding:0.35rem 0.75rem;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;color:#334155;cursor:pointer;">${esc(t("Cancel", "Отмена"))}</button>
+      </div>`;
+      document.body.appendChild(host);
+
+      let widgetId = null;
+      let done = false;
+      const cleanup = () => {
+        clearTimeout(timer);
+        if (widgetId !== null && window.turnstile) {
+          try { window.turnstile.remove(widgetId); } catch (e) {}
+        }
+        host.remove();
+      };
+      const finish = (fn, val) => {
+        if (done) return;
+        done = true;
+        cleanup();
+        fn(val);
+      };
+
+      const timer = setTimeout(() => {
+        finish(reject, new Error(t("Verification timed out — please try again.", "Время проверки истекло — попробуйте ещё раз.")));
+      }, 45000);
+
+      host.querySelector("#ih-ts-cancel")?.addEventListener("click", () => {
+        finish(reject, new Error(t("Verification cancelled.", "Проверка отменена.")));
+      });
+
+      try {
+        widgetId = window.turnstile.render("#ih-ts-widget", {
+          sitekey: TURNSTILE_SITEKEY,
+          action: "grade",
+          appearance: "always",
+          callback: (token) => finish(resolve, token),
+          "error-callback": () => finish(reject, new Error(t("Verification error — please retry.", "Ошибка проверки — попробуйте ещё раз."))),
+          "expired-callback": () => finish(reject, new Error(t("Verification expired — please retry.", "Проверка устарела — попробуйте ещё раз.")))
+        });
+      } catch (err) {
+        finish(reject, err);
+      }
+    }));
+  }
+
+  function compressHandwritingPhoto(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error("read_failed"));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error("img_decode_failed"));
+        img.onload = () => {
+          const maxSide = 1280;
+          let w = img.naturalWidth || img.width;
+          let h = img.naturalHeight || img.height;
+          if (w > maxSide || h > maxSide) {
+            const scale = maxSide / Math.max(w, h);
+            w = Math.round(w * scale);
+            h = Math.round(h * scale);
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL("image/jpeg", 0.82));
+        };
+        img.src = String(reader.result || "");
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
   const ui = {
     view: "home", // home | exam | results | drills | phrases | guide
-    modal: null,  // null | ai
+    modal: null,  // null | sync
     session: null,
     results: null,
     timerId: null,
     aiLoading: false,
     aiError: "",
+    aiRemaining: null,
+    aiLimit: 8,
     copyFeedback: ""
   };
 
@@ -384,7 +486,6 @@
   }
 
   function renderHeader() {
-    const aiReady = !!(state.aiKey && state.aiKey.trim());
     return `
       <header class="site-header">
         <div class="header-inner">
@@ -410,9 +511,6 @@
             <button class="lang-pill" data-action="toggle-ru" role="switch" aria-checked="${state.showRu}" title="${esc(t("Show or hide English hints for tasks", "Показать или скрыть русский перевод заданий"))}">
               <span>${t("EN hints", "RU перевод")}</span>
               <span class="toggle-switch ${state.showRu ? "is-on" : ""}" aria-hidden="true"></span>
-            </button>
-            <button class="lang-pill" data-action="open-ai-modal" title="${esc(t("Configure optional AI grading (typed text & handwritten photos)", "Настроить опциональную AI-проверку (текст и фото рукописи)"))}">
-              <span>🤖 AI: ${aiReady ? t("on ✓", "вкл ✓") : t("setup", "настроить")}</span>
             </button>
             <button class="lang-pill" data-action="open-sync-modal" title="${esc(t("Transfer progress to another device", "Перенести прогресс на другой компьютер"))}">
               ${t("⇄ Sync", "⇄ Перенос")}
@@ -656,7 +754,7 @@
       : "";
 
     const headTitle = ev.source === "ai"
-      ? `${t("🤖 AI Rubric Score", "🤖 Оценка AI по рубрике")}: <span style="color:${passTask ? "var(--ok)" : "var(--err)"};">${ev.total} / ${ev.max} ${t("pts", "баллов")}</span>`
+      ? `${t("🤖 AI Estimate (A2 criteria, not DUO)", "🤖 Оценка AI по критериям A2 (не DUO)")}: <span style="color:${passTask ? "var(--ok)" : "var(--err)"};">${ev.total} / ${ev.max} ${t("pts", "баллов")}</span>`
       : isGraded
         ? `${t("✍ Self-Assessment Score", "✍ Ваша самооценка по рубрике")}: <span style="color:${passTask ? "var(--ok)" : "var(--err)"};">${ev.total} / ${ev.max} ${t("pts", "баллов")}</span>`
         : t("✓ Self-Check Checklist (no auto-score)", "✓ Чек-лист самопроверки (без авто-баллов)");
@@ -841,8 +939,8 @@
       <div class="photo-preview">
         <img src="${ans.photoDataUrl}" alt="${esc(t("Handwritten sheet photo", "Фото рукописи"))}" />
         <div style="flex:1; font-size:0.82rem;">
-          <b>${t("Handwritten sheet photo uploaded", "Фото рукописного листа загружено")}</b>
-          <div style="color:var(--ink-3);">${t("Click “🤖 Check with AI” to transcribe handwriting and grade by DUO rubric.", "Нажмите «🤖 Проверить через AI», чтобы распознать почерк и оценить по DUO.")}</div>
+          <b>${t("Handwritten sheet photo uploaded (EXIF stripped)", "Фото рукописного листа загружено (EXIF удалён)")}</b>
+          <div style="color:var(--ink-3);">${t("Click “🤖 Check with AI” to transcribe handwriting and get A2 feedback. Avoid real personal data.", "Нажмите «🤖 Проверить через AI», чтобы распознать почерк и получить разбор A2. Не пишите настоящие личные данные.")}</div>
         </div>
         <button class="btn btn-outline btn-sm" data-action="clear-photo">${t("✕ Remove", "✕ Убрать")}</button>
       </div>
@@ -863,7 +961,6 @@
               <span class="toggle-switch ${state.showRu ? "is-on" : ""}"></span>
             </button>
             <button class="btn btn-outline btn-sm" data-action="print-exam" data-exam="${s.exam.id}">${t("🖨 Print A4", "🖨 Печать A4")}</button>
-            <button class="btn btn-outline btn-sm" data-action="open-ai-modal">🤖 AI</button>
             <button class="btn btn-success btn-sm" data-action="finish-exam">${t("Finish exam →", "Завершить экзамен →")}</button>
           </div>
         </div>
@@ -914,15 +1011,25 @@
             ${photoHtml}
 
             <div class="check-actions">
-              <button class="btn btn-accent btn-sm" data-action="copy-ai-prompt">📋 ${ui.copyFeedback || t("Copy for AI (recommended)", "Скопировать для AI (лучшая проверка)")}</button>
-              <button class="btn btn-primary btn-sm" data-action="check-offline">${t("✓ Self-check & Model", "✓ Чек-лист и эталон")}</button>
-              <button class="btn btn-outline btn-sm" data-action="check-ai" ${ui.aiLoading ? "disabled" : ""}>
-                ${ui.aiLoading ? t("⏳ Checking via AI...", "⏳ Проверяю через AI...") : t("🤖 AI via API key", "🤖 AI по ключу")}
+              <button class="btn btn-accent btn-sm" data-action="check-ai" ${ui.aiLoading ? "disabled" : ""}>
+                ${ui.aiLoading
+                  ? t("⏳ Checking via AI…", "⏳ Проверяю через AI…")
+                  : (ui.aiRemaining !== null
+                      ? t(`🤖 Check with AI (${ui.aiRemaining}/${ui.aiLimit})`, `🤖 Проверить через AI (${ui.aiRemaining}/${ui.aiLimit})`)
+                      : t("🤖 Check with AI (free)", "🤖 Проверить через AI (бесплатно)"))}
               </button>
+              <button class="btn btn-outline btn-sm" data-action="copy-ai-prompt">📋 ${ui.copyFeedback || t("Copy for AI", "Скопировать для AI")}</button>
+              <button class="btn btn-primary btn-sm" data-action="check-offline">${t("✓ Self-check & Model", "✓ Чек-лист и эталон")}</button>
               <label class="photo-upload-label" title="${esc(t("Take a photo of your handwritten sheet for AI checking", "Сфотографируйте написанный ручкой лист для проверки через AI"))}">
                 ${t("📷 Photo of sheet", "📷 Фото рукописи")}
                 <input type="file" accept="image/*" capture="environment" data-photo-input="1" style="display:none;" />
               </label>
+            </div>
+            <div style="font-size:0.76rem; color:var(--ink-3); margin-top:-0.25rem;">
+              ${t(
+                "Free AI check: up to 8/day (no sign-up, no API key; AI estimate by A2 criteria, not a DUO grade). Use fictional personal details — answers are not stored.",
+                "Бесплатная AI-проверка: до 8/день (без регистрации и ключей; оценка AI по критериям A2, не оценка DUO). Используйте вымышленные данные — ответы не сохраняются."
+              )}
             </div>
 
             ${ui.aiError ? `<div class="check-item err">${esc(ui.aiError)}</div>` : ""}
@@ -1152,103 +1259,6 @@
     `;
   }
 
-  const AI_MODELS = {
-    gemini: [
-      { id: "gemini-4-hydrogen", en: "gemini-4-hydrogen (recommended — fast, text + handwriting)", ru: "gemini-4-hydrogen (рекомендуется — быстрая, текст + рукопись)" },
-      { id: "gemini-4-neon", en: "gemini-4-neon (balanced — deeper analysis)", ru: "gemini-4-neon (баланс — глубокий разбор)" },
-      { id: "gemini-4-carbon", en: "gemini-4-carbon (flagship reasoning)", ru: "gemini-4-carbon (флагман, максимум качества)" }
-    ],
-    openai: [
-      { id: "gpt-6.2-sol", en: "gpt-6.2-sol (recommended — primary flagship)", ru: "gpt-6.2-sol (рекомендуется — основная сильная)" },
-      { id: "gpt-6.1-terra", en: "gpt-6.1-terra (visual / handwriting focus)", ru: "gpt-6.1-terra (оптимизирована под фото рукописи)" },
-      { id: "gpt-6-luna", en: "gpt-6-luna (fast & cost-efficient)", ru: "gpt-6-luna (быстрая и экономичная)" }
-    ],
-    anthropic: [
-      { id: "claude-sonnet-5-5", en: "claude-sonnet-5-5 (recommended — text + handwriting)", ru: "claude-sonnet-5-5 (рекомендуется — текст + рукопись)" },
-      { id: "claude-opus-5-5", en: "claude-opus-5-5 (flagship)", ru: "claude-opus-5-5 (флагман)" },
-      { id: "claude-haiku-5-5", en: "claude-haiku-5-5 (fast & lower cost)", ru: "claude-haiku-5-5 (быстрая и дешевле)" }
-    ]
-  };
-
-  function normalizeAiProvider(p) {
-    return (p === "openai" || p === "anthropic") ? p : "gemini";
-  }
-
-  function initAiDraft() {
-    const prov = normalizeAiProvider(state.aiProvider);
-    const list = AI_MODELS[prov];
-    const saved = (state.aiModel || "").trim();
-    const isPreset = !saved || list.some((m) => m.id === saved);
-    ui.aiDraft = {
-      provider: prov,
-      modelPreset: isPreset ? (saved || list[0].id) : "__custom__",
-      customModel: isPreset ? "" : saved,
-      key: state.aiKey || ""
-    };
-  }
-
-  function renderAiModal() {
-    if (ui.modal !== "ai") return "";
-    if (!ui.aiDraft) initAiDraft();
-    const d = ui.aiDraft;
-    const list = AI_MODELS[d.provider] || AI_MODELS.gemini;
-    const keyPlaceholder = d.provider === "gemini" ? "AIza..." : (d.provider === "anthropic" ? "sk-ant-..." : "sk-...");
-    const customPlaceholder = d.provider === "gemini" ? "gemini-4-neon" : (d.provider === "anthropic" ? "claude-sonnet-5-5" : "gpt-6.2-astra");
-    return `
-      <div class="modal-backdrop" data-action="close-modal">
-        <div class="modal-card">
-          <div class="modal-head">
-            <h3>${t("🤖 AI Examiner Settings (optional)", "🤖 Настройки AI-проверки (опционально)")}</h3>
-            <button class="btn btn-outline btn-sm" data-action="close-modal">✕</button>
-          </div>
-          <p style="font-size:0.86rem; color:var(--ink-2); margin:0 0 0.65rem;">
-            ${t(
-              'Optional: add your own <b>Google Gemini</b>, <b>OpenAI</b>, or <b>Anthropic Claude</b> API key to grade typed answers and <b>handwritten sheet photos</b> directly here (without a key, the self-check checklist and “Copy for AI” remain 100% free).',
-              'Опционально: укажите свой API-ключ <b>Google Gemini</b>, <b>OpenAI</b> или <b>Anthropic Claude</b> для проверки текста и <b>фото рукописных бланков</b> прямо здесь (без ключа бесплатно работают чек-лист и «Скопировать для AI»).'
-            )}
-          </p>
-          <div style="font-size:0.82rem; color:var(--ink-2); background:#f8fafc; border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:8px; padding:0.55rem 0.7rem; margin-bottom:0.8rem; line-height:1.45;">
-            ${t(
-              '<b>🔒 Privacy:</b> Static site, no backend. Your key stays only in browser <code>localStorage</code> and goes directly to Google, OpenAI, or Anthropic — never to our servers (check DevTools → Network). Excluded from progress export.',
-              '<b>🔒 Безопасность:</b> статический сайт без бэкенда. Ключ хранится только в <code>localStorage</code> браузера и уходит напрямую в Google, OpenAI или Anthropic — никогда на наши серверы (проверяется в DevTools → Network). В экспорт прогресса не попадает.'
-            )}
-          </div>
-          <div style="display:flex; flex-direction:column; gap:0.75rem;">
-            <div>
-              <label class="duo-form-label" for="ai-provider">${t("AI Provider", "Провайдер AI")}</label>
-              <select id="ai-provider" class="write-input" style="margin-top:0.25rem;">
-                <option value="gemini" ${d.provider === "gemini" ? "selected" : ""}>Google Gemini (AI Studio)</option>
-                <option value="openai" ${d.provider === "openai" ? "selected" : ""}>OpenAI</option>
-                <option value="anthropic" ${d.provider === "anthropic" ? "selected" : ""}>Anthropic Claude</option>
-              </select>
-            </div>
-            <div>
-              <label class="duo-form-label" for="ai-model">${t("Model", "Модель")}</label>
-              <select id="ai-model" class="write-input" style="margin-top:0.25rem;">
-                ${list.map((m) => `<option value="${esc(m.id)}" ${d.modelPreset === m.id ? "selected" : ""}>${esc(t(m.en, m.ru))}</option>`).join("")}
-                <option value="__custom__" ${d.modelPreset === "__custom__" ? "selected" : ""}>${t("Custom model ID…", "Другая модель (ввести ID)…")}</option>
-              </select>
-            </div>
-            ${d.modelPreset === "__custom__" ? `
-              <div>
-                <label class="duo-form-label" for="ai-custom-model">${t("Custom model ID", "ID модели")}</label>
-                <input id="ai-custom-model" type="text" class="write-input" style="margin-top:0.25rem;" value="${esc(d.customModel)}" placeholder="${esc(customPlaceholder)}" autocomplete="off" />
-              </div>
-            ` : ""}
-            <div>
-              <label class="duo-form-label" for="ai-key">${t("Your API key", "Ваш API-ключ")}</label>
-              <input id="ai-key" type="password" class="write-input" style="margin-top:0.25rem;" value="${esc(d.key)}" placeholder="${esc(keyPlaceholder)}" autocomplete="off" />
-            </div>
-            <div class="card-actions" style="justify-content:flex-end;">
-              <button class="btn btn-outline btn-sm" data-action="clear-ai-key">${t("Remove key", "Удалить ключ")}</button>
-              <button class="btn btn-accent btn-sm" data-action="save-ai-key">${t("Save in browser", "Сохранить в браузере")}</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
   function renderSyncModal() {
     if (ui.modal !== "sync") return "";
     const exportObj = { showRu: state.showRu, history: state.history, drillSolved: state.drillSolved, drillPicks: state.drillPicks };
@@ -1262,8 +1272,8 @@
           </div>
           <p style="font-size:0.85rem; color:var(--ink-2); margin-top:0;">
             ${t(
-              "Copy the code below and paste it on another computer or phone. For security, your personal AI API key is <b>not included</b> in the export code.",
-              "Скопируйте код ниже и вставьте его на другом компьютере или телефоне. Ваш личный API-ключ AI в код переноса <b>не включается</b> ради безопасности."
+              "Copy the code below and paste it on another computer or phone to restore your exam history and A2 drills.",
+              "Скопируйте код ниже и вставьте его на другом компьютере или телефоне, чтобы перенести историю экзаменов и тесты базы A2."
             )}
           </p>
           <div style="display:flex; flex-direction:column; gap:0.65rem;">
@@ -1292,7 +1302,7 @@
     else if (ui.view === "phrases") html = renderPhrases();
     else if (ui.view === "guide") html = renderGuide();
     const footerHtml = ui.view !== "exam" ? renderFooter() : "";
-    app.innerHTML = html + footerHtml + renderAiModal() + renderSyncModal();
+    app.innerHTML = html + footerHtml + renderSyncModal();
   }
 
   function updateLiveCounterDom() {
@@ -1310,12 +1320,8 @@
 
   // ===== EVENT DELEGATION =====
   document.addEventListener("input", (e) => {
-    const el = e.target;
-    if (ui.modal === "ai" && ui.aiDraft) {
-      if (el.id === "ai-key") { ui.aiDraft.key = el.value; return; }
-      if (el.id === "ai-custom-model") { ui.aiDraft.customModel = el.value; return; }
-    }
     if (!ui.session || ui.view !== "exam") return;
+    const el = e.target;
     const task = ui.session.exam.tasks[ui.session.index];
     const ans = ui.session.answers[task.id];
     if (el.dataset.mainText) {
@@ -1332,36 +1338,22 @@
     }
   });
 
-  document.addEventListener("change", (e) => {
-    const el = e.target;
-    if (ui.modal === "ai" && ui.aiDraft) {
-      if (el.id === "ai-provider") {
-        const prov = normalizeAiProvider(el.value);
-        ui.aiDraft.provider = prov;
-        ui.aiDraft.modelPreset = AI_MODELS[prov][0].id;
-        ui.aiDraft.customModel = "";
-        render();
-        return;
-      }
-      if (el.id === "ai-model") {
-        ui.aiDraft.modelPreset = el.value;
-        render();
-        return;
-      }
-    }
+  document.addEventListener("change", async (e) => {
     if (!ui.session || ui.view !== "exam") return;
+    const el = e.target;
     const task = ui.session.exam.tasks[ui.session.index];
     const ans = ui.session.answers[task.id];
     if (el.type === "radio" && el.dataset.formField) {
       ans.fields[el.dataset.formField] = el.value;
       render();
     } else if (el.dataset.photoInput && el.files && el.files[0]) {
-      const reader = new FileReader();
-      reader.onload = () => {
-        ans.photoDataUrl = String(reader.result || "");
-        render();
-      };
-      reader.readAsDataURL(el.files[0]);
+      try {
+        ans.photoDataUrl = await compressHandwritingPhoto(el.files[0]);
+        ui.aiError = "";
+      } catch (err) {
+        ui.aiError = t("Could not process image — please try a JPG or PNG photo.", "Не удалось обработать фото — попробуйте JPG или PNG.");
+      }
+      render();
     }
   });
 
@@ -1390,10 +1382,6 @@
     } else if (act === "toggle-ru") {
       state.showRu = !state.showRu;
       saveState();
-      render();
-    } else if (act === "open-ai-modal") {
-      initAiDraft();
-      ui.modal = "ai";
       render();
     } else if (act === "open-sync-modal") {
       ui.modal = "sync";
@@ -1424,26 +1412,6 @@
       render();
     } else if (act === "close-modal") {
       ui.modal = null;
-      ui.aiDraft = null;
-      render();
-    } else if (act === "save-ai-key") {
-      const prov = normalizeAiProvider(document.getElementById("ai-provider")?.value);
-      const preset = document.getElementById("ai-model")?.value || AI_MODELS[prov][0].id;
-      const custom = (document.getElementById("ai-custom-model")?.value || "").trim();
-      const key = document.getElementById("ai-key")?.value || "";
-      state.aiProvider = prov;
-      state.aiModel = preset === "__custom__" ? (custom || AI_MODELS[prov][0].id) : preset;
-      state.aiKey = key.trim();
-      saveState();
-      ui.modal = null;
-      ui.aiDraft = null;
-      ui.aiError = "";
-      render();
-    } else if (act === "clear-ai-key") {
-      state.aiKey = "";
-      saveState();
-      ui.modal = null;
-      ui.aiDraft = null;
       render();
     } else if (act === "start-exam") {
       startExam(btn.dataset.exam);
@@ -1529,30 +1497,39 @@
       render();
       setTimeout(() => { ui.copyFeedback = ""; if (ui.view === "exam") render(); }, 3000);
     } else if (act === "check-ai") {
-      if (!ui.session) return;
-      if (!state.aiKey) {
-        ui.modal = "ai";
+      if (!ui.session || ui.aiLoading) return;
+      const task = ui.session.exam.tasks[ui.session.index];
+      const ans = ui.session.answers[task.id];
+      const hasAnswer = task.type === "form"
+        ? Object.values(ans.fields || {}).some((v) => String(v || "").trim().length > 0)
+        : String(ans.text || "").trim().length > 0;
+      if (!hasAnswer && !ans.photoDataUrl) {
+        ui.aiError = t(
+          "Please write your answer or upload a handwritten sheet photo first.",
+          "Сначала напишите ответ или загрузите фото рукописного листа."
+        );
         render();
         return;
       }
-      const task = ui.session.exam.tasks[ui.session.index];
-      const ans = ui.session.answers[task.id];
       ui.aiLoading = true;
       ui.aiError = "";
       render();
       try {
-        const res = await window.SchrijvenEvaluator.evaluateWithAi({
-          provider: state.aiProvider,
-          apiKey: state.aiKey,
-          model: state.aiModel,
+        const turnstileToken = await getTurnstileToken();
+        const res = await window.SchrijvenEvaluator.evaluateWithServerAi({
           task,
           answer: ans,
           imageDataUrl: ans.photoDataUrl || "",
-          lang: getLang()
+          lang: getLang(),
+          turnstileToken
         });
         ui.session.evals[task.id] = res;
+        if (typeof res.remaining === "number") ui.aiRemaining = res.remaining;
+        if (typeof res.limit === "number") ui.aiLimit = res.limit;
+        saveDraft();
       } catch (err) {
-        ui.aiError = t("AI check error: ", "Ошибка AI-проверки: ") + (err.message || String(err));
+        ui.aiError = err.message || String(err);
+        if (typeof err.remaining === "number") ui.aiRemaining = err.remaining;
       } finally {
         ui.aiLoading = false;
         render();

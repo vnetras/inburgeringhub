@@ -465,151 +465,74 @@ Please provide in English:
 4. Verdict: does this answer meet the Schrijven A2 level or need improvement?`;
   }
 
-  async function evaluateWithAi({ provider, apiKey, model, task, answer, imageDataUrl, lang }) {
+  async function evaluateWithServerAi({ task, answer, imageDataUrl, lang, turnstileToken }) {
     const activeLang = resolveLang(lang);
     const isRu = activeLang === "ru";
-    const feedbackLangName = isRu ? "Russian" : "English";
 
-    if (!apiKey || !apiKey.trim()) {
-      throw new Error(isRu ? "Укажите API-ключ в настройках AI-проверки." : "Please enter an API key in the AI Examiner settings.");
-    }
-    const isForm = task.type === "form";
-    const picHints = task.pictures?.length ? `Visuals shown to candidate: ${task.pictures.join(", ")}.` : "";
-    const bulletsText = (task.bulletsNl || []).map((b) => `- ${b}`).join("\n");
-    const studentBlock = imageDataUrl
-      ? "The candidate uploaded a PHOTO of their handwritten Dutch answer sheet. First transcribe the Dutch handwriting accurately, then grade it strictly by the DUO A2 rubric."
-      : `Candidate typed answer:\n${formatAnswerForPrompt(task, answer, activeLang)}`;
+    const resp = await fetch("/api/grade", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        taskId: task.id,
+        lang: activeLang,
+        answer,
+        imageDataUrl: imageDataUrl || "",
+        turnstileToken: turnstileToken || ""
+      })
+    });
 
-    const sysPrompt = `You are an experienced Dutch NT2 teacher evaluating a practice response for Inburgeringsexamen Schrijven A2.
-Grade according to the Beoordelingsmodel Schrijven A2 criteria (A2 level, NOT B2; minor errors allowed if communication is clear).
-CRITICAL DUO RULE: If adequaatheid is 0 (off-topic, unreadable, or fails the task), all other scores MUST be 0.
-Write all feedback strings (noteRu, reasonRu, summaryRu) in ${feedbackLangName}.
-Return ONLY valid JSON matching this exact schema (no markdown fences):
-{
-  "transcribedText": "string (only if photo was provided, else empty string)",
-  "scores": ${isForm
-    ? '{"adequaatheid": 0-3, "spelling": 0-2, "woordgebruik": 0-2}'
-    : '{"adequaatheid": 0-3, "grammatica": 0-2, "spelling": 0-2, "woordgebruik": 0-2, "coherentie": 0-1}'},
-  "bulletResults": [{"bullet": "string", "status": "ok|partial|missing", "noteRu": "string (in ${feedbackLangName})"}],
-  "corrections": [{"wrong": "string", "fixed": "string", "reasonRu": "string (in ${feedbackLangName})"}],
-  "summaryRu": "string (2-3 clear sentences in ${feedbackLangName} explaining the score and main tip)"
-}`;
-
-    const userPrompt = `Task: ${task.titleNl}
-Context: ${task.contextNl}
-${bulletsText ? "Required points:\n" + bulletsText : ""}
-${picHints}
-Reference A2 model answer (just one valid example): ${task.modelAnswerNl}
-
-${studentBlock}`;
-
-    let rawJsonText = "";
-
-    if (provider === "gemini") {
-      const m = (model && model.trim()) || "gemini-4-hydrogen";
-      const parts = [{ text: sysPrompt + "\n\n" + userPrompt }];
-      if (imageDataUrl) {
-        const match = imageDataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
-        if (match) {
-          parts.push({ inline_data: { mime_type: match[1], data: match[2] } });
-        }
-      }
-      const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(apiKey.trim())}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ parts }],
-          generationConfig: { temperature: 0.2, responseMimeType: "application/json" }
-        })
-      });
-      if (!resp.ok) {
-        const errTxt = await resp.text();
-        throw new Error(`Gemini API ${resp.status}: ${errTxt.slice(0, 180)}`);
-      }
-      const data = await resp.json();
-      rawJsonText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-    } else if (provider === "anthropic") {
-      const m = (model && model.trim()) || "claude-sonnet-5-5";
-      const content = [{ type: "text", text: userPrompt }];
-      if (imageDataUrl) {
-        const match = imageDataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
-        if (match) {
-          content.push({
-            type: "image",
-            source: { type: "base64", media_type: match[1], data: match[2] }
-          });
-        }
-      }
-      const resp = await fetch("https://api.anthropic.com/v1/messages", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-api-key": apiKey.trim(),
-          "anthropic-version": "2023-06-01",
-          "anthropic-dangerous-direct-browser-access": "true"
-        },
-        body: JSON.stringify({
-          model: m,
-          max_tokens: 1500,
-          system: sysPrompt,
-          messages: [{ role: "user", content }]
-        })
-      });
-      if (!resp.ok) {
-        const errTxt = await resp.text();
-        throw new Error(`Anthropic API ${resp.status}: ${errTxt.slice(0, 180)}`);
-      }
-      const data = await resp.json();
-      rawJsonText = (data?.content || []).filter((b) => b.type === "text").map((b) => b.text).join("\n");
-    } else {
-      const m = (model && model.trim()) || "gpt-6.2-sol";
-      const content = [{ type: "text", text: userPrompt }];
-      if (imageDataUrl) {
-        content.push({ type: "image_url", image_url: { url: imageDataUrl } });
-      }
-      const payload = {
-        model: m,
-        response_format: { type: "json_object" },
-        messages: [
-          { role: "system", content: sysPrompt },
-          { role: "user", content }
-        ]
-      };
-      if (!/^(gpt-[56]|o[134])/i.test(m)) {
-        payload.temperature = 0.2;
-      }
-      const resp = await fetch("https://api.openai.com/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${apiKey.trim()}`
-        },
-        body: JSON.stringify(payload)
-      });
-      if (!resp.ok) {
-        const errTxt = await resp.text();
-        throw new Error(`OpenAI API ${resp.status}: ${errTxt.slice(0, 180)}`);
-      }
-      const data = await resp.json();
-      rawJsonText = data?.choices?.[0]?.message?.content || "";
+    let data = null;
+    try {
+      data = await resp.json();
+    } catch (e) {
+      data = null;
     }
 
-    let cleaned = rawJsonText.replace(/^```json\s*/i, "").replace(/```\s*$/, "").trim();
-    if (!cleaned.startsWith("{")) {
-      const s = cleaned.indexOf("{");
-      const e = cleaned.lastIndexOf("}");
-      if (s !== -1 && e > s) cleaned = cleaned.slice(s, e + 1);
+    if (!resp.ok) {
+      const code = data?.error || `http_${resp.status}`;
+      const err = new Error(
+        code === "ip_limit"
+          ? (isRu
+              ? "Дневной лимит AI-проверок исчерпан (8/8). Нажмите бесплатную кнопку «Скопировать для AI» — она без ограничений."
+              : "Daily AI limit reached (8/8). Use the free “Copy for AI” button — it has no limit.")
+          : code === "global_limit"
+            ? (isRu
+                ? "Общий дневной лимит сайта на AI-проверку исчерпан. Используйте «Скопировать для AI» или попробуйте завтра."
+                : "Daily site AI quota reached. Please use “Copy for AI” or try again tomorrow.")
+            : code === "turnstile_failed" || code === "turnstile_required"
+              ? (isRu
+                  ? "Проверка защиты от ботов не пройдена — нажмите «Проверить через AI» ещё раз."
+                  : "Bot verification did not complete — please click “Check with AI” again.")
+              : code === "ai_not_configured"
+                ? (isRu
+                    ? "Встроенная AI-проверка ещё активируется — пока воспользуйтесь кнопкой «Скопировать для AI»."
+                    : "Built-in AI grading is being activated — please use “Copy for AI” in the meantime.")
+                : code === "empty_answer"
+                  ? (isRu
+                      ? "Сначала напишите ответ или загрузите фото рукописного листа."
+                      : "Please write your answer or upload a handwritten sheet photo first.")
+                  : (isRu
+                      ? `Сервер AI временно недоступен (${code}). Попытка не списана — попробуйте снова или нажмите «Скопировать для AI».`
+                      : `AI service temporarily unavailable (${code}). Your daily quota was not used — try again or use “Copy for AI”.`)
+      );
+      err.code = code;
+      err.remaining = typeof data?.remaining === "number" ? data.remaining : null;
+      throw err;
     }
-    const parsed = JSON.parse(cleaned);
-    const scored = computeRubricTotal(task.type, parsed.scores || {});
+
     return {
       source: "ai",
-      provider,
-      ...scored,
-      transcribedText: parsed.transcribedText || "",
-      bulletResults: Array.isArray(parsed.bulletResults) ? parsed.bulletResults : [],
-      corrections: Array.isArray(parsed.corrections) ? parsed.corrections : [],
-      summaryRu: parsed.summaryRu || (isRu ? "AI-проверка завершена." : "AI evaluation complete.")
+      scores: data.scores || {},
+      total: data.total,
+      max: data.max,
+      graded: true,
+      zeroedByPreconditie: !!data.preconditieFailed,
+      transcribedText: data.transcribedText || "",
+      bulletResults: Array.isArray(data.bulletResults) ? data.bulletResults : [],
+      corrections: Array.isArray(data.corrections) ? data.corrections : [],
+      summaryRu: data.summaryRu || (isRu ? "AI-проверка завершена." : "AI evaluation complete."),
+      remaining: typeof data.remaining === "number" ? data.remaining : null,
+      limit: typeof data.limit === "number" ? data.limit : 8
     };
   }
 
@@ -618,6 +541,6 @@ ${studentBlock}`;
     pointsToDuoGrade,
     evaluateOffline,
     buildAiPrompt,
-    evaluateWithAi
+    evaluateWithServerAi
   };
 })();

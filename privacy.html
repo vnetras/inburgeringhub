@@ -60,10 +60,14 @@
         <p>Your privacy is important to us. This Privacy Policy explains what information InburgeringHub handles when you visit and use our practice trainers.</p>
 
         <h2>1. No User Accounts &amp; Local Browser Storage</h2>
-        <p>InburgeringHub does not require registration and does not maintain a central user database. Your study progress (KNM answers, flashcards, Schrijven A2 drafts, language preference, and optional user-provided AI API key) is stored strictly locally in your own browser via <code>localStorage</code>. You can clear this data at any time through your browser settings.</p>
+        <p>InburgeringHub does not require registration and does not maintain a central user database. Your study progress (KNM answers, flashcards, Schrijven A2 drafts, and language preference) is stored strictly locally in your own browser via <code>localStorage</code>. You can clear this data at any time through your browser settings.</p>
 
-        <h2>2. Optional AI Grading Feature</h2>
-        <p>In the Schrijven A2 trainer, the offline self-check checklist runs 100% inside your browser without sending your text anywhere. If you optionally configure your own Google Gemini or OpenAI API key to grade typed text or handwriting photos, requests are sent directly from your browser to the API provider you selected, subject to their respective privacy policies. InburgeringHub servers never receive, store, or see your API key or your writing answers.</p>
+        <h2>2. Optional AI Grading &amp; Bot Protection</h2>
+        <p>In the Schrijven A2 trainer, the self-check checklist and “Copy for AI” button work 100% locally inside your browser without sending your text anywhere.</p>
+        <ul>
+          <li><strong>Built-in AI Check (<code>/api/grade</code>):</strong> Only activated when you click <em>Check with AI</em>. To prevent automated abuse, we lazily load <strong>Cloudflare Turnstile</strong> (Cloudflare, Inc.) on click. Your submitted answer text or compressed handwritten photo (re-encoded in your browser to remove EXIF/GPS metadata) is forwarded to the <strong>Google Gemini API</strong> (Google LLC, United States / Google Cloud) solely to generate A2 study feedback. <strong>InburgeringHub does not store your answers or photos on its servers.</strong> Please use fictional personal details (no real name, address, or BSN) in practice tasks.</li>
+          <li><strong>Rate-Limit Counter (GDPR Art. 6(1)(f) — Legitimate Interest):</strong> To enforce the free daily limit (8 checks per day per IP, IPv6 truncated to <code>/64</code>), we store a pseudonymous daily salted SHA-256 hash of your IP address in Cloudflare KV for <strong>25 hours</strong>, after which it expires automatically.</li>
+        </ul>
 
         <h2>3. Hosting &amp; Web Analytics (Cloudflare &amp; Google Analytics 4)</h2>
         <p>This website is hosted on Cloudflare Pages. Cloudflare may process standard technical request metadata (such as IP address, browser user agent, and timestamps) to deliver content securely, prevent abuse, and provide aggregate cookie-free web analytics in accordance with Cloudflare's privacy policy.</p>
@@ -90,10 +94,14 @@
         <p>Мы уважаем вашу приватность. Эта политика объясняет, какие данные обрабатываются при использовании тренажёров InburgeringHub.</p>
 
         <h2>1. Без аккаунтов — хранение локально в браузере</h2>
-        <p>InburgeringHub не требует регистрации и не ведёт серверную базу пользователей. Весь ваш прогресс (ответы KNM, карточки, черновики Schrijven A2, выбранный язык и опциональный собственный AI API-ключ) хранится исключительно локально в вашем браузере через <code>localStorage</code>. Вы можете удалить эти данные в любой момент в настройках браузера.</p>
+        <p>InburgeringHub не требует регистрации и не ведёт серверную базу пользователей. Весь ваш прогресс (ответы KNM, карточки, черновики Schrijven A2 и выбранный язык) хранится исключительно локально в вашем браузере через <code>localStorage</code>. Вы можете удалить эти данные в любой момент в настройках браузера.</p>
 
-        <h2>2. Опциональная AI-проверка</h2>
-        <p>В тренажёре Schrijven A2 офлайн чек-лист самопроверки работает на 100% внутри браузера без отправки текста куда-либо. Если вы по желанию добавите свой API-ключ Google Gemini или OpenAI для проверки текста или фото рукописи, запросы уходят напрямую из вашего браузера выбранному провайдеру. Серверы InburgeringHub никогда не получают и не хранят ваш ключ и ваши тексты.</p>
+        <h2>2. Встроенная AI-проверка и защита от ботов</h2>
+        <p>В тренажёре Schrijven A2 чек-лист самопроверки и кнопка «Скопировать для AI» работают на 100% внутри браузера без отправки ваших текстов куда-либо.</p>
+        <ul>
+          <li><strong>Встроенная AI-проверка (<code>/api/grade</code>):</strong> запускается только по вашему нажатию <em>«Проверить через AI»</em>. Для защиты от ботов при клике лениво загружается <strong>Cloudflare Turnstile</strong> (Cloudflare, Inc.). Отправленный текст или пережатое в браузере фото рукописи (при сжатии удаляются EXIF и геометки) передаются в <strong>Google Gemini API</strong> (Google LLC, США / Google Cloud) исключительно для формирования учебного разбора уровня A2. <strong>Серверы InburgeringHub не сохраняют ваши ответы и фотографии.</strong> Используйте в учебных заданиях вымышленные личные данные.</li>
+          <li><strong>Счётчик дневного лимита (ст. 6(1)(f) GDPR — законный интерес):</strong> для защиты от злоупотреблений (8 проверок/день с IP, IPv6 усекается до <code>/64</code>) в Cloudflare KV на <strong>25 часов</strong> сохраняется псевдонимный солёный SHA-256 хеш IP-адреса, после чего он автоматически удаляется.</li>
+        </ul>
 
         <h2>3. Хостинг и веб-аналитика (Cloudflare и Google Analytics 4)</h2>
         <p>Сайт размещён на Cloudflare Pages. Cloudflare может обрабатывать стандартные технические метаданные запросов (IP-адрес, User-Agent, время запроса) для безопасной доставки сайта, защиты от злоупотреблений и обезличенной веб-аналитики без cookies в соответствии с политикой Cloudflare.</p>
