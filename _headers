@@ -21,3 +21,7 @@
 
 /schrijven/data/*.js
   Cache-Control: public, max-age=86400
+
+/schrijven/pdf/*
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=86400

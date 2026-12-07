@@ -248,20 +248,29 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function printBooklet(examId) {
+  function renderPrintBooklet(examId) {
     const exam = getExamById(examId);
     const container = document.getElementById("print-booklet");
-    if (!container) return;
+    if (!container) return false;
+
+    const footerHtml = (pageNum) =>
+      `<div class="print-footer"><span>Independent practice booklet — not an official DUO publication</span><span>inburgeringhub.com/schrijven/ • Pagina ${pageNum}/5</span></div>`;
 
     const pagesHtml = [
       `<div class="print-page print-cover">
         <h2>Inburgeringsexamen — Oefenboekje Schrijven A2</h2>
         <p><strong>${esc(exam.title)}</strong></p>
-        <p>Tijd: <strong>40 minuten</strong> • Aantal opdrachten: <strong>4</strong> • Geen woordenboek toegestaan.</p>
+        <p>Tijd: <strong>40 minuten</strong> • Aantal opdrachten: <strong>4</strong> • <strong>Pen en papier</strong></p>
         <p>Op iedere bladzijde staat een opgave. Schrijf uw antwoorden met <strong>pen op papier</strong> in hele zinnen.</p>
-        <br/><br/>
+        <br/>
         <p><strong>Naam kandidaat:</strong> __________________________________________</p>
         <p><strong>Datum:</strong> ________________________</p>
+        <div class="print-disclaimer-box">
+          <strong>Independent practice booklet — not an official DUO publication.</strong><br/>
+          Oefenmateriaal voor zelfstudie (InburgeringHub). Officiële voorbeeldexamens staan op <strong>inburgeren.nl</strong>.<br/>
+          Voorbeeldantwoorden (niveau A2) en online oefenmodus: <strong>inburgeringhub.com/guides/schrijven-a2-oefenexamen-pdf</strong>
+        </div>
+        ${footerHtml(1)}
       </div>`
     ];
 
@@ -311,19 +320,27 @@
       }
 
       pagesHtml.push(`<div class="print-page">
-        <div style="font-size:10pt; color:#444; margin-bottom:2mm;">Opdracht ${idx + 1} van 4 (${tk.maxPoints} punten)</div>
+        <div style="font-size:10pt; color:#444; margin-bottom:2mm;">Opdracht ${idx + 1} van 4</div>
         <h3 style="margin:0 0 3mm;">${esc(tk.titleNl)}</h3>
         <p style="margin:0 0 3mm;">${esc(tk.contextNl)}</p>
         ${pics}
         ${bullets}
         <p style="margin:2mm 0;"><strong>${esc(tk.instructionNl)}</strong></p>
         ${body}
+        ${footerHtml(idx + 2)}
       </div>`);
     });
 
     container.innerHTML = pagesHtml.join("");
+    return true;
+  }
+
+  function printBooklet(examId) {
+    if (!renderPrintBooklet(examId)) return;
     window.print();
   }
+
+  window.SchrijvenBooklet = { render: renderPrintBooklet };
 
   // ===== RENDERERS =====
   function renderLangSwitch() {
@@ -537,8 +554,8 @@
         <div class="paper-notice">
           <div>
             ${t(
-              '<b>Important about the real DUO Schrijven A2 exam:</b> per <code>inburgeren.nl</code>, it is taken <b>with pen and paper</b> (4 tasks, 40 minutes, no computer and <b>no dictionary</b>). Click <b>“🖨 Print A4”</b> on any exam to print an A4 booklet, write by hand in 40 minutes, and compare against the model answer or check via AI.',
-              '<b>Важно про реальный экзамен DUO Schrijven A2:</b> по данным <code>inburgeren.nl</code>, его сдают <b>ручкой на бумаге</b> (4 задания, 40 минут, без компьютера и <b>без словаря</b>). Нажмите <b>«🖨 Бланк»</b> на любом варианте, чтобы распечатать лист А4, написать от руки за 40 минут и сверить с эталоном или через AI.'
+              '<b>Important about the real DUO Schrijven A2 exam:</b> per <code>inburgeren.nl</code>, it is taken <b>with pen and paper</b> (4 writing tasks, 40 minutes). Click <b>“🖨 Print A4”</b> on any exam or download all 8 ready-to-print A4 booklets on the <a href="/guides/schrijven-a2-oefenexamen-pdf" style="color:inherit; text-decoration:underline; font-weight:700;">Schrijven A2 PDF booklets page</a>.',
+              '<b>Важно про реальный экзамен DUO Schrijven A2:</b> по данным <code>inburgeren.nl</code>, его сдают <b>ручкой на бумаге</b> (4 задания, 40 минут). Нажмите <b>«🖨 Бланк»</b> на любом варианте или скачайте все 8 готовых A4-буклетов на <a href="/ru/guides/schrijven-a2-oefenexamen-pdf" style="color:inherit; text-decoration:underline; font-weight:700;">странице PDF-буклетов Schrijven A2</a>.'
             )}
           </div>
         </div>
@@ -1473,5 +1490,10 @@
     }
   });
 
-  render();
+  const initExamParam = Number(new URLSearchParams(window.location.search).get("exam"));
+  if (initExamParam && window.SCHRIJVEN_EXAMS.some((e) => e.id === initExamParam)) {
+    startExam(initExamParam);
+  } else {
+    render();
+  }
 })();

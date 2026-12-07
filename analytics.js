@@ -61,7 +61,8 @@
       "#ih-consent-bar button{font:inherit;font-weight:700;font-size:0.8rem;padding:0.42rem 0.85rem;border-radius:8px;cursor:pointer;border:1px solid transparent;}" +
       "#ih-consent-bar .ih-c-decline{background:#f8fafc;color:#334155;border-color:rgba(15,23,42,0.18);}" +
       "#ih-consent-bar .ih-c-accept{background:#1d3f8a;color:#ffffff;}" +
-      "@media (max-width:600px){#ih-consent-bar{left:0.75rem;right:0.75rem;bottom:0.75rem;width:auto;max-width:none;}}";
+      "@media (max-width:600px){#ih-consent-bar{left:0.75rem;right:0.75rem;bottom:0.75rem;width:auto;max-width:none;}}" +
+      "@media print{#ih-consent-bar{display:none !important;}}";
     var st = document.createElement("style");
     st.id = "ih-consent-style";
     st.textContent = css;
