@@ -49,9 +49,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Названа причина (want / omdat / ziek / werk / kind / auto)", labelEn: "Gives a reason (want / omdat / ziek / werk / kind / auto)", regex: "want|omdat|ziek|werk|koorts|kind|moet|file|familie|probleem|helaas" },
           { labelRu: "Предложен новый день/время (maandag..vrijdag / uur / datum)", labelEn: "Proposes a new day/time (maandag..vrijdag / uur / datum)", regex: "maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|volgende\\s+week|uur|\\d{1,2}[\\.:]\\d{2}|\\d{1,2}\\s+(januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)" }
         ],
-        modelAnswerNl: "Ik heb morgen om 10.00 uur een afspraak bij u, maar ik wil deze afspraak graag verzetten. Ik kan morgen helaas niet komen, want ik moet werken. Kan ik volgende week dinsdag om 14.00 uur komen? Ik hoor graag van u.\n\n[Uw naam]",
-        modelAnswerRu: "У меня завтра в 10:00 приём у Вас, но я хотел(а) бы перенести эту встречу. Я, к сожалению, не могу завтра прийти, потому что мне нужно работать. Могу ли я прийти на следующей неделе во вторник в 14:00? Буду рад(а) Вашему ответу. [Ваше имя]",
-        modelAnswerEn: "I have an appointment with you tomorrow at 10:00, but I would like to reschedule this appointment. Unfortunately, I cannot come tomorrow because I have to work. Can I come next Tuesday at 14:00? I look forward to hearing from you.\n\n[Your name]"
+        modelAnswerNl: "Ik wil mijn afspraak van morgen graag verzetten.\nIk kan helaas niet komen, want ik moet werken.\nKan ik dinsdag om 14.00 uur komen?\nIk hoor graag van u.\n\n[Uw naam]",
+        modelAnswerRu: "Я хочу перенести свой завтрашний приём.\nК сожалению, я не могу прийти, потому что мне нужно работать.\nМогу ли я прийти во вторник в 14:00?\nБуду рад(а) Вашему ответу.\n\n[Ваше имя]",
+        modelAnswerEn: "I would like to reschedule my appointment for tomorrow.\nUnfortunately, I cannot come because I have to work.\nCan I come on Tuesday at 14:00?\nI look forward to hearing from you.\n\n[Your name]"
       },
       {
         id: "e1_t2",
@@ -87,9 +87,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Указано, с кем едите (met mijn familie/gezin/vrienden/man/vrouw/kinderen)", labelEn: "States who you eat with (met mijn familie/gezin/vrienden/man/vrouw/kinderen)", regex: "met\\s+mijn|familie|gezin|vriend|man|vrouw|kinderen|samen|alleen|partner|moeder|vader" },
           { labelRu: "Объяснено, почему нравится (want / omdat / gezond / lekker / gezellig)", labelEn: "Explains why you like it (want / omdat / gezond / lekker / gezellig)", regex: "want|omdat|lekker|gezond|warm|zoet|kruidig|gezellig|vers|makkelijk|vind" }
         ],
-        modelAnswerNl: "Ik eet het liefst zelfgemaakte kippensoep met vers brood. Ik eet dit vaak op zondag samen met mijn gezin en mijn ouders. Ik vind dit eten heel lekker, want het is warm, gezond en gezellig om samen te eten.",
-        modelAnswerRu: "Больше всего я люблю домашний куриный суп со свежим хлебом. Я часто ем это в воскресенье вместе с семьёй и родителями. Мне очень нравится эта еда, потому что она тёплая, полезная и приятно есть вместе.",
-        modelAnswerEn: "My favorite food to eat is homemade chicken soup with fresh bread. I often eat it on Sundays together with my family and my parents. I really like this food because it is warm, healthy, and cozy to eat together."
+        modelAnswerNl: "Ik eet het liefst kippensoep met brood.\nIk eet dit vaak op zondag met mijn gezin.\nIk vind dit eten heel lekker, want het is warm en gezond.",
+        modelAnswerRu: "Больше всего я люблю куриный суп с хлебом.\nЯ часто ем это в воскресенье с семьёй.\nМне очень нравится эта еда, потому что она тёплая и полезная.",
+        modelAnswerEn: "I like to eat chicken soup with bread most.\nI often eat this on Sunday with my family.\nI like this food a lot because it is warm and healthy."
       },
       {
         id: "e1_t3",
@@ -119,9 +119,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Описана 2-я картинка: разбитое окно (raam / glas kapot)", labelEn: "Describes picture 2: broken window (raam / glas kapot)", regex: "raam|glas|kapot|gebroken|stuk|barst" },
           { labelRu: "Указано время, когда вы дома для мастера", labelEn: "States when you are home for the technician", regex: "maandag|dinsdag|woensdag|donderdag|vrijdag|ochtend|middag|uur|thuis|morgen|week" }
         ],
-        modelAnswerNl: "Wat is er kapot: De kraan in de keuken lekt veel water. Ook is er een raam in de woonkamer kapot.\nWanneer thuis: Ik ben op dinsdag en donderdag de hele ochtend thuis, tussen 09.00 en 12.00 uur.",
-        modelAnswerRu: "Что сломано: Кран на кухне сильно течёт. Также разбито окно в гостиной.\nКогда дома: Я дома во вторник и четверг всё утро, с 09:00 до 12:00.",
-        modelAnswerEn: "What is broken: The tap in the kitchen is leaking a lot of water. Also, a window in the living room is broken.\nWhen at home: I am home all morning on Tuesday and Thursday, between 09:00 and 12:00."
+        modelAnswerNl: "Wat is er kapot: De kraan in de keuken lekt. Ook is een raam in de woonkamer kapot.\nWanneer thuis: Ik ben dinsdag en donderdag tussen 09.00 en 12.00 uur thuis.",
+        modelAnswerRu: "Что сломано: Кран на кухне течёт. Также разбито окно в гостиной.\nКогда дома: Я дома во вторник и четверг с 09:00 до 12:00.",
+        modelAnswerEn: "What is broken: The tap in the kitchen is leaking. Also, a window in the living room is broken.\nWhen at home: I am home on Tuesday and Thursday between 09:00 and 12:00."
       },
       {
         id: "e1_t4",
@@ -158,9 +158,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Картинка 2: покормить кошку (kat / poes eten geven)", labelEn: "Picture 2: feed the cat (kat / poes eten geven)", regex: "kat|poes|eten|voer|bakje" },
           { labelRu: "Картинка 3: забрать почту из ящика (post / brievenbus)", labelEn: "Picture 3: collect the mail from the mailbox (post / brievenbus)", regex: "post|brief|brieven|brievenbus" }
         ],
-        modelAnswerNl: "Bedankt dat je op mijn huis wilt passen! Kun je de planten in de woonkamer water geven? Wil je ook elke dag mijn kat eten geven? En kun je de post uit de brievenbus halen?\n\n[Uw naam]",
-        modelAnswerRu: "Спасибо, что готова присмотреть за домом! Можешь полить растения в гостиной? Покорми, пожалуйста, каждый день мою кошку. И можешь забирать почту из почтового ящика? [Ваше имя]",
-        modelAnswerEn: "Thank you for looking after my house! Could you water the plants in the living room? Would you also feed my cat every day? And could you collect the mail from the mailbox?\n\n[Your name]"
+        modelAnswerNl: "Bedankt dat je op mijn huis wilt passen!\nKun je de planten water geven?\nWil je ook elke dag mijn kat eten geven?\nEn kun je de post uit de brievenbus halen?\n\n[Uw naam]",
+        modelAnswerRu: "Спасибо, что присмотришь за моим домом!\nМожешь полить растения?\nПокорми, пожалуйста, каждый день мою кошку.\nИ забери, пожалуйста, почту из почтового ящика.\n\n[Ваше имя]",
+        modelAnswerEn: "Thank you for looking after my house!\nCould you water the plants?\nWould you also feed my cat every day?\nAnd could you take the mail from the mailbox?\n\n[Your name]"
       }
     ]
   },
@@ -213,9 +213,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Указаны симптомы (koorts / griep / buikpijn / hoesten / hoofdpijn)", labelEn: "Mentions symptoms (koorts / griep / buikpijn / hoesten / hoofdpijn)", regex: "koorts|griep|buikpijn|hoofdpijn|keelpijn|hoest|verkouden|overgeven|pijn" },
           { labelRu: "Указано, когда вернётся (morgen / donderdag / maandag / over twee dagen)", labelEn: "States expected return date (morgen / donderdag / maandag / over twee dagen)", regex: "morgen|overmorgen|maandag|dinsdag|woensdag|donderdag|vrijdag|week|dagen|weer\\s+(naar\\s+school|komen|beter)" }
         ],
-        modelAnswerNl: "Mijn zoon Adam is vandaag ziek en kan helaas niet naar school komen. Hij heeft hoge koorts en keelpijn. Ik denk dat hij donderdag weer naar school kan komen. Ik laat het u weten als hij langer ziek blijft.\n\n[Uw naam]",
-        modelAnswerRu: "Мой сын Адам сегодня болен и, к сожалению, не может прийти в школу. У него высокая температура и боль в горле. Думаю, в четверг он снова сможет прийти в школу. Я сообщу Вам, если он останется болен дольше. [Ваше имя]",
-        modelAnswerEn: "My son Adam is sick today and unfortunately cannot come to school. He has a high fever and a sore throat. I think he will be able to return to school on Thursday. I will let you know if he stays sick longer.\n\n[Your name]"
+        modelAnswerNl: "Mijn zoon Adam is vandaag ziek en kan niet naar school komen.\nHij heeft koorts en keelpijn.\nIk denk dat hij donderdag weer op school komt.\n\n[Uw naam]",
+        modelAnswerRu: "Мой сын Адам сегодня болен и не может прийти в школу.\nУ него температура и болит горло.\nДумаю, в четверг он снова придёт в школу.\n\n[Ваше имя]",
+        modelAnswerEn: "My son Adam is sick today and cannot come to school.\nHe has a fever and a sore throat.\nI think he will come back to school on Thursday.\n\n[Your name]"
       },
       {
         id: "e2_t2",
@@ -251,9 +251,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Указано когда и где (park / zwembad / sportschool / week / avond / weekend)", labelEn: "States when and where (park / zwembad / sportschool / week / avond / weekend)", regex: "park|zwembad|sportschool|buiten|club|veld|bos|strand|week|avond|ochtend|weekend|zaterdag|zondag|maandag|dinsdag|woensdag|donderdag|vrijdag" },
           { labelRu: "Указано с кем (alleen / vriend / buur / gezin / collega / groep)", labelEn: "States who with (alleen / vriend / buur / gezin / collega / groep)", regex: "alleen|met\\s+|vriend|buur|familie|gezin|collega|groep|team|man|vrouw|kinderen" }
         ],
-        modelAnswerNl: "Ik vind wandelen en fietsen heel leuk. Ik fiets twee keer per week door het park bij mij in de buurt. Meestal doe ik dat op zaterdagochtend samen met mijn buurman. Het is gezond en gezellig.",
-        modelAnswerRu: "Мне очень нравятся прогулки и езда на велосипеде. Я катаюсь два раза в неделю по парку рядом с домом. Обычно я делаю это в субботу утром вместе с соседом. Это полезно и приятно.",
-        modelAnswerEn: "I really enjoy walking and cycling. I cycle twice a week through the park near my home. I usually do that on Saturday mornings together with my neighbor. It is healthy and fun."
+        modelAnswerNl: "Ik fiets en wandel graag.\nIk fiets twee keer per week in het park.\nOp zaterdag doe ik dat vaak met mijn buurman.\nHet is gezond en gezellig.",
+        modelAnswerRu: "Я люблю кататься на велосипеде и гулять.\nЯ катаюсь два раза в неделю в парке.\nВ субботу я часто делаю это с соседом.\nЭто полезно и приятно.",
+        modelAnswerEn: "I like cycling and walking.\nI cycle twice a week in the park.\nOn Saturday I often do that with my neighbor.\nIt is healthy and fun."
       },
       {
         id: "e2_t3",
@@ -283,9 +283,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Упомянут телефон (telefoon / mobiel / smartphone) и чёрный цвет (zwart/zwarte)", labelEn: "Mentions phone (telefoon / mobiel / smartphone) and black color (zwart/zwarte)", regex: "telefoon|mobiel|smartphone|gsm" },
           { labelRu: "Указаны цвета и когда/где забыли (rood/zwart, trein/gisteren)", labelEn: "States colors and where/when lost (rood/zwart, trein/gisteren)", regex: "rood|rode|zwart|zwarte|trein|gisteren|uur" }
         ],
-        modelAnswerNl: "Welke spullen: Ik ben mijn rugzak en mijn telefoon verloren.\nHoe zien ze eruit: De rugzak is rood en heeft een klein voorvak. De telefoon is zwart.\nWaar en wanneer: Ik ben ze gisteren rond 17.30 uur vergeten in de trein naar Amsterdam.",
-        modelAnswerRu: "Какие вещи: Я потерял(а) рюкзак и телефон.\nКак выглядят: Рюкзак красный с небольшим передним карманом. Телефон чёрный.\nГде и когда: Я забыл(а) их вчера около 17:30 в поезде в Амстердам.",
-        modelAnswerEn: "Which items: I lost my backpack and my phone.\nWhat they look like: The backpack is red and has a small front pocket. The phone is black.\nWhere and when: I left them yesterday around 17:30 on the train to Amsterdam."
+        modelAnswerNl: "Welke spullen: Ik ben mijn rugzak en mijn telefoon verloren.\nHoe zien ze eruit: De rugzak is rood. De telefoon is zwart.\nWaar en wanneer: Gisteren om 17.30 uur in de trein naar Amsterdam.",
+        modelAnswerRu: "Какие вещи: Я потерял(а) рюкзак и телефон.\nКак выглядят: Рюкзак красный. Телефон чёрный.\nГде и когда: Вчера в 17:30 в поезде в Амстердам.",
+        modelAnswerEn: "Which items: I lost my backpack and my phone.\nWhat they look like: The backpack is red. The phone is black.\nWhere and when: Yesterday at 17:30 on the train to Amsterdam."
       },
       {
         id: "e2_t4",
@@ -327,9 +327,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Причина (want / omdat / dokter / school / kind / afspraak)", labelEn: "Gives a reason (want / omdat / dokter / school / kind / afspraak)", regex: "want|omdat|afspraak|dokter|arts|school|kind|familie|trein|bezoek|moet" },
           { labelRu: "Предложение отработать взамен (vrijdag / zaterdag / volgende week / terug)", labelEn: "Offers to make up hours in return (vrijdag / zaterdag / volgende week / terug)", regex: "vrijdag|zaterdag|maandag|dinsdag|woensdag|volgende\\s+week|extra|voor\\s+jou|terug|ruil" }
         ],
-        modelAnswerNl: "Kun je mij donderdag helpen? Ik wil graag om 15.00 uur eerder naar huis gaan, want ik heb een oudergesprek op de school van mijn dochter. Kun jij de laatste twee uur voor mij werken? Dan kan ik zaterdag twee uur extra voor jou werken.\n\n[Uw naam]",
-        modelAnswerRu: "Можешь помочь мне в четверг? Я хотел(а) бы уйти пораньше в 15:00, потому что у меня родительское собрание в школе дочери. Сможешь отработать за меня последние два часа? Тогда в субботу я смогу поработать два лишних часа за тебя. [Ваше имя]",
-        modelAnswerEn: "Can you help me on Thursday? I would like to leave early at 15:00 because I have a parent-teacher meeting at my daughter's school. Could you work the last two hours for me? Then I can work two extra hours for you on Saturday.\n\n[Your name]"
+        modelAnswerNl: "Kun je mij donderdag helpen?\nIk wil om 15.00 uur eerder weg, want ik heb een gesprek op school.\nKun jij tot 17.00 uur voor mij werken?\nDan werk ik zaterdag twee uur extra voor jou.\n\n[Uw naam]",
+        modelAnswerRu: "Можешь помочь мне в четверг?\nЯ хочу уйти пораньше в 15:00, потому что у меня встреча в школе.\nСможешь поработать за меня до 17:00?\nТогда в субботу я поработаю два лишних часа за тебя.\n\n[Ваше имя]",
+        modelAnswerEn: "Can you help me on Thursday?\nI want to leave early at 15:00 because I have a meeting at school.\nCould you work until 17:00 for me?\nThen I will work two extra hours for you on Saturday.\n\n[Your name]"
       }
     ]
   },
@@ -382,9 +382,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Указан опыт или качества (ervaring / vriendelijk / hard / winkel / klant / vroeg)", labelEn: "Mentions experience or qualities (ervaring / vriendelijk / hard / winkel / klant / vroeg)", regex: "ervaring|gewerkt|vriendelijk|hard|klant|snel|netjes|vroeg|leuk|graag|goed" },
           { labelRu: "Указаны доступные дни (maandag..zaterdag / elke dag / dagen)", labelEn: "Lists available days (maandag..zaterdag / elke dag / dagen)", regex: "maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|elke\\s+dag|dagen|beschikbaar|uur" }
         ],
-        modelAnswerNl: "Ik zag uw vacature en ik wil graag solliciteren op de baan bij bakkerij De Zon. Ik heb twee jaar ervaring in een winkel en ik ben heel vriendelijk voor klanten. Ik kan werken op maandag, dinsdag, donderdag en zaterdag. Ik kom graag langs voor een gesprek.\n\n[Uw naam]",
-        modelAnswerRu: "Я увидел(а) Вашу вакансию и хотел(а) бы откликнуться на работу в пекарне De Zon. У меня два года опыта работы в магазине, и я очень дружелюбен/дружелюбна с клиентами. Я могу работать в понедельник, вторник, четверг и субботу. Буду рад(а) прийти на собеседование. [Ваше имя]",
-        modelAnswerEn: "I saw your job vacancy and would like to apply for the position at De Zon bakery. I have two years of experience in a store and I am very friendly with customers. I can work on Monday, Tuesday, Thursday, and Saturday. I would be happy to come in for an interview.\n\n[Your name]"
+        modelAnswerNl: "Ik zag uw vacature en ik wil graag solliciteren bij bakkerij De Zon.\nIk heb twee jaar ervaring in een winkel en ik ben vriendelijk.\nIk kan werken op maandag, dinsdag en zaterdag.\nIk hoor graag van u.\n\n[Uw naam]",
+        modelAnswerRu: "Я увидел(а) Вашу вакансию и хочу откликнуться в пекарню De Zon.\nУ меня два года опыта в магазине, и я дружелюбен/дружелюбна.\nЯ могу работать в понедельник, вторник и субботу.\nБуду рад(а) Вашему ответу.\n\n[Ваше имя]",
+        modelAnswerEn: "I saw your vacancy and would like to apply at De Zon bakery.\nI have two years of experience in a shop and I am friendly.\nI can work on Monday, Tuesday, and Saturday.\nI look forward to hearing from you.\n\n[Your name]"
       },
       {
         id: "e3_t2",
@@ -420,9 +420,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Указано с кем были (met mijn gezin/familie/vrienden/partner)", labelEn: "States who you went with (met mijn gezin/familie/vrienden/partner)", regex: "met\\s+|gezin|familie|vriend|man|vrouw|partner|kinderen|alleen|samen" },
           { labelRu: "Указано, что делали (gezwommen / gewandeld / gegeten / gefietst / bezocht)", labelEn: "Describes what you did there (gezwommen / gewandeld / gegeten / gefietst / bezocht)", regex: "zwom|gezwommen|wandel|gefiets|fietst|gegeten|eten|bezocht|gekeken|gespeeld|gedaan|zon|museum" }
         ],
-        modelAnswerNl: "Vorig jaar ben ik op vakantie geweest op het eiland Texel. Ik was daar één week samen met mijn vrouw en onze twee kinderen. Wij hebben veel gefietst, op het strand gewandeld en lekker gegeten. Het was een fijne vakantie.",
-        modelAnswerRu: "В прошлом году я был(а) в отпуске на острове Тексел. Я провёл(а) там одну неделю вместе с женой и двумя детьми. Мы много катались на велосипедах, гуляли по пляжу и вкусно ели. Это был прекрасный отпуск.",
-        modelAnswerEn: "Last year I went on vacation to the island of Texel. I stayed there for one week together with my wife and our two children. We cycled a lot, walked on the beach, and ate delicious food. It was a wonderful vacation."
+        modelAnswerNl: "Vorig jaar ben ik op vakantie geweest op Texel.\nIk was daar één week met mijn gezin.\nWij hebben veel gefietst en op het strand gewandeld.\nHet was erg leuk.",
+        modelAnswerRu: "В прошлом году я был(а) в отпуске на Текселе.\nЯ был(а) там одну неделю с семьёй.\nМы много катались на велосипеде и гуляли по пляжу.\nБыло очень здорово.",
+        modelAnswerEn: "Last year I went on vacation to Texel.\nI was there for one week with my family.\nWe cycled a lot and walked on the beach.\nIt was very nice."
       },
       {
         id: "e3_t3",
@@ -451,9 +451,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Картинка 1: не горит / сломан уличный фонарь (lantaarnpaal / lamp / licht kapot)", labelEn: "Picture 1: broken / out streetlight (lantaarnpaal / lamp / licht kapot)", regex: "lantaarn|lamp|licht|donker|kapot|werkt\\s+niet|doet\\s+het\\s+niet" },
           { labelRu: "Картинка 2: мусор / мешки рядом с контейнером (afval / vuilnis / zakken / bak)", labelEn: "Picture 2: trash / bags next to container (afval / vuilnis / zakken / bak)", regex: "afval|vuilnis|zak|container|bak|rommel|straat" }
         ],
-        modelAnswerNl: "In welke straat: In de Parklaan, naast huisnummer 10.\nWat zijn de problemen: De lantaarnpaal doet het niet, dus het is 's avonds erg donker op straat. Ook liggen er veel vuilniszakken en afval naast de volle vuilnisbak.",
-        modelAnswerRu: "На какой улице: На Parklaan, рядом с домом №10.\nКакие проблемы: Уличный фонарь не работает, поэтому вечером на улице очень темно. Также рядом с переполненным контейнером лежит много мешков с мусором.",
-        modelAnswerEn: "Which street: On Parklaan, next to house number 10.\nWhat are the problems: The streetlight is not working, so it is very dark on the street in the evening. Also, there are many garbage bags and trash lying next to the full trash container."
+        modelAnswerNl: "In welke straat: In de Parklaan, naast nummer 10.\nWat zijn de problemen: De lantaarnpaal doet het niet, dus het is donker. Ook liggen er veel vuilniszakken naast de bak.",
+        modelAnswerRu: "На какой улице: На Parklaan, рядом с домом 10.\nКакие проблемы: Фонарь не работает, поэтому темно. Также рядом с баком лежит много пакетов с мусором.",
+        modelAnswerEn: "Which street: On Parklaan, next to number 10.\nWhat are the problems: The streetlight is not working, so it is dark. Also, there are many trash bags next to the bin."
       },
       {
         id: "e3_t4",
@@ -490,9 +490,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Картинка 2: сварить / сделать кофе (koffie zetten / maken)", labelEn: "Picture 2: brew / make coffee (koffie zetten / maken)", regex: "koffie|apparaat|zet|maken" },
           { labelRu: "Картинка 3: закрыть дверь на ключ (deur op slot doen / sluiten)", labelEn: "Picture 3: lock the door (deur op slot doen / sluiten)", regex: "deur|slot|sleutel|sluit|dicht" }
         ],
-        modelAnswerNl: "Ik ben nu klaar met werken. Kun je straks alle tafels goed schoonmaken? Wil je ook nog verse koffie zetten voor de laatste gasten? En vergeet niet om aan het einde de deur goed op slot te doen.\n\n[Uw naam]",
-        modelAnswerRu: "Я закончил(а) работу. Можешь потом хорошо протереть все столы? Свари, пожалуйста, свежий кофе для последних гостей. И не забудь в конце хорошо закрыть дверь на ключ. [Ваше имя]",
-        modelAnswerEn: "I am done with work now. Could you clean all the tables thoroughly later? Would you also make fresh coffee for the last guests? And don't forget to lock the door properly at the end.\n\n[Your name]"
+        modelAnswerNl: "Ik ben klaar met werken.\nKun je straks alle tafels schoonmaken?\nWil je ook verse koffie zetten?\nEn vergeet niet de deur op slot te doen.\n\n[Uw naam]",
+        modelAnswerRu: "Я закончил(а) работу.\nМожешь потом протереть все столы?\nСвари, пожалуйста, свежий кофе.\nИ не забудь закрыть дверь на ключ.\n\n[Ваше имя]",
+        modelAnswerEn: "I am done with work.\nCould you clean all the tables later?\nWould you also make fresh coffee?\nAnd don't forget to lock the door.\n\n[Your name]"
       }
     ]
   },
@@ -546,9 +546,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Описана поломка (poot / kapot / gebroken / beschadigd)", labelEn: "Describes the damage (poot / kapot / gebroken / beschadigd)", regex: "kapot|gebroken|stuk|poot|beschadigd" },
           { labelRu: "Указано требование (nieuwe stoel / geld terug / ruilen)", labelEn: "States requested resolution (nieuwe stoel / geld terug / ruilen)", regex: "nieuwe\\s+stoel|geld\\s+terug|ruil|oplossing|omruil|terugstuur" }
         ],
-        modelAnswerNl: "Vorige week heb ik online een bruine stoel bij u gekocht. Vandaag heb ik de stoel ontvangen, maar één poot van de stoel is gebroken. Ik kan er dus niet op zitten. Ik wil graag een nieuwe stoel ontvangen of mijn geld terugkrijgen.\n\n[Uw naam]",
-        modelAnswerRu: "На прошлой неделе я купил(а) у Вас онлайн коричневый стул. Сегодня я получил(а) стул, но одна ножка сломана. Поэтому я не могу на нём сидеть. Я хотел(а) бы получить новый стул или вернуть свои деньги. [Ваше имя]",
-        modelAnswerEn: "Last week I bought a brown chair from you online. Today I received the chair, but one leg of the chair is broken. Therefore I cannot sit on it. I would like to receive a new chair or get my money back.\n\n[Your name]"
+        modelAnswerNl: "Vorige week heb ik online een stoel bij u gekocht.\nVandaag kwam de stoel, maar één poot is kapot.\nIk wil graag een nieuwe stoel of mijn geld terug.\nIk hoor graag van u.\n\n[Uw naam]",
+        modelAnswerRu: "На прошлой неделе я купил(а) у Вас онлайн стул.\nСегодня стул привезли, но одна ножка сломана.\nЯ хочу получить новый стул или вернуть деньги.\nБуду рад(а) Вашему ответу.\n\n[Ваше имя]",
+        modelAnswerEn: "Last week I bought a chair from you online.\nToday the chair arrived, but one leg is broken.\nI would like a new chair or my money back.\nI look forward to hearing from you.\n\n[Your name]"
       },
       {
         id: "e4_t2",
@@ -584,9 +584,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Указано, что нравится (fijn / leuk / rustig / park / winkels / buren)", labelEn: "States what you like (fijn / leuk / rustig / park / winkels / buren)", regex: "fijn|leuk|mooi|rustig|groen|park|winkel|school|buren|dichtbij|goed" },
           { labelRu: "Указано, что можно улучшить (beter / meer / minder / parkeer / speeltuin / afval)", labelEn: "States what could be improved (beter / meer / minder / parkeer / speeltuin / afval)", regex: "beter|meer|minder|jammer|speeltuin|parkeer|auto|afval|fietspad|bankje|schoon|veilig" }
         ],
-        modelAnswerNl: "Ik woon nu twee jaar in deze buurt. Ik vind het hier heel fijn, want de buren zijn vriendelijk en er is een mooi park dichtbij. Ik vind alleen dat er meer speelplekken voor kleine kinderen kunnen komen.",
-        modelAnswerRu: "Я живу в этом районе уже два года. Мне здесь очень нравится, потому что соседи дружелюбные, а рядом есть красивый парк. Единственное — было бы хорошо сделать больше игровых площадок для маленьких детей.",
-        modelAnswerEn: "I have lived in this neighborhood for two years now. I really like it here because the neighbors are friendly and there is a nice park nearby. I just think there could be more playgrounds for small children."
+        modelAnswerNl: "Ik woon nu twee jaar in deze buurt.\nIk vind de buurt fijn, want de buren zijn vriendelijk en er is een park.\nMaar er mogen wel meer speelplekken voor kinderen komen.",
+        modelAnswerRu: "Я живу в этом районе уже два года.\nМне нравится район, потому что соседи дружелюбные и есть парк.\nНо хотелось бы больше детских площадок.",
+        modelAnswerEn: "I have lived in this neighborhood for two years.\nI like the neighborhood because the neighbors are friendly and there is a park.\nHowever, there could be more playgrounds for children."
       },
       {
         id: "e4_t3",
@@ -628,9 +628,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Указана причина изучения языка", labelEn: "Gives reason for practicing Dutch", regex: "beter|sprek|werk|examen|buren|nederland|leren|contact|inburger" },
           { labelRu: "Указаны темы для разговора", labelEn: "Mentions conversation topics", regex: "werk|nieuws|leven|cultuur|eten|school|kinderen|hobby|sport|reizen|boek|wonen" }
         ],
-        modelAnswerNl: "Groep: Woensdagavond 19.00 - 20.30 uur.\nWaarom oefenen: Ik wil beter Nederlands leren spreken voor mijn werk en voor mijn inburgeringsexamen.\nOnderwerpen: Ik praat graag over het dagelijks leven in Nederland, werk en koken.",
-        modelAnswerRu: "Группа: Среда вечер 19:00–20:30.\nЗачем практиковать: Я хочу научиться лучше говорить по-нидерландски для работы и экзамена inburgering.\nТемы: Я люблю говорить о повседневной жизни в Нидерландах, работе и готовке.",
-        modelAnswerEn: "Group: Wednesday evening 19:00 - 20:30.\nWhy practice: I want to learn to speak Dutch better for my work and for my civic integration exam.\nTopics: I like to talk about daily life in the Netherlands, work, and cooking."
+        modelAnswerNl: "Groep: Woensdagavond 19.00 - 20.30 uur.\nWaarom oefenen: Ik wil beter Nederlands spreken voor mijn werk en examen.\nOnderwerpen: Ik praat graag over het dagelijks leven, werk en koken.",
+        modelAnswerRu: "Группа: Среда вечер 19:00–20:30.\nЗачем практиковать: Я хочу лучше говорить по-нидерландски для работы и экзамена.\nТемы: Я люблю говорить о повседневной жизни, работе и готовке.",
+        modelAnswerEn: "Group: Wednesday evening 19:00 - 20:30.\nWhy practice: I want to speak Dutch better for my work and exam.\nTopics: I like talking about daily life, work, and cooking."
       },
       {
         id: "e4_t4",
@@ -672,9 +672,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Указаны день, время и адрес/улица", labelEn: "Gives day, time, and address/street", regex: "maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|uur|\\d{1,2}[\\.:]\\d{2}|straat|laan|weg|plein|thuis" },
           { labelRu: "Есть вопрос, сможет ли она прийти (kun je / laat weten / kom je)", labelEn: "Asks whether she can come (kun je / laat weten / kom je)", regex: "kun\\s+je|kunt\\s+komen|kom\\s+je|of\\s+je\\s+(komt|kunt)|laat\\s+(je\\s+)?(me|mij)?\\s*weten|hoor\\s+graag" }
         ],
-        modelAnswerNl: "Volgende week ben ik jarig en ik wil je graag uitnodigen voor mijn feestje! Het feest is op zaterdag 18 mei vanaf 15.00 uur bij mij thuis, op de Bloemenlaan 12. Er is lekkere taart en koffie. Laat je mij weten of je kunt komen?\n\n[Uw naam]",
-        modelAnswerRu: "На следующей неделе у меня день рождения, и я хочу пригласить тебя на праздник! Он будет в субботу 18 мая с 15:00 у меня дома, на Bloemenlaan 12. Будет вкусный торт и кофе. Напишешь мне, сможешь ли прийти? [Ваше имя]",
-        modelAnswerEn: "It's my birthday next week and I would love to invite you to my party! The party is on Saturday, May 18 starting at 15:00 at my house, Bloemenlaan 12. There will be delicious cake and coffee. Will you let me know if you can come?\n\n[Your name]"
+        modelAnswerNl: "Volgende week ben ik jarig en ik geef een feestje!\nIk wil je graag uitnodigen.\nHet feest is zaterdag 18 mei om 15.00 uur op de Bloemenlaan 12.\nLaat je mij weten of je kunt komen?\n\n[Uw naam]",
+        modelAnswerRu: "На следующей неделе у меня день рождения, и я устраиваю праздник!\nЯ хочу пригласить тебя.\nПраздник в субботу 18 мая в 15:00 на Bloemenlaan 12.\nНапишешь мне, сможешь ли прийти?\n\n[Ваше имя]",
+        modelAnswerEn: "It is my birthday next week and I am having a party!\nI would love to invite you.\nThe party is on Saturday, May 18 at 15:00 at Bloemenlaan 12.\nWill you let me know if you can come?\n\n[Your name]"
       }
     ]
   },
@@ -731,9 +731,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Есть извинения (spijt / excuses / sorry)", labelEn: "Includes an apology (spijt / excuses / sorry)", regex: "spijt|excuses|excuus|sorry" },
           { labelRu: "Есть вопрос, как узнать итоги (besproken / verslag / horen / vertellen)", labelEn: "Asks how to learn what was discussed (besproken / verslag / horen / vertellen)", regex: "besproken|verslag|notulen|horen|vertel|weten|lezen|later" }
         ],
-        modelAnswerNl: "Ik kan morgenochtend helaas niet bij het werkoverleg zijn. Mijn kind is ziek en ik moet naar de huisarts. Het spijt mij heel erg dat ik het overleg mis. Kunt u mij misschien het verslag sturen, zodat ik weet wat er is besproken?\n\n[Uw naam]",
-        modelAnswerRu: "К сожалению, я не смогу присутствовать завтра утром на рабочем собрании. Мой ребёнок заболел, и мне нужно пойти к врачу. Мне очень жаль, что я пропускаю собрание. Не могли бы Вы прислать мне протокол, чтобы я знал(а), что обсуждалось? [Ваше имя]",
-        modelAnswerEn: "Unfortunately, I cannot attend the work meeting tomorrow morning. My child is sick and I have to go to the doctor. I am very sorry to miss the meeting. Could you perhaps send me the minutes so I know what was discussed?\n\n[Your name]"
+        modelAnswerNl: "Ik kan morgen helaas niet bij het overleg zijn.\nMijn kind is ziek en ik moet naar de huisarts.\nHet spijt mij heel erg.\nKunt u mij later sturen wat er is besproken?\n\n[Uw naam]",
+        modelAnswerRu: "К сожалению, я не смогу быть завтра на собрании.\nМой ребёнок заболел, и мне нужно к врачу.\nМне очень жаль.\nНе могли бы Вы позже прислать мне, что обсуждалось?\n\n[Ваше имя]",
+        modelAnswerEn: "Unfortunately, I cannot attend the meeting tomorrow.\nMy child is sick and I have to go to the doctor.\nI am very sorry.\nCould you send me what was discussed later?\n\n[Your name]"
       },
       {
         id: "e5_t2",
@@ -769,9 +769,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Указано когда занимаетесь (avond / weekend / week / vrije tijd / elke dag)", labelEn: "States when you do it (avond / weekend / week / vrije tijd / elke dag)", regex: "avond|weekend|week|vrije\\s+tijd|dag|zaterdag|zondag|ochtend|middag" },
           { labelRu: "Объяснено почему нравится (want / omdat / ontspannend / leuk / blij / creatief)", labelEn: "Explains why you enjoy it (want / omdat / ontspannend / leuk / blij / creatief)", regex: "want|omdat|leuk|fijn|ontspan|rust|blij|creatief|gezellig|mooi|vind" }
         ],
-        modelAnswerNl: "Mijn grootste hobby is fotograferen. Ik doe dit meestal in het weekend als ik door de stad of het park wandel. Ik vind het heel leuk, want ik ben lekker buiten en ik maak mooie herinneringen.",
-        modelAnswerRu: "Моё главное хобби — фотография. Я обычно занимаюсь этим на выходных, когда гуляю по городу или парку. Мне это очень нравится, потому что я бываю на свежем воздухе и сохраняю красивые воспоминания.",
-        modelAnswerEn: "My biggest hobby is photography. I usually do this on the weekend when I walk through the city or the park. I really enjoy it because I get to be outdoors and capture lovely memories."
+        modelAnswerNl: "Mijn hobby is fotograferen.\nIk doe dit vaak in het weekend in het park.\nIk vind het leuk, want ik ben graag buiten en ik maak mooie foto's.",
+        modelAnswerRu: "Моё хобби — фотография.\nЯ часто занимаюсь этим на выходных в парке.\nМне это нравится, потому что я люблю бывать на улице и делать красивые фото.",
+        modelAnswerEn: "My hobby is photography.\nI often do this on weekends in the park.\nI like it because I enjoy being outdoors and taking nice photos."
       },
       {
         id: "e5_t3",
@@ -812,9 +812,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Описана проблема по картинке (lekke band / wiel kapot)", labelEn: "Describes the problem from the picture (lekke band / wiel kapot)", regex: "band|lek|wiel|kapot|voorband|achterband|fiets" },
           { labelRu: "Указано, когда заберёте велосипед", labelEn: "States when you want to pick up the bike", regex: "morgen|vandaag|maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|uur|middag|avond" }
         ],
-        modelAnswerNl: "Bericht: Via een sms-bericht.\nWat is er kapot: De voorband van mijn blauwe fiets is lek.\nWanneer ophalen: Ik wil de fiets graag morgenmiddag rond 17.00 uur ophalen.",
-        modelAnswerRu: "Уведомление: Через SMS.\nЧто сломано: Проколото переднее колесо моего синего велосипеда.\nКогда забрать: Я хотел(а) бы забрать велосипед завтра днём около 17:00.",
-        modelAnswerEn: "Notify via: SMS message.\nWhat is broken: The front tire of my blue bicycle is flat.\nWhen to pick up: I would like to pick up the bicycle tomorrow afternoon around 17:00."
+        modelAnswerNl: "Bericht: Via een sms-bericht.\nWat is er kapot: De voorband van mijn fiets is lek.\nWanneer ophalen: Ik wil de fiets morgen om 17.00 uur ophalen.",
+        modelAnswerRu: "Уведомление: Через SMS.\nЧто сломано: Переднее колесо моего велосипеда проколото.\nКогда забрать: Я хочу забрать велосипед завтра в 17:00.",
+        modelAnswerEn: "Notify via: SMS message.\nWhat is broken: The front tire of my bicycle is flat.\nWhen to pick up: I want to pick up the bicycle tomorrow at 17:00."
       },
       {
         id: "e5_t4",
@@ -851,9 +851,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Картинка 2: помыть посуду (afwassen / vaat / borden)", labelEn: "Picture 2: wash the dishes (afwassen / vaat / borden)", regex: "afwas|was.*af|vaat|borden|keuken|afwassen" },
           { labelRu: "Картинка 3: полить растения (planten water geven)", labelEn: "Picture 3: water the plants (planten water geven)", regex: "plant|bloem|water" }
         ],
-        modelAnswerNl: "Vanavond komen onze vrienden eten! Kun je vandaag de woonkamer stofzuigen? Wil je ook de borden in de keuken afwassen? En kun je de planten even water geven? Dan doe ik straks de boodschappen.\n\n[Uw naam]",
-        modelAnswerRu: "Сегодня вечером к нам придут друзья на ужин! Можешь сегодня пропылесосить гостиную? Помой, пожалуйста, посуду на кухне. И полей немного растения. А я потом схожу за продуктами. [Ваше имя]",
-        modelAnswerEn: "Our friends are coming over for dinner tonight! Could you vacuum the living room today? Would you also wash the plates in the kitchen? And could you water the plants? Then I'll do the grocery shopping later.\n\n[Your name]"
+        modelAnswerNl: "Vanavond komen onze vrienden eten!\nKun je de woonkamer stofzuigen?\nWil je ook de borden afwassen?\nEn kun je de planten water geven?\n\n[Uw naam]",
+        modelAnswerRu: "Сегодня вечером придут наши друзья на ужин!\nМожешь пропылесосить гостиную?\nПомой, пожалуйста, посуду.\nИ полей, пожалуйста, растения.\n\n[Ваше имя]",
+        modelAnswerEn: "Our friends are coming for dinner tonight!\nCould you vacuum the living room?\nWould you also wash the dishes?\nAnd could you water the plants?\n\n[Your name]"
       }
     ]
   },
@@ -910,9 +910,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Указана причина (verhuizen / geen tijd / duur / werk / knie)", labelEn: "Gives a reason (verhuizen / geen tijd / duur / werk / knie)", regex: "want|omdat|verhui[sz]|tijd|duur|werk|pijn|blessure|ver\\s+weg" },
           { labelRu: "Просьба прислать подтверждение (bevestiging / e-mail / laten weten)", labelEn: "Requests confirmation (bevestiging / e-mail / laten weten)", regex: "bevestig|e-mail|mail|laten\\s+weten|reactie" }
         ],
-        modelAnswerNl: "Ik wil graag mijn abonnement bij FitPlus opzeggen per 1 juli. Ik ga verhuizen naar een andere stad, dus ik kan helaas niet meer bij u sporten. Kunt u mij een bevestiging van de opzegging per e-mail sturen? Alvast bedankt.\n\n[Uw naam]",
-        modelAnswerRu: "Я хотел(а) бы расторгнуть свой абонемент в FitPlus с 1 июля. Я переезжаю в другой город, поэтому, к сожалению, больше не смогу у Вас тренироваться. Не могли бы Вы прислать мне подтверждение расторжения по e-mail? Заранее спасибо. [Ваше имя]",
-        modelAnswerEn: "I would like to cancel my membership at FitPlus as of July 1. I am moving to another city, so unfortunately I can no longer work out at your gym. Could you send me a confirmation of the cancellation by email? Thank you in advance.\n\n[Your name]"
+        modelAnswerNl: "Ik wil graag mijn abonnement bij FitPlus opzeggen.\nIk wil stoppen per 1 juli.\nIk ga verhuizen naar een andere stad, dus ik kan niet meer komen.\nKunt u mij een bevestiging per e-mail sturen?\n\n[Uw naam]",
+        modelAnswerRu: "Я хочу расторгнуть свой абонемент в FitPlus.\nЯ хочу прекратить его с 1 июля.\nЯ переезжаю в другой город, поэтому больше не смогу ходить.\nПришлите, пожалуйста, подтверждение по e-mail.\n\n[Ваше имя]",
+        modelAnswerEn: "I would like to cancel my membership at FitPlus.\nI want to stop as of July 1.\nI am moving to another city, so I can no longer come.\nCould you send me a confirmation by email?\n\n[Your name]"
       },
       {
         id: "e6_t2",
@@ -948,9 +948,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Указано занятие в солнечную погоду (zon / buiten / fietsen / strand / park)", labelEn: "States sunny-weather activity (zon / buiten / fietsen / strand / park)", regex: "zon|buiten|fiets|strand|park|wandel|terras|tuin|zwem" },
           { labelRu: "Указано занятие в дождь (regen / binnen / thuis / lezen / film / thee / koken)", labelEn: "States rainy-weather activity (regen / binnen / thuis / lezen / film / thee / koken)", regex: "regen|binnen|thuis|lees|lezen|film|boek|thee|koffie|kook|koken|tv" }
         ],
-        modelAnswerNl: "Ik vind de lente het fijnste seizoen in Nederland, want dan bloeien alle bloemen. Als de zon schijnt, ga ik graag fietsen of in het park wandelen. Als het regent, blijf ik lekker thuis en kijk ik een film met warme thee.",
-        modelAnswerRu: "Больше всего в Нидерландах мне нравится весна, потому что тогда цветут все цветы. Когда светит солнце, я люблю кататься на велосипеде или гулять в парке. Когда идёт дождь, я уютно остаюсь дома и смотрю фильм с горячим чаем.",
-        modelAnswerEn: "I like spring best in the Netherlands because all the flowers bloom then. When the sun shines, I enjoy cycling or walking in the park. When it rains, I stay cozy at home and watch a movie with hot tea."
+        modelAnswerNl: "Ik vind de lente het fijnste seizoen, want dan bloeien de bloemen.\nAls de zon schijnt, ga ik graag fietsen.\nAls het regent, blijf ik thuis en drink ik warme thee.",
+        modelAnswerRu: "Больше всего мне нравится весна, потому что тогда цветут цветы.\nКогда светит солнце, я люблю кататься на велосипеде.\nКогда идёт дождь, я остаюсь дома и пью горячий чай.",
+        modelAnswerEn: "I like spring best because the flowers bloom then.\nWhen the sun shines, I like to go cycling.\nWhen it rains, I stay home and drink hot tea."
       },
       {
         id: "e6_t3",
@@ -992,9 +992,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Указан опыт (ja/nee/beginner/beetje/ervaring)", labelEn: "Mentions experience level (ja/nee/beginner/beetje/ervaring)", regex: "ja|nee|begin|beetje|ervaring|vroeger|nooit|soms|goed" },
           { labelRu: "Указана цель/причина участия", labelEn: "Gives goal/reason for joining", regex: "fit|gezond|mensen|leuk|leren|bewegen|sport|ontspan|vrienden" }
         ],
-        modelAnswerNl: "Sport: Zwemles voor volwassenen (maandagavond).\nErvaring: Nee, ik kan nog niet goed zwemmen en ik ben een beginner.\nWaarom meedoen: Ik wil graag leren zwemmen omdat dat heel belangrijk en gezond is in Nederland.",
-        modelAnswerRu: "Спорт: Плавание для взрослых (понедельник вечер).\nОпыт: Нет, я ещё не умею хорошо плавать и только начинаю.\nЗачем участвую: Я хочу научиться плавать, потому что в Нидерландах это очень важно и полезно.",
-        modelAnswerEn: "Sport: Adult swimming lessons (Monday evening).\nExperience: No, I cannot swim well yet and I am a beginner.\nWhy join: I would like to learn to swim because that is very important and healthy in the Netherlands."
+        modelAnswerNl: "Sport: Zwemles voor volwassenen (maandagavond).\nErvaring: Nee, ik ben een beginner.\nWaarom meedoen: Ik wil graag leren zwemmen, want dat is gezond en belangrijk.",
+        modelAnswerRu: "Спорт: Плавание для взрослых (понедельник вечер).\nОпыт: Нет, я новичок.\nЗачем участвую: Я хочу научиться плавать, потому что это полезно и важно.",
+        modelAnswerEn: "Sport: Adult swimming lessons (Monday evening).\nExperience: No, I am a beginner.\nWhy join: I want to learn to swim because it is healthy and important."
       },
       {
         id: "e6_t4",
@@ -1036,9 +1036,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Указано, что особенно понравилось (lekker / gezellig / leuk / soep / pasta / toetje)", labelEn: "Mentions what you liked most (lekker / gezellig / leuk / soep / pasta / toetje)", regex: "lekker|gezellig|leuk|fijn|eten|gerecht|soep|pasta|taart|salade|vond" },
           { labelRu: "Есть ответное приглашение на следующей неделе", labelEn: "Includes a return invitation for next week", regex: "uitnodig|volgende\\s+week|bij\\s+mij|kom\\s+je|wil\\s+je|kook\\s+ik|eten" }
         ],
-        modelAnswerNl: "Heel erg bedankt voor het gezellige etentje gisteren! Ik vond de pasta en het toetje echt heerlijk. Wil je volgende week vrijdag bij mij komen eten? Dan kook ik graag voor jou!\n\n[Uw naam]",
-        modelAnswerRu: "Огромное спасибо за вчерашний уютный ужин! Паста и десерт были просто восхитительными. Хочешь прийти ко мне на ужин в пятницу на следующей неделе? Я с радостью приготовлю для тебя! [Ваше имя]",
-        modelAnswerEn: "Thank you so much for the lovely dinner yesterday! I thought the pasta and dessert were really delicious. Would you like to come over for dinner next Friday? I would be happy to cook for you!\n\n[Your name]"
+        modelAnswerNl: "Bedankt voor het gezellige etentje gisteren!\nIk vond de pasta erg lekker.\nWil je volgende week vrijdag bij mij komen eten?\nDan kook ik voor jou!\n\n[Uw naam]",
+        modelAnswerRu: "Спасибо за уютный ужин вчера!\nПаста была очень вкусной.\nХочешь прийти ко мне на ужин в пятницу на следующей неделе?\nЯ приготовлю для тебя!\n\n[Ваше имя]",
+        modelAnswerEn: "Thank you for the lovely dinner yesterday!\nI thought the pasta was very tasty.\nWould you like to come to my place for dinner next Friday?\nThen I will cook for you!\n\n[Your name]"
       }
     ]
   },
@@ -1091,9 +1091,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Конкретный совет (cursus / Nederlands / cv / restaurant / uitzendbureau / solliciteren)", labelEn: "Gives concrete advice (cursus / Nederlands / cv / restaurant / uitzendbureau / solliciteren)", regex: "cursus|nederlands|cv|restaurant|uitzendbureau|sollicit|internet|winkel|keuken|langsgaan|beste|kunt" },
           { labelRu: "Объяснение причины совета (want / omdat / belangrijk / helpt / sneller / meer kans)", labelEn: "Explains reason for advice (want / omdat / belangrijk / helpt / sneller / meer kans)", regex: "want|omdat|daarom|belangrijk|helpt|snel|kans|beter|goed|werkgevers" }
         ],
-        modelAnswerNl: "Wat vervelend dat je nog geen werk hebt gevonden! Ik geef je graag advies. Ik denk dat je het beste een cursus Nederlands kunt volgen en met je cv bij restaurants in de buurt kunt langsgaan. Ik geef je dit advies, want veel werkgevers vinden Nederlands belangrijk en een persoonlijk gesprek helpt vaak heel goed.\n\n[Uw naam]",
-        modelAnswerRu: "Как жаль, что ты ещё не нашёл работу — я с радостью дам тебе совет. Думаю, лучше всего пойти на курс нидерландского и зайти с резюме в рестораны поблизости. Я даю этот совет, потому что для многих работодателей важен нидерландский, а личный разговор часто очень помогает. [Ваше имя]",
-        modelAnswerEn: "What a shame that you haven't found work yet — I'm happy to give you some advice. I think your best option is to take a Dutch course and drop by nearby restaurants with your CV. I'm giving you this advice because many employers consider Dutch important and a face-to-face conversation often helps a lot.\n\n[Your name]"
+        modelAnswerNl: "Wat vervelend dat je nog geen werk hebt — ik geef je graag advies.\nJe kunt het beste een cursus Nederlands doen en met je cv bij restaurants langsgaan.\nIk zeg dit, want Nederlands en een persoonlijk gesprek helpen veel.\n\n[Uw naam]",
+        modelAnswerRu: "Как жаль, что у тебя ещё нет работы — я с радостью дам тебе совет.\nЛучше всего пойти на курс нидерландского и зайти с резюме в рестораны.\nЯ советую это, потому что нидерландский и личный разговор очень помогают.\n\n[Ваше имя]",
+        modelAnswerEn: "What a shame you have no job yet — I am happy to give you advice.\nYour best move is to take a Dutch course and visit restaurants with your CV.\nI say this because Dutch and a personal conversation help a lot.\n\n[Your name]"
       },
       {
         id: "e7_t2",
@@ -1129,9 +1129,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Объяснено, почему интересно (want / omdat / interessant / leuk / mensen helpen / baan)", labelEn: "Explains why it is interesting (want / omdat / interessant / leuk / mensen helpen / baan)", regex: "want|omdat|interessant|leuk|help|baan|werk|toekomst|fijn|graag" },
           { labelRu: "Указано, где искать информацию (internet / school / bibliotheek / gemeente / website)", labelEn: "States where to look for info (internet / school / bibliotheek / gemeente / website)", regex: "internet|website|school|roc|bibliotheek|gemeente|vriend|docent|zoek|informatie" }
         ],
-        modelAnswerNl: "Ik wil volgend jaar graag een opleiding in de zorg doen. Ik vind deze opleiding erg interessant, want ik help graag mensen en ik wil een leuke baan vinden. Ik ga informatie zoeken op internet en bij de school in mijn stad.",
-        modelAnswerRu: "В следующем году я хочу пойти учиться в сфере медицины и ухода (zorg). Мне очень интересна эта учёба, потому что я люблю помогать людям и хочу найти хорошую работу. Я буду искать информацию в интернете и в колледже в моём городе.",
-        modelAnswerEn: "Next year I would like to take a training program in healthcare. I find this program very interesting because I like helping people and I want to find a nice job. I am going to look for information online and at the college in my city."
+        modelAnswerNl: "Ik wil volgend jaar een opleiding in de zorg doen.\nIk vind dit interessant, want ik help graag mensen.\nIk ga informatie zoeken op internet en bij de school.",
+        modelAnswerRu: "В следующем году я хочу пойти учиться в сфере ухода (zorg).\nМне это интересно, потому что я люблю помогать людям.\nЯ буду искать информацию в интернете и в колледже.",
+        modelAnswerEn: "Next year I want to take a healthcare course.\nI find this interesting because I like helping people.\nI am going to look for information online and at the school."
       },
       {
         id: "e7_t3",
@@ -1163,9 +1163,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Назван повреждённый предмет по картинке (telefoon / scherm / glas kapot)", labelEn: "Names damaged item from picture (telefoon / scherm / glas kapot)", regex: "telefoon|mobiel|smartphone|iphone|scherm|glas|kapot|beschadig" },
           { labelRu: "Описано, как это произошло (klasgenoot / gevallen / pauze / school)", labelEn: "Describes how it happened (klasgenoot / gevallen / pauze / school)", regex: "klasgenoot|kind|gevallen|laten\\s+vallen|pauze|school|ongeluk|speel" }
         ],
-        modelAnswerNl: "Schadebedrag: 180 euro.\nWat is er beschadigd: De telefoon van mijn kind is beschadigd en het scherm is kapot.\nWat is er gebeurd: Een klasgenoot heeft de telefoon tijdens de pauze op school per ongeluk laten vallen.",
-        modelAnswerRu: "Сумма ущерба: 180 евро.\nЧто повреждено: Телефон моего ребёнка повреждён, экран разбит.\nЧто произошло: Одноклассник случайно уронил телефон во время перемены в школе.",
-        modelAnswerEn: "Damage amount: 180 euros.\nWhat is damaged: My child's phone is damaged and the screen is broken.\nWhat happened: A classmate accidentally dropped the phone during recess at school."
+        modelAnswerNl: "Schadebedrag: 180 euro.\nWat is er beschadigd: Het scherm van de telefoon van mijn kind is kapot.\nWat is er gebeurd: Een klasgenoot heeft de telefoon tijdens de pauze laten vallen.",
+        modelAnswerRu: "Сумма ущерба: 180 евро.\nЧто повреждено: Экран телефона моего ребёнка разбит.\nЧто произошло: Одноклассник уронил телефон во время перемены.",
+        modelAnswerEn: "Damage amount: 180 euros.\nWhat is damaged: The screen of my child's phone is broken.\nWhat happened: A classmate dropped the phone during recess."
       },
       {
         id: "e7_t4",
@@ -1207,9 +1207,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "2-я картинка: уложить спать (naar bed / slapen / pyjama)", labelEn: "Picture 2: put to bed (naar bed / slapen / pyjama)", regex: "bed|slap|slaap|uur" },
           { labelRu: "Указано время возвращения или телефон (thuis / uur / bellen / 06)", labelEn: "States return time or phone number (thuis / uur / bellen / 06)", regex: "thuis|terug|bel|telefoon|06|bericht|app" }
         ],
-        modelAnswerNl: "Heel erg bedankt dat je vanavond op ons kind wilt oppassen! Wil je hem om 18.00 uur warm eten en een glas melk geven? Om 20.00 uur moet hij naar bed gaan om te slapen. Wij zijn om 22.30 uur weer thuis en je kunt ons altijd bellen op 06-12345678.\n\n[Uw naam]",
-        modelAnswerRu: "Большое спасибо, что согласилась посидеть сегодня вечером с нашим ребёнком! Покорми его, пожалуйста, в 18:00 тёплым ужином и дай стакан молока. В 20:00 ему нужно лечь в кровать спать. Мы вернёмся домой в 22:30, и ты всегда можешь позвонить нам на 06-12345678. [Ваше имя]",
-        modelAnswerEn: "Thank you so much for babysitting our child tonight! Would you give him warm dinner and a glass of milk at 18:00? At 20:00 he needs to go to bed to sleep. We will be back home at 22:30 and you can always call us at 06-12345678.\n\n[Your name]"
+        modelAnswerNl: "Bedankt dat je vanavond wilt oppassen!\nWil je ons kind om 18.00 uur warm eten en melk geven?\nOm 20.00 uur moet hij naar bed gaan.\nWij zijn om 22.30 uur thuis en je kunt ons bellen op 06-12345678.\n\n[Uw naam]",
+        modelAnswerRu: "Спасибо, что посидишь с ребёнком сегодня вечером!\nДай ему, пожалуйста, в 18:00 тёплый ужин и молоко.\nВ 20:00 ему нужно лечь в кровать.\nМы вернёмся в 22:30, и ты можешь позвонить нам на 06-12345678.\n\n[Ваше имя]",
+        modelAnswerEn: "Thank you for babysitting tonight!\nWould you give our child warm dinner and milk at 18:00?\nAt 20:00 he needs to go to bed.\nWe will be home at 22:30 and you can call us on 06-12345678.\n\n[Your name]"
       }
     ]
   },
@@ -1262,9 +1262,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Есть короткая информация о себе (woon / naam / jaar / niveau / werk)", labelEn: "Includes brief info about yourself (woon / naam / jaar / niveau / werk)", regex: "woon|kom\\s+uit|jaar|niveau|a1|a2|werk|inburgering|verbeter" },
           { labelRu: "Заданы вопросы о курсе (wanneer / hoeveel / kost / welke dagen / ?)", labelEn: "Asks questions about the course (wanneer / hoeveel / kost / welke dagen / ?)", regex: "(wanneer|hoeveel|kost|prijs|welke\\s+dag|hoe\\s+laat|hoe\\s+lang|start|begin).*\\?" }
         ],
-        modelAnswerNl: "Ik schrijf deze e-mail, want ik wil graag meer informatie over uw avondcursus Nederlands. Ik woon sinds twee jaar in Utrecht en ik wil mijn Nederlands verbeteren naar niveau A2. Wanneer begint de volgende cursus precies? En hoeveel kost de cursus per maand? Ik hoor graag van u.\n\n[Uw naam]",
-        modelAnswerRu: "Я пишу это письмо, потому что хотел(а) бы получить больше информации о Вашем вечернем курсе нидерландского. Я живу в Утрехте два года и хочу улучшить нидерландский до уровня A2. Когда точно начинается следующий курс? И сколько стоит курс в месяц? Буду рад(а) Вашему ответу. [Ваше имя]",
-        modelAnswerEn: "I am writing this email because I would like more information about your evening Dutch course. I have lived in Utrecht for two years and want to improve my Dutch to level A2. When exactly does the next course start? And how much does the course cost per month? I look forward to hearing from you.\n\n[Your name]"
+        modelAnswerNl: "Ik schrijf u, want ik wil graag informatie over de avondcursus Nederlands.\nIk woon twee jaar in Utrecht en ik wil niveau A2 halen.\nWanneer begint de cursus precies?\nEn hoeveel kost de cursus per maand?\nIk hoor graag van u.\n\n[Uw naam]",
+        modelAnswerRu: "Я пишу Вам, потому что хочу узнать о вечернем курсе нидерландского.\nЯ живу в Утрехте два года и хочу получить уровень A2.\nКогда точно начинается курс?\nИ сколько стоит курс в месяц?\nБуду рад(а) Вашему ответу.\n\n[Ваше имя]",
+        modelAnswerEn: "I am writing to you because I would like information about the evening Dutch course.\nI have lived in Utrecht for two years and want to reach level A2.\nWhen exactly does the course start?\nAnd how much does the course cost per month?\nI look forward to hearing from you.\n\n[Your name]"
       },
       {
         id: "e8_t2",
@@ -1300,9 +1300,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Указано, с кем живёте (woon / vrouw / man / partner / gezin / kinderen / alleen)", labelEn: "States who you live with (woon / vrouw / man / partner / gezin / kinderen / alleen)", regex: "woon|vrouw|man|partner|gezin|kind|zoon|dochter|alleen|samen" },
           { labelRu: "Впечатление о районе или хобби (rustig / groen / leuk / fijn / fietsen / wandelen / buurt)", labelEn: "Mentions impression of neighborhood or hobby (rustig / groen / leuk / fijn / fietsen / wandelen / buurt)", regex: "rustig|groen|fijn|leuk|mooi|gezellig|park|winkel|fiets|wandel|buurt|wijk" }
         ],
-        modelAnswerNl: "Hallo buren, mijn naam is Alex en ik kom uit Polen. Ik woon nu in de Parkstraat samen met mijn vrouw en onze zoon. Wij vinden de nieuwe buurt erg rustig en groen, en wij fietsen graag samen in het weekend.",
-        modelAnswerRu: "Привет, соседи! Меня зовут Алекс, и я приехал из Польши. Теперь я живу на Паркстрат вместе с женой и нашим сыном. Нам очень нравится новый район — он тихий и зелёный, и мы любим кататься вместе на велосипедах по выходным.",
-        modelAnswerEn: "Hello neighbors, my name is Alex and I am from Poland. I now live on Parkstraat together with my wife and our son. We find the new neighborhood very quiet and green, and we like cycling together on weekends."
+        modelAnswerNl: "Hallo buren, ik ben Alex en ik kom uit Polen.\nIk woon hier met mijn vrouw en onze zoon.\nWij vinden de nieuwe buurt erg rustig en wij fietsen graag in het weekend.",
+        modelAnswerRu: "Привет, соседи! Я Алекс, и я из Польши.\nЯ живу здесь с женой и нашим сыном.\nНам нравится новый район — он очень тихий, и мы любим кататься на велосипеде по выходным.",
+        modelAnswerEn: "Hello neighbors, I am Alex and I am from Poland.\nI live here with my wife and our son.\nWe find the new neighborhood very quiet and we like cycling on weekends."
       },
       {
         id: "e8_t3",
@@ -1355,9 +1355,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Выбраны график и способ проезда (радиокнопки)", labelEn: "Weekend availability and commute selected (radio buttons)", regex: "(weekend|doordeweekse).*(fiets|auto|openbaar)" },
           { labelRu: "Описан опыт работы (gewerkt / winkel / café / keuken / klanten / jaar / ervaring)", labelEn: "Describes work experience (gewerkt / winkel / café / keuken / klanten / jaar / ervaring)", regex: "gewerk|werk|winkel|caf|keuken|bakker|klant|jaar|ervaring|baan|helpen|kassa" }
         ],
-        modelAnswerNl: "Startdatum: 01-05-2026.\nWeekend: Ja, ik kan in het weekend werken.\nVervoer: Met de fiets of lopend.\nWerkervaring: Ik heb twee jaar in een winkel en in een café gewerkt. Ik help graag klanten en ik kan goed samenwerken.",
-        modelAnswerRu: "Дата начала: 01-05-2026.\nВыходные: Да, я могу работать по выходным.\nТранспорт: На велосипеде или пешком.\nОпыт работы: Я два года работал(а) в магазине и в кафе. Мне нравится помогать клиентам, и я умею хорошо работать в команде.",
-        modelAnswerEn: "Start date: 01-05-2026.\nWeekend: Yes, I can work on weekends.\nTransport: By bicycle or on foot.\nWork experience: I worked for two years in a shop and in a café. I like helping customers and I work well in a team."
+        modelAnswerNl: "Startdatum: 01-05-2026.\nWeekend: Ja, ik kan in het weekend werken.\nVervoer: Met de fiets of lopend.\nWerkervaring: Ik heb twee jaar in een winkel en een café gewerkt. Ik help graag klanten.",
+        modelAnswerRu: "Дата начала: 01-05-2026.\nВыходные: Да, я могу работать по выходным.\nТранспорт: На велосипеде или пешком.\nОпыт работы: Я два года работал(а) в магазине и в кафе. Мне нравится помогать клиентам.",
+        modelAnswerEn: "Start date: 01-05-2026.\nWeekend: Yes, I can work on weekends.\nTransport: By bicycle or on foot.\nWork experience: I worked for two years in a shop and a café. I like helping customers."
       },
       {
         id: "e8_t4",
@@ -1399,9 +1399,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Есть вопрос про наверстать урок или задания (inhalen / huiswerk / materiaal / ?)", labelEn: "Asks about making up the lesson or getting homework (inhalen / huiswerk / materiaal / ?)", regex: "(inhal|huiswerk|materiaal|andere\\s+dag|gemist|sturen).*\\?" },
           { labelRu: "Указано, что на остальные занятия сможете ходить (andere maandagen / volgende / wel komen)", labelEn: "States you can attend the remaining classes (andere maandagen / volgende / wel komen)", regex: "andere\\s+maandag|volgende\\s+les|andere\\s+lessen|wel\\s+komen|elke\\s+week|daarna" }
         ],
-        modelAnswerNl: "Ik heb mij ingeschreven voor de computercursus, maar ik kan volgende week maandag helaas niet naar de eerste les komen. Mijn dochter heeft die avond een belangrijk optreden op school. Kan ik deze eerste les misschien op een andere dag inhalen of het huiswerk per e-mail krijgen? Op de andere maandagen kan ik wel altijd komen.\n\n[Uw naam]",
-        modelAnswerRu: "Я записался(лась) на компьютерный курс, но в следующий понедельник, к сожалению, не смогу прийти на первый урок. У моей дочери в этот вечер важное выступление в школе. Могу ли я наверстать это первое занятие в другой день или получить домашнее задание по e-mail? В остальные понедельники я всегда смогу приходить. [Ваше имя]",
-        modelAnswerEn: "I registered for the computer course, but unfortunately I cannot attend the first class next Monday. My daughter has an important performance at school that evening. Could I perhaps make up this first class on another day or receive the homework by email? On all the other Mondays I will always be able to attend.\n\n[Your name]"
+        modelAnswerNl: "Ik kan volgende week maandag helaas niet naar de eerste les komen.\nMijn dochter heeft die avond een optreden op school.\nKan ik de les inhalen of het huiswerk per e-mail krijgen?\nOp de andere maandagen kan ik wel komen.\n\n[Uw naam]",
+        modelAnswerRu: "В следующий понедельник я, к сожалению, не смогу прийти на первый урок.\nУ моей дочери в этот вечер выступление в школе.\nМогу ли я наверстать урок или получить домашнее задание по e-mail?\nВ остальные понедельники я смогу приходить.\n\n[Ваше имя]",
+        modelAnswerEn: "Unfortunately, I cannot come to the first class next Monday.\nMy daughter has a school performance that evening.\nCan I make up the class or get the homework by email?\nOn the other Mondays I can attend.\n\n[Your name]"
       }
     ]
   }

@@ -780,7 +780,7 @@
 
         <div class="model-box">
           <div class="model-box-head">
-            <span style="font-weight:700; color:var(--accent);">${t("Model A2 answer (reference example)", "Эталонный ответ уровня A2 (пример)")}</span>
+            <span style="font-weight:700; color:var(--accent);">${t("Sample A2 answer (example)", "Пример ответа уровня A2")}</span>
             <button class="btn btn-outline btn-sm" data-action="speak-text" data-text="${esc(task.modelAnswerNl)}">${t("🔊 Listen NL", "🔊 Слушать NL")}</button>
           </div>
           <div style="white-space:pre-line; font-weight:500;">${esc(task.modelAnswerNl)}</div>
@@ -1019,7 +1019,7 @@
                       : t("🤖 Check with AI (free)", "🤖 Проверить через AI (бесплатно)"))}
               </button>
               <button class="btn btn-outline btn-sm" data-action="copy-ai-prompt">📋 ${ui.copyFeedback || t("Copy for AI", "Скопировать для AI")}</button>
-              <button class="btn btn-primary btn-sm" data-action="check-offline">${t("✓ Self-check & Model", "✓ Чек-лист и эталон")}</button>
+              <button class="btn btn-primary btn-sm" data-action="check-offline">${t("✓ Self-check & Sample", "✓ Чек-лист и пример")}</button>
               <label class="photo-upload-label" title="${esc(t("Take a photo of your handwritten sheet for AI checking", "Сфотографируйте написанный ручкой лист для проверки через AI"))}">
                 ${t("📷 Photo of sheet", "📷 Фото рукописи")}
                 <input type="file" accept="image/*" capture="environment" data-photo-input="1" style="display:none;" />
