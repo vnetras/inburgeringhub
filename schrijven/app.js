@@ -1152,32 +1152,80 @@
     `;
   }
 
+  const AI_MODELS = {
+    gemini: [
+      { id: "gemini-2.5-pro", en: "gemini-2.5-pro (recommended — text + handwriting)", ru: "gemini-2.5-pro (рекомендуется — текст + рукопись)" },
+      { id: "gemini-3.1-pro-preview", en: "gemini-3.1-pro-preview (flagship preview)", ru: "gemini-3.1-pro-preview (флагман preview)" },
+      { id: "gemini-2.5-flash", en: "gemini-2.5-flash (fast / free tier)", ru: "gemini-2.5-flash (быстрая / free tier)" }
+    ],
+    openai: [
+      { id: "gpt-5", en: "gpt-5 (recommended — flagship)", ru: "gpt-5 (рекомендуется — флагман)" },
+      { id: "gpt-4.1", en: "gpt-4.1 (stable — text + handwriting)", ru: "gpt-4.1 (стабильная — текст + рукопись)" },
+      { id: "gpt-5-mini", en: "gpt-5-mini (fast / lower cost)", ru: "gpt-5-mini (быстрая / дешевле)" }
+    ]
+  };
+
+  function initAiDraft() {
+    const prov = state.aiProvider === "openai" ? "openai" : "gemini";
+    const list = AI_MODELS[prov];
+    const saved = (state.aiModel || "").trim();
+    const isPreset = !saved || list.some((m) => m.id === saved);
+    ui.aiDraft = {
+      provider: prov,
+      modelPreset: isPreset ? (saved || list[0].id) : "__custom__",
+      customModel: isPreset ? "" : saved,
+      key: state.aiKey || ""
+    };
+  }
+
   function renderAiModal() {
     if (ui.modal !== "ai") return "";
+    if (!ui.aiDraft) initAiDraft();
+    const d = ui.aiDraft;
+    const list = AI_MODELS[d.provider] || AI_MODELS.gemini;
     return `
       <div class="modal-backdrop" data-action="close-modal">
         <div class="modal-card">
           <div class="modal-head">
-            <h3>${t("🤖 AI Examiner Settings (optional)", "🤖 Настройки AI-экзаменатора (опционально)")}</h3>
+            <h3>${t("🤖 AI Examiner Settings (optional)", "🤖 Настройки AI-проверки (опционально)")}</h3>
             <button class="btn btn-outline btn-sm" data-action="close-modal">✕</button>
           </div>
-          <p style="font-size:0.86rem; color:var(--ink-2); margin-top:0;">
+          <p style="font-size:0.86rem; color:var(--ink-2); margin:0 0 0.65rem;">
             ${t(
-              'The trainer works 100% free without an API key (offline rubric check + “Copy for AI” button). However, if you add your own <b>Google Gemini</b> (free tier available in Google AI Studio) or <b>OpenAI</b> API key, the site can directly grade both typed answers and <b>photos of handwritten sheets</b> using the DUO rubric. Your key is stored <b>only in your browser’s localStorage</b>.',
-              'Тренажёр работает полностью бесплатно и без ключа (офлайн-оценка + кнопка «Скопировать для AI»). Но если указать свой личный API-ключ <b>Google Gemini</b> (есть бесплатный tier в Google AI Studio) или <b>OpenAI</b>, сайт сможет сам проверять и напечатанный текст, и <b>фото рукописного листа</b> строго по таблице DUO. Ключ хранится <b>только в localStorage вашего браузера</b>.'
+              'Optional: add your own <b>Google Gemini</b> or <b>OpenAI</b> API key to grade typed answers and <b>handwritten sheet photos</b> directly here (without a key, the self-check checklist and “Copy for AI” remain 100% free).',
+              'Опционально: укажите свой API-ключ <b>Google Gemini</b> или <b>OpenAI</b> для проверки текста и <b>фото рукописных бланков</b> прямо здесь (без ключа бесплатно работают чек-лист и «Скопировать для AI»).'
             )}
           </p>
+          <div style="font-size:0.82rem; color:var(--ink-2); background:#f8fafc; border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:8px; padding:0.55rem 0.7rem; margin-bottom:0.8rem; line-height:1.45;">
+            ${t(
+              '<b>🔒 Privacy:</b> Static site, no backend. Your key stays only in browser <code>localStorage</code> and goes directly to Google or OpenAI — never to our servers (check DevTools → Network). Excluded from progress export.',
+              '<b>🔒 Безопасность:</b> статический сайт без бэкенда. Ключ хранится только в <code>localStorage</code> браузера и уходит напрямую в Google или OpenAI — никогда на наши серверы (проверяется в DevTools → Network). В экспорт прогресса не попадает.'
+            )}
+          </div>
           <div style="display:flex; flex-direction:column; gap:0.75rem;">
             <div>
               <label class="duo-form-label" for="ai-provider">${t("AI Provider", "Провайдер AI")}</label>
               <select id="ai-provider" class="write-input" style="margin-top:0.25rem;">
-                <option value="gemini" ${state.aiProvider === "gemini" ? "selected" : ""}>${t("Google Gemini (gemini-2.5-flash — text + photo)", "Google Gemini (gemini-2.5-flash — текст + фото)")}</option>
-                <option value="openai" ${state.aiProvider === "openai" ? "selected" : ""}>${t("OpenAI (gpt-4o-mini — text + photo)", "OpenAI (gpt-4o-mini — текст + фото)")}</option>
+                <option value="gemini" ${d.provider === "gemini" ? "selected" : ""}>Google Gemini (AI Studio)</option>
+                <option value="openai" ${d.provider === "openai" ? "selected" : ""}>OpenAI</option>
               </select>
             </div>
             <div>
+              <label class="duo-form-label" for="ai-model">${t("Model", "Модель")}</label>
+              <select id="ai-model" class="write-input" style="margin-top:0.25rem;">
+                ${list.map((m) => `<option value="${esc(m.id)}" ${d.modelPreset === m.id ? "selected" : ""}>${esc(t(m.en, m.ru))}</option>`).join("")}
+                <option value="__custom__" ${d.modelPreset === "__custom__" ? "selected" : ""}>${t("Custom model ID…", "Другая модель (ввести ID)…")}</option>
+              </select>
+            </div>
+            ${d.modelPreset === "__custom__" ? `
+              <div>
+                <label class="duo-form-label" for="ai-custom-model">${t("Custom model ID", "ID модели")}</label>
+                <input id="ai-custom-model" type="text" class="write-input" style="margin-top:0.25rem;" value="${esc(d.customModel)}" placeholder="${esc(d.provider === "gemini" ? "gemini-2.5-pro" : "gpt-5")}" autocomplete="off" />
+              </div>
+            ` : ""}
+            <div>
               <label class="duo-form-label" for="ai-key">${t("Your API key", "Ваш API-ключ")}</label>
-              <input id="ai-key" type="password" class="write-input" style="margin-top:0.25rem;" value="${esc(state.aiKey)}" placeholder="${esc(t("AIza... or sk-...", "AIza... или sk-..."))}" autocomplete="off" />
+              <input id="ai-key" type="password" class="write-input" style="margin-top:0.25rem;" value="${esc(d.key)}" placeholder="${esc(d.provider === "gemini" ? "AIza..." : "sk-...")}" autocomplete="off" />
             </div>
             <div class="card-actions" style="justify-content:flex-end;">
               <button class="btn btn-outline btn-sm" data-action="clear-ai-key">${t("Remove key", "Удалить ключ")}</button>
@@ -1250,10 +1298,14 @@
 
   // ===== EVENT DELEGATION =====
   document.addEventListener("input", (e) => {
+    const el = e.target;
+    if (ui.modal === "ai" && ui.aiDraft) {
+      if (el.id === "ai-key") { ui.aiDraft.key = el.value; return; }
+      if (el.id === "ai-custom-model") { ui.aiDraft.customModel = el.value; return; }
+    }
     if (!ui.session || ui.view !== "exam") return;
     const task = ui.session.exam.tasks[ui.session.index];
     const ans = ui.session.answers[task.id];
-    const el = e.target;
     if (el.dataset.mainText) {
       ans.text = el.value;
       updateLiveCounterDom();
@@ -1269,10 +1321,25 @@
   });
 
   document.addEventListener("change", (e) => {
+    const el = e.target;
+    if (ui.modal === "ai" && ui.aiDraft) {
+      if (el.id === "ai-provider") {
+        const prov = el.value === "openai" ? "openai" : "gemini";
+        ui.aiDraft.provider = prov;
+        ui.aiDraft.modelPreset = AI_MODELS[prov][0].id;
+        ui.aiDraft.customModel = "";
+        render();
+        return;
+      }
+      if (el.id === "ai-model") {
+        ui.aiDraft.modelPreset = el.value;
+        render();
+        return;
+      }
+    }
     if (!ui.session || ui.view !== "exam") return;
     const task = ui.session.exam.tasks[ui.session.index];
     const ans = ui.session.answers[task.id];
-    const el = e.target;
     if (el.type === "radio" && el.dataset.formField) {
       ans.fields[el.dataset.formField] = el.value;
       render();
@@ -1313,6 +1380,7 @@
       saveState();
       render();
     } else if (act === "open-ai-modal") {
+      initAiDraft();
       ui.modal = "ai";
       render();
     } else if (act === "open-sync-modal") {
@@ -1344,20 +1412,26 @@
       render();
     } else if (act === "close-modal") {
       ui.modal = null;
+      ui.aiDraft = null;
       render();
     } else if (act === "save-ai-key") {
-      const prov = document.getElementById("ai-provider")?.value || "gemini";
+      const prov = document.getElementById("ai-provider")?.value === "openai" ? "openai" : "gemini";
+      const preset = document.getElementById("ai-model")?.value || AI_MODELS[prov][0].id;
+      const custom = (document.getElementById("ai-custom-model")?.value || "").trim();
       const key = document.getElementById("ai-key")?.value || "";
       state.aiProvider = prov;
+      state.aiModel = preset === "__custom__" ? (custom || AI_MODELS[prov][0].id) : preset;
       state.aiKey = key.trim();
       saveState();
       ui.modal = null;
+      ui.aiDraft = null;
       ui.aiError = "";
       render();
     } else if (act === "clear-ai-key") {
       state.aiKey = "";
       saveState();
       ui.modal = null;
+      ui.aiDraft = null;
       render();
     } else if (act === "start-exam") {
       startExam(btn.dataset.exam);

@@ -506,7 +506,7 @@ ${studentBlock}`;
     let rawJsonText = "";
 
     if (provider === "gemini") {
-      const m = model || "gemini-2.5-flash";
+      const m = (model && model.trim()) || "gemini-2.5-pro";
       const parts = [{ text: sysPrompt + "\n\n" + userPrompt }];
       if (imageDataUrl) {
         const match = imageDataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
@@ -529,10 +529,21 @@ ${studentBlock}`;
       const data = await resp.json();
       rawJsonText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
     } else {
-      const m = model || "gpt-4o-mini";
+      const m = (model && model.trim()) || "gpt-5";
       const content = [{ type: "text", text: userPrompt }];
       if (imageDataUrl) {
         content.push({ type: "image_url", image_url: { url: imageDataUrl } });
+      }
+      const payload = {
+        model: m,
+        response_format: { type: "json_object" },
+        messages: [
+          { role: "system", content: sysPrompt },
+          { role: "user", content }
+        ]
+      };
+      if (!/^(gpt-5|o[134])/i.test(m)) {
+        payload.temperature = 0.2;
       }
       const resp = await fetch("https://api.openai.com/v1/chat/completions", {
         method: "POST",
@@ -540,15 +551,7 @@ ${studentBlock}`;
           "Content-Type": "application/json",
           "Authorization": `Bearer ${apiKey.trim()}`
         },
-        body: JSON.stringify({
-          model: m,
-          temperature: 0.2,
-          response_format: { type: "json_object" },
-          messages: [
-            { role: "system", content: sysPrompt },
-            { role: "user", content }
-          ]
-        })
+        body: JSON.stringify(payload)
       });
       if (!resp.ok) {
         const errTxt = await resp.text();
