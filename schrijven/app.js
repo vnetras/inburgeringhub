@@ -1018,7 +1018,6 @@
                       ? t(`🤖 Check with AI (${ui.aiRemaining}/${ui.aiLimit})`, `🤖 Проверить через AI (${ui.aiRemaining}/${ui.aiLimit})`)
                       : t("🤖 Check with AI (free)", "🤖 Проверить через AI (бесплатно)"))}
               </button>
-              <button class="btn btn-outline btn-sm" data-action="copy-ai-prompt">📋 ${ui.copyFeedback || t("Copy for AI", "Скопировать для AI")}</button>
               <button class="btn btn-primary btn-sm" data-action="check-offline">${t("✓ Self-check & Sample", "✓ Чек-лист и пример")}</button>
               <label class="photo-upload-label" title="${esc(t("Take a photo of your handwritten sheet for AI checking", "Сфотографируйте написанный ручкой лист для проверки через AI"))}">
                 ${t("📷 Photo of sheet", "📷 Фото рукописи")}
@@ -1032,7 +1031,12 @@
               )}
             </div>
 
-            ${ui.aiError ? `<div class="check-item err">${esc(ui.aiError)}</div>` : ""}
+            ${ui.aiError ? `
+              <div class="check-item err" style="display:flex; align-items:center; justify-content:space-between; gap:0.6rem; flex-wrap:wrap;">
+                <span>${esc(ui.aiError)}</span>
+                <button class="btn btn-outline btn-sm" style="background:#fff;" data-action="copy-ai-prompt">📋 ${ui.copyFeedback || t("Copy for AI", "Скопировать для AI")}</button>
+              </div>
+            ` : ""}
 
             ${renderRubricBox(task, ev)}
 
