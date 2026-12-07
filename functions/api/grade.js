@@ -343,7 +343,8 @@ export async function handleGradeRequest(request, env, { fetchImpl = fetch } = {
     }
   };
 
-  if (!env.GEMINI_API_KEY) {
+  const apiKey = String(env.GEMINI_API_KEY || "").trim();
+  if (!apiKey) {
     await refundQuota();
     return jsonResponse({ error: "ai_not_configured" }, 503);
   }
@@ -387,15 +388,15 @@ ${candidateSection}`;
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "x-goog-api-key": env.GEMINI_API_KEY
+          "x-goog-api-key": apiKey
         },
         signal: AbortSignal.timeout(25_000),
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: sysPrompt }] },
           contents: [{ role: "user", parts }],
           generationConfig: {
-            temperature: 0.2,
-            maxOutputTokens: 800,
+            maxOutputTokens: 2048,
+            thinkingConfig: { thinkingLevel: "LOW" },
             responseMimeType: "application/json",
             responseSchema: buildResponseSchema(isForm)
           }
@@ -403,21 +404,36 @@ ${candidateSection}`;
       }
     );
     if (!gr.ok) {
-      console.error(JSON.stringify({ event: "gemini_http_error", taskId, status: gr.status, model }));
+      let apiReason = "";
+      try {
+        const errObj = await gr.json();
+        apiReason = String(errObj?.error?.status || errObj?.error?.message || "").slice(0, 80);
+      } catch {}
+      console.error(JSON.stringify({ event: "gemini_http_error", taskId, status: gr.status, model, apiReason }));
       await refundQuota();
-      return jsonResponse({ error: "ai_upstream_error", status: gr.status }, 502);
+      return jsonResponse({ error: `gemini_${gr.status}` }, 503);
     }
     geminiData = await gr.json();
   } catch (err) {
     console.error(JSON.stringify({ event: "gemini_fetch_error", taskId, model, message: String(err) }));
     await refundQuota();
-    return jsonResponse({ error: "ai_upstream_error" }, 502);
+    return jsonResponse({ error: "gemini_timeout" }, 503);
   }
 
-  const rawJson = geminiData?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+  const candParts = geminiData?.candidates?.[0]?.content?.parts || [];
+  const rawJson = candParts
+    .filter((p) => p && !p.thought && typeof p.text === "string")
+    .map((p) => p.text)
+    .join("")
+    .trim();
   let parsed = null;
   try {
-    const cleaned = rawJson.replace(/^```json\s*/i, "").replace(/```\s*$/, "").trim();
+    let cleaned = rawJson.replace(/^```json\s*/i, "").replace(/```\s*$/, "").trim();
+    if (!cleaned.startsWith("{")) {
+      const s = cleaned.indexOf("{");
+      const e = cleaned.lastIndexOf("}");
+      if (s !== -1 && e > s) cleaned = cleaned.slice(s, e + 1);
+    }
     parsed = JSON.parse(cleaned);
   } catch {
     parsed = null;
@@ -425,9 +441,10 @@ ${candidateSection}`;
 
   const sanitized = sanitizeParsedOutput(task, parsed, isRu);
   if (!sanitized) {
-    console.error(JSON.stringify({ event: "gemini_schema_invalid", taskId, model }));
+    const finishReason = geminiData?.candidates?.[0]?.finishReason || "unknown";
+    console.error(JSON.stringify({ event: "gemini_schema_invalid", taskId, model, finishReason, rawLen: rawJson.length }));
     await refundQuota();
-    return jsonResponse({ error: "ai_invalid_response" }, 502);
+    return jsonResponse({ error: `ai_invalid_${String(finishReason).toLowerCase()}` }, 503);
   }
 
   const remaining = Math.max(0, IP_DAILY_LIMIT - nextIpCount);
