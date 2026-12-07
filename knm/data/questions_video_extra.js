@@ -1,4 +1,4 @@
-// Extra 40 High-Yield KNM 2026 Questions directly aligned with "KNM 2026 COMPLEET" video & DUO exam traps (brings total to 200 = 25 per theme)
+// Extra 60 High-Yield KNM 2026 Questions aligned with DUO KNM eindtermen (Staatscourant 2024, 15802 — brings total to 220 across 8 themes)
 window.KNM_QUESTIONS_VIDEO_EXTRA = [
   // ===== EXTRA THEMA 5: GESCHIEDENIS & GEOGRAFIE (5 vragen) =====
   {
@@ -369,7 +369,7 @@ window.KNM_QUESTIONS_VIDEO_EXTRA = [
     vocab: [{ nl: "het beleidsterrein", ru: "сфера политики / направление", en: "policy area" }, { nl: "de staatssecretaris", ru: "статс-секретарь (замминистра)", en: "state secretary (junior minister)" }]
   },
   {
-    id: "v7_25", theme: 7, visual: "staat_rechtsstaat", isNew2025: false,
+    id: "v7_25", theme: 6, visual: "instanties_digid", isNew2025: false,
     contextNl: "Julia is geslaagd voor haar praktijkexamen autorijden bij het CBR. Ze heeft haar rijbewijs aangevraagd bij de gemeente, maar moet nog vijf werkdagen wachten tot het pasje klaar is.",
     contextRu: "Юлия сдала практический экзамен по вождению в CBR. Она заказала права в муниципалитете, но пластиковая карта будет готова через 5 рабочих дней.",
     contextEn: "Julia passed her practical driving exam at the CBR. She applied for her driver's license at the municipality, but still has to wait five working days until the card is ready.",
@@ -774,5 +774,387 @@ window.KNM_QUESTIONS_VIDEO_EXTRA = [
     explainRu: "В Нидерландах переобучение во взрослом возрасте (omscholing / leven lang ontwikkelen) — абсолютно нормальная практика; бесплатные консультации по смене профессии даёт Leerwerkloket.",
     explainEn: "Lifelong learning ('een leven lang ontwikkelen') is strongly supported in the Netherlands. Through the free Leerwerkloket (a collaboration of UWV, municipalities, and educational institutions), adults receive free career and retraining advice.",
     vocab: [{ nl: "omscholing", ru: "переквалификация / смена профессии", en: "retraining / career change" }, { nl: "het Leerwerkloket", ru: "бесплатный центр консультаций по обучению и карьере", en: "free career and training advice center" }]
+  },
+
+  // ===== ADDITIONAL 20 HIGH-YIELD KNM 2026 QUESTIONS (total 220) =====
+  {
+    id: "k1_26", theme: 1, visual: "werk_contract", isNew2025: false,
+    contextNl: "Karim werkt in vaste dienst en is al drie maanden ziek thuis. Zijn werkgever betaalt zijn loon door en stuurt hem een uitnodiging voor een gesprek over herstel en terugkeer naar werk.",
+    contextRu: "Карим работает по постоянному контракту и уже три месяца на больничном. Работодатель продолжает платить ему зарплату и направляет на приём для оценки восстановления и возвращения к работе.",
+    contextEn: "Karim has a permanent job and has been home sick for three months. His employer continues paying his wages and sends him an invitation to discuss recovery and returning to work.",
+    questionNl: "Wie beoordeelt in Nederland wat een zieke werknemer nog wel kan werken, en hoe lang betaalt de werkgever maximaal (minstens 70%) het loon door?",
+    questionRu: "Кто в Нидерландах оценивает трудоспособность заболевшего сотрудника, и как долго работодатель обязан платить минимум 70% зарплаты?",
+    questionEn: "Who assesses what work a sick employee can still do in the Netherlands, and for how long must the employer continue paying at least 70% of wages?",
+    options: [
+      { nl: "De huisarts; de werkgever betaalt maximaal 6 maanden door.", ru: "Домашний врач (huisarts); работодатель платит максимум 6 месяцев.", en: "The GP (huisarts); the employer pays for up to 6 months." },
+      { nl: "De bedrijfsarts; de werkgever betaalt maximaal 2 jaar door.", ru: "Врач по труду (bedrijfsarts); работодатель платит до 2 лет.", en: "The occupational physician (bedrijfsarts); the employer pays for up to 2 years." },
+      { nl: "De manager zelf; de werkgever betaalt maximaal 1 maand door.", ru: "Сам менеджер; работодатель платит максимум 1 месяц.", en: "The manager directly; the employer pays for up to 1 month." }
+    ],
+    correct: 1,
+    explainNl: "In Nederland betaalt de werkgever bij ziekte maximaal 2 jaar minstens 70% van het loon door (in jaar 1 minstens het minimumloon). De onafhankelijke bedrijfsarts (niet de huisarts!) adviseert over re-integratie.",
+    explainRu: "В Нидерландах работодатель платит больничный (минимум 70% зарплаты, в 1-й год не ниже МРОТ) до 2 лет. Оценкой трудоспособности и планом возвращения на работу занимается независимый bedrijfsarts (а не huisarts).",
+    explainEn: "In the Netherlands, an employer continues paying at least 70% of wages during illness for up to 2 years (at least minimum wage in year 1). An independent occupational physician (bedrijfsarts, not your GP) advises on reintegration.",
+    vocab: [{ nl: "de bedrijfsarts", ru: "врач по труду (arboarts)", en: "occupational physician" }, { nl: "re-integratie", ru: "возвращение к работе после болезни", en: "return-to-work reintegration" }]
+  },
+  {
+    id: "k1_27", theme: 1, visual: "werk_loonstrook", isNew2025: false,
+    contextNl: "Sofia wil als zzp'er (zelfstandige zonder personeel) beginnen als grafisch ontwerper. Zij heeft zich ingeschreven bij de KvK.",
+    contextRu: "София хочет начать работать как zzp'er (ИП без сотрудников) графическим дизайнером. Она уже зарегистрировалась в KvK.",
+    contextEn: "Sofia wants to start working as a self-employed freelancer (zzp'er) in graphic design. She has already registered with the Chamber of Commerce (KvK).",
+    questionNl: "Wat moet Sofia als zzp'er zelf regelen vergeleken met iemand in loondienst?",
+    questionRu: "Что София как zzp'er обязана организовывать сама, в отличие от наёмного сотрудника?",
+    questionEn: "What must Sofia arrange herself as a zzp'er compared with a salaried employee?",
+    options: [
+      { nl: "Zelf belasting (btw en inkomstenbelasting) betalen en zelf pensioen en eventuele arbeidsongeschiktheidsverzekering (AOV) regelen.", ru: "Самой платить налоги (BTW и подоходный), копить на пенсию и решать вопрос со страховкой от нетрудоспособности (AOV).", en: "Pay her own taxes (VAT and income tax) and arrange her own pension and any disability insurance (AOV)." },
+      { nl: "Niets extra: het UWV betaalt automatisch haar loon door als zij ziek wordt.", ru: "Ничего дополнительно: UWV автоматически платит ей зарплату во время болезни.", en: "Nothing extra: UWV automatically continues paying her income if she gets sick." },
+      { nl: "Alleen de zorgverzekering; de Belastingdienst betaalt haar pensioen.", ru: "Только медстраховку; пенсию за неё платит налоговая Belastingdienst.", en: "Only health insurance; the Tax Administration pays her pension." }
+    ],
+    correct: 0,
+    explainNl: "Een zzp'er heeft geen werkgever: u doet zelf btw- en inkomstenbelastingaangifte, u bouwt niet automatisch werknemerspensioen op en u krijgt geen WW. Voor ziekte of arbeidsongeschiktheid kunt u zelf een AOV afsluiten of sparen.",
+    explainRu: "У zzp'er нет работодателя: налоги (BTW и подоходный), пенсионные накопления и защиту на случай болезни/нетрудоспособности (AOV или резерв) он организует самостоятельно, пособия WW ему не положены.",
+    explainEn: "A zzp'er has no employer: you file your own VAT and income tax returns, do not build an employer pension automatically, and are not insured for WW. For illness/disability you decide yourself whether to take out an AOV policy or save.",
+    vocab: [{ nl: "de zzp'er", ru: "индивидуальный предприниматель без сотрудников", en: "self-employed freelancer" }, { nl: "de AOV", ru: "страховка от потери трудоспособности", en: "disability insurance for self-employed" }]
+  },
+  {
+    id: "k1_28", theme: 1, visual: "werk_loonstrook", isNew2025: false,
+    contextNl: "In februari ontvangt Omar van zijn werkgever een belangrijk overzicht van alles wat hij het hele vorige jaar heeft verdiend en hoeveel loonheffing is ingehouden.",
+    contextRu: "В феврале Омар получает от работодателя итоговый документ обо всём доходе за прошлый год и удержанных налогах.",
+    contextEn: "In February, Omar receives an annual summary from his employer showing everything he earned during the previous year and how much payroll tax was withheld.",
+    questionNl: "Hoe heet dit document en waarvoor heeft Omar het vooral nodig?",
+    questionRu: "Как называется этот документ и для чего он в первую очередь нужен Омару?",
+    questionEn: "What is this document called and what does Omar mainly need it for?",
+    options: [
+      { nl: "Een arbeidscontract — voor het aanvragen van een Nederlands paspoort.", ru: "Трудовой договор — для оформления нидерландского паспорта.", en: "An employment contract — to apply for a Dutch passport." },
+      { nl: "Een VOG — om zijn zorgverzekering te kunnen opzeggen.", ru: "Справка VOG — чтобы отменить медицинскую страховку.", en: "A VOG certificate — to cancel his health insurance." },
+      { nl: "Een jaaropgaaf — voor zijn jaarlijkse belastingaangifte bij de Belastingdienst.", ru: "Годовая справка jaaropgaaf — для ежегодной налоговой декларации в Belastingdienst.", en: "An annual income statement (jaaropgaaf) — for his annual tax return with the Belastingdienst." }
+    ],
+    correct: 2,
+    explainNl: "De jaaropgaaf (of jaaropgave) toont uw totale bruto jaarinkomen en ingehouden belasting van het vorige jaar. U gebruikt dit document om uw belastingaangifte (voor 1 mei) te controleren en in te vullen.",
+    explainRu: "Jaaropgaaf — годовая справка о доходах от работодателя (или UWV). Она нужна для проверки и подачи ежегодной налоговой декларации (belastingaangifte до 1 мая) и расчёта пособий.",
+    explainEn: "The jaaropgaaf shows your total gross annual income and withheld tax from the previous year. You use it to check and complete your annual tax return (before 1 May) and verify allowances.",
+    vocab: [{ nl: "de jaaropgaaf", ru: "годовая справка о доходах", en: "annual income statement" }, { nl: "de belastingaangifte", ru: "налоговая декларация", en: "tax return" }]
+  },
+  {
+    id: "k2_26", theme: 2, visual: "normen_samen", isNew2025: true,
+    contextNl: "Nieuwkomers in Nederland volgen een workshop over de Nederlandse kernwaarden en ondertekenen bij de gemeente de participatieverklaring.",
+    contextRu: "Новоприбывшие в Нидерланды проходят воркшоп о базовых ценностях страны и подписывают в муниципалитете декларацию участия (participatieverklaring).",
+    contextEn: "Newcomers in the Netherlands attend a workshop on Dutch core values and sign the participation statement (participatieverklaring) at the municipality.",
+    questionNl: "Welke vier kernwaarden staan centraal in de Nederlandse participatieverklaring?",
+    questionRu: "Какие четыре базовые ценности лежат в основе нидерландской декларации participatieverklaring?",
+    questionEn: "Which four core values are central to the Dutch participation statement (participatieverklaring)?",
+    options: [
+      { nl: "Vrijheid, gelijkwaardigheid, solidariteit en participatie.", ru: "Свобода, равноправие, солидарность и участие в обществе.", en: "Freedom, equality, solidarity, and participation." },
+      { nl: "Traditie, gehoorzaamheid, religie en familie-eer.", ru: "Традиции, послушание, религия и честь семьи.", en: "Tradition, obedience, religion, and family honor." },
+      { nl: "Rijkdom, concurrentie, stilte en privacy.", ru: "Богатство, конкуренция, тишина и приватность.", en: "Wealth, competition, silence, and privacy." }
+    ],
+    correct: 0,
+    explainNl: "In het participatieverklaringstraject (PVT) staan vier kernwaarden van de Nederlandse samenleving centraal: vrijheid, gelijkwaardigheid, solidariteit en participatie (actief meedoen).",
+    explainRu: "В основе participatieverklaring лежат 4 ключевые ценности нидерландского общества: vrijheid (свобода), gelijkwaardigheid (равноправие), solidariteit (солидарность) и participatie (участие в жизни общества).",
+    explainEn: "The participation statement program (PVT) centers on four core values of Dutch society: freedom (vrijheid), equality (gelijkwaardigheid), solidarity (solidariteit), and active participation (participatie).",
+    vocab: [{ nl: "de participatieverklaring", ru: "декларация участия в обществе", en: "participation statement" }, { nl: "gelijkwaardigheid", ru: "равноправие", en: "equality" }]
+  },
+  {
+    id: "k2_27", theme: 2, visual: "normen_samen", isNew2025: false,
+    contextNl: "Lina reist met de trein van Utrecht naar Amsterdam en betaalt met haar betaalpas (OVpay) of OV-chipkaart. Op het station in Amsterdam loopt ze snel door een open poortje zonder uit te checken.",
+    contextRu: "Лина едет на поезде из Утрехта в Амстердам и платит банковской картой (OVpay) или OV-chipkaart. На вокзале в Амстердаме она быстро проходит через открытый турникет, забыв сделать uitchecken.",
+    contextEn: "Lina travels by train from Utrecht to Amsterdam using her debit card (OVpay) or OV-chipkaart. At Amsterdam station she walks quickly through an open gate without checking out.",
+    questionNl: "Wat gebeurt er als u vergeet uit te checken in het openbaar vervoer (trein of bus)?",
+    questionRu: "Что происходит, если вы забыли приложить карту на выходе (uitchecken) в поезде или автобусе?",
+    questionEn: "What happens if you forget to check out on Dutch public transport (train or bus)?",
+    options: [
+      { nl: "De reis is gratis omdat het systeem de eindhalte niet weet.", ru: "Поездка становится бесплатной, так как система не знает конечную станцию.", en: "The trip is free because the system does not know the destination." },
+      { nl: "Er wordt het hoge instaptarief afgeschreven; u kunt het teveel betaalde online terugvragen.", ru: "Списывается повышенный базовый тариф (instaptarief); переплату можно вернуть через сайт (OVpay / uitcheckgemist.nl).", en: "The higher boarding fee (instaptarief) is charged; you can reclaim the overpaid amount online." },
+      { nl: "Uw bankpas of OV-chipkaart wordt meteen voor altijd geblokkeerd.", ru: "Ваша банковская карта или OV-chipkaart сразу блокируется навсегда.", en: "Your debit card or OV-chipkaart is immediately blocked permanently." }
+    ],
+    correct: 1,
+    explainNl: "In Nederland moet u altijd bij het instappen inchecken én bij het uitstappen uitchecken. Vergeet u uit te checken, dan betaalt u het hoge instaptarief (bijv. € 20 bij NS of € 4 in bus/tram); via uitcheckgemist.nl of de OVpay-app kunt u dit corrigeren.",
+    explainRu: "В транспорте Нидерландов обязательно делать и inchecken на входе, и uitchecken на выходе. Если забыть — спишется крупный instaptarief (€20 в поезде NS или €4 в автобусе/трамвае), но его можно вернуть онлайн (OVpay / uitcheckgemist.nl).",
+    explainEn: "On Dutch public transport you must always check in when boarding AND check out when leaving. If you forget, the high boarding fee (e.g., €20 on NS trains or €4 on bus/tram) is charged; you can request a refund via uitcheckgemist.nl or OVpay.",
+    vocab: [{ nl: "in- en uitchecken", ru: "отметка карты на входе и выходе", en: "checking in and checking out" }, { nl: "het instaptarief", ru: "залоговый тариф при посадке", en: "boarding deposit fee" }]
+  },
+  {
+    id: "k2_28", theme: 2, visual: "normen_samen", isNew2025: false,
+    contextNl: "In Nederland zijn officiële feestdagen zoals Pasen, Hemelvaartsdag, Pinksteren en Kerstmis meestal vrije dagen voor scholen en veel bedrijven. Tariq wil graag vrij nemen voor het Suikerfeest.",
+    contextRu: "В Нидерландах официальные праздники вроде Пасхи, Вознесения, Троицы и Рождества обычно выходные. Тарик хочет взять выходной на праздник Ураза-байрам (Suikerfeest).",
+    contextEn: "In the Netherlands, official holidays such as Easter, Ascension Day, Pentecost, and Christmas are usually days off for schools and many employers. Tariq wants to take a day off for Eid al-Fitr (Suikerfeest).",
+    questionNl: "Hoe regelt Tariq het beste een vrije dag voor een religieuze feestdag die geen nationale feestdag is?",
+    questionRu: "Как Тарику правильнее всего оформить выходной на религиозный праздник, который не является государственным выходным?",
+    questionEn: "How does Tariq best arrange a day off for a religious holiday that is not a Dutch national public holiday?",
+    options: [
+      { nl: "Hij blijft gewoon thuis zonder iets te zeggen, want vrijheid van godsdienst geldt altijd.", ru: "Он просто остаётся дома без предупреждения, так как действует свобода вероисповедания.", en: "He simply stays home without telling anyone because freedom of religion always applies." },
+      { nl: "Hij mag nooit vrij nemen voor andere religieuze feestdagen in Nederland.", ru: "В Нидерландах запрещено брать отгул на другие религиозные праздники.", en: "He is never allowed to take time off for other religious holidays in the Netherlands." },
+      { nl: "Hij vraagt op tijd een vakantiedag (verlofdag) aan bij zijn werkgever.", ru: "Он заранее просит у работодателя обычный отпускной день (vakantiedag).", en: "He requests a regular vacation day (verlofdag) in advance from his employer." }
+    ],
+    correct: 2,
+    explainNl: "Officiële nationale feestdagen in Nederland komen grotendeels uit de christelijke en nationale traditie (zoals Pasen, Koningsdag, Pinksteren, Kerst). Voor andere religieuze feestdagen (zoals Suikerfeest of Diwali) vraagt een werknemer tijdig een vakantiedag aan; veel cao's en werkgevers denken graag mee.",
+    explainRu: "Официальные нерабочие дни в NL исторически основаны на христианских и национальных праздниках. Для праздников других религий (Suikerfeest, Дивали и др.) работник заранее берёт оплачиваемый день отпуска (vakantiedag), а школа может дать 1 день освобождения по заявлению.",
+    explainEn: "Dutch national public holidays are mostly rooted in Christian and national traditions (Easter, King's Day, Pentecost, Christmas). For other religious holidays (such as Eid al-Fitr or Diwali), employees request a vacation day in advance from their employer.",
+    vocab: [{ nl: "de feestdag", ru: "праздничный день", en: "public / religious holiday" }, { nl: "een vakantiedag aanvragen", ru: "запросить день отпуска", en: "to request a vacation day" }]
+  },
+  {
+    id: "k3_26", theme: 3, visual: "wonen_huis", isNew2025: false,
+    contextNl: "In de huurwoning van Elena is een lamp in de hal kapot en moet een binnenmuur opnieuw geverfd worden. Tegelijkertijd lekt het dak van het gebouw.",
+    contextRu: "В съёмной квартире Елены перегорела лампочка в коридоре и нужно подкрасить стену внутри, а одновременно течёт крыша дома.",
+    contextEn: "In Elena's rental apartment, a hallway lightbulb burned out and an interior wall needs repainting, while at the same time the building's roof is leaking.",
+    questionNl: "Wie is volgens de Nederlandse huurregels verantwoordelijk voor klein onderhoud en wie voor groot onderhoud?",
+    questionRu: "Кто по нидерландским правилам аренды отвечает за мелкий ремонт (klein onderhoud), а кто за крупный (groot onderhoud)?",
+    questionEn: "Under Dutch rental rules, who is responsible for minor maintenance (klein onderhoud) and who for major repairs (groot onderhoud)?",
+    options: [
+      { nl: "De huurder doet klein onderhoud binnen (lampen, verven, ontstoppen); de verhuurder doet groot onderhoud (zoals het dak).", ru: "Арендатор делает мелкий ремонт внутри (лампочки, покраска стен, прочистка сифона); арендодатель — крупный ремонт (крыша, трубы, котёл).", en: "The tenant handles minor indoor maintenance (bulbs, painting, unclogging); the landlord handles major repairs (such as the roof)." },
+      { nl: "De verhuurder moet elk klein klusje doen, ook lampen vervangen en schoonmaken.", ru: "Арендодатель обязан делать любые мелочи, включая замену лампочек и уборку.", en: "The landlord must do every minor chore, including replacing lightbulbs and cleaning." },
+      { nl: "De huurder betaalt zelf alle reparaties, inclusief het dak en de buitenmuren.", ru: "Арендатор сам оплачивает весь ремонт, включая крышу и фасад здания.", en: "The tenant pays for all repairs, including the roof and exterior walls." }
+    ],
+    correct: 0,
+    explainNl: "Volgens het Besluit kleine herstellingen zijn kleine, dagelijkse klusjes (lampen, binnenschilderwerk, scharnieren smeren) voor de huurder. Groot onderhoud (dak, buitenkant, cv-ketel, leidingen) is voor de verhuurder.",
+    explainRu: "По закону (Besluit kleine herstellingen) мелкий текущий ремонт внутри (лампочки, внутренняя покраска, смазка петель) — задача арендатора, а крупный ремонт (крыша, фасад, котёл, трубы) — обязанность арендодателя.",
+    explainEn: "Under Dutch tenancy law (Besluit kleine herstellingen), minor daily tasks (lightbulbs, interior painting, lubricating hinges) are the tenant's responsibility, while major maintenance (roof, exterior, boiler, plumbing) is the landlord's.",
+    vocab: [{ nl: "klein onderhoud", ru: "мелкий текущий ремонт (арендатор)", en: "minor maintenance (tenant)" }, { nl: "groot onderhoud", ru: "капитальный / крупный ремонт (арендодатель)", en: "major maintenance (landlord)" }]
+  },
+  {
+    id: "k3_27", theme: 3, visual: "wonen_huis", isNew2025: false,
+    contextNl: "In april krijgt Marco een brief van zijn verhuurder dat de huur per 1 juli omhooggaat met 15%.",
+    contextRu: "В апреле Марко получает письмо от арендодателя, что с 1 июля арендная плата вырастает на 15%.",
+    contextEn: "In April, Marco receives a letter from his landlord stating that his rent will increase by 15% starting 1 July.",
+    questionNl: "Mag een verhuurder in Nederland de huur elk jaar met elk gewenst percentage verhogen?",
+    questionRu: "Имеет ли арендодатель в Нидерландах право ежегодно повышать аренду на любой процент по своему усмотрению?",
+    questionEn: "Is a landlord in the Netherlands allowed to raise the rent each year by any percentage they choose?",
+    options: [
+      { nl: "Ja, de verhuurder mag de huur elk kwartaal vrij verhogen zonder limiet.", ru: "Да, арендодатель может свободно повышать аренду каждый квартал без ограничений.", en: "Yes, the landlord can freely increase the rent every quarter without any cap." },
+      { nl: "Nee, de jaarlijkse huurverhoging is wettelijk gemaximeerd; bij een te hoge verhoging kan Marco bezwaar maken.", ru: "Нет, ежегодное повышение аренды ограничено законом; при завышенном проценте Марко может подать возражение (bezwaar) и обратиться в Huurcommissie.", en: "No, the annual rent increase is capped by law; if it exceeds the limit, Marco can object (bezwaar maken)." },
+      { nl: "Nee, de huur mag tijdens een huurcontract nooit veranderen.", ru: "Нет, арендная плата по договору вообще никогда не может меняться.", en: "No, rent can never change during a tenancy contract." }
+    ],
+    correct: 1,
+    explainNl: "Een verhuurder mag de huur meestal 1 keer per jaar verhogen (vaak per 1 juli), maar nooit boven het wettelijke maximum dat de overheid vaststelt. Bij een te hoge verhoging kunt u bezwaar maken bij de verhuurder en de Huurcommissie inschakelen.",
+    explainRu: "Аренду обычно разрешено повышать 1 раз в год (чаще с 1 июля) и не выше установленного государством максимума. Если процент выше законного — можно подать bezwaar и обратиться в Huurcommissie.",
+    explainEn: "Landlords may usually increase rent once a year (often on 1 July), up to a legal cap set by the Dutch government. If the proposed increase exceeds the cap, tenants can object and escalate to the Huurcommissie.",
+    vocab: [{ nl: "de huurverhoging", ru: "повышение арендной платы", en: "rent increase" }, { nl: "bezwaar maken", ru: "подать возражение", en: "to file an objection" }]
+  },
+  {
+    id: "k4_26", theme: 4, visual: "zorg_huisarts", isNew2025: false,
+    contextNl: "Nadia werkt parttime en verdient een bescheiden salaris. Zij vindt de maandelijkse premie voor haar Nederlandse basiszorgverzekering erg hoog.",
+    contextRu: "Надя работает на неполную ставку и получает скромную зарплату. Ежемесячный взнос за базовую медстраховку кажется ей очень высоким.",
+    contextEn: "Nadia works part-time and earns a modest salary. She finds the monthly premium for her Dutch basic health insurance very high.",
+    questionNl: "Welke tegemoetkoming kan Nadia bij de Belastingdienst (Dienst Toeslagen) aanvragen als haar inkomen en vermogen niet te hoog zijn?",
+    questionRu: "Какую компенсацию Надя может оформить в Belastingdienst (Dienst Toeslagen), если её доход и накопления ниже порога?",
+    questionEn: "Which allowance can Nadia apply for from the Tax Administration (Dienst Toeslagen) if her income and savings are below the threshold?",
+    options: [
+      { nl: "Huurtoeslag.", ru: "Huurtoeslag (субсидия на аренду жилья).", en: "Huurtoeslag (rent allowance)." },
+      { nl: "Kinderbijslag.", ru: "Kinderbijslag (детское пособие).", en: "Kinderbijslag (child benefit)." },
+      { nl: "Zorgtoeslag.", ru: "Zorgtoeslag (субсидия на медицинскую страховку).", en: "Zorgtoeslag (healthcare allowance)." }
+    ],
+    correct: 2,
+    explainNl: "Zorgtoeslag is een maandelijkse bijdrage van Dienst Toeslagen (Belastingdienst) voor volwassenen (18+) met een Nederlandse zorgverzekering en een laag of middeninkomen.",
+    explainRu: "Zorgtoeslag — ежемесячная дотация от Belastingdienst (Dienst Toeslagen) для жителей 18+ с базовой медстраховкой и невысоким доходом/накоплениями.",
+    explainEn: "Zorgtoeslag is a monthly contribution from Dienst Toeslagen (Tax Administration) for residents aged 18+ with Dutch basic health insurance and a low-to-modest income and assets.",
+    vocab: [{ nl: "de zorgtoeslag", ru: "субсидия на медстраховку", en: "healthcare allowance" }, { nl: "de premie", ru: "ежемесячный страховой взнос", en: "insurance premium" }]
+  },
+  {
+    id: "k4_27", theme: 4, visual: "zorg_huisarts", isNew2025: false,
+    contextNl: "De baby van Amir en Sara is 3 maanden oud. Zij ontvangen een brief van het RIVM met een uitnodiging voor prikken (vaccinaties) via het consultatiebureau.",
+    contextRu: "Малышу Амира и Сары 3 месяца. Они получают письмо от RIVM с приглашением на прививки в consultatiebureau.",
+    contextEn: "Amir and Sara's baby is 3 months old. They receive a letter from the RIVM inviting them for childhood vaccinations at the child health clinic (consultatiebureau).",
+    questionNl: "Wat is waar over kinder-vaccinaties via het Rijksvaccinatieprogramma in Nederland?",
+    questionRu: "Что верно относительно детских прививок по программе Rijksvaccinatieprogramma в Нидерландах?",
+    questionEn: "What is true about childhood vaccinations under the National Immunization Program (Rijksvaccinatieprogramma) in the Netherlands?",
+    options: [
+      { nl: "De vaccinaties zijn gratis en vrijwillig (niet wettelijk verplicht), maar worden sterk aangeraden.", ru: "Прививки бесплатны и добровольны (не обязательны по закону), но настоятельно рекомендуются.", en: "The vaccinations are free and voluntary (not legally mandatory), though strongly recommended." },
+      { nl: "De vaccinaties zijn wettelijk verplicht en ouders moeten ze zelf volledig betalen.", ru: "Прививки обязательны по закону, и родители полностью оплачивают их сами.", en: "The vaccinations are legally mandatory and parents must pay for them in full." },
+      { nl: "Alleen kinderen met een Nederlands paspoort mogen meedoen aan het programma.", ru: "Участвовать в программе могут только дети с нидерландским паспортом.", en: "Only children with a Dutch passport may participate in the program." }
+    ],
+    correct: 0,
+    explainNl: "Via het Rijksvaccinatieprogramma (uitgevoerd door consultatiebureau en GGD) zijn vaccinaties tegen ernstige infectieziekten gratis voor alle kinderen in Nederland. Meedoen is vrijwillig.",
+    explainRu: "По программе Rijksvaccinatieprogramma (через consultatiebureau и GGD) прививки от тяжёлых инфекций бесплатны для всех детей, живущих в Нидерландах. Участие добровольное.",
+    explainEn: "Through the National Immunization Program (administered by the consultatiebureau and GGD), vaccinations against serious infectious diseases are free for all children living in the Netherlands. Participation is voluntary.",
+    vocab: [{ nl: "het Rijksvaccinatieprogramma", ru: "национальная программа вакцинации детей", en: "National Immunization Program" }, { nl: "de GGD", ru: "муниципальная служба общественного здравоохранения", en: "Municipal Health Service (GGD)" }]
+  },
+  {
+    id: "k4_28", theme: 4, visual: "zorg_huisarts", isNew2025: false,
+    contextNl: "De 16-jarige zoon van Viktor wil op vrijdagavond in de supermarkt een fles bier en sigaretten kopen voor een feestje.",
+    contextRu: "16-летний сын Виктора хочет в пятницу вечером купить в супермаркете пиво и сигареты для вечеринки.",
+    contextEn: "Viktor's 16-year-old son wants to buy beer and cigarettes at the supermarket on Friday evening for a party.",
+    questionNl: "Vanaf welke leeftijd mogen alcohol en tabak (inclusief vapes) in Nederland wettelijk worden verkocht?",
+    questionRu: "С какого возраста в Нидерландах по закону разрешена продажа алкоголя и табака (включая вейпы)?",
+    questionEn: "From what age may alcohol and tobacco (including vapes) legally be sold in the Netherlands?",
+    options: [
+      { nl: "Vanaf 16 jaar voor bier en wijn, en vanaf 18 jaar voor sterke drank.", ru: "С 16 лет для пива и вина, и с 18 лет для крепкого алкоголя.", en: "From age 16 for beer and wine, and from age 18 for spirits." },
+      { nl: "Vanaf 18 jaar voor alle alcohol én alle tabak/vapes (de NIX18-regel).", ru: "С 18 лет для любого алкоголя и любого табака/вейпов (правило NIX18).", en: "From age 18 for all alcohol and all tobacco/vapes (the NIX18 rule)." },
+      { nl: "Vanaf 21 jaar voor zowel alcohol als tabak.", ru: "С 21 года как для алкоголя, так и для табака.", en: "From age 21 for both alcohol and tobacco." }
+    ],
+    correct: 1,
+    explainNl: "In Nederland geldt NIX18: geen alcohol en geen tabak/vapes onder de 18 jaar. Winkels controleren het identiteitsbewijs van iedereen die jonger lijkt dan 25 jaar (en tabak mag sinds juli 2024 helemaal niet meer in supermarkten worden verkocht).",
+    explainRu: "В Нидерландах действует закон NIX18: продажа любого алкоголя и табака/вейпов лицам младше 18 лет запрещена (паспорт спрашивают у всех, кто выглядит младше 25; кроме того, с июля 2024 года сигареты вообще не продаются в супермаркетах).",
+    explainEn: "Under the Dutch NIX18 law, selling any alcohol or tobacco/vapes to anyone under 18 is illegal. Staff check ID for anyone who looks under 25 (and since July 2024, tobacco is no longer sold in supermarkets at all).",
+    vocab: [{ nl: "NIX18", ru: "запрет алкоголя и табака до 18 лет", en: "no alcohol or tobacco under 18" }]
+  },
+  {
+    id: "k5_26", theme: 5, visual: "geschiedenis_nl", isNew2025: false,
+    contextNl: "Tijdens een bezoek aan het Rijksmuseum in Amsterdam ziet Maya schilderijen van Rembrandt en Vermeer uit de 17e eeuw, samen met kaarten van de VOC.",
+    contextRu: "В музее Рейксмюсеум в Амстердаме Майя видит картины Рембрандта и Вермеера XVII века и карты Ост-Индской компании (VOC).",
+    contextEn: "During a visit to the Rijksmuseum in Amsterdam, Maya sees 17th-century paintings by Rembrandt and Vermeer alongside maps of the Dutch East India Company (VOC).",
+    questionNl: "Waarom wordt de 17e eeuw in de Nederlandse geschiedenis vaak 'de Gouden Eeuw' genoemd?",
+    questionRu: "Почему XVII век в истории Нидерландов часто называют «Золотым веком» (de Gouden Eeuw)?",
+    questionEn: "Why is the 17th century often called 'the Golden Age' (de Gouden Eeuw) in Dutch history?",
+    options: [
+      { nl: "Omdat Nederland toen grote goudmijnen ontdekte in Limburg.", ru: "Потому что в Нидерландах тогда открыли крупные золотые прииски в Лимбурге.", en: "Because the Netherlands discovered large gold mines in Limburg." },
+      { nl: "Omdat er in de 17e eeuw voor het eerst algemeen kiesrecht voor vrouwen kwam.", ru: "Потому что в XVII веке впервые ввели всеобщее избирательное право для женщин.", en: "Because universal women's suffrage was introduced for the first time in the 17th century." },
+      { nl: "Omdat handel (o.a. via de VOC), wetenschap en schilderkunst sterk bloeiden (met daarnaast ook armoede en koloniaal geweld).", ru: "Из-за бурного расцвета морской торговли (в т.ч. через VOC), науки и живописи (при этом на обратной стороне были бедность и колониальное насилие).", en: "Because overseas trade (including via the VOC), science, and painting flourished strongly (alongside poverty and colonial violence)." }
+    ],
+    correct: 2,
+    explainNl: "In de 17e eeuw werd de Republiek der Zeven Verenigde Nederlanden rijk door wereldhandel (zoals de VOC in Azië), en bloeiden kunst (Rembrandt, Vermeer) en wetenschap. Tegenwoordig is er ook veel aandacht voor de keerzijde: armoede, koloniale oorlogen en slavernij.",
+    explainRu: "В XVII веке Республика стала мировым торговым центром (VOC в Азии), расцвели наука и живопись (Рембрандт, Вермеер). Сегодня историки и музеи всегда отмечают и обратную сторону эпохи: бедность, колониальные войны и рабство.",
+    explainEn: "In the 17th century, the Dutch Republic grew wealthy through global trade (such as the VOC in Asia), while art (Rembrandt, Vermeer) and science flourished. Today museums also highlight the dark side: poverty, colonial violence, and slavery.",
+    vocab: [{ nl: "de Gouden Eeuw", ru: "Золотой век (XVII век)", en: "Dutch Golden Age (17th century)" }, { nl: "de VOC", ru: "Нидерландская Ост-Индская компания", en: "Dutch East India Company (VOC)" }]
+  },
+  {
+    id: "k5_27", theme: 5, visual: "geschiedenis_nl", isNew2025: false,
+    contextNl: "Dima vraagt zich af waarom Nederland zo veel verschillende scholen (christelijk, katholiek, openbaar), politieke partijen en omroepen heeft.",
+    contextRu: "Дима удивляется, почему в Нидерландах так много разных школ (протестантских, католических, светских), партий и телерадиокомпаний.",
+    contextEn: "Dima wonders why the Netherlands has so many distinct schools (Protestant, Catholic, public), political parties, and broadcasting associations.",
+    questionNl: "Welk historisch verschijnsel (van eind 19e eeuw tot ca. 1960) verklaart deze indeling in Nederland?",
+    questionRu: "Какое историческое явление (с конца XIX века до 1960-х годов) объясняет такое устройство общества в Нидерландах?",
+    questionEn: "Which historical phenomenon (from the late 19th century to around 1960) explains this structure in the Netherlands?",
+    options: [
+      { nl: "De verzuiling: elke geloofs- of politieke groep had eigen scholen, kranten, verenigingen en omroepen.", ru: "«Остолбление» (verzuiling): каждая религиозная и политическая группа имела свои школы, газеты, партии и вещание.", en: "Pillarization (verzuiling): each religious or political group had its own schools, newspapers, clubs, and broadcasters." },
+      { nl: "De Watersnoodramp van 1953 in Zeeland.", ru: "Наводнение Watersnoodramp 1953 года в Зеландии.", en: "The 1953 North Sea Flood in Zeeland." },
+      { nl: "De invoering van de euro in 2002.", ru: "Введение евро в 2002 году.", en: "The introduction of the euro in 2002." }
+    ],
+    correct: 0,
+    explainNl: "Tijdens de verzuiling leefden protestanten, katholieken, socialisten en liberalen grotendeels binnen hun eigen 'zuil'. Na de jaren 60 begon de ontzuiling, maar sporen (zoals bijzondere scholen en publieke omroepen) zijn nog steeds zichtbaar.",
+    explainRu: "Verzuiling («столпы»: протестанты, католики, социалисты, либералы) долго определяла жизнь страны: у каждой группы были свои школы, газеты и союзы. С 1960-х началась ontzuiling, но следы (особые школы, вещание) сохранились до сих пор.",
+    explainEn: "During pillarization (verzuiling), Protestants, Catholics, Socialists, and Liberals largely lived within their own 'pillar'. Depillarization began in the 1960s, but traces such as denominational schools and public broadcasters remain today.",
+    vocab: [{ nl: "de verzuiling", ru: "деление общества на «столпы» (конфессии/партии)", en: "pillarization" }]
+  },
+  {
+    id: "k5_28", theme: 5, visual: "geschiedenis_nl", isNew2025: false,
+    contextNl: "Op een landkaart ziet Amir dat het Koninkrijk der Nederlanden niet alleen uit Europees Nederland bestaat, maar ook uit zes eilanden in het Caribisch gebied.",
+    contextRu: "На карте Амир видит, что Королевство Нидерландов состоит не только из европейской части, но и из шести островов в Карибском море.",
+    contextEn: "On a map, Amir sees that the Kingdom of the Netherlands consists not only of the European Netherlands, but also of six islands in the Caribbean.",
+    questionNl: "Welke zes Caribische eilanden horen bij het Koninkrijk der Nederlanden?",
+    questionRu: "Какие шесть Карибских островов входят в состав Королевства Нидерландов?",
+    questionEn: "Which six Caribbean islands belong to the Kingdom of the Netherlands?",
+    options: [
+      { nl: "Texel, Vlieland, Terschelling, Ameland, Schiermonnikoog en Rottumeroog.", ru: "Тексел, Влиланд, Терсхеллинг, Амеланд, Схирмонниког и Роттюмерог.", en: "Texel, Vlieland, Terschelling, Ameland, Schiermonnikoog, and Rottumeroog." },
+      { nl: "Aruba, Curaçao en Sint Maarten (zelfstandige landen binnen het Koninkrijk) plus Bonaire, Sint Eustatius en Saba (bijzondere gemeenten).", ru: "Аруба, Кюрасао и Синт-Мартен (автономные страны в составе Королевства) плюс Бонайре, Синт-Эстатиус и Саба (особые общины).", en: "Aruba, Curaçao, and Sint Maarten (autonomous countries in the Kingdom) plus Bonaire, Sint Eustatius, and Saba (special municipalities)." },
+      { nl: "Indonesië en Suriname.", ru: "Индонезия и Суринам.", en: "Indonesia and Suriname." }
+    ],
+    correct: 1,
+    explainNl: "Het Koninkrijk der Nederlanden heeft vier landen: Nederland, Aruba, Curaçao en Sint Maarten. Bonaire, Sint Eustatius en Saba (de BES-eilanden) zijn bijzondere gemeenten van Nederland.",
+    explainRu: "В Королевство Нидерландов входят 4 страны: сами Нидерланды, Аруба, Кюрасао и Синт-Мартен. Острова Бонайре, Синт-Эстатиус и Саба (BES-eilanden) — особые муниципалитеты Нидерландов.",
+    explainEn: "The Kingdom of the Netherlands consists of four countries: the Netherlands, Aruba, Curaçao, and Sint Maarten. Bonaire, Sint Eustatius, and Saba (the BES islands) are special Dutch municipalities.",
+    vocab: [{ nl: "het Koninkrijk der Nederlanden", ru: "Королевство Нидерландов", en: "Kingdom of the Netherlands" }, { nl: "de BES-eilanden", ru: "острова Бонайре, Синт-Эстатиус и Саба", en: "BES islands (Caribbean Netherlands)" }]
+  },
+  {
+    id: "k6_26", theme: 6, visual: "instanties_digid", isNew2025: false,
+    contextNl: "Sara en haar partner kopen hun eerste koophuis in Nederland. De hypotheek is goedgekeurd en ze moeten nu het huis officieel op hun naam laten zetten.",
+    contextRu: "Сара и её партнёр покупают свой первый дом в Нидерландах. Ипотека одобрена, теперь нужно официально переоформить право собственности.",
+    contextEn: "Sara and her partner are buying their first home in the Netherlands. Their mortgage is approved, and now they must officially transfer ownership into their names.",
+    questionNl: "Bij welke onafhankelijke juridische functionaris in Nederland moet dit officieel worden vastgelegd?",
+    questionRu: "У какого независимого должностного лица в Нидерландах это обязательно оформляется по закону?",
+    questionEn: "With which independent legal official in the Netherlands must this be formally executed?",
+    options: [
+      { nl: "De burgemeester van de gemeente.", ru: "У мэра муниципалитета (burgemeester).", en: "The mayor of the municipality." },
+      { nl: "De makelaar die het huis verkoopt.", ru: "У риелтора (makelaar), который продаёт дом.", en: "The real estate agent (makelaar) selling the house." },
+      { nl: "De notaris (ook nodig voor een testament of huwelijkse voorwaarden).", ru: "У нотариуса (notaris — он же оформляет завещания и брачные договоры).", en: "The civil-law notary (notaris — also required for wills and prenuptial agreements)." }
+    ],
+    correct: 2,
+    explainNl: "In Nederland is een onafhankelijke notaris wettelijk verplicht bij de overdracht van een koophuis (leveringsakte en hypotheekakte), het opstellen van een testament, huwelijkse voorwaarden of het oprichten van een bv/stichting.",
+    explainRu: "В Нидерландах независимый notaris обязателен по закону при покупке жилья (акт передачи и ипотечный акт), составлении завещания (testament) и брачного договора.",
+    explainEn: "In the Netherlands, an independent notary (notaris) is legally required for transferring ownership of a house (deed of transfer and mortgage deed), drafting a will (testament), or signing prenuptial agreements.",
+    vocab: [{ nl: "de notaris", ru: "нотариус", en: "civil-law notary" }, { nl: "het testament", ru: "завещание", en: "will / testament" }]
+  },
+  {
+    id: "k6_27", theme: 6, visual: "instanties_digid", isNew2025: false,
+    contextNl: "Tomas ziet 's ochtends dat iemand 's nachts zijn fietsschuur heeft beschadigd. De dader is al lang weg en er is geen direct gevaar.",
+    contextRu: "Утром Томас замечает, что ночью кто-то повредил его сарай для велосипедов. Нарушителя давно нет, прямой опасности нет.",
+    contextEn: "In the morning, Tomas notices that someone damaged his bicycle shed overnight. The perpetrator is long gone and there is no immediate danger.",
+    questionNl: "Welk telefoonnummer van de politie belt Tomas als er géén spoed is?",
+    questionRu: "По какому номеру полиции звонит Томас, если ситуация НЕ экстренная?",
+    questionEn: "Which police phone number should Tomas call when there is NO emergency?",
+    options: [
+      { nl: "0900-8844 ('Geen spoed, wel politie').", ru: "0900-8844 («Не срочно, но нужна полиция»).", en: "0900-8844 (non-emergency police number)." },
+      { nl: "Altijd 112, ook als er geen direct gevaar is.", ru: "Всегда 112, даже если прямой опасности нет.", en: "Always 112, even when there is no immediate danger." },
+      { nl: "1400, het nummer van het ziekenhuis.", ru: "1400 — номер больницы.", en: "1400, the hospital number." }
+    ],
+    correct: 0,
+    explainNl: "Bel 112 alleen bij spoed of levensgevaar (of als een dader nog aanwezig is). Voor niet-spoedeisende politiezaken belt u 0900-8844 of doet u online melding/aangifte op politie.nl.",
+    explainRu: "112 звонят только при угрозе жизни или когда преступление происходит прямо сейчас. Для несрочных обращений в полицию в Нидерландах действует единый номер 0900-8844 (или сайт politie.nl).",
+    explainEn: "Call 112 only in emergencies, life-threatening situations, or when a crime is in progress. For non-urgent police matters, call 0900-8844 or report online at politie.nl.",
+    vocab: [{ nl: "geen spoed, wel politie", ru: "не экстренно, но нужна полиция (0900-8844)", en: "non-emergency police line (0900-8844)" }]
+  },
+  {
+    id: "k6_28", theme: 6, visual: "instanties_digid", isNew2025: false,
+    contextNl: "Noor bestelt online een jas bij een Nederlandse webwinkel. Thuis blijkt de jas niet goed te passen en wil zij hem terugsturen.",
+    contextRu: "Нур заказала куртку в нидерландском интернет-магазине. Дома оказалось, что куртка не подошла, и она хочет её вернуть.",
+    contextEn: "Noor orders a jacket online from a Dutch webshop. At home the jacket does not fit well and she wants to send it back.",
+    questionNl: "Welk wettelijk recht heeft een consument in Nederland meestal bij een online aankoop?",
+    questionRu: "Какое законное право обычно имеет покупатель в Нидерландах при покупке в интернет-магазине?",
+    questionEn: "Which legal right does a consumer in the Netherlands normally have when buying online?",
+    options: [
+      { nl: "Alleen ruilen tegen een tegoedbon; geld terug bestaat niet in Nederland.", ru: "Только обмен на подарочный ваучер; возврата денег в Нидерландах нет.", en: "Exchange for a store voucher only; cash refunds do not exist in the Netherlands." },
+      { nl: "14 dagen bedenktijd (herroepingsrecht) om het product zonder reden terug te sturen en geld terug te krijgen.", ru: "14 дней на раздумье (bedenktijd), чтобы вернуть товар без объяснения причин и получить деньги обратно.", en: "A 14-day cooling-off period (bedenktijd) to return the product without giving a reason and get a refund." },
+      { nl: "1 dag bedenktijd, en alleen als de verpakking helemaal ongeopend is gebleven.", ru: "1 день на возврат, и только если посылку вообще не открывали.", en: "A 1-day return window, and only if the parcel was never opened." }
+    ],
+    correct: 1,
+    explainNl: "Bij online aankopen (koop op afstand) heeft u volgens de Europese en Nederlandse wet meestal 14 dagen bedenktijd na ontvangst (behalve bijv. maatwerk of bederfelijke producten). Daarnaast heeft u altijd recht op een deugdelijk product (wettelijke garantie).",
+    explainRu: "При онлайн-покупках в NL/ЕС действует законный срок 14 дней (bedenktijd) на возврат без объяснения причины (кроме товаров на заказ и скоропортящихся). Кроме того, действует законная гарантия на исправность товара.",
+    explainEn: "For online purchases in the Netherlands/EU, consumers normally have a 14-day cooling-off period (bedenktijd) after delivery to cancel and receive a refund (excluding custom or perishable items), plus statutory warranty rights.",
+    vocab: [{ nl: "de bedenktijd (14 dagen)", ru: "срок на раздумье / возврат онлайн-покупки", en: "14-day cooling-off period" }, { nl: "de wettelijke garantie", ru: "законная гарантия качества", en: "statutory warranty" }]
+  },
+  {
+    id: "k7_26", theme: 7, visual: "staat_rechtsstaat", isNew2025: false,
+    contextNl: "In 1848 veranderde de Nederlandse staatsman Johan Rudolph Thorbecke de Grondwet ingrijpend, op verzoek van koning Willem II.",
+    contextRu: "В 1848 году нидерландский государственный деятель Йохан Рудольф Торбеке по поручению короля Виллема II радикально изменил Конституцию.",
+    contextEn: "In 1848, Dutch statesman Johan Rudolph Thorbecke fundamentally revised the Constitution at the request of King Willem II.",
+    questionNl: "Wat was de belangrijkste verandering door de Grondwet van 1848 (Thorbecke)?",
+    questionRu: "Какое главное изменение принесла Конституция 1848 года (реформа Торбеке)?",
+    questionEn: "What was the most important change introduced by the 1848 Constitution (Thorbecke)?",
+    options: [
+      { nl: "De macht van de koning werd beperkt: ministers werden verantwoordelijk en het parlement kreeg veel meer macht (basis van de parlementaire democratie).", ru: "Власть короля была ограничена: министры стали отвечать перед парламентом, а граждане получили прямые выборы в Tweede Kamer (основа парламентской демократии).", en: "The King's power was limited: ministers became accountable to parliament and citizens gained direct Tweede Kamer elections (foundation of parliamentary democracy)." },
+      { nl: "Nederland schafte de monarchie af en werd opnieuw een republiek zonder koning.", ru: "Нидерланды отменили монархию и снова стали республикой без короля.", en: "The Netherlands abolished the monarchy and became a republic without a king." },
+      { nl: "De koning kreeg alle wetgevende en rechterlijke macht voor zichzelf.", ru: "Король получил всю законодательную и судебную власть единолично.", en: "The King received all legislative and judicial power for himself." }
+    ],
+    correct: 0,
+    explainNl: "Met de Grondwet van 1848 (Thorbecke) werd de koning politiek onschendbaar, werden ministers verantwoordelijk tegenover het parlement en werden leden van de Tweede Kamer direct gekozen. Dit is het begin van de Nederlandse parlementaire democratie.",
+    explainRu: "Конституция 1848 года (Торбеке) положила начало современной парламентской демократии в Нидерландах: король перестал нести политическую ответственность, реальную власть получили министры и прямо избираемая Tweede Kamer.",
+    explainEn: "Under Thorbecke's 1848 Constitution, the King became politically inviolable, ministers became accountable to parliament, and Tweede Kamer members were directly elected—laying the foundation of Dutch parliamentary democracy.",
+    vocab: [{ nl: "de parlementaire democratie", ru: "парламентская демократия", en: "parliamentary democracy" }, { nl: "ministeriële verantwoordelijkheid", ru: "ответственность министров перед парламентом", en: "ministerial responsibility" }]
+  },
+  {
+    id: "k7_27", theme: 7, visual: "staat_rechtsstaat", isNew2025: false,
+    contextNl: "Een verdachte wordt door de rechtbank veroordeeld tot een taakstraf (onbetaald werk voor de samenleving), maar hij vindt de uitspraak van de rechter oneerlijk.",
+    contextRu: "Суд приговорил обвиняемого к общественным работам (taakstraf), но он считает приговор судьи несправедливым.",
+    contextEn: "A suspect is sentenced by the district court to community service (taakstraf), but he considers the judge's ruling unfair.",
+    questionNl: "Wie beslist in Nederland over vervolging en straf, en wat kan iemand doen als hij het niet eens is met de rechter?",
+    questionRu: "Кто в Нидерландах решает вопрос об обвинении и наказании, и что можно сделать при несогласии с приговором суда?",
+    questionEn: "Who decides on prosecution and sentencing in the Netherlands, and what can a person do if they disagree with the judge's verdict?",
+    options: [
+      { nl: "De politie beslist zelf de definitieve gevangenisstraf; bezwaar maken kan niet.", ru: "Полиция сама выносит окончательный приговор; обжаловать его нельзя.", en: "The police decide the final prison sentence themselves; no appeal is possible." },
+      { nl: "De minister van Justitie bepaalt de straf, en alleen de koning kan die aanpassen.", ru: "Наказание назначает министр юстиции, а изменить его может только король.", en: "The Minister of Justice sets the sentence, and only the King can alter it." },
+      { nl: "Het Openbaar Ministerie (OM) vervolgt en de onafhankelijke rechter bepaalt de straf (boete, taakstraf of gevangenisstraf); men kan in hoger beroep gaan.", ru: "Прокуратура (OM) выдвигает обвинение, а независимый судья назначает наказание (штраф, taakstraf или тюрьма); приговор можно обжаловать в апелляции (hoger beroep).", en: "The Public Prosecution Service (OM) prosecutes and an independent judge sets the penalty (fine, community service, or prison); one can appeal (hoger beroep)." }
+    ],
+    correct: 2,
+    explainNl: "De politie onderzoekt misdrijven, het Openbaar Ministerie (OM) beslist over vervolging, en de onafhankelijke rechter spreekt recht (boete, taakstraf of gevangenisstraf). Wie het niet eens is met het vonnis, kan in hoger beroep gaan bij een hogere rechter (gerechtshof).",
+    explainRu: "Полиция ведёт расследование, прокуратура (OM) решает передавать ли дело в суд, а независимый судья выносит приговор (boete, taakstraf или gevangenisstraf). При несогласии можно подать апелляцию (in hoger beroep gaan).",
+    explainEn: "The police investigate crimes, the Public Prosecution Service (OM) decides whether to prosecute, and an independent judge delivers the verdict (fine, community service, or prison). Anyone who disagrees can appeal (hoger beroep) to a higher court.",
+    vocab: [{ nl: "het Openbaar Ministerie (OM)", ru: "прокуратура Нидерландов", en: "Public Prosecution Service (OM)" }, { nl: "hoger beroep", ru: "апелляция (обжалование приговора)", en: "appeal to a higher court" }, { nl: "de taakstraf", ru: "общественные работы", en: "community service sentence" }]
+  },
+  {
+    id: "k8_26", theme: 8, visual: "onderwijs_school", isNew2025: false,
+    contextNl: "De 16-jarige zoon van Fatima rondt dit jaar het vmbo (4 jaar voortgezet onderwijs) af. Hij wil graag elektricien of verzorgende worden.",
+    contextRu: "16-летний сын Фатимы в этом году заканчивает среднюю школу vmbo (4 года). Он хочет получить практическую профессию электрика или медбрата.",
+    contextEn: "Fatima's 16-year-old son is finishing vmbo (4-year secondary school) this year. He wants to train for a practical profession such as electrician or care worker.",
+    questionNl: "Welke vervolgopleiding sluit direct aan op het vmbo om een praktisch beroep te leren?",
+    questionRu: "Какая ступень образования идёт сразу после vmbo для получения практической профессии?",
+    questionEn: "Which next level of education directly follows vmbo to train for a practical profession?",
+    options: [
+      { nl: "De universiteit (wo).", ru: "Исследовательский университет (wo).", en: "Research university (wo)." },
+      { nl: "Het mbo (middelbaar beroepsonderwijs, niveau 1 t/m 4).", ru: "Среднее профессиональное образование mbo (уровни 1–4).", en: "Secondary vocational education (mbo, levels 1–4)." },
+      { nl: "Direct de hogeschool (hbo) zonder tussenopleiding.", ru: "Сразу прикладной университет hbo без промежуточной ступени.", en: "Directly university of applied sciences (hbo) without an intermediate step." }
+    ],
+    correct: 1,
+    explainNl: "Het vmbo (4 jaar) is het grootste niveau in het Nederlandse voortgezet onderwijs en bereidt direct voor op het mbo (niveau 1 t/m 4, via BOL of BBL). Na mbo niveau 4 kunnen studenten eventueel doorstromen naar het hbo.",
+    explainRu: "Vmbo (4 года) — самая массовая траектория средней школы в Нидерландах, после неё ученики поступают в mbo (колледж, уровни 1–4: BOL или BBL). После mbo-4 при желании можно поступить в hbo.",
+    explainEn: "Vmbo (4 years) is the largest secondary school track in the Netherlands and prepares directly for mbo (vocational college, levels 1–4, via BOL or BBL). After mbo level 4, graduates can also move on to hbo.",
+    vocab: [{ nl: "het vmbo", ru: "подготовительная профшкола (4 года)", en: "pre-vocational secondary school (4 years)" }, { nl: "het mbo", ru: "колледж профобразования (уровни 1–4)", en: "secondary vocational education (levels 1–4)" }]
   }
 ];

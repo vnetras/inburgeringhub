@@ -203,19 +203,45 @@
       return shuffle(selected);
     }
 
-    // Fixed Oefenexamen 1, 2, 3, 4 (disjoint slices of 5 per theme, deterministically mixed across themes)
-    const sliceIdx = Math.max(0, Number(variantIndex) - 1);
+    // Fixed Oefenexamen 1..6:
+    // Variants 1..5 take disjoint slices 0..4, 5..9, 10..14, 15..19, 20..24 per theme (200 unique questions).
+    // Variant 6 takes all remaining questions (idx >= 25) from every theme, then tops each theme up to 5 deterministically
+    // so 100% of all questions in the bank appear in at least one Oefenexamen 1..6!
+    const vNum = Math.max(1, Number(variantIndex) || 1);
+    const take = 5; // 8 * 5 = 40
     for (let t = 1; t <= 8; t++) {
       const pool = byTheme[t];
-      const take = 5; // 8 * 5 = 40
-      for (let k = 0; k < take; k++) {
-        if (!pool.length) break;
-        const idx = (sliceIdx * take + k) % pool.length;
-        const q = pool[idx];
-        if (!usedIds.has(q.id)) {
-          selected.push(q);
-          usedIds.add(q.id);
+      if (!pool.length) continue;
+      if (vNum <= 5) {
+        const start = (vNum - 1) * take;
+        for (let k = 0; k < take; k++) {
+          const q = pool[(start + k) % pool.length];
+          if (q && !usedIds.has(q.id)) {
+            selected.push(q);
+            usedIds.add(q.id);
+          }
         }
+      } else {
+        const picked = [];
+        for (let i = 25; i < pool.length && picked.length < take; i++) {
+          if (!usedIds.has(pool[i].id)) {
+            picked.push(pool[i]);
+            usedIds.add(pool[i].id);
+          }
+        }
+        // Top up this theme to 5 using deterministic offset per theme
+        let offset = (t * 3) % Math.min(25, pool.length);
+        let guard = 0;
+        while (picked.length < take && guard < pool.length) {
+          const cand = pool[offset % pool.length];
+          if (cand && !usedIds.has(cand.id)) {
+            picked.push(cand);
+            usedIds.add(cand.id);
+          }
+          offset++;
+          guard++;
+        }
+        selected.push(...picked);
       }
     }
     // Fill up to targetCount if any theme had fewer items
@@ -228,7 +254,7 @@
         }
       }
     }
-    return seededShuffle(selected, 202601 + sliceIdx * 1009);
+    return seededShuffle(selected, 202601 + (vNum - 1) * 1009);
   }
 
   function stopTimer() {
@@ -667,8 +693,28 @@
               <span>${t("40 questions • 45 min", "40 вопросов • 45 мин")}</span>
             </div>
             <div style="font-weight:700; font-size:1.02rem; color:var(--duo-navy);">${t("KNM Practice Exam — Variant 4", "Пробный экзамен KNM — Вариант 4")}</div>
-            <div style="font-size:0.86rem; color:var(--text-muted); flex:1;">${t("Extended 2026 exam set covering Texel, Keti Koti, medical triage, ombudsman, BBL/ISK, and more.", "Расширенный комплект 2026: Тексел, Keti Koti, медицинская сортировка (triage), омбудсмен, BBL/ISK и др.")}</div>
+            <div style="font-size:0.86rem; color:var(--text-muted); flex:1;">${t("Fourth full independent set covering healthcare rules, taxes, voting rights, and Dutch civic duties.", "Четвёртый независимый комплект: медицина, налоги, избирательные права и гражданские обязанности.")}</div>
             <button class="btn btn-primary btn-sm" data-action="start-exam" data-variant="4">${t("Start Exam", "Запустить экзамен")}</button>
+          </div>
+
+          <div class="card exam-variant-card">
+            <div class="card-meta-row">
+              <span class="tag tag-blue">Oefenexamen 5</span>
+              <span>${t("40 questions • 45 min", "40 вопросов • 45 мин")}</span>
+            </div>
+            <div style="font-weight:700; font-size:1.02rem; color:var(--duo-navy);">${t("KNM Practice Exam — Variant 5", "Пробный экзамен KNM — Вариант 5")}</div>
+            <div style="font-size:0.86rem; color:var(--text-muted); flex:1;">${t("Extended 2026 set covering Texel, Keti Koti, medical triage, ombudsman, BBL/ISK, and tenant deposits.", "Пятый комплект 2026: Тексел, Keti Koti, медицинская сортировка (triage), омбудсмен, BBL/ISK и залог жилья.")}</div>
+            <button class="btn btn-primary btn-sm" data-action="start-exam" data-variant="5">${t("Start Exam", "Запустить экзамен")}</button>
+          </div>
+
+          <div class="card exam-variant-card">
+            <div class="card-meta-row">
+              <span class="tag tag-blue">Oefenexamen 6</span>
+              <span>${t("40 questions • 45 min", "40 вопросов • 45 мин")}</span>
+            </div>
+            <div style="font-weight:700; font-size:1.02rem; color:var(--duo-navy);">${t("KNM Practice Exam — Variant 6", "Пробный экзамен KNM — Вариант 6")}</div>
+            <div style="font-size:0.86rem; color:var(--text-muted); flex:1;">${t("Newest 2026 topics: Participatieverklaring, bedrijfsarts, ZZP, zorgtoeslag, OVpay, notaris, 1848 & vmbo→mbo.", "Новые темы 2026: Participatieverklaring, bedrijfsarts, ZZP, zorgtoeslag, OVpay, нотариус, 1848 и vmbo→mbo.")}</div>
+            <button class="btn btn-primary btn-sm" data-action="start-exam" data-variant="6">${t("Start Exam", "Запустить экзамен")}</button>
           </div>
 
           <div class="card exam-variant-card new2025">
@@ -1535,6 +1581,8 @@
       }
     }
   });
+
+  window.KNMBuildExamVariant = buildExamVariant;
 
   // Auto-open a specific theme if launched via ?theme=1..8 from a static theme guide page
   const initThemeParam = Number(new URLSearchParams(window.location.search).get("theme"));
