@@ -1214,9 +1214,17 @@
       <main class="container">
         <div class="section-head" style="margin-top:0;">
           <h2>${t("Ready-to-use A2 Phrase Bank (Spiekbrief)", "Готовые беспроигрышные фразы A2 (Spiekbrief)")}</h2>
-          <span class="sub">${t("Memorize 10–15 of these building blocks — they reliably earn Woordgebruik and Coherentie points", "Запомните 10–15 этих кирпичиков — они гарантированно дают баллы за Woordgebruik и Coherentie")}</span>
+          <span class="sub">${t("Replace words in [brackets] with details from your task — memorizing 15–20 blocks covers almost every DUO A2 exam prompt", "Заменяйте слова в [скобках] на данные из вашего задания — 15–20 этих кирпичиков закрывают почти любой билет DUO A2")}</span>
         </div>
         <div class="cards-grid">${groupsHtml}</div>
+        <div class="card" style="margin-top:1.15rem; background:var(--sapphire-mist); border-color:var(--accent-border);">
+          <h3 style="margin:0 0 0.35rem; font-size:0.98rem; color:var(--accent);">${t("3 Golden Word-Order Rules at A2", "3 главных правила порядка слов на A2")}</h3>
+          <ol style="margin:0; padding-left:1.2rem; font-size:0.88rem; color:var(--ink); display:flex; flex-direction:column; gap:0.28rem;">
+            <li>${t("<b>Verb always in 2nd position:</b> after time, place, or <i>daarom / daarna</i>, invert verb and subject — <i>Morgen <b>kan</b> ik niet komen.</i>", "<b>Глагол всегда на 2-м месте:</b> после времени, места или <i>daarom / daarna</i> идёт инверсия — <i>Morgen <b>kan</b> ik niet komen.</i>")}</li>
+            <li>${t("<b><i>want / maar / en</i> vs <i>omdat / dat / als</i>:</b> keep normal order after <i>want / maar / en</i>; move the verb to the end after <i>omdat / dat / als</i> — <i>..., omdat ik ziek <b>ben</b>.</i>", "<b><i>want / maar / en</i> против <i>omdat / dat / als</i>:</b> после <i>want / maar / en</i> порядок обычный; после <i>omdat / dat / als</i> глагол уходит в конец — <i>..., omdat ik ziek <b>ben</b>.</i>")}</li>
+            <li>${t("<b>Modal verb (<i>kan / wil / moet</i>):</b> the second verb always moves to the very end as an infinitive — <i>Ik <b>wil</b> de afspraak <b>verzetten</b>.</i>", "<b>Модальный глагол (<i>kan / wil / moet</i>):</b> второй глагол всегда уходит в конец в инфинитиве — <i>Ik <b>wil</b> de afspraak <b>verzetten</b>.</i>")}</li>
+          </ol>
+        </div>
       </main>
     `;
   }

@@ -160,67 +160,114 @@ window.SCHRIJVEN_DRILLS = [
 
 window.SCHRIJVEN_PHRASES = [
   {
-    group: "Открытие письма (Opening)",
-    groupEn: "Opening an email (Opening)",
+    group: "1. Открытие и тон: u или je (Opening)",
+    groupEn: "1. Opening & tone: u vs je (Opening)",
     items: [
-      { nl: "Ik schrijf u deze e-mail, omdat ...", ru: "Я пишу Вам это письмо, потому что ... (формально)", en: "I am writing you this email because ... (formal)" },
-      { nl: "Ik stuur je een bericht, want ...", ru: "Я пишу тебе сообщение, потому что ... (коллеге/другу)", en: "I am sending you a message because ... (colleague/friend)" },
-      { nl: "Ik heb een vraag over ...", ru: "У меня есть вопрос по поводу ...", en: "I have a question about ..." },
-      { nl: "Bedankt voor uw uitnodiging / bericht.", ru: "Спасибо за Ваше приглашение / сообщение.", en: "Thank you for your invitation / message." }
+      { nl: "Beste mevrouw [De Vries],", ru: "Официально (врачу, боссу, учителю, в компанию): дальше везде «u / uw», в конце «Met vriendelijke groet,».", en: "Formal (doctor, boss, teacher, company): keep 'u / uw' throughout and close with 'Met vriendelijke groet,'." },
+      { nl: "Hoi [Sanne],", ru: "Неформально (коллеге, соседу, другу): дальше везде «je / jouw», в конце «Groetjes,».", en: "Informal (colleague, neighbor, friend): keep 'je / jouw' throughout and close with 'Groetjes,'." },
+      { nl: "Ik schrijf u deze e-mail, want ...", ru: "Я пишу Вам это письмо, потому что ... (после «want» порядок слов не меняется!).", en: "I am writing you this email because ... (after 'want', word order stays normal!)." },
+      { nl: "Ik wil graag ...", ru: "Я хотел(а) бы ... (универсальное начало почти любой просьбы).", en: "I would like to ... (universal starter for almost any request)." },
+      { nl: "Ik heb een vraag over [de cursus].", ru: "У меня есть вопрос по поводу [курса].", en: "I have a question about [the course]." }
     ]
   },
   {
-    group: "Перенос встречи, болезнь, отгул",
-    groupEn: "Rescheduling, illness & time off",
+    group: "2. Перенос встречи, болезнь, школа и отгул",
+    groupEn: "2. Rescheduling, illness, school & time off",
     items: [
       { nl: "Ik kan morgen helaas niet komen, want ik ben ziek.", ru: "Я, к сожалению, не могу завтра прийти, потому что я болен.", en: "Unfortunately, I cannot come tomorrow because I am sick." },
+      { nl: "Mijn zoon is ziek. Hij kan vandaag niet naar school komen.", ru: "Мой сын болен. Он сегодня не может прийти в школу.", en: "My son is sick. He cannot come to school today." },
       { nl: "Ik wil onze afspraak graag verzetten.", ru: "Я хотел(а) бы перенести нашу встречу.", en: "I would like to reschedule our appointment." },
-      { nl: "Kunnen wij een nieuwe afspraak maken op donderdag 14 mei?", ru: "Можем ли мы назначить новую встречу на четверг 14 мая?", en: "Can we make a new appointment for Thursday, May 14?" },
-      { nl: "Ik wil graag op vrijdag een vrije dag vragen.", ru: "Я хотел(а) бы попросить выходной в пятницу.", en: "I would like to request a day off on Friday." },
-      { nl: "Mijn collega Lisa kan mijn werk overnemen.", ru: "Моя коллега Лиза может взять на себя мою работу.", en: "My colleague Lisa can take over my work." },
-      { nl: "Bedankt voor de uitnodiging, maar ik kan helaas niet komen.", ru: "Спасибо за приглашение, но я, к сожалению, не смогу прийти.", en: "Thank you for the invitation, but unfortunately I cannot come." },
-      { nl: "Ik ga volgende maand verhuizen naar een nieuw adres.", ru: "В следующем месяце я переезжаю на новый адрес.", en: "Next month I am moving to a new address." }
+      { nl: "Ik kan op [maandag] of [dinsdag] na [14.00] uur.", ru: "Я могу в [понедельник] или [вторник] после [14:00].", en: "I am available on [Monday] or [Tuesday] after [14:00]." },
+      { nl: "Ik wil graag op [vrijdag] een vrije dag vragen.", ru: "Я хотел(а) бы попросить выходной в [пятницу].", en: "I would like to request a day off on [Friday]." },
+      { nl: "Mijn collega [naam] kan mijn werk overnemen.", ru: "Мой коллега [имя] может взять на себя мою работу.", en: "My colleague [name] can take over my work." }
     ]
   },
   {
-    group: "Извинения, просьбы и жалобы",
-    groupEn: "Apologies, requests & complaints",
+    group: "3. Извинения и жалобы (Excuses & klachten)",
+    groupEn: "3. Apologies & complaints (Excuses & klachten)",
     items: [
       { nl: "Het spijt mij erg dat ik niet kan komen.", ru: "Мне очень жаль, что я не могу прийти (закрывает «Bied uw excuses aan»!).", en: "I am very sorry that I cannot come (covers 'Bied uw excuses aan'!)." },
       { nl: "Mijn excuses voor het ongemak.", ru: "Прошу прощения за неудобства.", en: "My apologies for the inconvenience." },
-      { nl: "De kraan in mijn keuken is kapot en lekt veel water.", ru: "Кран на моей кухне сломан и сильно течёт.", en: "The tap in my kitchen is broken and leaking a lot of water." },
-      { nl: "Kunt u iemand sturen om dit te repareren?", ru: "Не могли бы Вы прислать кого-нибудь починить это?", en: "Could you send someone to repair this?" },
+      { nl: "Ik heb een probleem met [de bestelling].", ru: "У меня проблема с [заказом].", en: "I have a problem with [the order]." },
+      { nl: "Kunt u [de kraan] snel maken?", ru: "Не могли бы Вы быстро починить [кран]?", en: "Could you repair [the tap] soon?" },
       { nl: "Ik wil het product graag ruilen of mijn geld terugkrijgen.", ru: "Я хотел(а) бы обменять товар или вернуть деньги.", en: "I would like to exchange the product or get my money back." }
     ]
   },
   {
-    group: "Записка с поручениями (Bericht collega / buren)",
-    groupEn: "Note with tasks (Colleague / neighbor)",
+    group: "4. Записка с поручениями (Briefje / 3 картинки)",
+    groupEn: "4. Note with tasks (Briefje / 3 pictures)",
     items: [
-      { nl: "Kun je alsjeblieft de planten water geven?", ru: "Можешь, пожалуйста, полить растения?", en: "Could you please water the plants?" },
-      { nl: "Wil je de tafels schoonmaken en koffie zetten?", ru: "Не мог(ла) бы ты протереть столы и сделать кофе?", en: "Would you clean the tables and make coffee?" },
-      { nl: "Vergeet niet om de deur op slot te doen.", ru: "Не забудь закрыть дверь на ключ.", en: "Don't forget to lock the door." },
+      { nl: "Kun je eerst [de planten water geven]?", ru: "Можешь сначала [полить растения]?", en: "Could you first [water the plants]?" },
+      { nl: "Daarna kun je [de tafels schoonmaken].", ru: "Потом можешь [протереть столы] (инверсия после «Daarna»!).", en: "After that you can [clean the tables] (inversion after 'Daarna'!)." },
+      { nl: "Wil je ook [de deur op slot doen]?", ru: "Не мог(ла) бы ты также [закрыть дверь на ключ]?", en: "Would you also [lock the door]?" },
+      { nl: "Ik ben rond [18.00] uur weer thuis.", ru: "Я буду дома около [18:00].", en: "I will be back home around [18:00]." },
       { nl: "Alvast heel erg bedankt voor je hulp!", ru: "Заранее огромное спасибо за помощь!", en: "Thank you so much in advance for your help!" }
     ]
   },
   {
-    group: "Колонка Wijkkrant (простой рассказ 3–5 предложений)",
-    groupEn: "Wijkkrant column (short 3–5 sentence story)",
+    group: "5. Колонка Wijkkrant (рамки под любую тему)",
+    groupEn: "5. Wijkkrant column (frames for any topic)",
     items: [
-      { nl: "In het weekend ga ik graag naar het park.", ru: "На выходных я люблю ходить в парк.", en: "On the weekend I like to go to the park." },
-      { nl: "Ik doe dat meestal samen met mijn gezin en vrienden.", ru: "Я обычно делаю это вместе с семьёй и друзьями.", en: "I usually do that together with my family and friends." },
-      { nl: "Wij eten dan lekker samen en praten veel.", ru: "Мы тогда вкусно едим вместе и много разговариваем.", en: "We eat nicely together and talk a lot." },
-      { nl: "Ik vind dat heel gezellig en ontspannend.", ru: "Я нахожу это очень уютным и расслабляющим.", en: "I find that very cozy and relaxing." }
+      { nl: "Mijn favoriete [eten / sport / hobby] is ...", ru: "Моя любимая [еда / спорт / хобби] — это ...", en: "My favorite [food / sport / hobby] is ..." },
+      { nl: "Ik [sport / kook / lees] graag, want het is gezond en leuk.", ru: "Я люблю [заниматься спортом / готовить / читать], потому что это полезно и интересно.", en: "I like to [exercise / cook / read] because it is healthy and fun." },
+      { nl: "Ik woon al [twee] jaar in [deze buurt].", ru: "Я живу в [этом районе] уже [два] года.", en: "I have lived in [this neighborhood] for [two] years." },
+      { nl: "Vorig jaar ben ik naar [Spanje] geweest.", ru: "В прошлом году я ездил(а) в [Испанию].", en: "Last year I went to [Spain]." },
+      { nl: "Ik vind het heel gezellig, want ik doe het samen met mijn familie.", ru: "Мне это очень нравится, потому что я делаю это вместе с семьёй.", en: "I really enjoy it because I do it together with my family." }
     ]
   },
   {
-    group: "Закрытие письма (Afsluiting)",
-    groupEn: "Closing an email (Afsluiting)",
+    group: "6. Работа, абонемент и вопросы о курсе",
+    groupEn: "6. Jobs, cancellations & course questions",
+    items: [
+      { nl: "Ik wil graag solliciteren op de vacature voor [verkoper].", ru: "Я хотел(а) бы откликнуться на вакансию [продавца].", en: "I would like to apply for the [salesperson] vacancy." },
+      { nl: "Ik heb ervaring met [dit werk] en ik leer snel.", ru: "У меня есть опыт в [этой работе], и я быстро учусь.", en: "I have experience with [this work] and I learn quickly." },
+      { nl: "Ik ben beschikbaar op [maandag, dinsdag en woensdag].", ru: "Я могу работать в [понедельник, вторник и среду].", en: "I am available on [Monday, Tuesday, and Wednesday]." },
+      { nl: "Ik wil mijn lidmaatschap opzeggen vanaf [1 mei].", ru: "Я хочу отменить свой абонемент с [1 мая].", en: "I want to cancel my membership starting [May 1]." },
+      { nl: "Hoeveel kost de cursus en wanneer begint de les?", ru: "Сколько стоит курс и когда начинается занятие?", en: "How much does the course cost and when does class start?" }
+    ]
+  },
+  {
+    group: "7. Приглашение, благодарность и совет другу",
+    groupEn: "7. Inviting, thanking & giving advice",
+    items: [
+      { nl: "Ik wil je graag uitnodigen voor mijn verjaardag op [zaterdag].", ru: "Я хочу пригласить тебя на мой день рождения в [субботу].", en: "I would like to invite you to my birthday on [Saturday]." },
+      { nl: "Het feest begint om [15.00] uur bij mij thuis.", ru: "Праздник начинается в [15:00] у меня дома.", en: "The party starts at [15:00] at my place." },
+      { nl: "Heel erg bedankt voor het gezellige etentje gisteren!", ru: "Большое спасибо за уютный ужин вчера!", en: "Thank you so much for the lovely dinner yesterday!" },
+      { nl: "Bedankt voor uw uitnodiging, maar ik kan helaas niet komen.", ru: "Спасибо за Ваше приглашение, но я, к сожалению, не смогу прийти.", en: "Thank you for your invitation, but unfortunately I cannot come." },
+      { nl: "Misschien kun je [een cursus volgen]. Je kunt het beste [online kijken].", ru: "Может быть, ты можешь [пройти курс]. Лучше всего [посмотреть онлайн].", en: "Maybe you can [take a course]. Your best option is to [look online]." }
+    ]
+  },
+  {
+    group: "8. Формуляры: потеря, поломка и ущерб",
+    groupEn: "8. Forms: lost items, repairs & damage",
+    items: [
+      { nl: "Ik ben mijn [zwarte tas] vergeten in de trein.", ru: "Я забыл(а) свою [чёрную сумку] в поезде.", en: "I left my [black bag] on the train." },
+      { nl: "De [voorband] van mijn fiets is kapot.", ru: "[Переднее колесо] моего велосипеда сломано.", en: "The [front tire] of my bicycle is broken." },
+      { nl: "Mijn zoon heeft per ongeluk [een raam] kapotgemaakt.", ru: "Мой сын случайно сломал [окно].", en: "My son accidentally broke [a window]." },
+      { nl: "De schade is ongeveer [50] euro.", ru: "Ущерб составляет примерно [50] евро.", en: "The damage is about [50] euros." },
+      { nl: "Ik ga volgende maand verhuizen naar [een nieuw adres].", ru: "В следующем месяце я переезжаю на [новый адрес].", en: "Next month I am moving to [a new address]." }
+    ]
+  },
+  {
+    group: "9. Связки под критерий Coherentie (+1 балл DUO)",
+    groupEn: "9. Connectors for Coherentie (+1 DUO point)",
+    items: [
+      { nl: "Ik blijf thuis, want ik ben ziek.", ru: "«want» (потому что) — порядок слов НЕ меняется.", en: "'want' (because) — word order does NOT change." },
+      { nl: "Het regent, maar ik ga toch fietsen.", ru: "«maar» (но) — порядок слов НЕ меняется (обязательно ставьте подлежащее!).", en: "'maar' (but) — word order does NOT change (always keep the subject!)." },
+      { nl: "Daarom kan ik morgen niet komen.", ru: "«Daarom» (поэтому) — инверсия: глагол («kan») сразу на 2-м месте!", en: "'Daarom' (therefore) — inversion: verb ('kan') goes straight to 2nd position!" },
+      { nl: "Ik kan niet komen, omdat ik ziek ben.", ru: "«omdat» (потому что) — глагол («ben») уходит в самый конец!", en: "'omdat' (because) — verb ('ben') moves to the very end!" },
+      { nl: "Mijn buurvrouw helpt mij. Zij geeft de planten water.", ru: "Местоимения (hij / zij / die / dat) дают связность без повтора одних и тех же слов.", en: "Pronouns (hij / zij / die / dat) create cohesion without repeating the same noun." }
+    ]
+  },
+  {
+    group: "10. Закрытие письма и контакты (Afsluiting)",
+    groupEn: "10. Closing & contact details (Afsluiting)",
     items: [
       { nl: "Ik hoor graag van u.", ru: "Буду рад(а) Вашему ответу (формально).", en: "I look forward to hearing from you (formal)." },
-      { nl: "Kunt u mij laten weten of dat lukt?", ru: "Не могли бы Вы сообщить, подойдёт ли это?", en: "Could you let me know if that works?" },
-      { nl: "Met vriendelijke groet, [Имя Фамилия]", ru: "С уважением (врачу, боссу, учителю, в компанию).", en: "Kind regards (to a doctor, boss, teacher, or company)." },
-      { nl: "Groetjes, [Имя]", ru: "Привет / Пока (коллеге, соседу, другу).", en: "Best / Cheers (to a colleague, neighbor, or friend)." }
+      { nl: "Kunt u mij bellen op [06-12345678] of een e-mail sturen?", ru: "Не могли бы Вы позвонить мне на [06-12345678] или написать на почту?", en: "Could you call me at [06-12345678] or send an email?" },
+      { nl: "Laat je even weten of je kunt komen?", ru: "Дашь знать, сможешь ли прийти? (другу/коллеге).", en: "Will you let me know if you can come? (friend/colleague)." },
+      { nl: "Met vriendelijke groet, [uw naam]", ru: "С уважением (врачу, боссу, учителю, в компанию).", en: "Kind regards (to a doctor, boss, teacher, or company)." },
+      { nl: "Groetjes, [uw naam]", ru: "Привет / Пока (коллеге, соседу, другу).", en: "Best / Cheers (to a colleague, neighbor, or friend)." }
     ]
   }
 ];
