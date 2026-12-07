@@ -1,5 +1,5 @@
 // 8 Complete DUO-Style Schrijven A2 Practice Exams (32 Original Tasks)
-// Structure aligned with DUO Schrijven A2: 40 minutes, 4 tasks (1 Formulier [7 pts] + 3 Texts [10 pts each] = 37 max pts)
+// Structure aligned with DUO Schrijven A2: 40 minutes, 4 tasks (1 Formulier + 3 writing tasks)
 window.SCHRIJVEN_EXAMS = [
   // ==================== PROEFEXAMEN 1 ====================
   {

@@ -1,35 +1,72 @@
-// Shared InburgeringHub language switcher (synced via localStorage "ih_lang")
+// Shared InburgeringHub language switcher:
+// - On single-language paired pages (html[data-page-lang]), EN/RU switcher uses real links (<a data-switch-lang>)
+//   and syncs localStorage "ih_lang".
+// - On root-only legal pages (/about, /privacy, /contact), EN/RU toggles in-page language on the same URL.
 (function () {
-  const LANG_KEY = "ih_lang";
+  var LANG_KEY = "ih_lang";
+  var pageLang = document.documentElement.getAttribute("data-page-lang");
+
+  function saveLang(lang) {
+    try {
+      localStorage.setItem(LANG_KEY, lang === "ru" ? "ru" : "en");
+    } catch (e) {}
+  }
 
   function detectInitialLang() {
+    if (pageLang === "en" || pageLang === "ru") return pageLang;
     try {
-      const saved = localStorage.getItem(LANG_KEY);
+      var saved = localStorage.getItem(LANG_KEY);
       if (saved === "en" || saved === "ru") return saved;
     } catch (e) {}
-    return "en"; // Default English for global audience & SEO
+    return "en";
   }
 
-  function applyLang(lang) {
-    const safe = lang === "ru" ? "ru" : "en";
+  function syncLegalNavLinks(lang) {
+    if (pageLang) return;
+    var p = lang === "ru" ? "/ru" : "";
+    var map = {
+      home: p + "/",
+      knm: p + "/knm/",
+      schrijven: p + "/schrijven/",
+      guides: p + "/guides/"
+    };
+    document.querySelectorAll("a[data-nav-key]").forEach(function (a) {
+      var k = a.getAttribute("data-nav-key");
+      if (map[k]) a.setAttribute("href", map[k]);
+    });
+  }
+
+  function applyInPageLang(lang) {
+    var safe = lang === "ru" ? "ru" : "en";
     document.documentElement.setAttribute("data-ui-lang", safe);
     document.documentElement.setAttribute("lang", safe);
-    try {
-      localStorage.setItem(LANG_KEY, safe);
-    } catch (e) {}
-    document.querySelectorAll("[data-set-lang]").forEach((btn) => {
-      btn.classList.toggle("active", btn.getAttribute("data-set-lang") === safe);
-      btn.setAttribute("aria-pressed", btn.getAttribute("data-set-lang") === safe ? "true" : "false");
+    saveLang(safe);
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      var isAct = btn.getAttribute("data-set-lang") === safe;
+      btn.classList.toggle("active", isAct);
+      btn.setAttribute("aria-pressed", isAct ? "true" : "false");
     });
+    syncLegalNavLinks(safe);
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
-    applyLang(detectInitialLang());
-    document.querySelectorAll("[data-set-lang]").forEach((btn) => {
-      btn.addEventListener("click", () => applyLang(btn.getAttribute("data-set-lang")));
+  if (pageLang === "en" || pageLang === "ru") {
+    saveLang(pageLang);
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll("[data-switch-lang]").forEach(function (a) {
+        a.addEventListener("click", function () {
+          saveLang(a.getAttribute("data-switch-lang"));
+        });
+      });
     });
-  });
-
-  // Apply immediately to avoid flash if RU was previously selected
-  applyLang(detectInitialLang());
+  } else {
+    applyInPageLang(detectInitialLang());
+    document.addEventListener("DOMContentLoaded", function () {
+      applyInPageLang(detectInitialLang());
+      document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyInPageLang(btn.getAttribute("data-set-lang"));
+        });
+      });
+    });
+  }
 })();

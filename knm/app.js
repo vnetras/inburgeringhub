@@ -2,13 +2,28 @@
 (function () {
   const STORAGE_KEY = "knm2026_trainer_state_v1";
   const LANG_KEY = "ih_lang";
+  const THEME_SLUGS = {
+    1: "werk-en-inkomen",
+    2: "omgangsvormen-waarden-en-normen",
+    3: "wonen",
+    4: "gezondheid-en-gezondheidszorg",
+    5: "geschiedenis-en-geografie",
+    6: "instanties",
+    7: "staatsinrichting-en-rechtsstaat",
+    8: "onderwijs-en-opvoeding"
+  };
+
+  function isRuPath() {
+    const p = window.location.pathname || "/";
+    return p === "/ru/knm" || p.startsWith("/ru/knm/");
+  }
 
   function getLang() {
-    try {
-      return localStorage.getItem(LANG_KEY) === "ru" ? "ru" : "en";
-    } catch (e) {
-      return "en";
-    }
+    return isRuPath() ? "ru" : "en";
+  }
+
+  function langPrefix() {
+    return getLang() === "ru" ? "/ru" : "";
   }
 
   function setLang(lang) {
@@ -16,10 +31,17 @@
     try {
       localStorage.setItem(LANG_KEY, safe);
     } catch (e) {}
+    if (safe !== getLang()) {
+      const target = (safe === "ru" ? "/ru/knm/" : "/knm/") + (window.location.search || "");
+      window.location.href = target;
+      return;
+    }
     document.documentElement.lang = safe;
     document.documentElement.setAttribute("data-ui-lang", safe);
     render();
   }
+
+  try { localStorage.setItem(LANG_KEY, getLang()); } catch (e) {}
 
   function t(en, ru) {
     return getLang() === "ru" ? ru : en;
@@ -446,16 +468,16 @@
               <span class="toggle-switch ${userState.showRu ? "is-on" : ""}" aria-hidden="true"></span>
             </button>
             <div class="ui-lang-switch" role="group" aria-label="${t("Interface language", "Язык интерфейса")}">
-              <button class="ui-lang-btn ${lang === "en" ? "active" : ""}" type="button" data-action="set-ui-lang" data-lang="en" aria-pressed="${lang === "en"}">EN</button>
-              <button class="ui-lang-btn ${lang === "ru" ? "active" : ""}" type="button" data-action="set-ui-lang" data-lang="ru" aria-pressed="${lang === "ru"}">RU</button>
+              <a class="ui-lang-btn ${lang === "en" ? "active" : ""}" href="/knm/${esc(window.location.search || "")}" data-action="set-ui-lang" data-lang="en" aria-current="${lang === "en" ? "page" : "false"}" style="text-decoration:none;">EN</a>
+              <a class="ui-lang-btn ${lang === "ru" ? "active" : ""}" href="/ru/knm/${esc(window.location.search || "")}" data-action="set-ui-lang" data-lang="ru" aria-current="${lang === "ru" ? "page" : "false"}" style="text-decoration:none;">RU</a>
             </div>
             <button class="lang-pill" data-action="open-sync" title="${t("Transfer progress to another device", "Перенести прогресс на другое устройство")}">
               ⇄ ${t("Sync", "Перенос")}
             </button>
-            <a class="lang-pill" href="/" style="text-decoration:none;" title="${t("Back to InburgeringHub", "Вернуться на главную InburgeringHub")}">
+            <a class="lang-pill" href="${langPrefix()}/" style="text-decoration:none;" title="${t("Back to InburgeringHub", "Вернуться на главную InburgeringHub")}">
               ← ${t("Hub", "Главная")}
             </a>
-            <a class="lang-pill" href="/schrijven/" style="text-decoration:none;" title="${t("Go to Schrijven A2 trainer", "Перейти к тренажёру Schrijven A2")}">
+            <a class="lang-pill" href="${langPrefix()}/schrijven/" style="text-decoration:none;" title="${t("Go to Schrijven A2 trainer", "Перейти к тренажёру Schrijven A2")}">
               ✍ Schrijven A2 →
             </a>
           </div>
@@ -472,9 +494,9 @@
             <strong>InburgeringHub</strong> — ${t("Free Dutch Inburgering Practice", "Бесплатная подготовка к Inburgering")}
           </div>
           <nav class="site-footer-links" aria-label="${t("Footer links", "Ссылки подвала")}">
-            <a href="/">${t("Hub", "Главная")}</a>
-            <a href="/schrijven/">Schrijven A2</a>
-            <a href="/guides/">${t("Guides", "Гайды")}</a>
+            <a href="${langPrefix()}/">${t("Hub", "Главная")}</a>
+            <a href="${langPrefix()}/schrijven/">Schrijven A2</a>
+            <a href="${langPrefix()}/guides/">${t("Guides", "Гайды")}</a>
             <a href="/about">${t("About", "О проекте")}</a>
             <a href="/privacy">${t("Privacy", "Конфиденциальность")}</a>
             <a href="/contact">${t("Contact", "Контакты")}</a>
@@ -520,8 +542,8 @@
           </div>
           <div class="progress-track"><div class="progress-fill ${barCls}" style="width:${pct}%"></div></div>
           <div class="theme-card-cta">
-            <span>${t("Practice theme", "Тренировать тему")}</span>
-            <span class="cta-arrow" aria-hidden="true">→</span>
+            <span>${t("Practice theme", "Тренировать тему")} →</span>
+            <a href="${langPrefix()}/knm/themes/${THEME_SLUGS[th.id]}" data-theme-guide-link="1" style="font-size:0.78rem; color:var(--text-muted); text-decoration:underline;">${t("Topic guide", "Разбор темы")}</a>
           </div>
         </div>
       `;
@@ -1240,12 +1262,16 @@
 
   // Event delegation
   document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-theme-guide-link]")) return;
     const btn = e.target.closest("[data-action]");
     if (!btn) return;
     const action = btn.dataset.action;
 
     if (action === "speak-option" || action === "speak-text") {
       e.stopPropagation();
+    }
+    if (action === "set-ui-lang") {
+      e.preventDefault();
     }
 
     switch (action) {
@@ -1505,5 +1531,17 @@
     }
   });
 
-  render();
+  // Auto-open a specific theme if launched via ?theme=1..8 from a static theme guide page
+  const initThemeParam = Number(new URLSearchParams(window.location.search).get("theme"));
+  if (initThemeParam >= 1 && initThemeParam <= 8) {
+    const th = getTheme(initThemeParam);
+    const qs = getAllQuestions().filter((q) => q.theme === initThemeParam);
+    if (qs.length) {
+      startSession({ mode: "study", title: `Thema ${th.id}: ${th.nl}`, questions: qs, durationMin: 45 });
+    } else {
+      render();
+    }
+  } else {
+    render();
+  }
 })();

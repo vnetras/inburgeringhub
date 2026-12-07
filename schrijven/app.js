@@ -3,57 +3,31 @@
   const STORAGE_KEY = "schrijven_a2_trainer_v1";
   const DRAFT_KEY = "schrijven_a2_draft_v1";
 
+  function isRuPath() {
+    const p = window.location.pathname || "/";
+    return p === "/ru/schrijven" || p.startsWith("/ru/schrijven/");
+  }
+
   function getLang() {
-    try {
-      return localStorage.getItem("ih_lang") === "ru" ? "ru" : "en";
-    } catch (e) {
-      return "en";
-    }
+    return isRuPath() ? "ru" : "en";
+  }
+
+  function langPrefix() {
+    return getLang() === "ru" ? "/ru" : "";
   }
 
   function setLang(lang) {
     const next = lang === "ru" ? "ru" : "en";
     try { localStorage.setItem("ih_lang", next); } catch (e) {}
+    if (next !== getLang()) {
+      window.location.href = next === "ru" ? "/ru/schrijven/" : "/schrijven/";
+      return;
+    }
     document.documentElement.lang = next;
-    if (ui.session) {
-      for (const task of ui.session.exam.tasks) {
-        const ev = ui.session.evals[task.id];
-        if (ev && (ev.source === "offline" || ev.source === "self")) {
-          const fresh = window.SchrijvenEvaluator.evaluateOffline(task, ui.session.answers[task.id], next);
-          ui.session.evals[task.id] = {
-            ...fresh,
-            source: ev.source,
-            graded: ev.graded,
-            scores: ev.scores,
-            total: ev.total,
-            max: ev.max,
-            filledCount: ev.filledCount,
-            totalCriteria: ev.totalCriteria,
-            zeroedByPreconditie: ev.zeroedByPreconditie
-          };
-        }
-      }
-    }
-    if (ui.results && Array.isArray(ui.results.taskSummaries)) {
-      for (const ts of ui.results.taskSummaries) {
-        if (ts.eval && (ts.eval.source === "offline" || ts.eval.source === "self")) {
-          const fresh = window.SchrijvenEvaluator.evaluateOffline(ts.task, ts.answer, next);
-          ts.eval = {
-            ...fresh,
-            source: ts.eval.source,
-            graded: ts.eval.graded,
-            scores: ts.eval.scores,
-            total: ts.eval.total,
-            max: ts.eval.max,
-            filledCount: ts.eval.filledCount,
-            totalCriteria: ts.eval.totalCriteria,
-            zeroedByPreconditie: ts.eval.zeroedByPreconditie
-          };
-        }
-      }
-    }
     render();
   }
+
+  try { localStorage.setItem("ih_lang", getLang()); } catch (e) {}
 
   function t(en, ru) {
     return getLang() === "ru" ? ru : en;
@@ -356,8 +330,8 @@
     const lang = getLang();
     return `
       <div class="lang-switch" role="group" aria-label="${esc(t("Interface language", "Язык интерфейса"))}">
-        <button class="lang-btn ${lang === "en" ? "active" : ""}" type="button" data-action="set-ui-lang" data-lang="en">EN</button>
-        <button class="lang-btn ${lang === "ru" ? "active" : ""}" type="button" data-action="set-ui-lang" data-lang="ru">RU</button>
+        <a class="lang-btn ${lang === "en" ? "active" : ""}" href="/schrijven/" data-action="set-ui-lang" data-lang="en" aria-current="${lang === "en" ? "page" : "false"}" style="text-decoration:none;">EN</a>
+        <a class="lang-btn ${lang === "ru" ? "active" : ""}" href="/ru/schrijven/" data-action="set-ui-lang" data-lang="ru" aria-current="${lang === "ru" ? "page" : "false"}" style="text-decoration:none;">RU</a>
       </div>
     `;
   }
@@ -371,9 +345,9 @@
               <strong>InburgeringHub</strong> — ${t("Free Dutch Inburgering Practice Platform", "Бесплатная платформа подготовки к Inburgering")}
             </div>
             <nav class="footer-links" aria-label="${esc(t("Footer navigation", "Навигация в подвале"))}">
-              <a href="/">${t("Hub", "Главная")}</a>
-              <a href="/knm/">KNM 2026</a>
-              <a href="/guides/">${t("Guides", "Гайды")}</a>
+              <a href="${langPrefix()}/">${t("Hub", "Главная")}</a>
+              <a href="${langPrefix()}/knm/">KNM 2026</a>
+              <a href="${langPrefix()}/guides/">${t("Guides", "Гайды")}</a>
               <a href="/about">${t("About", "О проекте")}</a>
               <a href="/privacy">${t("Privacy Policy", "Конфиденциальность")}</a>
               <a href="/contact">${t("Contact", "Контакты")}</a>
@@ -424,10 +398,10 @@
             <button class="lang-pill" data-action="open-sync-modal" title="${esc(t("Transfer progress to another device", "Перенести прогресс на другой компьютер"))}">
               ${t("⇄ Sync", "⇄ Перенос")}
             </button>
-            <a class="lang-pill" href="/" title="${esc(t("Back to InburgeringHub home", "На главную InburgeringHub"))}">
+            <a class="lang-pill" href="${langPrefix()}/" title="${esc(t("Back to InburgeringHub home", "На главную InburgeringHub"))}">
               ${t("← Hub", "← Главная")}
             </a>
-            <a class="lang-pill" href="/knm/" title="${esc(t("Go to KNM 2026 trainer", "Перейти к тренажёру KNM 2026"))}">
+            <a class="lang-pill" href="${langPrefix()}/knm/" title="${esc(t("Go to KNM 2026 trainer", "Перейти к тренажёру KNM 2026"))}">
               KNM 2026
             </a>
           </div>
@@ -452,7 +426,7 @@
         <div class="card">
           <div class="card-meta-row">
             ${badge}
-            <span>${t("37 pts max", "37 б. макс.")}</span>
+            <span>${t("4 tasks", "4 задания")}</span>
           </div>
           <div style="font-weight:700; font-size:1.02rem;">${esc(ex.title)}</div>
           <div style="font-size:0.84rem; color:var(--ink-2); flex:1;">${esc(pickHint(ex.subtitleEn, ex.subtitleRu))}</div>
@@ -571,7 +545,7 @@
 
         <div class="section-head">
           <h2>${t(`${totalExams} complete practice exams (DUO format: 40 min / 4 tasks)`, `${totalExams} полных вариантов экзамена (формат DUO: 40 минут / 4 задания)`)}</h2>
-          <span class="sub">${t("1 Formulier (7 pts) + 3 texts (10 pts each) = 37 points • Checklist, model answer & Copy for AI", "1 Formulier (7 б.) + 3 текста (по 10 б.) = 37 баллов • Чек-лист, эталон и копирование для AI")}</span>
+          <span class="sub">${t("Formulier + 3 writing tasks • Self-check checklist, model answer & Copy for AI", "Formulier + 3 текстовых задания • Чек-лист, эталон и копирование для AI")}</span>
         </div>
         <div class="cards-grid">${examCards}</div>
 
@@ -1313,6 +1287,7 @@
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else if (act === "set-ui-lang") {
+      e.preventDefault();
       setLang(btn.dataset.lang);
     } else if (act === "toggle-ru") {
       state.showRu = !state.showRu;

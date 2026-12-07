@@ -19,6 +19,11 @@
   }
 
   function getLang() {
+    var path = window.location.pathname || "/";
+    if (path === "/ru" || path.indexOf("/ru/") === 0) return "ru";
+    var pageLang = document.documentElement.getAttribute("data-page-lang");
+    if (pageLang === "en" || pageLang === "ru") return pageLang;
+    if (path === "/knm" || path.indexOf("/knm/") === 0 || path === "/schrijven" || path.indexOf("/schrijven/") === 0) return "en";
     try {
       return localStorage.getItem(LANG_KEY) === "ru" ? "ru" : "en";
     } catch (e) {}
