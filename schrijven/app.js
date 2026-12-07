@@ -763,6 +763,13 @@
       ? `<span class="tag ${passTask ? "tag-green" : "tag-red"}">${passTask ? t("≥ 65% study target", "Ориентир ≥ 65%") : t("Needs improvement", "Нужна доработка")}</span>`
       : `<span class="tag tag-blue">${t("Compare with model or AI", "Сверьте с эталоном или AI")}</span>`;
 
+    const duoPdfUrl = isForm
+      ? "https://duo.nl/zakelijk/images/beoordelingsmodel-schrijven-a2-formulieren.pdf"
+      : "https://duo.nl/zakelijk/images/beoordelingsmodel-vrij-schrijven-en-correspondentie.pdf";
+    const duoPdfLabel = isForm
+      ? t("DUO Beoordelingsmodel: Formulier (PDF, max 7)", "DUO Beoordelingsmodel: Formulier (PDF, макс. 7)")
+      : t("DUO Beoordelingsmodel: Vrij schrijven / Correspondentie (PDF, max 10)", "DUO Beoordelingsmodel: Vrij schrijven / Correspondentie (PDF, макс. 10)");
+
     return `
       <div class="eval-box ${boxCls}">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
@@ -777,6 +784,12 @@
         ${aiBulletsHtml}
         ${checksHtml}
         ${correctionsHtml}
+        ${ev.source === "ai" ? `
+          <div style="font-size:0.78rem; color:var(--ink-3);">
+            ${t("Official rubric reference:", "Официальная модель оценки:")}
+            <a href="${duoPdfUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600;">${duoPdfLabel} ↗</a>
+          </div>
+        ` : ""}
 
         <div class="model-box">
           <div class="model-box-head">
@@ -790,8 +803,8 @@
         <div>
           <div style="font-size:0.78rem; color:var(--ink-2); margin-bottom:0.35rem;">
             ${t(
-              "Optional self-assessment calculator (DUO Beoordelingsmodel): compare with the model answer or paste your answer into ChatGPT/Claude/Gemini via “Copy for AI”, then click points below to calculate your score.",
-              "Опциональный калькулятор самооценки (по критериям DUO Beoordelingsmodel): сверьтесь с эталоном или проверьте текст в ChatGPT/Claude/Gemini через «Скопировать для AI», затем проставьте баллы ниже."
+              `Self-assessment calculator based on <a href="${duoPdfUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600;">${duoPdfLabel} ↗</a>: compare with the sample answer or AI feedback, then click points below.`,
+              `Калькулятор самооценки по <a href="${duoPdfUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600;">${duoPdfLabel} ↗</a>: сверьтесь с примером ответа или разбором AI и проставьте баллы ниже.`
             )}
           </div>
           <div class="rubric-grid">${rubricCells}</div>
@@ -1233,23 +1246,29 @@
             <span class="tag tag-blue" style="align-self:flex-start;">${t("Email / Wijkkrant / Note", "Письмо / Wijkkrant / Записка")}</span>
             <h3 style="margin:0;">${t("Maximum 10 points", "Максимум 10 баллов")}</h3>
             <ul style="margin:0; padding-left:1.15rem; font-size:0.88rem; color:var(--ink-2);">
-              <li>${t("<b>Adequaatheid (0–3):</b> all required points covered and message is clear", "<b>Adequaatheid (0–3):</b> выполнены все пункты и текст понятен")}</li>
+              <li>${t("<b>Adequaatheid/begrijpelijkheid (0–3):</b> all required points covered and message is clear", "<b>Adequaatheid/begrijpelijkheid (0–3):</b> выполнены все пункты и текст понятен")}</li>
               <li>${t("<b>Grammatica (0–2):</b> A2 word order (verb in 2nd position), basic verbs", "<b>Grammatica (0–2):</b> порядок слов A2 (глагол на 2-м месте), базовые глаголы")}</li>
-              <li>${t("<b>Spelling &amp; interpunctie (0–2):</b> basic spelling, capital letters, periods", "<b>Spelling &amp; interpunctie (0–2):</b> базовая орфография, заглавные буквы, точки")}</li>
+              <li>${t("<b>Spelling (0–2):</b> basic spelling, capital letters, periods", "<b>Spelling (0–2):</b> базовая орфография, заглавные буквы, точки")}</li>
               <li>${t("<b>Woordgebruik (0–2):</b> appropriate A2 vocabulary and register", "<b>Woordgebruik (0–2):</b> уместные слова A2 и тон")}</li>
-              <li>${t("<b>Coherentie (0–1):</b> linking words (<i>en, maar, want, dus, omdat</i>), signature", "<b>Coherentie (0–1):</b> связки (<i>en, maar, want, dus, omdat</i>), подпись")}</li>
+              <li>${t("<b>Coherentie (0–1):</b> linking words (<i>en, maar, want, omdat</i>) and reference words (<i>hij, zij, die, dat</i>)", "<b>Coherentie (0–1):</b> связки (<i>en, maar, want, omdat</i>) и указательные/личные местоимения (<i>hij, zij, die, dat</i>)")}</li>
             </ul>
+            <div style="margin-top:auto; padding-top:0.35rem; font-size:0.82rem;">
+              <a href="https://duo.nl/zakelijk/images/beoordelingsmodel-vrij-schrijven-en-correspondentie.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:700;">📄 ${t("Official DUO PDF (Vrij schrijven / Correspondentie) ↗", "Официальный PDF DUO (Vrij schrijven / Correspondentie) ↗")}</a>
+            </div>
           </div>
 
           <div class="card">
             <span class="tag tag-green" style="align-self:flex-start;">${t("Form (Formulier)", "Формуляр (Formulier)")}</span>
             <h3 style="margin:0;">${t("Maximum 7 points", "Максимум 7 баллов")}</h3>
             <ul style="margin:0; padding-left:1.15rem; font-size:0.88rem; color:var(--ink-2);">
-              <li>${t("<b>Adequaatheid (0–3):</b> all fields and picture items completed accurately", "<b>Adequaatheid (0–3):</b> все поля и картинки заполнены правильно")}</li>
-              <li>${t("<b>Spelling (0–2):</b> valid data, postcode <code>1234 AB</code>, dates", "<b>Spelling (0–2):</b> корректные данные, postcode <code>1234 AB</code>, даты")}</li>
+              <li>${t("<b>Adequaatheid/begrijpelijkheid (0–3):</b> all fields and picture items completed accurately", "<b>Adequaatheid/begrijpelijkheid (0–3):</b> все поля и картинки заполнены правильно")}</li>
+              <li>${t("<b>Spelling (0–2):</b> personal details spelled correctly, postcode <code>1234 AB</code>, everyday words", "<b>Spelling (0–2):</b> личные данные без ошибок, postcode <code>1234 AB</code>, бытовые слова")}</li>
               <li>${t("<b>Woordgebruik (0–2):</b> accurate words describing the pictures/reason", "<b>Woordgebruik (0–2):</b> точные слова для описания картинок/причины")}</li>
-              <li>${t("<i>Grammar and coherence are not graded separately on forms!</i>", "<i>Грамматика и связность в формулярах отдельно не оцениваются!</i>")}</li>
+              <li>${t("<i>Grammatica and Coherentie are not graded separately in the official Formulier model.</i>", "<i>В официальной модели Formulier грамматика и связность отдельно не оцениваются.</i>")}</li>
             </ul>
+            <div style="margin-top:auto; padding-top:0.35rem; font-size:0.82rem;">
+              <a href="https://duo.nl/zakelijk/images/beoordelingsmodel-schrijven-a2-formulieren.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:700;">📄 ${t("Official DUO PDF (Formulier) ↗", "Официальный PDF DUO (Formulier) ↗")}</a>
+            </div>
           </div>
 
           <div class="card">
@@ -1258,8 +1277,8 @@
             <ul style="margin:0; padding-left:1.15rem; font-size:0.88rem; color:var(--ink-2);">
               <li>${t("<b>40 minutes</b> for <b>4 tasks</b> (~10 minutes per task).", "<b>40 минут</b> на <b>4 задания</b> (по ~10 минут на каждое).")}</li>
               <li>${t("Taken <b>with pen and paper</b> (per <code>inburgeren.nl</code>).", "Пишут <b>ручкой на бумаге</b> (по данным <code>inburgeren.nl</code>).")}</li>
-              <li>${t("<b>No dictionary allowed at A2</b> (dictionaries are only permitted at B1/B2).", "<b>Словарь на A2 запрещён</b> (разрешён только на B1/B2).")}</li>
-              <li>${t("<b>Pass threshold:</b> DUO does not publish exact cut scores; this trainer uses <b>≥ 65%</b> of rubric points as a study target.", "<b>Порог сдачи:</b> точную цезуру DUO не публикует; в этом тренажёре ориентиром для самооценки взято <b>≥ 65%</b> баллов рубрики.")}</li>
+              <li>${t("<b>Official DUO rubric page:</b> <a href=\"https://duo.nl/zakelijk/inburgering-ketenpartners/examens/inburgeringsexamen/beoordelingsmodellen-en-eindtermen.jsp\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);\">Beoordelingsmodellen en eindtermen (duo.nl) ↗</a> (DUO does not publish task-specific 2-point criteria, total exam points, or pass cut scores).", "<b>Официальная страница DUO:</b> <a href=\"https://duo.nl/zakelijk/inburgering-ketenpartners/examens/inburgeringsexamen/beoordelingsmodellen-en-eindtermen.jsp\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);\">Beoordelingsmodellen en eindtermen (duo.nl) ↗</a> (DUO не публикует опдрахт-специфические критерии на 2 балла, общую сумму за экзамен и проходную цезуру).")}</li>
+              <li>${t("<b>Study benchmark:</b> this trainer uses <b>≥ 65%</b> of rubric points as a practice target.", "<b>Учебный ориентир:</b> в этом тренажёре для самооценки взято <b>≥ 65%</b> баллов рубрики.")}</li>
               <li>${t("If you make a mistake on paper, neatly cross it out with a single line and write next to it.", "Если ошиблись на бумаге — аккуратно зачеркните одной линией и напишите рядом.")}</li>
             </ul>
           </div>

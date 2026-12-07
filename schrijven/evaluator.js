@@ -1,7 +1,7 @@
 // Schrijven A2 Self-Check & Rubric Engine (DUO Beoordelingsmodel format):
 // 1) Offline deterministic checklist (structure, format validation, A2 traps — no auto-scoring)
 // 2) Manual self-assessment rubric calculator (7 pts Formulier / 10 pts Text + Preconditie rule)
-// 3) 1-Click AI Examiner Prompt Generator + optional direct Gemini / OpenAI API Examiner
+// 3) Fallback prompt builder for external AI tools (server-side /api/grade handles built-in AI checks)
 window.SchrijvenEvaluator = (function () {
   function resolveLang(lang) {
     if (lang === "ru" || lang === "en") return lang;
