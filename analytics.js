@@ -51,17 +51,18 @@
   function injectStyles() {
     if (document.getElementById("ih-consent-style")) return;
     var css =
-      "#ih-consent-bar{position:fixed;right:1rem;bottom:1rem;z-index:9999;max-width:390px;width:calc(100vw - 2rem);" +
+      "#ih-consent-bar{position:fixed;left:1rem;bottom:4.5rem;z-index:9999;max-width:348px;width:calc(100vw - 2rem);" +
       "background:#ffffff;color:#0f172a;border:1px solid rgba(15,23,42,0.14);border-radius:14px;" +
-      "box-shadow:0 16px 38px -12px rgba(15,23,42,0.24);padding:0.9rem 1rem;" +
-      "font-family:Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:0.84rem;line-height:1.45;}" +
-      "#ih-consent-bar p{margin:0 0 0.7rem;color:#334155;}" +
+      "box-shadow:0 16px 38px -12px rgba(15,23,42,0.22);padding:0.8rem 0.95rem;" +
+      "font-family:Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:0.82rem;line-height:1.45;}" +
+      "#ih-consent-bar p{margin:0 0 0.6rem;color:#334155;}" +
       "#ih-consent-bar a{color:#1d3f8a;font-weight:600;text-decoration:underline;}" +
-      "#ih-consent-bar .ih-c-btns{display:flex;gap:0.5rem;justify-content:flex-end;flex-wrap:wrap;}" +
-      "#ih-consent-bar button{font:inherit;font-weight:700;font-size:0.8rem;padding:0.42rem 0.85rem;border-radius:8px;cursor:pointer;border:1px solid transparent;}" +
+      "#ih-consent-bar .ih-c-btns{display:flex;gap:0.45rem;justify-content:flex-end;flex-wrap:wrap;}" +
+      "#ih-consent-bar button{font:inherit;font-weight:700;font-size:0.79rem;padding:0.4rem 0.8rem;min-height:34px;border-radius:8px;cursor:pointer;border:1px solid transparent;}" +
+      "#ih-consent-bar button:focus-visible,#ih-consent-bar a:focus-visible{outline:2px solid #1d3f8a;outline-offset:2px;}" +
       "#ih-consent-bar .ih-c-decline{background:#f8fafc;color:#334155;border-color:rgba(15,23,42,0.18);}" +
       "#ih-consent-bar .ih-c-accept{background:#1d3f8a;color:#ffffff;}" +
-      "@media (max-width:600px){#ih-consent-bar{left:0.75rem;right:0.75rem;bottom:0.75rem;width:auto;max-width:none;}}" +
+      "@media (max-width:600px){#ih-consent-bar{left:0.65rem;right:0.65rem;bottom:0.65rem;width:auto;max-width:none;padding:0.65rem 0.8rem;font-size:0.79rem;}#ih-consent-bar p{margin:0 0 0.45rem;}}" +
       "@media print{#ih-consent-bar{display:none !important;}}";
     var st = document.createElement("style");
     st.id = "ih-consent-style";

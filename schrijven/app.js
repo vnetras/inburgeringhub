@@ -489,7 +489,7 @@
     return `
       <header class="site-header">
         <div class="header-inner">
-          <div class="brand" data-action="nav" data-view="home">
+          <button type="button" class="brand" data-action="nav" data-view="home">
             <div class="brand-flag" aria-hidden="true">
               <span class="f-red"></span><span class="f-white"></span><span class="f-blue"></span>
             </div>
@@ -497,7 +497,7 @@
               <div class="brand-title">Schrijven A2 Examentrainer</div>
               <div class="brand-sub">Inburgeringsexamen • DUO Beoordelingsmodel 2026</div>
             </div>
-          </div>
+          </button>
 
           <nav class="nav-tabs" aria-label="${esc(t("Sections", "Разделы"))}">
             <button class="nav-tab ${ui.view === "home" || ui.view === "results" ? "active" : ""}" data-action="nav" data-view="home">${t(`Exams (${window.SCHRIJVEN_EXAMS.length})`, `Экзамены (${window.SCHRIJVEN_EXAMS.length})`)}</button>
@@ -621,8 +621,8 @@
             <h1>${t("Inburgering Exam Trainer — Schrijven A2", "Тренажёр экзамена Inburgering — Schrijven A2")}</h1>
             <p>
               ${t(
-                "Practice in the DUO Schrijven A2 exam format: <b>4 tasks in 40 minutes</b> (E-mail, <i>Wijkkrant</i> column, picture-based form, and a note), browser spellcheck disabled, printable A4 paper booklets, a built-in self-check checklist with model A2 answers, <b>1-click Copy for AI</b> grading, and a manual <b>Beoordelingsmodel</b> rubric calculator.",
-                "Тренировка в формате экзамена DUO Schrijven A2: <b>4 задания за 40 минут</b> (E-mail, колонка <i>Wijkkrant</i>, формуляр по картинкам и записка-поручение), отключённая автопроверка орфографии, распечатка бумажного бланка A4, чек-лист самопроверки с эталонами A2, кнопка <b>«Скопировать для AI»</b> и ручной калькулятор рубрики <b>Beoordelingsmodel</b>."
+                "Practice in the DUO Schrijven A2 exam format: <b>4 tasks in 40 minutes</b> (E-mail, <i>Wijkkrant</i> column, picture-based form, and a note), browser spellcheck disabled, printable A4 paper booklets, <b>free built-in AI checking</b> (text &amp; handwritten photo), sample A2 answers, and a manual <b>Beoordelingsmodel</b> rubric calculator.",
+                "Тренировка в формате экзамена DUO Schrijven A2: <b>4 задания за 40 минут</b> (E-mail, колонка <i>Wijkkrant</i>, формуляр по картинкам и записка-поручение), отключённая автопроверка орфографии, печать бумажных бланков A4, <b>встроенная бесплатная AI-проверка</b> (текста и фото бланка), краткие примеры ответов A2 и ручной калькулятор рубрики <b>Beoordelingsmodel</b>."
               )}
             </p>
             <div class="hero-actions">
@@ -889,11 +889,13 @@
           <div class="duo-email-body">
             <div class="duo-fixed-line">${esc(task.emailMeta.salutation)}</div>
             <textarea id="main-writer" class="write-textarea" data-main-text="1"
+              aria-label="${esc(t("Your Dutch e-mail answer", "Ваш ответ на нидерландском (e-mail)"))}"
               placeholder="${esc(t("Schrijf hier uw e-mail in hele zinnen (browser spellcheck disabled like on the exam)...", "Schrijf hier uw e-mail in hele zinnen (автопроверка браузера отключена как на экзамене)..."))}"
               spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off">${esc(ans.text)}</textarea>
             <div class="duo-fixed-line">${esc(task.emailMeta.closing)}</div>
             <div class="sig-row">
               <input type="text" class="write-input" data-sig-input="1" value="${esc(ans.signature)}"
+                aria-label="${esc(t("Your name (signature)", "Ваше имя (подпись)"))}"
                 placeholder="${esc(t("Uw naam (enter your name)", "Uw naam (допишите имя)"))}" spellcheck="false" autocomplete="off" />
             </div>
           </div>
@@ -906,11 +908,13 @@
           <div class="duo-email-body">
             <div class="duo-fixed-line">${esc(task.noteMeta.salutation)}</div>
             <textarea id="main-writer" class="write-textarea" data-main-text="1"
+              aria-label="${esc(t("Your Dutch note answer", "Ваш ответ на нидерландском (записка)"))}"
               placeholder="Schrijf hier drie hele zinnen over de plaatjes..."
               spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off">${esc(ans.text)}</textarea>
             <div class="duo-fixed-line">${esc(task.noteMeta.closing)}</div>
             <div class="sig-row">
               <input type="text" class="write-input" data-sig-input="1" value="${esc(ans.signature)}"
+                aria-label="${esc(t("Your name (signature)", "Ваше имя (подпись)"))}"
                 placeholder="${esc(t("Uw naam (enter your name)", "Uw naam (допишите имя)"))}" spellcheck="false" autocomplete="off" />
             </div>
           </div>
@@ -923,6 +927,7 @@
           <div class="duo-email-body">
             <div class="duo-fixed-line">${esc(task.leadInNl || "")}</div>
             <textarea id="main-writer" class="write-textarea" data-main-text="1"
+              aria-label="${esc(t("Your Dutch short text answer", "Ваш ответ на нидерландском (короткий текст)"))}"
               placeholder="Schrijf minimaal drie hele zinnen..."
               spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off">${esc(ans.text)}</textarea>
           </div>

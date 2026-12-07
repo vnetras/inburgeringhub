@@ -444,7 +444,7 @@
     return `
       <header class="site-header">
         <div class="header-inner">
-          <div class="brand" data-action="nav" data-view="home">
+          <button type="button" class="brand" data-action="nav" data-view="home">
             <div class="brand-flag" aria-hidden="true">
               <span class="f-red"></span><span class="f-white"></span><span class="f-blue"></span>
             </div>
@@ -452,7 +452,7 @@
               <div class="brand-title">KNM 2026 Examentrainer</div>
               <div class="brand-sub">Inburgeringsexamen • DUO Facet Simulator</div>
             </div>
-          </div>
+          </button>
           <nav class="nav-tabs">
             <button class="nav-tab ${ui.view === "home" ? "active" : ""}" data-action="nav" data-view="home">${t("Exams & Themes", "Экзамены и темы")}</button>
             <button class="nav-tab ${ui.view === "flashcards" ? "active" : ""}" data-action="nav" data-view="flashcards">${t("Glossary (NL↔EN)", "Словарь (NL↔RU)")}</button>
@@ -737,7 +737,7 @@
             <div class="option-nl">${esc(opt.nl)}</div>
             ${showRuNow && optTrans ? `<div class="option-ru">${esc(optTrans)}</div>` : ""}
           </div>
-          <button class="option-speak" data-action="speak-option" data-idx="${idx}" title="${t(`Listen to option ${letters[idx]}`, `Прослушать вариант ${letters[idx]}`)}">🔊</button>
+          <button type="button" class="option-speak" data-action="speak-option" data-idx="${idx}" aria-label="${esc(t(`Listen to option ${letters[idx]}`, `Прослушать вариант ${letters[idx]}`))}" title="${t(`Listen to option ${letters[idx]}`, `Прослушать вариант ${letters[idx]}`)}">🔊</button>
         </div>
       `;
     }).join("");
@@ -1501,8 +1501,13 @@
     }
   });
 
-  // Keyboard shortcuts during Facet exam/study & Escape to close modals
+  // Keyboard shortcuts during Facet exam/study, Escape to close modals & Enter/Space for role="button"
   document.addEventListener("keydown", (e) => {
+    if ((e.key === "Enter" || e.key === " ") && document.activeElement?.getAttribute("role") === "button") {
+      e.preventDefault();
+      document.activeElement.click();
+      return;
+    }
     if (e.key === "Escape" && ui.modal) {
       ui.modal = null;
       render();
