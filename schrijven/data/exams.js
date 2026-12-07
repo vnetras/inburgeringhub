@@ -5,7 +5,7 @@ window.SCHRIJVEN_EXAMS = [
   {
     id: 1,
     title: "Proefexamen 1 — Dagelijks leven & Wonen",
-    subtitleRu: "Перенос приёма у врача, любимая еда (Wijkkrant), формуляр ремонта по фото, записка соседке по 3 картинкам.",
+    subtitleRu: "Перенос приёма у стоматолога, любимая еда (Wijkkrant), формуляр ремонта по фото, записка соседке по 3 картинкам.",
     subtitleEn: "Rescheduling a dentist appointment, favorite food (Wijkkrant), repair form from photos, note to a neighbor from 3 pictures.",
     durationMin: 40,
     tasks: [
@@ -1218,7 +1218,7 @@ window.SCHRIJVEN_EXAMS = [
   {
     id: 8,
     title: "Proefexamen 8 — Cursus, Nieuwe wijk, Sollicitatie & Les missen",
-    subtitleRu: "Запрос инфо о курсе (+2 вопроса), переезд в новый район (Wijkkrant), анкета соискателя, пропуск 1-го урока.",
+    subtitleRu: "Запрос информации о курсе (+2 вопроса), переезд в новый район (Wijkkrant), анкета соискателя, пропуск 1-го урока.",
     subtitleEn: "Course info request (+2 questions), moving to a new neighborhood (Wijkkrant), job application form, missing the first class.",
     durationMin: 40,
     tasks: [

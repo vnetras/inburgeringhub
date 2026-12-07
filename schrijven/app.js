@@ -276,7 +276,9 @@
 
     exam.tasks.forEach((tk, idx) => {
       const pics = tk.pictures ? `<div class="print-pics">${tk.pictures.map((k) => window.SCHRIJVEN_VISUALS.pics[k] ? window.SCHRIJVEN_VISUALS.pics[k]() : "").join("")}</div>` : "";
-      const bullets = tk.bulletsNl ? `<ul>${tk.bulletsNl.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : "";
+      const hasHeleZinnenInstr = /schrijf\s+in\s+hele\s+zinnen/i.test(tk.instructionNl || "");
+      const filteredBullets = (tk.bulletsNl || []).filter((b) => !(hasHeleZinnenInstr && /^schrijf\s+in\s+hele\s+zinnen\.?$/i.test(b.trim())));
+      const bullets = filteredBullets.length ? `<ul>${filteredBullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : "";
       let body = "";
       if (tk.type === "form") {
         body = `<table class="print-form-table">
