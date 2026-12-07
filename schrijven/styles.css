@@ -386,7 +386,8 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -0.025em; line-height: 1.18; colo
 }
 
 /* Action & Grading Bar */
-.check-actions { display: flex; gap: 0.55rem; flex-wrap: wrap; align-items: center; }
+.check-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+.check-actions .btn, .check-actions .photo-upload-label { white-space: nowrap; }
 .photo-upload-label {
   display: inline-flex; align-items: center; gap: 0.4rem;
   padding: 0.42rem 0.82rem; min-height: 36px; border-radius: var(--radius-sm);

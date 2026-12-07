@@ -1013,14 +1013,14 @@
             <div class="check-actions">
               <button class="btn btn-accent btn-sm" data-action="check-ai" ${ui.aiLoading ? "disabled" : ""}>
                 ${ui.aiLoading
-                  ? t("⏳ Checking via AI…", "⏳ Проверяю через AI…")
+                  ? t("⏳ Checking…", "⏳ Проверяю…")
                   : (ui.aiRemaining !== null
-                      ? t(`🤖 Check with AI (${ui.aiRemaining}/${ui.aiLimit})`, `🤖 Проверить через AI (${ui.aiRemaining}/${ui.aiLimit})`)
-                      : t("🤖 Check with AI (free)", "🤖 Проверить через AI (бесплатно)"))}
+                      ? t(`🤖 Check with AI (${ui.aiRemaining}/${ui.aiLimit})`, `🤖 Проверить AI (${ui.aiRemaining}/${ui.aiLimit})`)
+                      : t("🤖 Check with AI", "🤖 Проверить AI"))}
               </button>
-              <button class="btn btn-primary btn-sm" data-action="check-offline">${t("✓ Self-check & Sample", "✓ Чек-лист и пример")}</button>
-              <label class="photo-upload-label" title="${esc(t("Take a photo of your handwritten sheet for AI checking", "Сфотографируйте написанный ручкой лист для проверки через AI"))}">
-                ${t("📷 Photo of sheet", "📷 Фото рукописи")}
+              <button class="btn btn-outline btn-sm" data-action="check-offline">${t("Show sample", "Пример ответа")}</button>
+              <label class="photo-upload-label" title="${esc(t("Upload a photo of your handwritten sheet for AI checking", "Загрузите фото рукописного листа для проверки через AI"))}">
+                ${t("📷 Photo", "📷 Фото бланка")}
                 <input type="file" accept="image/*" capture="environment" data-photo-input="1" style="display:none;" />
               </label>
             </div>
