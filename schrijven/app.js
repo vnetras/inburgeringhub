@@ -1162,11 +1162,20 @@
       { id: "gpt-6.2-sol", en: "gpt-6.2-sol (recommended — primary flagship)", ru: "gpt-6.2-sol (рекомендуется — основная сильная)" },
       { id: "gpt-6.1-terra", en: "gpt-6.1-terra (visual / handwriting focus)", ru: "gpt-6.1-terra (оптимизирована под фото рукописи)" },
       { id: "gpt-6-luna", en: "gpt-6-luna (fast & cost-efficient)", ru: "gpt-6-luna (быстрая и экономичная)" }
+    ],
+    anthropic: [
+      { id: "claude-sonnet-5-5", en: "claude-sonnet-5-5 (recommended — text + handwriting)", ru: "claude-sonnet-5-5 (рекомендуется — текст + рукопись)" },
+      { id: "claude-opus-5-5", en: "claude-opus-5-5 (flagship)", ru: "claude-opus-5-5 (флагман)" },
+      { id: "claude-haiku-5-5", en: "claude-haiku-5-5 (fast & lower cost)", ru: "claude-haiku-5-5 (быстрая и дешевле)" }
     ]
   };
 
+  function normalizeAiProvider(p) {
+    return (p === "openai" || p === "anthropic") ? p : "gemini";
+  }
+
   function initAiDraft() {
-    const prov = state.aiProvider === "openai" ? "openai" : "gemini";
+    const prov = normalizeAiProvider(state.aiProvider);
     const list = AI_MODELS[prov];
     const saved = (state.aiModel || "").trim();
     const isPreset = !saved || list.some((m) => m.id === saved);
@@ -1183,6 +1192,8 @@
     if (!ui.aiDraft) initAiDraft();
     const d = ui.aiDraft;
     const list = AI_MODELS[d.provider] || AI_MODELS.gemini;
+    const keyPlaceholder = d.provider === "gemini" ? "AIza..." : (d.provider === "anthropic" ? "sk-ant-..." : "sk-...");
+    const customPlaceholder = d.provider === "gemini" ? "gemini-4-neon" : (d.provider === "anthropic" ? "claude-sonnet-5-5" : "gpt-6.2-astra");
     return `
       <div class="modal-backdrop" data-action="close-modal">
         <div class="modal-card">
@@ -1192,14 +1203,14 @@
           </div>
           <p style="font-size:0.86rem; color:var(--ink-2); margin:0 0 0.65rem;">
             ${t(
-              'Optional: add your own <b>Google Gemini</b> or <b>OpenAI</b> API key to grade typed answers and <b>handwritten sheet photos</b> directly here (without a key, the self-check checklist and “Copy for AI” remain 100% free).',
-              'Опционально: укажите свой API-ключ <b>Google Gemini</b> или <b>OpenAI</b> для проверки текста и <b>фото рукописных бланков</b> прямо здесь (без ключа бесплатно работают чек-лист и «Скопировать для AI»).'
+              'Optional: add your own <b>Google Gemini</b>, <b>OpenAI</b>, or <b>Anthropic Claude</b> API key to grade typed answers and <b>handwritten sheet photos</b> directly here (without a key, the self-check checklist and “Copy for AI” remain 100% free).',
+              'Опционально: укажите свой API-ключ <b>Google Gemini</b>, <b>OpenAI</b> или <b>Anthropic Claude</b> для проверки текста и <b>фото рукописных бланков</b> прямо здесь (без ключа бесплатно работают чек-лист и «Скопировать для AI»).'
             )}
           </p>
           <div style="font-size:0.82rem; color:var(--ink-2); background:#f8fafc; border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:8px; padding:0.55rem 0.7rem; margin-bottom:0.8rem; line-height:1.45;">
             ${t(
-              '<b>🔒 Privacy:</b> Static site, no backend. Your key stays only in browser <code>localStorage</code> and goes directly to Google or OpenAI — never to our servers (check DevTools → Network). Excluded from progress export.',
-              '<b>🔒 Безопасность:</b> статический сайт без бэкенда. Ключ хранится только в <code>localStorage</code> браузера и уходит напрямую в Google или OpenAI — никогда на наши серверы (проверяется в DevTools → Network). В экспорт прогресса не попадает.'
+              '<b>🔒 Privacy:</b> Static site, no backend. Your key stays only in browser <code>localStorage</code> and goes directly to Google, OpenAI, or Anthropic — never to our servers (check DevTools → Network). Excluded from progress export.',
+              '<b>🔒 Безопасность:</b> статический сайт без бэкенда. Ключ хранится только в <code>localStorage</code> браузера и уходит напрямую в Google, OpenAI или Anthropic — никогда на наши серверы (проверяется в DevTools → Network). В экспорт прогресса не попадает.'
             )}
           </div>
           <div style="display:flex; flex-direction:column; gap:0.75rem;">
@@ -1208,6 +1219,7 @@
               <select id="ai-provider" class="write-input" style="margin-top:0.25rem;">
                 <option value="gemini" ${d.provider === "gemini" ? "selected" : ""}>Google Gemini (AI Studio)</option>
                 <option value="openai" ${d.provider === "openai" ? "selected" : ""}>OpenAI</option>
+                <option value="anthropic" ${d.provider === "anthropic" ? "selected" : ""}>Anthropic Claude</option>
               </select>
             </div>
             <div>
@@ -1220,12 +1232,12 @@
             ${d.modelPreset === "__custom__" ? `
               <div>
                 <label class="duo-form-label" for="ai-custom-model">${t("Custom model ID", "ID модели")}</label>
-                <input id="ai-custom-model" type="text" class="write-input" style="margin-top:0.25rem;" value="${esc(d.customModel)}" placeholder="${esc(d.provider === "gemini" ? "gemini-4-neon" : "gpt-6.2-astra")}" autocomplete="off" />
+                <input id="ai-custom-model" type="text" class="write-input" style="margin-top:0.25rem;" value="${esc(d.customModel)}" placeholder="${esc(customPlaceholder)}" autocomplete="off" />
               </div>
             ` : ""}
             <div>
               <label class="duo-form-label" for="ai-key">${t("Your API key", "Ваш API-ключ")}</label>
-              <input id="ai-key" type="password" class="write-input" style="margin-top:0.25rem;" value="${esc(d.key)}" placeholder="${esc(d.provider === "gemini" ? "AIza..." : "sk-...")}" autocomplete="off" />
+              <input id="ai-key" type="password" class="write-input" style="margin-top:0.25rem;" value="${esc(d.key)}" placeholder="${esc(keyPlaceholder)}" autocomplete="off" />
             </div>
             <div class="card-actions" style="justify-content:flex-end;">
               <button class="btn btn-outline btn-sm" data-action="clear-ai-key">${t("Remove key", "Удалить ключ")}</button>
@@ -1324,7 +1336,7 @@
     const el = e.target;
     if (ui.modal === "ai" && ui.aiDraft) {
       if (el.id === "ai-provider") {
-        const prov = el.value === "openai" ? "openai" : "gemini";
+        const prov = normalizeAiProvider(el.value);
         ui.aiDraft.provider = prov;
         ui.aiDraft.modelPreset = AI_MODELS[prov][0].id;
         ui.aiDraft.customModel = "";
@@ -1415,7 +1427,7 @@
       ui.aiDraft = null;
       render();
     } else if (act === "save-ai-key") {
-      const prov = document.getElementById("ai-provider")?.value === "openai" ? "openai" : "gemini";
+      const prov = normalizeAiProvider(document.getElementById("ai-provider")?.value);
       const preset = document.getElementById("ai-model")?.value || AI_MODELS[prov][0].id;
       const custom = (document.getElementById("ai-custom-model")?.value || "").trim();
       const key = document.getElementById("ai-key")?.value || "";

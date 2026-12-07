@@ -528,6 +528,39 @@ ${studentBlock}`;
       }
       const data = await resp.json();
       rawJsonText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    } else if (provider === "anthropic") {
+      const m = (model && model.trim()) || "claude-sonnet-5-5";
+      const content = [{ type: "text", text: userPrompt }];
+      if (imageDataUrl) {
+        const match = imageDataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+        if (match) {
+          content.push({
+            type: "image",
+            source: { type: "base64", media_type: match[1], data: match[2] }
+          });
+        }
+      }
+      const resp = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-api-key": apiKey.trim(),
+          "anthropic-version": "2023-06-01",
+          "anthropic-dangerous-direct-browser-access": "true"
+        },
+        body: JSON.stringify({
+          model: m,
+          max_tokens: 1500,
+          system: sysPrompt,
+          messages: [{ role: "user", content }]
+        })
+      });
+      if (!resp.ok) {
+        const errTxt = await resp.text();
+        throw new Error(`Anthropic API ${resp.status}: ${errTxt.slice(0, 180)}`);
+      }
+      const data = await resp.json();
+      rawJsonText = (data?.content || []).filter((b) => b.type === "text").map((b) => b.text).join("\n");
     } else {
       const m = (model && model.trim()) || "gpt-6.2-sol";
       const content = [{ type: "text", text: userPrompt }];
@@ -561,7 +594,12 @@ ${studentBlock}`;
       rawJsonText = data?.choices?.[0]?.message?.content || "";
     }
 
-    const cleaned = rawJsonText.replace(/^```json\s*/i, "").replace(/```\s*$/, "").trim();
+    let cleaned = rawJsonText.replace(/^```json\s*/i, "").replace(/```\s*$/, "").trim();
+    if (!cleaned.startsWith("{")) {
+      const s = cleaned.indexOf("{");
+      const e = cleaned.lastIndexOf("}");
+      if (s !== -1 && e > s) cleaned = cleaned.slice(s, e + 1);
+    }
     const parsed = JSON.parse(cleaned);
     const scored = computeRubricTotal(task.type, parsed.scores || {});
     return {
