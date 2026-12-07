@@ -10,8 +10,8 @@ window.SCHRIJVEN_DRILLS = [
       "Morgen naar de tandarts ik ga."
     ],
     correct: 1,
-    explainRu: "Если предложение начинается со слова времени или места (Morgen, Volgende week, Op maandag), подлежащее и глагол меняются местами (инверсия): Morgen GA IK...",
-    explainEn: "When a sentence starts with a time or place expression (Morgen, Volgende week, Op maandag), the subject and verb swap places (inversion): Morgen GA IK..."
+    explainRu: "Если предложение начинается со слова времени или места (Morgen, Volgende week, Op maandag), глагол всегда стоит на 2-м месте, а подлежащее сразу после него (инверсия): Morgen GA IK...",
+    explainEn: "When a sentence starts with a time or place expression (Morgen, Volgende week, Op maandag), the verb always stays in 2nd position with the subject right after it (inversion): Morgen GA IK..."
   },
   {
     id: "d02", cat: "Союзы: want vs omdat", catEn: "Conjunctions: want vs omdat",
@@ -49,17 +49,17 @@ window.SCHRIJVEN_DRILLS = [
       "Hoi Jansen,"
     ],
     correct: 2,
-    explainRu: "Как указано в TaalCompleet A2 и правилах DUO: «Hoi» никогда не используют в письмах врачу, начальнику, учителю или в госорганы. Безопасный универсальный вариант — «Beste meneer/mevrouw ...».",
-    explainEn: "As taught in TaalCompleet A2 and DUO guidelines: 'Hoi' is never used in emails to a doctor, boss, teacher, or government office. A safe universal choice is 'Beste meneer/mevrouw ...'."
+    explainRu: "«Hoi» пишут только тем, к кому обращаются по имени (Hoi Sanne). Если обращаетесь по фамилии (meneer/mevrouw Jansen), нужны «Beste meneer Jansen,» (надёжный стандарт для A2) или «Geachte meneer Jansen,» (очень официально).",
+    explainEn: "'Hoi' is only used with people you address by first name (Hoi Sanne). When addressing someone by surname (meneer/mevrouw Jansen), use 'Beste meneer Jansen,' (safe A2 standard) or 'Geachte meneer Jansen,' (very formal)."
   },
   {
     id: "d05", cat: "Тон письма (Прощание)", catEn: "Email tone (Sign-off)",
     promptRu: "Какая концовка подходит для делового письма (учителю, арендодателю, в магазин)?",
     promptEn: "Which closing is appropriate for a formal email (to a teacher, landlord, or store)?",
     options: [
-      "Groetjes en een dikke kus, [Имя]",
-      "Met vriendelijke groet, [Имя Фамилия]",
-      "Veel liefs van mij, [Имя]"
+      "Groetjes en een dikke kus, [je naam]",
+      "Met vriendelijke groet, [uw naam]",
+      "Veel liefs van mij, [je naam]"
     ],
     correct: 1,
     explainRu: "«Liefs» и «Kus» используют только для семьи и близких друзей. Для всех формальных и полуформальных писем беспроигрышно подходит «Met vriendelijke groet,» (или «Vriendelijke groet,»).",
@@ -75,8 +75,8 @@ window.SCHRIJVEN_DRILLS = [
       "Iemand heeft gestolen mijn tas."
     ],
     correct: 0,
-    explainRu: "Глагол «stelen» образует Perfectum с «hebben» (heeft), а не с «zijn» (is). Вспомогательный глагол (heeft) стоит на 2-м месте, а причастие (gestolen / gekocht / gewerkt) — в КОНЦЕ предложения.",
-    explainEn: "The verb 'stelen' forms the Perfectum with 'hebben' (heeft), not 'zijn' (is). The auxiliary verb (heeft) goes in 2nd position, and the past participle (gestolen / gekocht / gewerkt) goes at the END of the sentence."
+    explainRu: "Здесь действует подлежащее «iemand», поэтому глагол «stelen» образует Perfectum с «hebben» (heeft), а причастие (gestolen) стоит в КОНЦЕ предложения. (Обратите внимание: пассив «Mijn tas is gestolen» без «iemand» тоже грамматически верен и часто используется!)",
+    explainEn: "Here the subject 'iemand' performs the action, so 'stelen' forms the Perfectum with 'hebben' (heeft), and the past participle (gestolen) goes at the END. (Note: the passive 'Mijn tas is gestolen' without 'iemand' is also grammatically correct and very common!)"
   },
   {
     id: "d07", cat: "Модальные глаголы (kunnen / willen / moeten)", catEn: "Modal verbs (kunnen / willen / moeten)",
@@ -85,11 +85,11 @@ window.SCHRIJVEN_DRILLS = [
     options: [
       "Ik wil verzetten onze afspraak.",
       "Ik wil graag verzetten onze afspraak.",
-      "Ik wil onze afspraak graag verzetten."
+      "Ik wil graag onze afspraak verzetten."
     ],
     correct: 2,
-    explainRu: "При модальном глаголе (wil / kan / moet) второй глагол (инфинитив — verzetten, ruilen, komen) ВСЕГДА уходит в самый конец предложения.",
-    explainEn: "With a modal verb (wil / kan / moet), the second verb (infinitive — verzetten, ruilen, komen) ALWAYS goes to the very end of the sentence."
+    explainRu: "При модальном глаголе (wil / kan / moet) второй глагол (инфинитив — verzetten, ruilen, komen) ВСЕГДА уходит в самый конец предложения. («Ik wil onze afspraak graag verzetten» тоже допустимо — главное, что «verzetten» стоит в конце.)",
+    explainEn: "With a modal verb (wil / kan / moet), the second verb (infinitive — verzetten, ruilen, komen) ALWAYS goes to the very end. ('Ik wil onze afspraak graag verzetten' is also acceptable — the key rule is putting 'verzetten' at the end.)"
   },
   {
     id: "d08", cat: "Порядок слов (Inversie)", catEn: "Word order (Inversion)",
@@ -101,8 +101,8 @@ window.SCHRIJVEN_DRILLS = [
       "Daarom niet kan ik komen."
     ],
     correct: 1,
-    explainRu: "«Daarom» (поэтому) стоит на 1-м месте → глагол «kan» обязан быть на 2-м месте: Daarom KAN IK niet komen! (А после «dus» можно и обычный порядок: Dus ik kan niet komen / Dus kan ik niet komen).",
-    explainEn: "'Daarom' (therefore) is in 1st position → the verb 'kan' must be in 2nd position: Daarom KAN IK niet komen! (After 'dus', normal word order is also allowed: Dus ik kan niet komen / Dus kan ik niet komen)."
+    explainRu: "«Daarom» (поэтому) стоит на 1-м месте → глагол «kan» обязан быть на 2-м месте: Daarom KAN IK niet komen! Для «Dus» в начале фразы на A2 безопаснее использовать ту же инверсию (Dus kan ik niet komen).",
+    explainEn: "'Daarom' (therefore) is in 1st position → the verb 'kan' must be in 2nd position: Daarom KAN IK niet komen! For 'Dus' at the start of a sentence, using inversion at A2 is also the safest habit (Dus kan ik niet komen)."
   },
   {
     id: "d09", cat: "Вежливая просьба (Vragen of...)", catEn: "Polite request (Vragen of...)",
@@ -114,8 +114,8 @@ window.SCHRIJVEN_DRILLS = [
       "Jij moet met mij ruilen."
     ],
     correct: 0,
-    explainRu: "Короткий прямой вопрос («Kun je misschien met mij ruilen?») — вежливый и самый безопасный вариант на A2. Второй вариант ошибочен грамматически (после «of» глаголы уходят в конец: «...of je met mij kunt ruilen», а «Ik vraag of...» звучит неестественно), а «Jij moet...» — слишком грубый приказ.",
-    explainEn: "A short direct question ('Kun je misschien met mij ruilen?') is polite and the safest A2 choice. The second option is grammatically incorrect (after 'of', the verbs move to the end: '...of je met mij kunt ruilen', and 'Ik vraag of...' sounds unnatural), while 'Jij moet...' is too rude."
+    explainRu: "Короткий прямой вопрос («Kun je misschien met mij ruilen?») — вежливый и самый безопасный вариант на A2. Вариант 2 содержит грамматическую ошибку (после «of» глаголы уходят в конец), а вариант 3 грамматически верен, но невежлив по тону — звучит как приказ.",
+    explainEn: "A short direct question ('Kun je misschien met mij ruilen?') is polite and the safest A2 choice. Option 2 has a grammar error (after 'of', verbs move to the end), while option 3 is grammatically correct but impolite in tone — it sounds like an order."
   },
   {
     id: "d10", cat: "Заглавные буквы и дни недели", catEn: "Capitalization & days of the week",
@@ -145,16 +145,120 @@ window.SCHRIJVEN_DRILLS = [
   },
   {
     id: "d12", cat: "Извинения (Bied uw excuses aan)", catEn: "Apologies (Bied uw excuses aan)",
-    promptRu: "В задании DUO есть буллит «Bied uw excuses aan». Какая фраза гарантированно закроет этот пункт?",
-    promptEn: "A DUO task includes the bullet 'Bied uw excuses aan'. Which sentence is guaranteed to satisfy this requirement?",
+    promptRu: "В задании есть пункт «Bied uw excuses aan». Какая фраза является извинением?",
+    promptEn: "A task includes the point 'Bied uw excuses aan'. Which sentence is an apology?",
     options: [
-      "Het spijt mij heel erg dat ik niet kan komen.",
+      "Het spijt me heel erg dat ik niet kan komen.",
       "Ik wens u morgen heel veel plezier bij de les.",
       "Ik zie u volgende week weer op het werk."
     ],
     correct: 0,
-    explainRu: "Если в задании есть буллит «Bied uw excuses aan», обязательно напишите «Het spijt mij (erg)» или «Mijn excuses voor het ongemak» — иначе потеряете баллы за Adequaatheid!",
-    explainEn: "When a task includes the bullet 'Bied uw excuses aan', be sure to write 'Het spijt mij (erg)' or 'Mijn excuses voor het ongemak' — otherwise you will lose Adequaatheid points!"
+    explainRu: "Варианты 2 и 3 грамматически верны, но в них нет извинения. Чтобы закрыть пункт «Bied uw excuses aan», напишите «Het spijt me (erg)» / «Het spijt mij» или «Mijn excuses voor het ongemak» — иначе потеряете баллы за Adequaatheid.",
+    explainEn: "Options 2 and 3 are grammatically fine, but neither is an apology. To cover 'Bied uw excuses aan', write 'Het spijt me (erg)' / 'Het spijt mij' or 'Mijn excuses voor het ongemak' — otherwise you lose Adequaatheid points."
+  },
+  {
+    id: "d13", cat: "Предлоги времени: op vs om", catEn: "Time prepositions: op vs om",
+    promptRu: "Как правильно указать день недели и точное время встречи?",
+    promptEn: "How do you correctly write a day of the week and an exact clock time?",
+    options: [
+      "Ik kan in maandag om 14.00 uur komen.",
+      "Ik kan op maandag op 14.00 uur komen.",
+      "Ik kan op maandag om 14.00 uur komen."
+    ],
+    correct: 2,
+    explainRu: "С днями и датами в нидерландском всегда используют «op» (op maandag, op 14 mei), а с часами — строго «om» (om 14.00 uur). С месяцами и годами — «in» (in mei, in 2026).",
+    explainEn: "Always use 'op' with days and dates (op maandag, op 14 mei), and strictly 'om' with clock times (om 14.00 uur). Use 'in' for months and years (in mei, in 2026)."
+  },
+  {
+    id: "d14", cat: "Отрицание: geen vs niet", catEn: "Negation: geen vs niet",
+    promptRu: "Как правильно написать «У меня завтра нет времени»?",
+    promptEn: "How do you correctly write 'I have no time tomorrow'?",
+    options: [
+      "Ik heb morgen niet tijd.",
+      "Ik heb morgen geen tijd.",
+      "Ik heb morgen niet een tijd."
+    ],
+    correct: 1,
+    explainRu: "Перед существительным без артикля (tijd, geld, auto's) или с неопределённым артиклем «een» в отрицании всегда используется «geen», а не «niet»: geen tijd, geen geld, geen fiets.",
+    explainEn: "Before a noun with no article (tijd, geld, auto's) or with the indefinite article 'een', always negate with 'geen', never 'niet': geen tijd, geen geld, geen fiets."
+  },
+  {
+    id: "d15", cat: "Инверсия с je / jij (исчезает -t!)", catEn: "Inversion with je / jij (drop -t!)",
+    promptRu: "Какой вопрос коллеге на «ты» написан без орфографической ошибки?",
+    promptEn: "Which informal ('je') question to a colleague is spelled correctly?",
+    options: [
+      "Werk je morgen in het café?",
+      "Werkt je morgen in het café?",
+      "Morgen werk je in het café?"
+    ],
+    correct: 0,
+    explainRu: "Когда «je / jij» стоит ПОСЛЕ глагола (в вопросе или инверсии), окончание -t у глагола исчезает: Werk je? / Kom je? / Heb je? Но с вежливым «u» окончание -t остаётся: Werkt u? / Komt u?",
+    explainEn: "When 'je / jij' comes AFTER the verb (in questions or inversion), the verb drops its -t ending: Werk je? / Kom je? / Heb je? With formal 'u', however, -t stays: Werkt u? / Komt u?"
+  },
+  {
+    id: "d16", cat: "Орфография d / t / dt (Spelling)", catEn: "d / t / dt verb spelling (Spelling)",
+    promptRu: "В каком предложении нет ошибок в окончаниях глаголов «vinden» и «worden»?",
+    promptEn: "Which sentence spells the verbs 'vinden' and 'worden' correctly?",
+    options: [
+      "Ik vindt deze buurt leuk en mijn buurvrouw word 40 jaar.",
+      "Ik vind deze buurt leuk en mijn buurvrouw wordt 40 jaar.",
+      "Ik vind deze buurt leuk en mijn buurvrouw word 40 jaar."
+    ],
+    correct: 1,
+    explainRu: "С «ik» никогда не ставится -t на конце основы: ik vind, ik word. С «hij / zij / het / mijn buurvrouw» добавляется +t к основе на -d: zij wordt, hij vindt. Эти ошибки напрямую снижают баллы за Spelling.",
+    explainEn: "With 'ik', never add -t to the stem: ik vind, ik word. With 'hij / zij / het / mijn buurvrouw', add +t to the -d stem: zij wordt, hij vindt. These mistakes directly lower your Spelling score."
+  },
+  {
+    id: "d17", cat: "Прошедшее время с zijn (Perfectum)", catEn: "Past tense with zijn (Perfectum)",
+    promptRu: "Как правильно написать в Wijkkrant «В прошлом году я ездил(а) в Испанию»?",
+    promptEn: "How do you correctly write 'Last year I went to Spain' in a Wijkkrant text?",
+    options: [
+      "Vorig jaar heb ik naar Spanje gegaan.",
+      "Vorig jaar ik ben naar Spanje gegaan.",
+      "Vorig jaar ben ik naar Spanje gegaan."
+    ],
+    correct: 2,
+    explainRu: "Глаголы движения с направлением (gaan, komen, reizen naar) и глагол «zijn» (geweest) в Perfectum образуются с «zijn» (ben), а не «hebben»! Плюс после «Vorig jaar» нужна инверсия: ben ik.",
+    explainEn: "Verbs of motion with a destination (gaan, komen, reizen naar) and 'zijn' (geweest) take 'zijn' (ben) in the Perfectum, not 'hebben'! Plus 'Vorig jaar' triggers inversion: ben ik."
+  },
+  {
+    id: "d18", cat: "Разделяемые глаголы (opzeggen / terugbellen)", catEn: "Separable verbs (opzeggen / terugbellen)",
+    promptRu: "Как правильно сказать в настоящем времени «Я отменяю свой абонемент с 1 мая»?",
+    promptEn: "How do you correctly say 'I am canceling my membership as of May 1' in present tense?",
+    options: [
+      "Ik opzeg mijn abonnement per 1 mei.",
+      "Ik zeg mijn abonnement per 1 mei op.",
+      "Ik zeg op mijn abonnement per 1 mei."
+    ],
+    correct: 1,
+    explainRu: "У разделяемых глаголов (opzeggen, terugbellen, meenemen, afwassen) в настоящем времени корень стоит на 2-м месте, а приставка уходит в самый КОНЕЦ фразы: Ik zeg ... op / Ik bel u morgen terug.",
+    explainEn: "With separable verbs (opzeggen, terugbellen, meenemen, afwassen) in the present tense, the verb stem goes in 2nd position and the prefix moves to the very END: Ik zeg ... op / Ik bel u morgen terug."
+  },
+  {
+    id: "d19", cat: "Единый стиль: u vs je в одном письме", catEn: "Consistent register: u vs je in one email",
+    promptRu: "Вы пишете врачу (mevrouw De Vries). Какой вариант выдерживает единый стиль обращения?",
+    promptEn: "You are writing to a doctor (mevrouw De Vries). Which version keeps a consistent register?",
+    options: [
+      "Beste mevrouw De Vries, ik kan morgen niet komen. Kun je een nieuwe afspraak maken?",
+      "Beste mevrouw De Vries, ik kan morgen niet komen. Kunt u een nieuwe afspraak maken?",
+      "Hoi mevrouw De Vries, ik kan morgen niet komen. Kunt u een nieuwe afspraak maken?"
+    ],
+    correct: 1,
+    explainRu: "Не смешивайте «u» и «je» в одном письме! Если вы начали официально («Beste mevrouw De Vries,»), продолжайте на «u / uw» («Kunt u…») и закрывайте «Met vriendelijke groet,».",
+    explainEn: "Never mix 'u' and 'je' in the same email! If you start formally ('Beste mevrouw De Vries,'), continue with 'u / uw' ('Kunt u…') and close with 'Met vriendelijke groet,'."
+  },
+  {
+    id: "d20", cat: "Критерий Adequaatheid (все пункты задания)", catEn: "Adequaatheid criterion (all prompt bullets)",
+    promptRu: "Задание требует 3 пункта: 1) перенести приём, 2) указать причину, 3) предложить новую дату и время. Какой ответ закрывает ВСЕ 3 пункта?",
+    promptEn: "A task requires 3 points: 1) reschedule, 2) give a reason, 3) propose a new date and time. Which answer covers ALL 3?",
+    options: [
+      "Ik wil onze afspraak verzetten, want ik moet morgen werken. Ik hoor graag van u.",
+      "Ik wil onze afspraak verzetten. Kan ik volgende week dinsdag om 14.00 uur komen?",
+      "Ik wil onze afspraak verzetten, want ik moet werken. Kan ik dinsdag om 14.00 uur komen?"
+    ],
+    correct: 2,
+    explainRu: "Adequaatheid — самый весомый критерий DUO (0–3 балла, а при 0 обнуляется всё задание!). Вариант 1 пропустил новую дату/время, вариант 2 пропустил причину. Всегда сверяйте свой текст с каждым буллитом задания!",
+    explainEn: "Adequaatheid is DUO's heaviest criterion (0–3 points, and a 0 zeroes the whole task!). Option 1 missed the new date/time, option 2 missed the reason. Always check off every single bullet in the prompt!"
   }
 ];
 
@@ -253,7 +357,7 @@ window.SCHRIJVEN_PHRASES = [
     groupEn: "9. Connectors for Coherentie (+1 DUO point)",
     items: [
       { nl: "Ik blijf thuis, want ik ben ziek.", ru: "«want» (потому что) — порядок слов НЕ меняется.", en: "'want' (because) — word order does NOT change." },
-      { nl: "Het regent, maar ik ga toch fietsen.", ru: "«maar» (но) — порядок слов НЕ меняется (обязательно ставьте подлежащее!).", en: "'maar' (but) — word order does NOT change (always keep the subject!)." },
+      { nl: "Het regent, maar ik ga toch fietsen.", ru: "«maar» (но) — порядок слов НЕ меняется (совет для A2: проще повторять подлежащее, чтобы не запутаться).", en: "'maar' (but) — word order does NOT change (A2 tip: repeating the subject keeps sentences clear and safe)." },
       { nl: "Daarom kan ik morgen niet komen.", ru: "«Daarom» (поэтому) — инверсия: глагол («kan») сразу на 2-м месте!", en: "'Daarom' (therefore) — inversion: verb ('kan') goes straight to 2nd position!" },
       { nl: "Ik kan niet komen, omdat ik ziek ben.", ru: "«omdat» (потому что) — глагол («ben») уходит в самый конец!", en: "'omdat' (because) — verb ('ben') moves to the very end!" },
       { nl: "Mijn buurvrouw helpt mij. Zij geeft de planten water.", ru: "Местоимения (hij / zij / die / dat) дают связность без повтора одних и тех же слов.", en: "Pronouns (hij / zij / die / dat) create cohesion without repeating the same noun." }
@@ -267,7 +371,7 @@ window.SCHRIJVEN_PHRASES = [
       { nl: "Kunt u mij bellen op [06-12345678] of een e-mail sturen?", ru: "Не могли бы Вы позвонить мне на [06-12345678] или написать на почту?", en: "Could you call me at [06-12345678] or send an email?" },
       { nl: "Laat je even weten of je kunt komen?", ru: "Дашь знать, сможешь ли прийти? (другу/коллеге).", en: "Will you let me know if you can come? (friend/colleague)." },
       { nl: "Met vriendelijke groet, [uw naam]", ru: "С уважением (врачу, боссу, учителю, в компанию).", en: "Kind regards (to a doctor, boss, teacher, or company)." },
-      { nl: "Groetjes, [uw naam]", ru: "Привет / Пока (коллеге, соседу, другу).", en: "Best / Cheers (to a colleague, neighbor, or friend)." }
+      { nl: "Groetjes, [je naam]", ru: "Привет / Пока (коллеге, соседу, другу).", en: "Best / Cheers (to a colleague, neighbor, or friend)." }
     ]
   }
 ];
