@@ -1571,8 +1571,10 @@
       ui.aiLoading = true;
       ui.aiError = "";
       render();
+      let apiCalled = false;
       try {
         const turnstileToken = await getTurnstileToken();
+        apiCalled = true;
         const res = await window.SchrijvenEvaluator.evaluateWithServerAi({
           task,
           answer: ans,
@@ -1597,13 +1599,13 @@
       } catch (err) {
         ui.aiError = err.message || String(err);
         if (typeof err.remaining === "number") ui.aiRemaining = err.remaining;
-        if (typeof window.ihTrack === "function") {
+        if (apiCalled && typeof window.ihTrack === "function") {
           window.ihTrack("ai_grade_submit", {
             exam_type: "schrijven",
             task_id: task.id,
             task_type: task.type,
             has_photo: !!ans.photoDataUrl,
-            status: "error",
+            status: "api_error",
             lang: getLang()
           });
         }
