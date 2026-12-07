@@ -1154,14 +1154,14 @@
 
   const AI_MODELS = {
     gemini: [
-      { id: "gemini-2.5-pro", en: "gemini-2.5-pro (recommended — text + handwriting)", ru: "gemini-2.5-pro (рекомендуется — текст + рукопись)" },
-      { id: "gemini-3.1-pro-preview", en: "gemini-3.1-pro-preview (flagship preview)", ru: "gemini-3.1-pro-preview (флагман preview)" },
-      { id: "gemini-2.5-flash", en: "gemini-2.5-flash (fast / free tier)", ru: "gemini-2.5-flash (быстрая / free tier)" }
+      { id: "gemini-4-hydrogen", en: "gemini-4-hydrogen (recommended — fast, text + handwriting)", ru: "gemini-4-hydrogen (рекомендуется — быстрая, текст + рукопись)" },
+      { id: "gemini-4-neon", en: "gemini-4-neon (balanced — deeper analysis)", ru: "gemini-4-neon (баланс — глубокий разбор)" },
+      { id: "gemini-4-carbon", en: "gemini-4-carbon (flagship reasoning)", ru: "gemini-4-carbon (флагман, максимум качества)" }
     ],
     openai: [
-      { id: "gpt-5", en: "gpt-5 (recommended — flagship)", ru: "gpt-5 (рекомендуется — флагман)" },
-      { id: "gpt-4.1", en: "gpt-4.1 (stable — text + handwriting)", ru: "gpt-4.1 (стабильная — текст + рукопись)" },
-      { id: "gpt-5-mini", en: "gpt-5-mini (fast / lower cost)", ru: "gpt-5-mini (быстрая / дешевле)" }
+      { id: "gpt-6.2-sol", en: "gpt-6.2-sol (recommended — primary flagship)", ru: "gpt-6.2-sol (рекомендуется — основная сильная)" },
+      { id: "gpt-6.1-terra", en: "gpt-6.1-terra (visual / handwriting focus)", ru: "gpt-6.1-terra (оптимизирована под фото рукописи)" },
+      { id: "gpt-6-luna", en: "gpt-6-luna (fast & cost-efficient)", ru: "gpt-6-luna (быстрая и экономичная)" }
     ]
   };
 
@@ -1220,7 +1220,7 @@
             ${d.modelPreset === "__custom__" ? `
               <div>
                 <label class="duo-form-label" for="ai-custom-model">${t("Custom model ID", "ID модели")}</label>
-                <input id="ai-custom-model" type="text" class="write-input" style="margin-top:0.25rem;" value="${esc(d.customModel)}" placeholder="${esc(d.provider === "gemini" ? "gemini-2.5-pro" : "gpt-5")}" autocomplete="off" />
+                <input id="ai-custom-model" type="text" class="write-input" style="margin-top:0.25rem;" value="${esc(d.customModel)}" placeholder="${esc(d.provider === "gemini" ? "gemini-4-neon" : "gpt-6.2-astra")}" autocomplete="off" />
               </div>
             ` : ""}
             <div>
