@@ -215,3 +215,12 @@ window.KNM_EXAM_SPEC = {
   passPercent: 60,
   updatedDate: "1 juli 2025 / 2026"
 };
+
+window.KNM_BANK_META = {
+  assetVersion: "20261207p",
+  totalQuestions: 220,
+  new2025Count: 21,
+  glossaryCount: 116,
+  themeCounts: { 1: 28, 2: 28, 3: 27, 4: 28, 5: 28, 6: 29, 7: 26, 8: 26 },
+  themeOverrides: { v7_25: 6 }
+};

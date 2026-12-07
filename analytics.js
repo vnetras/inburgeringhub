@@ -114,6 +114,23 @@
     renderBanner();
   };
 
+  // Lightweight privacy-safe GA4 event helper (respects Google Consent Mode v2; never send user text/PII)
+  window.ihTrack = function (eventName, params) {
+    if (!eventName || typeof window.gtag !== "function") return;
+    try {
+      var clean = {};
+      if (params && typeof params === "object") {
+        Object.keys(params).forEach(function (k) {
+          var v = params[k];
+          if (v !== undefined && v !== null && v !== "") clean[k] = v;
+        });
+      }
+      if (!clean.lang) clean.lang = getLang();
+      clean.page_path = window.location.pathname || "/";
+      window.gtag("event", String(eventName), clean);
+    } catch (e) {}
+  };
+
   // Re-render banner language if user clicks EN/RU toggle while banner is visible
   document.addEventListener("click", function (e) {
     if (e.target.closest("[data-set-lang],[data-action='set-ui-lang']")) {

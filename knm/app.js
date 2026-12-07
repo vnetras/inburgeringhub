@@ -58,12 +58,89 @@
       : (th.cheatPointsEn || th.cheatPoints || []);
   }
 
-  // Combine question banks
+  // On-demand lazy loader for heavy KNM data bundles (~590 KB uncompressed)
+  const ASSET_VER = window.KNM_BANK_META?.assetVersion || "20261207p";
+  const scriptPromises = {};
+  const loadedScripts = new Set();
+
+  function loadScriptOnce(url) {
+    if (loadedScripts.has(url)) return Promise.resolve();
+    if (scriptPromises[url]) return scriptPromises[url];
+    const p = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = url;
+      s.async = true;
+      s.onload = () => {
+        loadedScripts.add(url);
+        resolve();
+      };
+      s.onerror = () => {
+        s.remove();
+        delete scriptPromises[url];
+        reject(new Error("Failed to load " + url));
+      };
+      document.head.appendChild(s);
+    });
+    scriptPromises[url] = p;
+    return p;
+  }
+
+  function ensureData(kind) {
+    const v = ASSET_VER;
+    const files = [];
+    if (kind === "glossary" || kind === "all") {
+      if (!Array.isArray(window.KNM_GLOSSARY)) files.push(`/knm/data/glossary.js?v=${v}`);
+    }
+    if (kind === "theme14" || kind === "questions" || kind === "all") {
+      if (!Array.isArray(window.KNM_QUESTIONS_1_4)) files.push(`/knm/data/questions_1_4.js?v=${v}`);
+    }
+    if (kind === "theme58" || kind === "questions" || kind === "all") {
+      if (!Array.isArray(window.KNM_QUESTIONS_5_8)) files.push(`/knm/data/questions_5_8.js?v=${v}`);
+    }
+    if (kind === "theme14" || kind === "theme58" || kind === "questions" || kind === "all") {
+      if (!Array.isArray(window.KNM_QUESTIONS_VIDEO_EXTRA)) files.push(`/knm/data/questions_video_extra.js?v=${v}`);
+      if (!window.KNMVisuals) files.push(`/knm/visuals.js?v=${v}`);
+    }
+    return Promise.all(files.map(loadScriptOnce));
+  }
+
+  // Combine loaded question banks
   function getAllQuestions() {
     const q1 = Array.isArray(window.KNM_QUESTIONS_1_4) ? window.KNM_QUESTIONS_1_4 : [];
     const q2 = Array.isArray(window.KNM_QUESTIONS_5_8) ? window.KNM_QUESTIONS_5_8 : [];
     const q3 = Array.isArray(window.KNM_QUESTIONS_VIDEO_EXTRA) ? window.KNM_QUESTIONS_VIDEO_EXTRA : [];
     return [...q1, ...q2, ...q3];
+  }
+
+  function getQuestionThemeById(qId) {
+    const ov = window.KNM_BANK_META?.themeOverrides;
+    if (ov && ov[qId]) return ov[qId];
+    const m = /^[tvk](\d+)_/.exec(String(qId || ""));
+    return m ? Number(m[1]) : 0;
+  }
+
+  function getTotalQuestionCount() {
+    const loaded = getAllQuestions().length;
+    return loaded > 0 ? loaded : (window.KNM_BANK_META?.totalQuestions || 220);
+  }
+
+  function getThemeQuestionCount(thId) {
+    const loaded = getAllQuestions().filter((q) => q.theme === thId).length;
+    if (loaded > 0 && Array.isArray(window.KNM_QUESTIONS_VIDEO_EXTRA) && (thId <= 4 ? Array.isArray(window.KNM_QUESTIONS_1_4) : Array.isArray(window.KNM_QUESTIONS_5_8))) {
+      return loaded;
+    }
+    return window.KNM_BANK_META?.themeCounts?.[thId] || 0;
+  }
+
+  function getThemeDoneCount(thId) {
+    return Object.entries(userState.answered).filter(([qId, st]) => st?.lastCorrect && getQuestionThemeById(qId) === thId).length;
+  }
+
+  function getNew2025Count() {
+    if (Array.isArray(window.KNM_QUESTIONS_1_4) && Array.isArray(window.KNM_QUESTIONS_5_8) && Array.isArray(window.KNM_QUESTIONS_VIDEO_EXTRA)) {
+      return getAllQuestions().filter((q) => q.isNew2025).length;
+    }
+    return window.KNM_BANK_META?.new2025Count || 21;
   }
 
   function loadState() {
@@ -115,7 +192,32 @@
     flashFlipped: false,
     flashOnlyUnknown: false,
     timerId: null,
+    loading: false,
+    loadError: null,
+    pendingRetry: null,
   };
+
+  async function runWithData(kind, onReady) {
+    if (ui.loading) return;
+    ui.loading = true;
+    ui.loadError = null;
+    ui.pendingRetry = () => runWithData(kind, onReady);
+    render();
+    try {
+      await ensureData(kind);
+      ui.loading = false;
+      ui.loadError = null;
+      ui.pendingRetry = null;
+      onReady();
+    } catch (err) {
+      ui.loading = false;
+      ui.loadError = t(
+        "Could not load exam questions. Check your internet connection and try again.",
+        "Не удалось загрузить базу вопросов. Проверьте интернет-соединение и попробуйте снова."
+      );
+      render();
+    }
+  }
 
   function applyFontScale() {
     document.documentElement.style.setProperty("--exam-font-scale", String(userState.fontScale));
@@ -264,12 +366,21 @@
     }
   }
 
-  function startSession({ mode, title, questions, durationMin }) {
+  function startSession({ mode, title, questions, durationMin, trackKey }) {
     window.KNMAudio.stop();
     stopTimer();
     if (!questions.length) {
       alert(t("No questions available for the selected mode.", "Нет вопросов для выбранного режима."));
       return;
+    }
+    if (typeof window.ihTrack === "function") {
+      window.ihTrack("exam_start", {
+        exam_type: "knm",
+        mode: mode || "study",
+        variant: String(trackKey || title || "custom").slice(0, 64),
+        question_count: questions.length,
+        lang: getLang()
+      });
     }
     // Shuffle answer options per session so A/B/C are never memorizable by position
     const preparedQuestions = questions.map((q) => {
@@ -285,6 +396,7 @@
     ui.session = {
       mode, // "exam" | "study"
       title,
+      trackKey: trackKey || title,
       questions: preparedQuestions,
       index: 0,
       answers: {},  // { [qId]: optionIndex }
@@ -440,6 +552,19 @@
     }
     saveState();
 
+    if (typeof window.ihTrack === "function") {
+      window.ihTrack("exam_complete", {
+        exam_type: "knm",
+        mode: s.mode || "study",
+        variant: String(s.trackKey || s.title || "custom").slice(0, 64),
+        score_pct: percent,
+        correct_count: correctCount,
+        question_count: total,
+        duration_sec: durationSec,
+        lang: getLang()
+      });
+    }
+
     ui.results = {
       mode: s.mode,
       title: s.title,
@@ -539,18 +664,18 @@
   }
 
   function renderHome() {
-    const allQ = getAllQuestions();
+    const totalQuestionsCount = getTotalQuestionCount();
     const solvedCount = Object.keys(userState.answered).length;
     const totalAttempts = Object.values(userState.answered).reduce((s, x) => s + x.correct + x.wrong, 0);
     const totalCorrect = Object.values(userState.answered).reduce((s, x) => s + x.correct, 0);
     const acc = totalAttempts ? Math.round((totalCorrect / totalAttempts) * 100) : 0;
     const passedExams = userState.examHistory.filter((e) => e.passed).length;
-    const new2025Count = allQ.filter((q) => q.isNew2025).length;
+    const new2025Count = getNew2025Count();
 
     const themeCardsHtml = window.KNM_THEMES.map((th) => {
-      const qs = allQ.filter((q) => q.theme === th.id);
-      const done = qs.filter((q) => userState.answered[q.id]?.lastCorrect).length;
-      const pct = qs.length ? Math.round((done / qs.length) * 100) : 0;
+      const qCount = getThemeQuestionCount(th.id);
+      const done = getThemeDoneCount(th.id);
+      const pct = qCount ? Math.round((done / qCount) * 100) : 0;
       const barCls = pct >= 70 ? "good" : pct >= 35 ? "warn" : "";
       return `
         <div class="card theme-card" data-action="start-theme" data-theme="${th.id}" role="button" tabindex="0">
@@ -563,8 +688,8 @@
           </div>
           <div style="font-size:0.84rem; color:var(--text-muted); flex:1;">${esc(pickLang(th.descEn, th.descRu))}</div>
           <div class="card-meta-row">
-            <span>${qs.length} ${t("questions", "вопросов")}</span>
-            <span>${t("Mastered", "Освоено")}: <b>${done}/${qs.length}</b> (${pct}%)</span>
+            <span>${qCount} ${t("questions", "вопросов")}</span>
+            <span>${t("Mastered", "Освоено")}: <b>${done}/${qCount}</b> (${pct}%)</span>
           </div>
           <div class="progress-track"><div class="progress-fill ${barCls}" style="width:${pct}%"></div></div>
           <div class="theme-card-cta">
@@ -634,11 +759,11 @@
           </div>
           <div class="hero-stats-grid">
             <div class="stat-tile">
-              <div class="val">${allQ.length}</div>
+              <div class="val">${totalQuestionsCount}</div>
               <div class="lbl">${t("Questions in KNM 2026 bank", "Вопросов в базе KNM 2026")}</div>
             </div>
             <div class="stat-tile">
-              <div class="val">${solvedCount}/${allQ.length}</div>
+              <div class="val">${solvedCount}/${totalQuestionsCount}</div>
               <div class="lbl">${t("Questions practiced", "Изучено вопросов")}</div>
             </div>
             <div class="stat-tile">
@@ -1258,6 +1383,16 @@
     return "";
   }
 
+  function renderLoadOverlay() {
+    if (ui.loading) {
+      return `<div class="modal-backdrop" role="status" aria-live="polite"><div class="modal" style="max-width:360px; text-align:center;"><div style="font-weight:700; font-size:1rem; color:var(--ink);">${t("Loading practice set…", "Загружаем задания…")}</div><p style="margin:0.45rem 0 0; font-size:0.86rem; color:var(--text-muted);">${t("Just a moment.", "Секунду.")}</p></div></div>`;
+    }
+    if (ui.loadError) {
+      return `<div class="modal-backdrop" role="alertdialog" aria-modal="true"><div class="modal" style="max-width:420px; text-align:center;"><div style="font-weight:700; font-size:1.02rem; color:var(--err); margin-bottom:0.45rem;">${t("Loading error", "Ошибка загрузки")}</div><p style="margin:0 0 1rem; font-size:0.88rem; color:var(--text-muted);">${esc(ui.loadError)}</p><div style="display:flex; gap:0.5rem; justify-content:center;"><button class="btn btn-primary btn-sm" data-action="retry-load">${t("Retry", "Повторить")}</button><button class="btn btn-outline btn-sm" data-action="dismiss-load-error">${t("Close", "Закрыть")}</button></div></div></div>`;
+    }
+    return "";
+  }
+
   function render() {
     const root = document.getElementById("app");
     if (!root) return;
@@ -1267,7 +1402,7 @@
     else if (ui.view === "results") html = renderResults();
     else if (ui.view === "flashcards") html = renderFlashcards();
     else if (ui.view === "cheatsheet") html = renderCheatSheet();
-    root.innerHTML = html + renderModal();
+    root.innerHTML = html + renderModal() + renderLoadOverlay();
     bindDynamicInputs();
   }
 
@@ -1321,13 +1456,31 @@
     }
 
     switch (action) {
-      case "nav":
+      case "nav": {
+        const targetView = btn.dataset.view;
         window.KNMAudio.stop();
         stopTimer();
-        ui.view = btn.dataset.view;
         ui.modal = null;
+        if (targetView === "flashcards") {
+          runWithData("glossary", () => {
+            ui.view = "flashcards";
+            render();
+            window.scrollTo({ top: 0 });
+          });
+        } else {
+          ui.view = targetView;
+          render();
+          window.scrollTo({ top: 0 });
+        }
+        break;
+      }
+      case "retry-load":
+        if (typeof ui.pendingRetry === "function") ui.pendingRetry();
+        break;
+      case "dismiss-load-error":
+        ui.loadError = null;
+        ui.pendingRetry = null;
         render();
-        window.scrollTo({ top: 0 });
         break;
       case "set-ui-lang":
         setLang(btn.dataset.lang);
@@ -1361,27 +1514,35 @@
         break;
       case "start-exam": {
         const v = btn.dataset.variant;
-        const qs = buildExamVariant(v);
-        const title = v === "smart" ? "KNM 2026 — Smart Mix Oefenexamen" : `KNM 2026 — Oefenexamen ${v}`;
-        startSession({ mode: "exam", title, questions: qs, durationMin: 45 });
+        runWithData("questions", () => {
+          const qs = buildExamVariant(v);
+          const title = v === "smart" ? "KNM 2026 — Smart Mix Oefenexamen" : `KNM 2026 — Oefenexamen ${v}`;
+          startSession({ mode: "exam", title, trackKey: `oefenexamen_${v}`, questions: qs, durationMin: 45 });
+        });
         break;
       }
       case "start-new2025": {
-        const qs = buildExamVariant("new2025");
-        startSession({ mode: "study", title: "Nieuw per 1 juli 2025 (2026 Focus)", questions: qs, durationMin: 45 });
+        runWithData("questions", () => {
+          const qs = buildExamVariant("new2025");
+          startSession({ mode: "study", title: "Nieuw per 1 juli 2025 (2026 Focus)", trackKey: "new2025", questions: qs, durationMin: 45 });
+        });
         break;
       }
       case "start-theme": {
         const thId = Number(btn.dataset.theme);
         const th = getTheme(thId);
-        const qs = getAllQuestions().filter((q) => q.theme === thId);
-        startSession({ mode: "study", title: `Thema ${th.id}: ${th.nl}`, questions: qs, durationMin: 45 });
+        runWithData(thId <= 4 ? "theme14" : "theme58", () => {
+          const qs = getAllQuestions().filter((q) => q.theme === thId);
+          startSession({ mode: "study", title: `Thema ${th.id}: ${th.nl}`, trackKey: `theme_${th.id}`, questions: qs, durationMin: 45 });
+        });
         break;
       }
       case "start-mistakes": {
-        const all = getAllQuestions();
-        const qs = all.filter((q) => userState.mistakes.includes(q.id));
-        startSession({ mode: "study", title: t("Fouten herhalen (My Mistakes)", "Fouten herhalen (Мои ошибки)"), questions: shuffle(qs), durationMin: 45 });
+        runWithData("questions", () => {
+          const all = getAllQuestions();
+          const qs = all.filter((q) => userState.mistakes.includes(q.id));
+          startSession({ mode: "study", title: t("Fouten herhalen (My Mistakes)", "Fouten herhalen (Мои ошибки)"), trackKey: "mistakes", questions: shuffle(qs), durationMin: 45 });
+        });
         break;
       }
       case "drill-result-wrong": {
@@ -1583,17 +1744,20 @@
   });
 
   window.KNMBuildExamVariant = buildExamVariant;
+  window.KNMEnsureDataLoaded = ensureData;
 
   // Auto-open a specific theme if launched via ?theme=1..8 from a static theme guide page
   const initThemeParam = Number(new URLSearchParams(window.location.search).get("theme"));
   if (initThemeParam >= 1 && initThemeParam <= 8) {
     const th = getTheme(initThemeParam);
-    const qs = getAllQuestions().filter((q) => q.theme === initThemeParam);
-    if (qs.length) {
-      startSession({ mode: "study", title: `Thema ${th.id}: ${th.nl}`, questions: qs, durationMin: 45 });
-    } else {
-      render();
-    }
+    runWithData(initThemeParam <= 4 ? "theme14" : "theme58", () => {
+      const qs = getAllQuestions().filter((q) => q.theme === initThemeParam);
+      if (qs.length) {
+        startSession({ mode: "study", title: `Thema ${th.id}: ${th.nl}`, trackKey: `theme_${th.id}`, questions: qs, durationMin: 45 });
+      } else {
+        render();
+      }
+    });
   } else {
     render();
   }

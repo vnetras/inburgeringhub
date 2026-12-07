@@ -277,6 +277,15 @@
       remainingSec: resumeDraft?.remainingSec > 30 ? resumeDraft.remainingSec : (exam.durationMin || 40) * 60
     };
     saveDraft();
+    if (typeof window.ihTrack === "function") {
+      window.ihTrack("exam_start", {
+        exam_type: "schrijven",
+        mode: resumeDraft ? "resume" : "exam",
+        variant: "proefexamen_" + exam.id,
+        question_count: exam.tasks.length,
+        lang: getLang()
+      });
+    }
     ui.view = "exam";
     ui.aiError = "";
     ui.copyFeedback = "";
@@ -343,6 +352,18 @@
       saveState();
     }
     clearDraft();
+
+    if (typeof window.ihTrack === "function") {
+      window.ihTrack("exam_complete", {
+        exam_type: "schrijven",
+        variant: "proefexamen_" + s.exam.id,
+        graded_count: gradedCount,
+        question_count: s.exam.tasks.length,
+        score_pct: allGraded ? bench.percent : undefined,
+        duration_sec: durationSec,
+        lang: getLang()
+      });
+    }
 
     ui.results = { ...record, taskSummaries };
     ui.view = "results";
@@ -1563,9 +1584,29 @@
         if (typeof res.remaining === "number") ui.aiRemaining = res.remaining;
         if (typeof res.limit === "number") ui.aiLimit = res.limit;
         saveDraft();
+        if (typeof window.ihTrack === "function") {
+          window.ihTrack("ai_grade_submit", {
+            exam_type: "schrijven",
+            task_id: task.id,
+            task_type: task.type,
+            has_photo: !!ans.photoDataUrl,
+            status: "ok",
+            lang: getLang()
+          });
+        }
       } catch (err) {
         ui.aiError = err.message || String(err);
         if (typeof err.remaining === "number") ui.aiRemaining = err.remaining;
+        if (typeof window.ihTrack === "function") {
+          window.ihTrack("ai_grade_submit", {
+            exam_type: "schrijven",
+            task_id: task.id,
+            task_type: task.type,
+            has_photo: !!ans.photoDataUrl,
+            status: "error",
+            lang: getLang()
+          });
+        }
       } finally {
         ui.aiLoading = false;
         render();
