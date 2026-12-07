@@ -1027,8 +1027,8 @@
             </div>
             <div style="font-size:0.76rem; color:var(--ink-3); margin-top:-0.25rem;">
               ${t(
-                "Free AI check: up to 8/day (no sign-up, no API key; AI estimate by A2 criteria, not a DUO grade). Use fictional personal details — answers are not stored.",
-                "Бесплатная AI-проверка: до 8/день (без регистрации и ключей; оценка AI по критериям A2, не оценка DUO). Используйте вымышленные данные — ответы не сохраняются."
+                "AI estimate by A2 criteria, not a DUO grade.",
+                "Оценка AI по критериям A2, не оценка DUO."
               )}
             </div>
 
