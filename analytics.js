@@ -117,6 +117,11 @@
   function handleLinkClick(e) {
     var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
     if (!a) return;
+    var cta = a.getAttribute("data-guide-cta");
+    if (cta) {
+      sendEvent("guide_cta_click", { variant: cta });
+      return;
+    }
     var href = a.getAttribute("href") || "";
     if (!href || href.charAt(0) === "#" || href.indexOf("mailto:") === 0) return;
     try {

@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/knm/styles.css?v=20261207p" />
+  <link rel="stylesheet" href="/knm/styles.css?v=20261209c" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -44,9 +44,31 @@
     "description": "KNM oefenen 2026 на русском: 220 актуальных вопросов по 8 темам, симулятор экзамена 40 вопросов / 45 минут, 116 карточек терминов и озвучка на нидерландском."
   }
   </script>
-  <script src="/analytics.js?v=20261209b"></script>
+  <script src="/analytics.js?v=20261209c"></script>
 </head>
 <body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/ru/">
+        <div class="brand-flag" aria-hidden="true"><span class="f-red"></span><span class="f-white"></span><span class="f-blue"></span></div>
+        <div>
+          <div class="brand-title">InburgeringHub</div>
+          <div class="brand-sub">Подготовка к Inburgering • 2026</div>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a class="nav-link" href="/ru/">Главная</a>
+        <a class="nav-link active" href="/ru/knm/" aria-current="page">KNM 2026</a>
+        <a class="nav-link" href="/ru/schrijven/">Schrijven A2</a>
+        <a class="nav-link" href="/ru/guides/">Гайды</a>
+        <a class="nav-link" href="/about">О проекте</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Язык интерфейса">
+        <a class="lang-btn" href="/knm/" data-action="set-ui-lang" data-lang="en">EN</a>
+        <a class="lang-btn active" href="/ru/knm/" data-action="set-ui-lang" data-lang="ru" aria-current="page">RU</a>
+      </div>
+    </div>
+  </header>
   <div id="app">
     <main style="max-width:960px; margin:2rem auto; padding:0 1.25rem; font-family:Manrope,sans-serif; color:#0f1c38;">
       <h1>KNM oefenen 2026 — тренажёр экзамена KNM</h1>
@@ -68,6 +90,6 @@
 
   <script src="/knm/data/themes.js?v=20261207p"></script>
   <script src="/knm/audio.js?v=20261207k"></script>
-  <script src="/knm/app.js?v=20261207p"></script>
+  <script src="/knm/app.js?v=20261209c"></script>
 </body>
 </html>

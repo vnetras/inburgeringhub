@@ -508,27 +508,16 @@
 
   function renderHeader() {
     return `
-      <header class="site-header">
-        <div class="header-inner">
-          <button type="button" class="brand" data-action="nav" data-view="home">
-            <div class="brand-flag" aria-hidden="true">
-              <span class="f-red"></span><span class="f-white"></span><span class="f-blue"></span>
-            </div>
-            <div>
-              <div class="brand-title">Schrijven A2 Examentrainer</div>
-              <div class="brand-sub">Inburgeringsexamen • DUO Beoordelingsmodel 2026</div>
-            </div>
-          </button>
-
-          <nav class="nav-tabs" aria-label="${esc(t("Sections", "Разделы"))}">
-            <button class="nav-tab ${ui.view === "home" || ui.view === "results" ? "active" : ""}" data-action="nav" data-view="home">${t(`Exams (${window.SCHRIJVEN_EXAMS.length})`, `Экзамены (${window.SCHRIJVEN_EXAMS.length})`)}</button>
-            <button class="nav-tab ${ui.view === "drills" ? "active" : ""}" data-action="nav" data-view="drills">${t("A2 Drills", "База A2")}</button>
-            <button class="nav-tab ${ui.view === "phrases" ? "active" : ""}" data-action="nav" data-view="phrases">${t("Phrases & Templates", "Фразы и шаблоны")}</button>
-            <button class="nav-tab ${ui.view === "guide" ? "active" : ""}" data-action="nav" data-view="guide">${t("DUO Scoring", "Оценка DUO")}</button>
+      <div class="trainer-subbar">
+        <div class="trainer-subbar-inner">
+          <nav class="nav-tabs" role="tablist" aria-label="${esc(t("Schrijven A2 sections", "Разделы Schrijven A2"))}">
+            <button class="nav-tab ${ui.view === "home" || ui.view === "results" ? "active" : ""}" role="tab" aria-selected="${ui.view === "home" || ui.view === "results"}" data-action="nav" data-view="home">${t(`Exams (${window.SCHRIJVEN_EXAMS.length})`, `Экзамены (${window.SCHRIJVEN_EXAMS.length})`)}</button>
+            <button class="nav-tab ${ui.view === "drills" ? "active" : ""}" role="tab" aria-selected="${ui.view === "drills"}" data-action="nav" data-view="drills">${t("A2 Drills", "База A2")}</button>
+            <button class="nav-tab ${ui.view === "phrases" ? "active" : ""}" role="tab" aria-selected="${ui.view === "phrases"}" data-action="nav" data-view="phrases">${t("Phrases & Templates", "Фразы и шаблоны")}</button>
+            <button class="nav-tab ${ui.view === "guide" ? "active" : ""}" role="tab" aria-selected="${ui.view === "guide"}" data-action="nav" data-view="guide">${t("DUO Scoring", "Оценка DUO")}</button>
           </nav>
 
           <div class="header-tools">
-            ${renderLangSwitch()}
             <button class="lang-pill" data-action="toggle-ru" role="switch" aria-checked="${state.showRu}" title="${esc(t("Show or hide English hints for tasks", "Показать или скрыть русский перевод заданий"))}">
               <span>${t("EN hints", "RU перевод")}</span>
               <span class="toggle-switch ${state.showRu ? "is-on" : ""}" aria-hidden="true"></span>
@@ -536,15 +525,9 @@
             <button class="lang-pill" data-action="open-sync-modal" title="${esc(t("Transfer progress to another device", "Перенести прогресс на другой компьютер"))}">
               ${t("⇄ Sync", "⇄ Перенос")}
             </button>
-            <a class="lang-pill" href="${langPrefix()}/" title="${esc(t("Back to InburgeringHub home", "На главную InburgeringHub"))}">
-              ${t("← Hub", "← Главная")}
-            </a>
-            <a class="lang-pill" href="${langPrefix()}/knm/" title="${esc(t("Go to KNM 2026 trainer", "Перейти к тренажёру KNM 2026"))}">
-              KNM 2026
-            </a>
           </div>
         </div>
-      </header>
+      </div>
     `;
   }
 
@@ -1128,6 +1111,7 @@
           <button class="btn btn-primary" data-action="nav" data-view="home">${t("← All exams", "← Ко всем экзаменам")}</button>
           <button class="btn btn-outline" data-action="start-exam" data-exam="${r.examId}">${t("🔁 Retake this exam", "🔁 Пройти этот вариант заново")}</button>
           <button class="btn btn-outline" data-action="print-exam" data-exam="${r.examId}">${t("🖨 Print A4 booklet", "🖨 Распечатать бланк A4")}</button>
+          <a class="btn btn-outline" href="${langPrefix()}/guides/inburgering-exam-results" data-guide-cta="results_schrijven">${t("DUO results & retake guide →", "Сроки результатов DUO и пересдача →")}</a>
         </div>
 
         <div class="cards-grid">
@@ -1351,6 +1335,7 @@
   function render() {
     const app = document.getElementById("app");
     if (!app) return;
+    document.body.classList.toggle("exam-active", ui.view === "exam");
     let html = "";
     if (ui.view === "home") html = renderHome();
     else if (ui.view === "exam") html = renderExam();
@@ -1374,6 +1359,14 @@
         ans.text.trim().split(/(?<=[.!?])\s+|\n+/).filter((x) => x.trim().length >= 3).length + " " + t("sentences", "предлож.");
     el.innerHTML = `${t("Status", "Статус")}: <b>${label}</b>`;
   }
+
+  window.addEventListener("beforeunload", (e) => {
+    if (ui.view === "exam" && ui.session) {
+      saveDraft();
+      e.preventDefault();
+      e.returnValue = "";
+    }
+  });
 
   // ===== EVENT DELEGATION =====
   document.addEventListener("input", (e) => {

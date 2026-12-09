@@ -1,6 +1,7 @@
 // KNM 2026 Inburgering Exam Trainer — Core SPA & DUO-Style Facet Simulator
 (function () {
   const STORAGE_KEY = "knm2026_trainer_state_v1";
+  const ACTIVE_SESSION_KEY = "knm2026_active_session_v1";
   const LANG_KEY = "ih_lang";
   const THEME_SLUGS = {
     1: "werk-en-inkomen",
@@ -176,6 +177,50 @@
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(userState));
+    } catch (e) {}
+  }
+
+  function saveActiveSession() {
+    try {
+      const s = ui.session;
+      if (!s || ui.view !== "facet") return;
+      localStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify({
+        mode: s.mode,
+        title: s.title,
+        trackKey: s.trackKey,
+        questions: s.questions,
+        index: s.index,
+        answers: s.answers,
+        checked: s.checked,
+        flagged: s.flagged,
+        startedAt: s.startedAt,
+        totalSec: s.totalSec,
+        instantCheck: s.instantCheck,
+        studyShowRu: s.studyShowRu,
+      }));
+    } catch (e) {}
+  }
+
+  function loadActiveSession() {
+    try {
+      const raw = localStorage.getItem(ACTIVE_SESSION_KEY);
+      if (!raw) return null;
+      const d = JSON.parse(raw);
+      if (!d || !Array.isArray(d.questions) || !d.questions.length) return null;
+      // Expire drafts older than 24h
+      if (d.startedAt && Date.now() - d.startedAt > 24 * 60 * 60 * 1000) {
+        clearActiveSession();
+        return null;
+      }
+      return d;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function clearActiveSession() {
+    try {
+      localStorage.removeItem(ACTIVE_SESSION_KEY);
     } catch (e) {}
   }
 
@@ -410,6 +455,7 @@
     };
     ui.modal = null;
     ui.view = "facet";
+    saveActiveSession();
 
     if (mode === "exam") {
       ui.timerId = setInterval(() => {
@@ -417,7 +463,7 @@
           stopTimer();
           return;
         }
-        ui.session.remainingSec -= 1;
+        ui.session.remainingSec = Math.max(0, ui.session.totalSec - Math.floor((Date.now() - ui.session.startedAt) / 1000));
         updateTimerDom();
         if (ui.session.remainingSec <= 0) {
           finishSession(true);
@@ -429,6 +475,30 @@
     if (userState.autoRead) {
       setTimeout(() => window.KNMAudio.speakQuestion(questions[0], false), 200);
     }
+  }
+
+  function resumeSavedSession() {
+    const saved = loadActiveSession();
+    if (!saved) { render(); return; }
+    window.KNMAudio.stop();
+    stopTimer();
+    const elapsed = Math.max(0, Math.floor((Date.now() - (saved.startedAt || Date.now())) / 1000));
+    const remainingSec = saved.mode === "exam" ? Math.max(60, (saved.totalSec || 2700) - elapsed) : (saved.totalSec || 2700);
+    ui.session = {
+      ...saved,
+      remainingSec,
+    };
+    ui.modal = null;
+    ui.view = "facet";
+    if (saved.mode === "exam") {
+      ui.timerId = setInterval(() => {
+        if (!ui.session || ui.view !== "facet") { stopTimer(); return; }
+        ui.session.remainingSec -= 1;
+        updateTimerDom();
+        if (ui.session.remainingSec <= 0) finishSession(true);
+      }, 1000);
+    }
+    render();
   }
 
   function updateTimerDom() {
@@ -467,6 +537,7 @@
       s.checked[q.id] = true;
       recordAnswerStat(q, optIdx);
     }
+    saveActiveSession();
     render();
   }
 
@@ -476,6 +547,7 @@
     const q = s.questions[s.index];
     if (s.checked[q.id]) return;
     delete s.answers[q.id];
+    saveActiveSession();
     render();
   }
 
@@ -485,6 +557,7 @@
     const q = s.questions[s.index];
     if (s.flagged[q.id]) delete s.flagged[q.id];
     else s.flagged[q.id] = true;
+    saveActiveSession();
     render();
   }
 
@@ -495,6 +568,7 @@
     window.KNMAudio.stop();
     s.index = idx;
     ui.modal = null;
+    saveActiveSession();
     render();
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (userState.autoRead) {
@@ -584,6 +658,7 @@
     ui.resultsFilter = "all";
     ui.modal = null;
     ui.session = null;
+    clearActiveSession();
     ui.view = "results";
     render();
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -591,23 +666,13 @@
 
   // ===== RENDERING =====
   function renderHeader() {
-    const lang = getLang();
     return `
-      <header class="site-header">
-        <div class="header-inner">
-          <button type="button" class="brand" data-action="nav" data-view="home">
-            <div class="brand-flag" aria-hidden="true">
-              <span class="f-red"></span><span class="f-white"></span><span class="f-blue"></span>
-            </div>
-            <div>
-              <div class="brand-title">KNM 2026 Examentrainer</div>
-              <div class="brand-sub">Inburgeringsexamen • DUO Facet Simulator</div>
-            </div>
-          </button>
-          <nav class="nav-tabs">
-            <button class="nav-tab ${ui.view === "home" ? "active" : ""}" data-action="nav" data-view="home">${t("Exams & Themes", "Экзамены и темы")}</button>
-            <button class="nav-tab ${ui.view === "flashcards" ? "active" : ""}" data-action="nav" data-view="flashcards">${t("Glossary (NL↔EN)", "Словарь (NL↔RU)")}</button>
-            <button class="nav-tab ${ui.view === "cheatsheet" ? "active" : ""}" data-action="nav" data-view="cheatsheet">${t("Cheat Sheet 2026", "Шпаргалка 2026")}</button>
+      <div class="trainer-subbar">
+        <div class="trainer-subbar-inner">
+          <nav class="nav-tabs" role="tablist" aria-label="${esc(t("KNM trainer sections", "Разделы тренажёра KNM"))}">
+            <button class="nav-tab ${ui.view === "home" || ui.view === "results" ? "active" : ""}" role="tab" aria-selected="${ui.view === "home" || ui.view === "results"}" data-action="nav" data-view="home">${t("Exams & Themes", "Экзамены и темы")}</button>
+            <button class="nav-tab ${ui.view === "flashcards" ? "active" : ""}" role="tab" aria-selected="${ui.view === "flashcards"}" data-action="nav" data-view="flashcards">${t("Glossary (NL↔EN)", "Словарь (NL↔RU)")}</button>
+            <button class="nav-tab ${ui.view === "cheatsheet" ? "active" : ""}" role="tab" aria-selected="${ui.view === "cheatsheet"}" data-action="nav" data-view="cheatsheet">${t("Cheat Sheet 2026", "Шпаргалка 2026")}</button>
           </nav>
           <div class="header-tools">
             <button class="lang-pill" data-action="toggle-instant" role="switch" aria-checked="${userState.instantCheck}" title="${t("Click to switch between instant feedback and checking at the end of the exam", "Нажмите, чтобы переключить: проверять ответ сразу или только в конце экзамена")}">
@@ -618,22 +683,12 @@
               <span>${t("EN hints", "RU перевод")}</span>
               <span class="toggle-switch ${userState.showRu ? "is-on" : ""}" aria-hidden="true"></span>
             </button>
-            <div class="ui-lang-switch" role="group" aria-label="${t("Interface language", "Язык интерфейса")}">
-              <a class="ui-lang-btn ${lang === "en" ? "active" : ""}" href="/knm/${esc(window.location.search || "")}" data-action="set-ui-lang" data-lang="en" aria-current="${lang === "en" ? "page" : "false"}" style="text-decoration:none;">EN</a>
-              <a class="ui-lang-btn ${lang === "ru" ? "active" : ""}" href="/ru/knm/${esc(window.location.search || "")}" data-action="set-ui-lang" data-lang="ru" aria-current="${lang === "ru" ? "page" : "false"}" style="text-decoration:none;">RU</a>
-            </div>
             <button class="lang-pill" data-action="open-sync" title="${t("Transfer progress to another device", "Перенести прогресс на другое устройство")}">
               ⇄ ${t("Sync", "Перенос")}
             </button>
-            <a class="lang-pill" href="${langPrefix()}/" style="text-decoration:none;" title="${t("Back to InburgeringHub", "Вернуться на главную InburgeringHub")}">
-              ← ${t("Hub", "Главная")}
-            </a>
-            <a class="lang-pill" href="${langPrefix()}/schrijven/" style="text-decoration:none;" title="${t("Go to Schrijven A2 trainer", "Перейти к тренажёру Schrijven A2")}">
-              ✍ Schrijven A2 →
-            </a>
           </div>
         </div>
-      </header>
+      </div>
     `;
   }
 
@@ -736,9 +791,26 @@
       `
       : "";
 
+    const savedSession = loadActiveSession();
+    const resumeBannerHtml = savedSession
+      ? `
+        <div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:0.85rem; flex-wrap:wrap; margin-bottom:1.15rem; border-left:4px solid var(--accent); background:var(--sapphire-mist);">
+          <div>
+            <div style="font-weight:700; color:var(--ink);">${t("Unfinished session saved", "Сохранена незавершённая сессия")}: ${esc(savedSession.title)}</div>
+            <div style="font-size:0.84rem; color:var(--ink-2);">${t("Answered", "Отвечено")}: ${Object.keys(savedSession.answers || {}).length}/${savedSession.questions.length}</div>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" data-action="resume-session">${t("Resume", "Продолжить")} →</button>
+            <button class="btn btn-outline btn-sm" data-action="discard-session">${t("Discard", "Сбросить")}</button>
+          </div>
+        </div>
+      `
+      : "";
+
     return `
       ${renderHeader()}
       <main class="container">
+        ${resumeBannerHtml}
         <section class="hero-card">
           <div>
             <div class="hero-badge">${t("✓ Updated for KNM 2025/2026 (new eindtermen since 1 July 2025)", "✓ Актуально для KNM 2025/2026 (новые eindtermen с 1 июля 2025)")}</div>
@@ -1121,6 +1193,7 @@
           ${wrongIds.length
             ? `<button class="btn btn-orange" data-action="drill-result-wrong">🔁 ${t("Practice mistakes from this test", "Отработать ошибки из этого теста")} (${wrongIds.length})</button>`
             : ""}
+          <a class="btn btn-outline" href="${langPrefix()}/guides/inburgering-exam-results" data-guide-cta="results_knm">${t("DUO results & retake guide →", "Сроки результатов DUO и пересдача →")}</a>
         </div>
 
         <div class="section-head">
@@ -1396,6 +1469,7 @@
   function render() {
     const root = document.getElementById("app");
     if (!root) return;
+    document.body.classList.toggle("exam-active", ui.view === "facet");
     let html = "";
     if (ui.view === "home") html = renderHome();
     else if (ui.view === "facet") html = renderFacet();
@@ -1556,8 +1630,16 @@
         window.KNMAudio.stop();
         stopTimer();
         ui.session = null;
+        clearActiveSession();
         ui.modal = null;
         ui.view = "home";
+        render();
+        break;
+      case "resume-session":
+        runWithData("questions", () => resumeSavedSession());
+        break;
+      case "discard-session":
+        clearActiveSession();
         render();
         break;
       case "pick-option":
@@ -1740,6 +1822,14 @@
         btn.classList.toggle("playing", speaking);
         btn.textContent = speaking ? "⏹ Stop" : "🔊 Beluister vraag";
       }
+    }
+  });
+
+  window.addEventListener("beforeunload", (e) => {
+    if (ui.view === "facet" && ui.session && ui.session.mode === "exam") {
+      saveActiveSession();
+      e.preventDefault();
+      e.returnValue = "";
     }
   });
 

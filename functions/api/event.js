@@ -11,6 +11,7 @@ const ALLOWED_EVENTS = new Set([
   "pdf_download",
   "ai_grade_submit",
   "outbound_click",
+  "guide_cta_click",
 ]);
 const BOT_UA_RE = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|uptime|bingpreview|facebookexternalhit|whatsapp|telegrambot|discordbot|curl|wget|python|httpclient|bytespider|gptbot|claudebot|perplexity|semrush|ahrefs|mj12bot|dotbot|yandex|petalbot/i;
 
