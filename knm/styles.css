@@ -127,7 +127,8 @@ body.exam-active .site-header { position: static; }
 .header-inner {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 0.78rem 1.25rem;
+  padding: 0 1.25rem;
+  min-height: 62px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -221,11 +222,17 @@ body.exam-active .site-header { position: static; }
 }
 .lang-btn.active { background: var(--accent); color: #fff; }
 
-/* Trainer Sub-bar */
+/* Trainer Sub-bar (pinned seamlessly under unified header on desktop) */
 .trainer-subbar {
-  background: var(--surface);
+  position: sticky;
+  top: 63px;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: saturate(160%) blur(10px);
+  -webkit-backdrop-filter: saturate(160%) blur(10px);
   border-bottom: 1px solid var(--line);
 }
+body.exam-active .trainer-subbar { position: static; }
 .trainer-subbar-inner {
   max-width: var(--max);
   margin: 0 auto;
@@ -238,8 +245,8 @@ body.exam-active .site-header { position: static; }
 }
 
 @media (max-width: 860px) {
-  .site-header { position: static; }
-  .header-inner { gap: 0.55rem 0.75rem; }
+  .site-header, .trainer-subbar { position: static; }
+  .header-inner { padding: 0.68rem 1.1rem; min-height: 0; gap: 0.55rem 0.75rem; }
   .brand { order: 1; }
   .lang-switch { order: 2; }
   .nav-links {
