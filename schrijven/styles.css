@@ -259,9 +259,7 @@ body.exam-active .trainer-subbar { position: static; }
 @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
 .hero-card {
-  background: var(--sapphire-mist);
-  background-image: radial-gradient(rgba(29, 63, 138, 0.075) 1px, transparent 1px);
-  background-size: 26px 26px;
+  background: linear-gradient(135deg, #f6f9fe 0%, var(--sapphire-mist) 58%, #e4ecf8 100%);
   border: 1px solid var(--accent-border);
   border-radius: var(--radius);
   padding: 1.95rem 2.2rem;
