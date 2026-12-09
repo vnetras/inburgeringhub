@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/hub.css?v=20261207p" />
   <script src="/hub.js?v=20261207k"></script>
-  <script src="/analytics.js?v=20261209a"></script>
+  <script src="/analytics.js?v=20261209b"></script>
 </head>
 <body>
   <header class="site-header">
@@ -64,27 +64,22 @@
         <h2>2. Optional AI Grading &amp; Bot Protection</h2>
         <p>In the Schrijven A2 trainer, the self-check checklist and “Copy for AI” button work 100% locally inside your browser without sending your text anywhere.</p>
         <ul>
-          <li><strong>Built-in AI Check (<code>/api/grade</code>):</strong> Only activated when you click <em>Check with AI</em>. To prevent automated abuse, we lazily load <strong>Cloudflare Turnstile</strong> (Cloudflare, Inc.) on click. Your submitted answer text or compressed handwritten photo (re-encoded in your browser to remove EXIF/GPS metadata) is forwarded to the <strong>Google Gemini API</strong> (Google LLC, United States / Google Cloud) solely to generate A2 study feedback. <strong>InburgeringHub does not store your answers or photos on its servers.</strong> Please use fictional personal details (no real name, address, or BSN) in practice tasks.</li>
+          <li><strong>Built-in AI Check (<code>/api/grade</code>):</strong> Only activated when you click <em>Check with AI</em>. To prevent automated abuse, we lazily load <strong>Cloudflare Turnstile</strong> (Cloudflare, Inc.) on click. Your submitted answer text or compressed handwritten photo (re-encoded in your browser to remove EXIF/GPS metadata) is forwarded to the <strong>Google Gemini API</strong> (Google LLC, United States — covered by the EU–US Data Privacy Framework) solely to generate A2 study feedback. <strong>InburgeringHub does not store your answers or photos on its servers.</strong> Please use fictional personal details (no real name, address, or BSN) in practice tasks.</li>
           <li><strong>Rate-Limit Counter (GDPR Art. 6(1)(f) — Legitimate Interest):</strong> To enforce the free daily limit (8 checks per day per IP, IPv6 truncated to <code>/64</code>), we store a pseudonymous daily salted SHA-256 hash of your IP address in Cloudflare KV for <strong>25 hours</strong>, after which it expires automatically.</li>
         </ul>
 
         <h2>3. Hosting &amp; Cookieless First-Party Analytics (Cloudflare EU)</h2>
-        <p>This website is hosted on Cloudflare Pages. Cloudflare processes standard technical request metadata to deliver pages securely and provide aggregate cookieless Cloudflare Web Analytics.</p>
-        <p>To understand which practice exams and guides are most helpful, we also collect strictly anonymous, cookieless first-party usage events (<code>/api/event</code>, stored in an EU-region Cloudflare D1 database). This analytics endpoint sets <strong>no cookies</strong>, does not read or write <code>localStorage</code>, does not store IP addresses or User-Agent strings, and never collects your exam answers or personal details. Recorded fields are limited to aggregate page path, language, country code, referrer domain, device class (mobile/desktop), and study event type (such as exam start/completion or PDF download).</p>
+        <p>This website is hosted on Cloudflare Pages (with fonts proxied via Cloudflare on our own domain). Cloudflare processes standard technical request metadata to deliver pages securely and provide aggregate cookieless Cloudflare Web Analytics.</p>
+        <p>To understand which practice exams and guides are most helpful (legitimate interest, GDPR Art. 6(1)(f)), we also log cookieless first-party events via <code>/api/event</code> into an EU-region Cloudflare D1 database. This script sets <strong>no cookies</strong>, does not read or write <code>localStorage</code>, does not store IP addresses or User-Agent strings, and never records your typed exam answers. Stored fields are limited to: event timestamp and day, event type (page view, 50% scroll, exam start/completion, PDF download, AI check status, external link click), page path, language, country code, referrer domain (and previous page path on this site), optional <code>utm_source</code>, viewport width class (mobile/desktop), an in-memory random page-load ID, and aggregate study metadata (variant/PDF/task ID, score percentage, duration). Records are automatically deleted after <strong>90 days</strong>.</p>
 
-        <h2>4. Advertising &amp; Cookies (Google AdSense)</h2>
-        <p>To keep InburgeringHub free to use, we may display advertisements served by third-party vendors, including Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites.</p>
-        <ul>
-          <li>Google's use of advertising cookies enables it and its partners to serve ads based on your visit to this site and/or other sites on the Internet.</li>
-          <li>Users in the European Economic Area (EEA) and UK will be presented with a consent choice before personalized advertising cookies are set, in accordance with GDPR and the ePrivacy Directive.</li>
-          <li>You may opt out of personalized advertising at any time by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ads Settings</a> or <a href="https://www.aboutads.info/" target="_blank" rel="noopener noreferrer">aboutads.info</a>.</li>
-        </ul>
+        <h2>4. Advertising</h2>
+        <p>InburgeringHub currently displays <strong>no advertisements</strong> and sets <strong>no advertising cookies</strong>. If advertising is ever introduced in the future, a certified EEA/UK consent prompt will be shown before any advertising cookies are set.</p>
 
         <h2>5. External Links</h2>
         <p>Our guides and trainers include links to official external resources such as <code>inburgeren.nl</code> and <code>adappel.nl</code>. We are not responsible for the content or privacy practices of external websites.</p>
 
         <h2>6. Your Rights (GDPR) &amp; Contact</h2>
-        <p>If you are located in the European Union or EEA, you have rights under the GDPR regarding personal data processing. Since InburgeringHub stores study progress locally on your device, you have full direct control over deleting or exporting it. For any privacy questions, please reach out via our <a href="/contact">Contact page</a>.</p>
+        <p>Data controller: <strong>InburgeringHub</strong> (contact: <a href="mailto:hello@inburgeringhub.com">hello@inburgeringhub.com</a> or our <a href="/contact">Contact page</a>). If you are located in the EU/EEA, you have rights under the GDPR regarding personal data processing. Since study progress is stored locally on your device, you can delete or export it directly at any time.</p>
       </div>
 
       <div data-lang="ru">
@@ -98,27 +93,22 @@
         <h2>2. Встроенная AI-проверка и защита от ботов</h2>
         <p>В тренажёре Schrijven A2 чек-лист самопроверки и кнопка «Скопировать для AI» работают на 100% внутри браузера без отправки ваших текстов куда-либо.</p>
         <ul>
-          <li><strong>Встроенная AI-проверка (<code>/api/grade</code>):</strong> запускается только по вашему нажатию <em>«Проверить через AI»</em>. Для защиты от ботов при клике лениво загружается <strong>Cloudflare Turnstile</strong> (Cloudflare, Inc.). Отправленный текст или пережатое в браузере фото рукописи (при сжатии удаляются EXIF и геометки) передаются в <strong>Google Gemini API</strong> (Google LLC, США / Google Cloud) исключительно для формирования учебного разбора уровня A2. <strong>Серверы InburgeringHub не сохраняют ваши ответы и фотографии.</strong> Используйте в учебных заданиях вымышленные личные данные.</li>
+          <li><strong>Встроенная AI-проверка (<code>/api/grade</code>):</strong> запускается только по вашему нажатию <em>«Проверить через AI»</em>. Для защиты от ботов при клике лениво загружается <strong>Cloudflare Turnstile</strong> (Cloudflare, Inc.). Отправленный текст или пережатое в браузере фото рукописи (при сжатии удаляются EXIF и геометки) передаются в <strong>Google Gemini API</strong> (Google LLC, США — в рамках EU–US Data Privacy Framework) исключительно для формирования учебного разбора уровня A2. <strong>Серверы InburgeringHub не сохраняют ваши ответы и фотографии.</strong> Используйте в учебных заданиях вымышленные личные данные.</li>
           <li><strong>Счётчик дневного лимита (ст. 6(1)(f) GDPR — законный интерес):</strong> для защиты от злоупотреблений (8 проверок/день с IP, IPv6 усекается до <code>/64</code>) в Cloudflare KV на <strong>25 часов</strong> сохраняется псевдонимный солёный SHA-256 хеш IP-адреса, после чего он автоматически удаляется.</li>
         </ul>
 
         <h2>3. Хостинг и обезличенная веб-аналитика без cookies (Cloudflare EU)</h2>
-        <p>Сайт размещён на Cloudflare Pages. Cloudflare обрабатывает стандартные технические метаданные запросов для безопасной доставки страниц и обезличенной статистики Cloudflare Web Analytics без cookies.</p>
-        <p>Чтобы понимать, какие тренажёры и гайды наиболее полезны, мы также собираем строго обезличенные first-party события без cookies (<code>/api/event</code>, база Cloudflare D1 в регионе ЕС). Эта аналитика <strong>не ставит cookie</strong>, не обращается к <code>localStorage</code>, не сохраняет IP-адреса и User-Agent и никогда не получает тексты ваших ответов. Сохраняются только обезличенные поля: путь страницы, язык, код страны, домен источника перехода, тип устройства (mobile/desktop) и тип учебного события (например, запуск/завершение теста или скачивание PDF).</p>
+        <p>Сайт размещён на Cloudflare Pages (шрифты также отдаются через Cloudflare с нашего домена). Cloudflare обрабатывает стандартные технические метаданные запросов для безопасной доставки страниц и обезличенной статистики Cloudflare Web Analytics без cookies.</p>
+        <p>Чтобы понимать, какие тренажёры и гайды наиболее полезны (законный интерес, ст. 6(1)(f) GDPR), мы также записываем события без cookies через <code>/api/event</code> в базу Cloudflare D1 (регион ЕС). Скрипт <strong>не ставит cookie</strong>, не обращается к <code>localStorage</code>, не сохраняет IP-адреса и User-Agent и никогда не получает тексты ваших ответов. Сохраняются только: время и дата события, тип события (просмотр, скролл 50%, старт/финиш теста, скачивание PDF, статус AI-проверки, внешний клик), путь страницы, язык, код страны, домен источника перехода (и предыдущий путь на сайте), <code>utm_source</code>, класс ширины экрана (mobile/desktop), временный случайный ID просмотра в памяти и агрегированные учебные метрики (вариант/PDF/ID задания, процент, длительность). Записи автоматически удаляются через <strong>90 дней</strong>.</p>
 
-        <h2>4. Реклама и cookies (Google AdSense)</h2>
-        <p>Чтобы сайт оставался бесплатным, на страницах могут показываться рекламные объявления сторонних сетей, включая Google AdSense. Сторонние поставщики, включая Google, используют файлы cookie для показа объявлений с учётом предыдущих посещений этого или других сайтов.</p>
-        <ul>
-          <li>Использование рекламных cookie позволяет Google и его партнёрам показывать объявления на основе посещений этого и других сайтов в интернете.</li>
-          <li>Посетителям из стран ЕС/ЕЭЗ и Великобритании перед установкой персонализированных рекламных cookie запрашивается согласие в соответствии с GDPR.</li>
-          <li>Отказаться от персонализированной рекламы можно в любой момент в <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Настройках рекламы Google</a> или на <a href="https://www.aboutads.info/" target="_blank" rel="noopener noreferrer">aboutads.info</a>.</li>
-        </ul>
+        <h2>4. Реклама</h2>
+        <p>Сейчас на InburgeringHub <strong>нет рекламы</strong> и <strong>не устанавливаются рекламные cookie</strong>. Если реклама когда-либо появится в будущем, перед установкой рекламных cookie будет запрашиваться согласие в соответствии с требованиями ЕС/ЕЭЗ.</p>
 
         <h2>5. Внешние ссылки</h2>
         <p>В наших гайдах и тренажёрах есть ссылки на внешние ресурсы (например, <code>inburgeren.nl</code> и <code>adappel.nl</code>). Мы не отвечаем за содержание и политику конфиденциальности сторонних сайтов.</p>
 
         <h2>6. Ваши права (GDPR) и контакты</h2>
-        <p>Если вы находитесь в ЕС/ЕЭЗ, вы обладаете правами по GDPR. Поскольку учебный прогресс хранится локально на вашем устройстве, вы полностью контролируете его удаление и экспорт. По любым вопросам конфиденциальности пишите нам через страницу <a href="/contact">Контакты</a>.</p>
+        <p>Оператор данных: <strong>InburgeringHub</strong> (связь: <a href="mailto:hello@inburgeringhub.com">hello@inburgeringhub.com</a> или страница <a href="/contact">Контакты</a>). Если вы находитесь в ЕС/ЕЭЗ, вы обладаете правами по GDPR. Поскольку учебный прогресс хранится локально на вашем устройстве, вы полностью контролируете его удаление и экспорт.</p>
       </div>
     </article>
   </main>

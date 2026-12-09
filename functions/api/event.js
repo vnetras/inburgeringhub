@@ -14,6 +14,25 @@ const ALLOWED_EVENTS = new Set([
 ]);
 const BOT_UA_RE = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|uptime|bingpreview|facebookexternalhit|whatsapp|telegrambot|discordbot|curl|wget|python|httpclient|bytespider|gptbot|claudebot|perplexity|semrush|ahrefs|mj12bot|dotbot|yandex|petalbot/i;
 
+const HOST_RE = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/;
+const VARIANT_RE = /^[a-zA-Z0-9._-]{1,64}$/;
+const UTM_RE = /^[a-z0-9_-]{1,40}$/;
+const PAGE_ID_RE = /^[a-zA-Z0-9_-]{1,16}$/;
+const RETENTION_MS = 90 * 24 * 60 * 60 * 1000;
+
+function formatAmsterdamDay(tsMs) {
+  try {
+    return new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Europe/Amsterdam",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(tsMs);
+  } catch {
+    return new Date(tsMs).toISOString().slice(0, 10);
+  }
+}
+
 function cleanStr(val, maxLen) {
   if (val === undefined || val === null) return "";
   return String(val).replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, maxLen);
@@ -87,12 +106,16 @@ export async function handleEventRequest(request, env) {
 
   const path = cleanPath(body.path, 120);
   const lang = body.lang === "ru" ? "ru" : "en";
-  const variant = cleanStr(body.variant, 64);
-  const refHost = cleanStr(body.ref_host, 80).toLowerCase();
+  const rawVariant = cleanStr(body.variant, 64);
+  const variant = VARIANT_RE.test(rawVariant) ? rawVariant : "";
+  const rawRefHost = cleanStr(body.ref_host, 80).toLowerCase();
+  const refHost = HOST_RE.test(rawRefHost) ? rawRefHost : "";
   const refPath = refHost === "inburgeringhub.com" ? cleanPath(body.ref_path, 120) : "";
-  const utmSource = cleanStr(body.utm_source, 40).toLowerCase();
+  const rawUtm = cleanStr(body.utm_source, 40).toLowerCase();
+  const utmSource = UTM_RE.test(rawUtm) ? rawUtm : "";
   const device = body.device === "mobile" ? "mobile" : "desktop";
-  const pageId = cleanStr(body.page_id, 16);
+  const rawPageId = cleanStr(body.page_id, 16);
+  const pageId = PAGE_ID_RE.test(rawPageId) ? rawPageId : "";
 
   let meta = "";
   if (body.meta && typeof body.meta === "object") {
@@ -108,7 +131,7 @@ export async function handleEventRequest(request, env) {
   }
 
   const now = Date.now();
-  const day = new Date(now).toISOString().slice(0, 10);
+  const day = formatAmsterdamDay(now);
   const country = cleanStr(request.cf?.country || "", 4).toUpperCase();
 
   if (env?.ANALYTICS_DB) {
@@ -118,6 +141,12 @@ export async function handleEventRequest(request, env) {
       )
         .bind(now, day, event, path, lang, variant, meta, refHost, refPath, utmSource, country, device, pageId)
         .run();
+      // Opportunistic 90-day retention cleanup (~1% of writes, indexed on ts)
+      if (Math.random() < 0.01) {
+        await env.ANALYTICS_DB.prepare("DELETE FROM events WHERE ts < ?")
+          .bind(now - RETENTION_MS)
+          .run();
+      }
     } catch {
       return emptyResp(500);
     }

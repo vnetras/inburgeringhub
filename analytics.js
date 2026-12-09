@@ -1,8 +1,12 @@
 // InburgeringHub — Cookieless First-Party Analytics (no cookies, no localStorage, no PII, no banner)
 (function () {
   var ENDPOINT = "/api/event";
-  var PAGE_ID = Math.random().toString(36).slice(2, 10);
+  var pageId = newPageId();
   var scrollSent = false;
+
+  function newPageId() {
+    return Math.random().toString(36).slice(2, 10);
+  }
 
   function isAutomated() {
     try {
@@ -58,10 +62,12 @@
       window.__ihEvents = window.__ihEvents || [];
       if (window.__ihEvents.length < 30) window.__ihEvents.push({ event: String(eventName), variant: variant, meta: meta });
     } catch (e) {}
-    if (isAutomated()) return;
-    if (window.location.protocol !== "https:" && window.location.hostname !== "127.0.0.1") return;
-    var ref = parseReferrer();
 
+    if (isAutomated()) return;
+    var host = window.location.hostname || "";
+    if (window.location.protocol !== "https:" && host !== "127.0.0.1" && host !== "localhost") return;
+
+    var ref = parseReferrer();
     var payload = JSON.stringify({
       event: String(eventName),
       path: (window.location.pathname || "/").slice(0, 120),
@@ -69,20 +75,21 @@
       variant: variant,
       meta: meta,
       ref_host: ref.host,
-      ref_path: ref.host === window.location.hostname ? ref.path : "",
+      ref_path: ref.host === host ? ref.path : "",
       utm_source: getUtmSource(),
       device: getDevice(),
-      page_id: PAGE_ID
+      page_id: pageId
     });
 
+    if (navigator.sendBeacon) {
+      try {
+        if (navigator.sendBeacon(ENDPOINT, new Blob([payload], { type: "text/plain" }))) return;
+      } catch (e) {}
+    }
     try {
-      if (navigator.sendBeacon) {
-        var ok = navigator.sendBeacon(ENDPOINT, new Blob([payload], { type: "application/json" }));
-        if (ok) return;
-      }
       fetch(ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "text/plain" },
         body: payload,
         keepalive: true,
         credentials: "omit"
@@ -107,7 +114,7 @@
     }
   }
 
-  document.addEventListener("click", function (e) {
+  function handleLinkClick(e) {
     var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
     if (!a) return;
     var href = a.getAttribute("href") || "";
@@ -121,15 +128,29 @@
         sendEvent("outbound_click", { variant: u.hostname });
       }
     } catch (err) {}
+  }
+
+  document.addEventListener("click", handleLinkClick);
+  document.addEventListener("auxclick", function (e) {
+    if (e.button === 1) handleLinkClick(e);
+  });
+
+  function startPage() {
+    sendEvent("page_view", {});
+    window.addEventListener("scroll", checkScroll, { passive: true });
+  }
+
+  window.addEventListener("pageshow", function (e) {
+    if (e.persisted) {
+      pageId = newPageId();
+      scrollSent = false;
+      startPage();
+    }
   });
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () {
-      sendEvent("page_view", {});
-      window.addEventListener("scroll", checkScroll, { passive: true });
-    });
+    document.addEventListener("DOMContentLoaded", startPage);
   } else {
-    sendEvent("page_view", {});
-    window.addEventListener("scroll", checkScroll, { passive: true });
+    startPage();
   }
 })();
