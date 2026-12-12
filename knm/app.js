@@ -1850,7 +1850,9 @@
   }
   const initThemeParam = readInitTheme();
   if (initThemeParam >= 1 && initThemeParam <= 8) {
-    try { history.replaceState(null, "", window.location.pathname); } catch (e) {}
+    if (window.location.search) {
+      try { history.replaceState(null, "", window.location.pathname + "#theme=" + initThemeParam); } catch (e) {}
+    }
     const th = getTheme(initThemeParam);
     runWithData(initThemeParam <= 4 ? "theme14" : "theme58", () => {
       const qs = getAllQuestions().filter((q) => q.theme === initThemeParam);

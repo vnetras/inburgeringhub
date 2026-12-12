@@ -1724,7 +1724,9 @@
   }
   const initExamParam = readInitExam();
   if (initExamParam) {
-    try { history.replaceState(null, "", window.location.pathname); } catch (e) {}
+    if (window.location.search) {
+      try { history.replaceState(null, "", window.location.pathname + "#exam=" + initExamParam); } catch (e) {}
+    }
     startExam(initExamParam);
   } else {
     render();
