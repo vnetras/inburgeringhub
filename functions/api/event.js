@@ -13,7 +13,7 @@ const ALLOWED_EVENTS = new Set([
   "outbound_click",
   "guide_cta_click",
 ]);
-const BOT_UA_RE = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|uptime|bingpreview|facebookexternalhit|whatsapp|telegrambot|discordbot|curl|wget|python|httpclient|bytespider|gptbot|claudebot|perplexity|semrush|ahrefs|mj12bot|dotbot|yandex|petalbot/i;
+const BOT_UA_RE = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|uptime|bingpreview|facebookexternalhit|whatsapp|telegrambot|discordbot|curl|wget|python|httpclient|bytespider|gptbot|claudebot|perplexity|semrush|ahrefs|mj12|dotbot|yandex|petalbot|playwright|puppeteer|selenium|phantomjs|dataforseo|censys|zgrab|go-http-client|axios|node-fetch|aiohttp|scrapy|okhttp|libwww|lwp-trivial|barkrowler|blexbot|sogou|applebot|amazonbot|meta-externalagent|oai-searchbot|chatgpt-user|claude-user|anthropic-ai|ccbot/i;
 
 const HOST_RE = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/;
 const VARIANT_RE = /^[a-zA-Z0-9._-]{1,64}$/;

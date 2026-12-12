@@ -20,7 +20,7 @@
     const next = lang === "ru" ? "ru" : "en";
     try { localStorage.setItem("ih_lang", next); } catch (e) {}
     if (next !== getLang()) {
-      window.location.href = next === "ru" ? "/ru/schrijven/" : "/schrijven/";
+      window.location.href = (next === "ru" ? "/ru/schrijven/" : "/schrijven/") + (window.location.hash || "");
       return;
     }
     document.documentElement.lang = next;
@@ -1715,8 +1715,16 @@
     }
   });
 
-  const initExamParam = Number(new URLSearchParams(window.location.search).get("exam"));
-  if (initExamParam && window.SCHRIJVEN_EXAMS.some((e) => e.id === initExamParam)) {
+  function readInitExam() {
+    const hashRaw = (window.location.hash || "").replace(/^#/, "");
+    const fromHash = Number(new URLSearchParams(hashRaw).get("exam"));
+    if (fromHash && window.SCHRIJVEN_EXAMS.some((e) => e.id === fromHash)) return fromHash;
+    const fromSearch = Number(new URLSearchParams(window.location.search).get("exam"));
+    return fromSearch && window.SCHRIJVEN_EXAMS.some((e) => e.id === fromSearch) ? fromSearch : 0;
+  }
+  const initExamParam = readInitExam();
+  if (initExamParam) {
+    try { history.replaceState(null, "", window.location.pathname); } catch (e) {}
     startExam(initExamParam);
   } else {
     render();

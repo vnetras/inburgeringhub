@@ -33,7 +33,7 @@
       localStorage.setItem(LANG_KEY, safe);
     } catch (e) {}
     if (safe !== getLang()) {
-      const target = (safe === "ru" ? "/ru/knm/" : "/knm/") + (window.location.search || "");
+      const target = (safe === "ru" ? "/ru/knm/" : "/knm/") + (window.location.hash || "");
       window.location.href = target;
       return;
     }
@@ -702,6 +702,7 @@
           <nav class="site-footer-links" aria-label="${t("Footer links", "Ссылки подвала")}">
             <a href="${langPrefix()}/">${t("Hub", "Главная")}</a>
             <a href="${langPrefix()}/schrijven/">Schrijven A2</a>
+            <a href="${langPrefix()}/guides/knm-oefenen-pdf" data-guide-cta="knm_footer_pdf">${t("KNM PDF", "KNM PDF")}</a>
             <a href="${langPrefix()}/guides/">${t("Guides", "Гайды")}</a>
             <a href="/about">${t("About", "О проекте")}</a>
             <a href="/privacy">${t("Privacy", "Конфиденциальность")}</a>
@@ -1333,6 +1334,9 @@
             <li>${t("<b>More facts, less 'politeness':</b> the exam tests knowledge of Dutch laws, rights, obligations, and which official institution handles each issue.", "<b>Больше фактов, меньше «вежливости»:</b> проверяют знание законов, прав и обязанностей и того, какое учреждение за что отвечает.")}</li>
             <li>${t("<b>4 new mandatory 2025/2026 focus areas:</b> (1) <b>The Holocaust</b> and prohibition of antisemitism; (2) <b>Women's self-determination</b> (<i>zelfbeschikkingsrecht</i>); (3) <b>Dutch law ALWAYS prevails over religious and cultural rules</b>; (4) <b>Digital skills</b> (DigiD, MijnOverheid, privacy, phishing).", "<b>4 новых обязательных блока 2025/2026:</b> (1) <b>Холокост</b> и запрет антисемитизма; (2) <b>Самоопределение женщин</b> (<i>zelfbeschikkingsrecht</i>); (3) <b>Нидерландский закон ВСЕГДА выше религиозных и культурных правил</b>; (4) <b>Цифровые навыки</b> (DigiD, MijnOverheid, приватность, фишинг).")}</li>
           </ul>
+          <div style="margin-top:0.85rem;">
+            <a class="btn btn-outline btn-sm" href="${langPrefix()}/guides/knm-oefenen-pdf" data-guide-cta="knm_cheatsheet_pdf">${t("📄 Printable A4 PDF Summary & Practice Set →", "📄 Печатный PDF-конспект A4 и вариант на 40 вопросов →")}</a>
+          </div>
         </div>
 
         <div class="cheat-grid">
@@ -1836,9 +1840,17 @@
   window.KNMBuildExamVariant = buildExamVariant;
   window.KNMEnsureDataLoaded = ensureData;
 
-  // Auto-open a specific theme if launched via ?theme=1..8 from a static theme guide page
-  const initThemeParam = Number(new URLSearchParams(window.location.search).get("theme"));
+  // Auto-open a specific theme if launched via #theme=1..8 (or legacy ?theme=1..8)
+  function readInitTheme() {
+    const hashRaw = (window.location.hash || "").replace(/^#/, "");
+    const fromHash = Number(new URLSearchParams(hashRaw).get("theme"));
+    if (fromHash >= 1 && fromHash <= 8) return fromHash;
+    const fromSearch = Number(new URLSearchParams(window.location.search).get("theme"));
+    return fromSearch >= 1 && fromSearch <= 8 ? fromSearch : 0;
+  }
+  const initThemeParam = readInitTheme();
   if (initThemeParam >= 1 && initThemeParam <= 8) {
+    try { history.replaceState(null, "", window.location.pathname); } catch (e) {}
     const th = getTheme(initThemeParam);
     runWithData(initThemeParam <= 4 ? "theme14" : "theme58", () => {
       const qs = getAllQuestions().filter((q) => q.theme === initThemeParam);

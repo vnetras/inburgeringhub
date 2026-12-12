@@ -1,6 +1,7 @@
 // InburgeringHub — Cookieless First-Party Analytics (no cookies, no localStorage, no PII, no banner)
 (function () {
   var ENDPOINT = "/api/event";
+  var OPT_OUT_KEY = "ih_ignore_analytics";
   var pageId = newPageId();
   var scrollSent = false;
 
@@ -8,9 +9,51 @@
     return Math.random().toString(36).slice(2, 10);
   }
 
+  function showOptNotice(text) {
+    try {
+      var el = document.createElement("div");
+      el.textContent = text;
+      el.style.cssText = "position:fixed;bottom:16px;right:16px;z-index:9999;background:#0f172a;color:#fff;padding:10px 14px;border-radius:10px;font:600 13px/1.35 system-ui,sans-serif;box-shadow:0 8px 24px rgba(15,23,42,.25);";
+      (document.body || document.documentElement).appendChild(el);
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 4000);
+    } catch (e) {}
+  }
+
+  function handleOptHash() {
+    try {
+      var h = window.location.hash || "";
+      if (h === "#noanalytics=1") {
+        localStorage.setItem(OPT_OUT_KEY, "1");
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+        if (document.body) showOptNotice("InburgeringHub: analytics ignored on this browser");
+        else document.addEventListener("DOMContentLoaded", function () { showOptNotice("InburgeringHub: analytics ignored on this browser"); });
+      } else if (h === "#noanalytics=0") {
+        localStorage.removeItem(OPT_OUT_KEY);
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+        if (document.body) showOptNotice("InburgeringHub: analytics re-enabled on this browser");
+        else document.addEventListener("DOMContentLoaded", function () { showOptNotice("InburgeringHub: analytics re-enabled on this browser"); });
+      }
+    } catch (e) {}
+  }
+
+  handleOptHash();
+  window.addEventListener("hashchange", handleOptHash);
+
+  function isOptedOut() {
+    try {
+      return localStorage.getItem(OPT_OUT_KEY) === "1";
+    } catch (e) {
+      return false;
+    }
+  }
+
   function isAutomated() {
     try {
-      return !!navigator.webdriver;
+      if (navigator.webdriver) return true;
+      var ua = navigator.userAgent || "";
+      if (/HeadlessChrome|PhantomJS|Playwright|Puppeteer/i.test(ua)) return true;
+      if (typeof window.__playwright !== "undefined" || typeof window._phantom !== "undefined" || typeof window.callPhantom !== "undefined") return true;
+      return false;
     } catch (e) {
       return false;
     }
@@ -63,7 +106,7 @@
       if (window.__ihEvents.length < 30) window.__ihEvents.push({ event: String(eventName), variant: variant, meta: meta });
     } catch (e) {}
 
-    if (isAutomated()) return;
+    if (isAutomated() || isOptedOut()) return;
     var host = window.location.hostname || "";
     if (window.location.protocol !== "https:" && host !== "127.0.0.1" && host !== "localhost") return;
 
