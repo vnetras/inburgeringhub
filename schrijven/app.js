@@ -45,12 +45,24 @@
 
   document.documentElement.lang = getLang();
 
-  function loadDraft() {
+  const draftKey = id => DRAFT_KEY + "_" + id;
+
+  // Keep the old answers, but old scores may belong to a previous edit.
+  try {
+    const old = JSON.parse(localStorage.getItem(DRAFT_KEY));
+    if (old?.answers && window.SCHRIJVEN_EXAMS.some(ex => ex.id === old.examId)) {
+      const key = draftKey(old.examId);
+      if (!localStorage.getItem(key)) {
+        localStorage.setItem(key, JSON.stringify({ ...old, evals: {} }));
+      }
+      localStorage.removeItem(DRAFT_KEY);
+    }
+  } catch (e) {}
+
+  function loadDraft(id) {
     try {
-      const raw = localStorage.getItem(DRAFT_KEY);
-      if (!raw) return null;
-      const d = JSON.parse(raw);
-      return d && d.examId && d.answers ? d : null;
+      const d = JSON.parse(localStorage.getItem(draftKey(id)));
+      return d?.examId === Number(id) && d.answers ? d : null;
     } catch (e) { return null; }
   }
 
@@ -58,22 +70,24 @@
     if (!ui.session) return;
     try {
       const strippedAnswers = {};
+      const evals = { ...ui.session.evals };
       for (const [k, v] of Object.entries(ui.session.answers)) {
-        strippedAnswers[k] = { ...v, photoDataUrl: "" }; // keep localStorage compact
+        strippedAnswers[k] = { ...v, photoDataUrl: "" };
+        if (v.photoDataUrl) delete evals[k]; // Photos are not persisted.
       }
-      localStorage.setItem(DRAFT_KEY, JSON.stringify({
+      localStorage.setItem(draftKey(ui.session.exam.id), JSON.stringify({
         examId: ui.session.exam.id,
         index: ui.session.index,
         answers: strippedAnswers,
-        evals: ui.session.evals,
-        remainingSec: ui.session.remainingSec,
+        evals,
+        remainingSec: secondsLeft(ui.session),
         savedAt: Date.now()
       }));
     } catch (e) {}
   }
 
-  function clearDraft() {
-    try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+  function clearDraft(id) {
+    try { localStorage.removeItem(draftKey(id)); } catch (e) {}
   }
 
   function loadState() {
@@ -256,10 +270,35 @@
     return { text: "", signature: "", photoDataUrl: "" };
   }
 
-  function startExam(examId, resumeDraft = null) {
+  function secondsLeft(session) {
+    return Math.max(0, Math.ceil((session.deadline - Date.now()) / 1000));
+  }
+
+  function hasAnswer(ans) {
+    return !!(ans.photoDataUrl || ans.text?.trim() ||
+      Object.values(ans.fields || {}).some(v => String(v).trim()));
+  }
+
+  function leaveExam() {
+    stopTimer();
+    window.SchrijvenAudio.stop();
+    ui.session = null;
+    ui.aiLoading = false;
+    const url = new URL(location.href);
+    if (url.searchParams.has("exam")) {
+      url.searchParams.delete("exam");
+      history.replaceState(history.state, "", url);
+    }
+  }
+
+  function startExam(examId) {
     window.SchrijvenAudio.stop();
     stopTimer();
-    const exam = getExamById(resumeDraft ? resumeDraft.examId : examId);
+    const exam = getExamById(examId);
+    const resumeDraft = loadDraft(exam.id);
+    const duration = (exam.durationMin || 40) * 60;
+    const remainingSec = Number.isFinite(resumeDraft?.remainingSec)
+      ? Math.min(duration, Math.max(0, resumeDraft.remainingSec)) : duration;
     const answers = {};
     for (const tk of exam.tasks) {
       answers[tk.id] = resumeDraft?.answers?.[tk.id]
@@ -272,9 +311,9 @@
       index: resumeDraft ? Math.min(3, Math.max(0, Number(resumeDraft.index) || 0)) : 0,
       answers,
       evals: resumeDraft?.evals || {}, // { [taskId]: evalResult }
-      showModel: {}, // { [taskId]: bool }
-      startedAt: Date.now(),
-      remainingSec: resumeDraft?.remainingSec > 30 ? resumeDraft.remainingSec : (exam.durationMin || 40) * 60
+      revisions: {}, // Ignore AI results for an earlier revision of an answer.
+      deadline: Date.now() + remainingSec * 1000,
+      remainingSec
     };
     saveDraft();
     if (typeof window.ihTrack === "function") {
@@ -290,9 +329,10 @@
     ui.aiError = "";
     ui.copyFeedback = "";
 
+    if (remainingSec === 0) return finishExam(true);
     ui.timerId = setInterval(() => {
       if (!ui.session || ui.view !== "exam") { stopTimer(); return; }
-      ui.session.remainingSec -= 1;
+      ui.session.remainingSec = secondsLeft(ui.session);
       const el = document.getElementById("exam-timer");
       if (el) {
         const rem = ui.session.remainingSec;
@@ -309,14 +349,22 @@
 
   function finishExam(autoTimeout = false) {
     if (!ui.session) return;
-    stopTimer();
     const s = ui.session;
+    if (!autoTimeout) {
+      const empty = s.exam.tasks.filter(task => !hasAnswer(s.answers[task.id])).length;
+      const warning = empty ? t(`Unanswered tasks: ${empty}. `, `Без ответа: ${empty}. `) : "";
+      if (!window.confirm(warning + t(
+        "Finish the exam? Your draft will be deleted and you won’t be able to edit your answers.",
+        "Завершить экзамен? Черновик будет удалён, изменить ответы уже не получится."
+      ))) return;
+    }
+    leaveExam();
     // Generate offline checklist for any unchecked tasks (never auto-assign scores!)
     let earned = 0;
     let maxTotal = 0;
     let gradedCount = 0;
     const taskSummaries = s.exam.tasks.map((task) => {
-      let ev = s.evals[task.id];
+      let ev = hasAnswer(s.answers[task.id]) ? s.evals[task.id] : null;
       if (!ev) {
         ev = window.SchrijvenEvaluator.evaluateOffline(task, s.answers[task.id], getLang());
         s.evals[task.id] = ev;
@@ -331,7 +379,7 @@
 
     const allGraded = gradedCount === s.exam.tasks.length;
     const bench = allGraded ? window.SchrijvenEvaluator.pointsToDuoGrade(earned, maxTotal) : { percent: null, passed: null };
-    const durationSec = Math.round((Date.now() - s.startedAt) / 1000);
+    const durationSec = (s.exam.durationMin || 40) * 60 - secondsLeft(s);
 
     const record = {
       date: new Date().toISOString(),
@@ -351,7 +399,7 @@
       if (state.history.length > 20) state.history = state.history.slice(0, 20);
       saveState();
     }
-    clearDraft();
+    clearDraft(s.exam.id);
 
     if (typeof window.ihTrack === "function") {
       window.ihTrack("exam_complete", {
@@ -537,7 +585,12 @@
     const bestPct = scoredHistory.length ? Math.max(...scoredHistory.map((h) => h.percent)) + "%" : "—";
     const drillsOk = Object.values(state.drillSolved).filter((x) => x === true).length;
 
+    const drafts = window.SCHRIJVEN_EXAMS.map(ex => loadDraft(ex.id))
+      .filter(Boolean).sort((a, b) => b.savedAt - a.savedAt);
+    const draft = drafts[0];
+    const discardButton = id => `<button class="btn btn-outline btn-sm" data-action="discard-draft" data-exam="${id}">${t("✕ Discard", "✕ Сбросить")}</button>`;
     const examCards = window.SCHRIJVEN_EXAMS.map((ex) => {
+      const saved = drafts.find(d => d.examId === ex.id);
       const last = scoredHistory.find((h) => h.examId === ex.id);
       const badge = last
         ? `<span class="tag ${last.percent >= 65 ? "tag-green" : "tag-red"}">${last.percent >= 65 ? "≥ 65% ✓" : t("NEEDS WORK", "ПОДТЯНУТЬ")} • ${last.percent}%</span>`
@@ -553,7 +606,8 @@
           <div style="font-size:0.84rem; color:var(--ink-2); flex:1;">${esc(pickHint(ex.subtitleEn, ex.subtitleRu))}</div>
           <div style="font-size:0.75rem; color:var(--ink-3);">${esc(typesLine)}</div>
           <div class="card-actions">
-            <button class="btn btn-primary btn-sm" style="flex:1;" data-action="start-exam" data-exam="${ex.id}">${t("▶ Start exam", "▶ Начать экзамен")}</button>
+            <button class="btn btn-primary btn-sm" style="flex:1;" data-action="start-exam" data-exam="${ex.id}">${saved ? t("▶ Resume", "▶ Продолжить") + " " + formatTimer(saved.remainingSec) : t("▶ Start exam", "▶ Начать экзамен")}</button>
+            ${saved ? discardButton(ex.id) : ""}
             <button class="btn btn-outline btn-sm" data-action="print-exam" data-exam="${ex.id}" title="${esc(t("Print an A4 paper booklet to practice with pen and paper", "Распечатать бумажный буклет A4 для письма ручкой на бумаге"))}">${t("🖨 Print A4", "🖨 Бланк")}</button>
           </div>
         </div>
@@ -601,7 +655,6 @@
       </div>
     ` : "";
 
-    const draft = loadDraft();
     const draftBannerHtml = draft ? `
       <div class="paper-notice" style="background:var(--sapphire-mist); border-color:var(--accent-border); border-left-color:var(--accent);">
         <div>
@@ -609,8 +662,8 @@
           ${t("All typed answers are saved automatically.", "Все напечатанные тексты сохранены автоматически.")}
         </div>
         <div class="card-actions" style="margin-top:0;">
-          <button class="btn btn-accent btn-sm" data-action="resume-draft">${t("▶ Resume", "▶ Продолжить")}</button>
-          <button class="btn btn-outline btn-sm" data-action="discard-draft">${t("✕ Discard", "✕ Сбросить")}</button>
+          <button class="btn btn-accent btn-sm" data-action="resume-draft" data-exam="${draft.examId}">${t("▶ Resume", "▶ Продолжить")}</button>
+          ${discardButton(draft.examId)}
         </div>
       </div>
     ` : "";
@@ -630,7 +683,7 @@
               )}
             </p>
             <div class="hero-actions">
-              <button class="btn btn-accent" data-action="start-exam" data-exam="1">${t("▶ Start Proefexamen 1 (40 min)", "▶ Начать Proefexamen 1 (40 мин)")}</button>
+              <button class="btn btn-accent" data-action="start-exam" data-exam="1">${drafts.some(d => d.examId === 1) ? t("▶ Resume Proefexamen 1", "▶ Продолжить Proefexamen 1") : t("▶ Start Proefexamen 1 (40 min)", "▶ Начать Proefexamen 1 (40 мин)")}</button>
               <button class="btn btn-outline" data-action="nav" data-view="drills">${t("🧩 A2 Grammar Drills", "🧩 Тренажёр базы A2")}</button>
               <button class="btn btn-outline" data-action="nav" data-view="phrases">${t("💬 Ready-made A2 Phrases", "💬 Готовые фразы A2")}</button>
             </div>
@@ -811,7 +864,9 @@
               `Калькулятор самооценки по <a href="${duoPdfUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600;">${duoPdfLabel} ↗</a>: сверьтесь с примером ответа или разбором AI и проставьте баллы ниже.`
             )}
           </div>
-          <div class="rubric-grid">${rubricCells}</div>
+          ${hasAnswer(ui.session.answers[task.id])
+            ? `<div class="rubric-grid">${rubricCells}</div>`
+            : `<p>${t("Write an answer or add a photo to score this task.", "Для самооценки напишите ответ или добавьте фото.")}</p>`}
         </div>
       </div>
     `;
@@ -1360,6 +1415,10 @@
     el.innerHTML = `${t("Status", "Статус")}: <b>${label}</b>`;
   }
 
+  document.addEventListener("visibilitychange", () => {
+    if (ui.view === "exam" && document.hidden) saveDraft();
+  });
+
   window.addEventListener("beforeunload", (e) => {
     if (ui.view === "exam" && ui.session) {
       saveDraft();
@@ -1367,6 +1426,23 @@
       e.returnValue = "";
     }
   });
+
+  function answerChanged(task) {
+    const s = ui.session;
+    s.revisions[task.id] = (s.revisions[task.id] || 0) + 1;
+    if (s.evals[task.id]) {
+      delete s.evals[task.id];
+      // Keep focus, selection and the mobile keyboard while typing.
+      if (s.exam.tasks[s.index] === task) {
+        document.querySelector(".eval-box")?.remove();
+        const pill = document.querySelector(".step-pill.current");
+        pill?.classList.remove("graded-ok", "graded-err");
+        const tag = pill?.querySelector(".tag");
+        if (tag) tag.replaceWith("—");
+      }
+    }
+    saveDraft();
+  }
 
   // ===== EVENT DELEGATION =====
   document.addEventListener("input", (e) => {
@@ -1376,16 +1452,18 @@
     const ans = ui.session.answers[task.id];
     if (el.dataset.mainText) {
       ans.text = el.value;
-      updateLiveCounterDom();
-      saveDraft();
     } else if (el.dataset.sigInput) {
       ans.signature = el.value;
-      saveDraft();
     } else if (el.dataset.formField) {
       ans.fields[el.dataset.formField] = el.value;
-      updateLiveCounterDom();
-      saveDraft();
-    }
+      if (el.type === "radio") {
+        el.closest(".duo-radio-list").querySelectorAll(".duo-radio-opt").forEach(option => {
+          option.classList.toggle("selected", option.contains(el));
+        });
+      }
+    } else return;
+    answerChanged(task);
+    updateLiveCounterDom();
   });
 
   document.addEventListener("change", async (e) => {
@@ -1393,14 +1471,16 @@
     const el = e.target;
     const task = ui.session.exam.tasks[ui.session.index];
     const ans = ui.session.answers[task.id];
-    if (el.type === "radio" && el.dataset.formField) {
-      ans.fields[el.dataset.formField] = el.value;
-      render();
-    } else if (el.dataset.photoInput && el.files && el.files[0]) {
+    if (el.dataset.photoInput && el.files && el.files[0]) {
+      const session = ui.session;
       try {
-        ans.photoDataUrl = await compressHandwritingPhoto(el.files[0]);
+        const photo = await compressHandwritingPhoto(el.files[0]);
+        if (session !== ui.session) return;
+        ans.photoDataUrl = photo;
+        answerChanged(task);
         ui.aiError = "";
       } catch (err) {
+        if (session !== ui.session) return;
         ui.aiError = t("Could not process image — please try a JPG or PNG photo.", "Не удалось обработать фото — попробуйте JPG или PNG.");
       }
       render();
@@ -1454,33 +1534,34 @@
       } catch (err) {
         alert(t("Invalid sync code — please make sure you copied it completely.", "Неверный код переноса — проверьте, что скопировали его полностью."));
       }
-    } else if (act === "resume-draft") {
-      const d = loadDraft();
-      if (d) startExam(d.examId, d);
     } else if (act === "discard-draft") {
-      clearDraft();
+      const exam = getExamById(btn.dataset.exam);
+      if (!window.confirm(t(`Delete all saved answers for ${exam.title}?`, `Удалить все сохранённые ответы для ${exam.title}?`))) return;
+      clearDraft(exam.id);
       render();
     } else if (act === "close-modal") {
       ui.modal = null;
       render();
-    } else if (act === "start-exam") {
+    } else if (act === "start-exam" || act === "resume-draft") {
       startExam(btn.dataset.exam);
     } else if (act === "print-exam") {
       printBooklet(btn.dataset.exam);
     } else if (act === "exit-exam") {
-      stopTimer();
-      window.SchrijvenAudio.stop();
+      saveDraft();
+      leaveExam();
       ui.view = "home";
       render();
     } else if (act === "jump-task") {
       if (!ui.session) return;
       ui.session.index = Number(btn.dataset.idx);
+      saveDraft();
       ui.aiError = "";
       ui.copyFeedback = "";
       render();
     } else if (act === "prev-task") {
       if (ui.session && ui.session.index > 0) {
         ui.session.index -= 1;
+        saveDraft();
         ui.aiError = "";
         ui.copyFeedback = "";
         render();
@@ -1489,6 +1570,7 @@
     } else if (act === "next-task") {
       if (ui.session && ui.session.index < 3) {
         ui.session.index += 1;
+        saveDraft();
         ui.aiError = "";
         ui.copyFeedback = "";
         render();
@@ -1498,11 +1580,12 @@
       if (!ui.session) return;
       const task = ui.session.exam.tasks[ui.session.index];
       ui.session.answers[task.id].photoDataUrl = "";
+      answerChanged(task);
       render();
     } else if (act === "check-offline") {
       if (!ui.session) return;
       const task = ui.session.exam.tasks[ui.session.index];
-      ui.session.evals[task.id] = window.SchrijvenEvaluator.evaluateOffline(task, ui.session.answers[task.id], getLang());
+      ui.session.evals[task.id] ??= window.SchrijvenEvaluator.evaluateOffline(task, ui.session.answers[task.id], getLang());
       saveDraft();
       ui.aiError = "";
       render();
@@ -1510,7 +1593,7 @@
       if (!ui.session) return;
       const task = ui.session.exam.tasks[ui.session.index];
       const ev = ui.session.evals[task.id];
-      if (!ev) return;
+      if (!ev || !hasAnswer(ui.session.answers[task.id])) return;
       const key = btn.dataset.key;
       const val = Number(btn.dataset.val);
       const nextRaw = { ...(ev.scores || {}), [key]: val };
@@ -1550,10 +1633,7 @@
       if (!ui.session || ui.aiLoading) return;
       const task = ui.session.exam.tasks[ui.session.index];
       const ans = ui.session.answers[task.id];
-      const hasAnswer = task.type === "form"
-        ? Object.values(ans.fields || {}).some((v) => String(v || "").trim().length > 0)
-        : String(ans.text || "").trim().length > 0;
-      if (!hasAnswer && !ans.photoDataUrl) {
+      if (!hasAnswer(ans)) {
         ui.aiError = t(
           "Please write your answer or upload a handwritten sheet photo first.",
           "Сначала напишите ответ или загрузите фото рукописного листа."
@@ -1561,12 +1641,16 @@
         render();
         return;
       }
+      const session = ui.session;
+      const revision = session.revisions[task.id];
+      const isCurrent = () => ui.session === session && session.revisions[task.id] === revision;
       ui.aiLoading = true;
       ui.aiError = "";
       render();
       let apiCalled = false;
       try {
         const turnstileToken = await getTurnstileToken();
+        if (!isCurrent()) return;
         apiCalled = true;
         const res = await window.SchrijvenEvaluator.evaluateWithServerAi({
           task,
@@ -1575,10 +1659,12 @@
           lang: getLang(),
           turnstileToken
         });
-        ui.session.evals[task.id] = res;
         if (typeof res.remaining === "number") ui.aiRemaining = res.remaining;
         if (typeof res.limit === "number") ui.aiLimit = res.limit;
-        saveDraft();
+        if (isCurrent()) {
+          session.evals[task.id] = res;
+          saveDraft();
+        }
         if (typeof window.ihTrack === "function") {
           window.ihTrack("ai_grade_submit", {
             exam_type: "schrijven",
@@ -1590,7 +1676,7 @@
           });
         }
       } catch (err) {
-        ui.aiError = err.message || String(err);
+        if (isCurrent() && session.exam.tasks[session.index] === task) ui.aiError = err.message || String(err);
         if (typeof err.remaining === "number") ui.aiRemaining = err.remaining;
         if (apiCalled && typeof window.ihTrack === "function") {
           window.ihTrack("ai_grade_submit", {
@@ -1603,8 +1689,10 @@
           });
         }
       } finally {
-        ui.aiLoading = false;
-        render();
+        if (ui.session === session) {
+          ui.aiLoading = false;
+          render();
+        }
       }
     } else if (act === "finish-exam") {
       finishExam(false);
