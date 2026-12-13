@@ -1,0 +1,72 @@
+.landing{max-width:var(--rail);margin:auto;padding:0 var(--gutter) 50px;color:var(--ink);font-weight:500;line-height:1.55}
+.landing svg{display:block;flex-shrink:0}
+.landing .course,.landing .row{color:inherit;text-decoration:none}
+.landing .row:hover{color:var(--blue)}
+.landing .links:hover{text-decoration:none}
+.eyebrow,.links,.course-head,.meta,.meta span,.open,.ct,.row{display:flex;align-items:center}
+.welcome{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;padding:47px 0 42px;gap:8px}
+.eyebrow{letter-spacing:1.9px;font-size:11.5px;text-transform:uppercase;gap:12px;font-weight:800;color:#485d7b}
+.eyebrow:before{content:'';width:30px;height:2px;background:#ed7836}
+.welcome p,.course p,.courses h2,.guides h2{margin:0}
+ .welcome h1{font-size:clamp(44px,4.35vw,62px);letter-spacing:-.055em;font-weight:800;line-height:1.09;margin:18px 0 20px}
+ .welcome h1 em{font-style:normal;color:var(--blue)}.intro p{font-size:17px;max-width:480px;line-height:1.64;color:var(--text);text-wrap:pretty}
+.canals{width:100%;margin:0}.canals img{display:block;width:100%;height:auto}
+.courses{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.course{background:#fff;border:1px solid #d7dfea;box-shadow:0 3px 6px #11234503;border-radius:20px;padding:27px 30px 26px;display:flex;flex-direction:column;transition:box-shadow .24s,border-color .24s,transform .24s}
+.course-head{gap:16px}
+.icon{display:grid;place-items:center;width:53px;height:53px;background:#edf3fd;color:var(--blue);border-radius:14px;flex-shrink:0}
+.writing .icon{background:#fff2e7;color:var(--orange)}
+.landing h2{font-size:28px;line-height:1.25;font-weight:800;letter-spacing:-.04em}
+.course-head p{font-size:14px;font-weight:600;line-height:1.45;color:var(--text);margin-top:3px}
+.course>p{margin:18px 0;font-size:15px;line-height:1.67;color:var(--text);max-width:455px;text-wrap:pretty}
+.meta{gap:24px;margin-top:auto;padding-bottom:22px;font-size:13px;color:#425675;font-weight:650}
+.meta span{gap:7px}.meta svg{color:#60748e}
+.open{padding:18px 0 0;border-top:1px solid #e6e9ef;color:var(--blue);font-size:15px;font-weight:800;justify-content:space-between}
+.open svg,.links svg,.row svg{transition:transform .22s}
+@media (hover:hover){.course:hover{transform:translateY(-3px);border-color:#a6bad7;box-shadow:0 10px 24px #12306a0a}.course:hover .open svg,.links:hover svg{transform:translateX(4px)}.row:hover svg{transform:translate(2px,-2px)}}
+.guides{margin:52px 0 70px}
+.ct{justify-content:space-between;padding-bottom:20px;border-bottom:1px solid #ccd5e2}
+.ct h2{font-size:26px}.links{gap:9px;color:var(--blue);font-weight:750;font-size:14px}
+.row{padding:20px 2px;gap:24px;border-bottom:1px solid var(--b);font-size:17px;font-weight:700;letter-spacing:-.4px}
+.row small{width:150px;flex-shrink:0;color:#526682;font-size:14px;font-weight:600;letter-spacing:0}.row svg{margin-left:auto;color:var(--blue)}
+@media(max-width:980px){
+  .welcome{padding:40px 0;grid-template-columns:1.1fr 1fr}
+  .intro p{font-size:16px}
+  .course{padding:22px}
+  .meta{gap:14px;font-size:12px}
+  .course-head{gap:12px}
+  .course-head p{font-size:13px}
+  .landing h2{font-size:25px}
+  .welcome h1{font-size:4.7vw}
+}
+@media(max-width:800px){
+  .welcome{padding:30px 0}.intro p{font-size:15px}.eyebrow{font-size:10px}
+  .course{padding:19px}.courses{gap:14px}.icon{width:44px;height:44px}
+  .meta{flex-wrap:wrap;row-gap:7px}.open{font-size:14px}
+  .course-head{align-items:flex-start}.course-head p{font-size:12px}
+  .course>p{font-size:14px}.row small{width:110px}
+}
+@media(max-width:660px){
+  .welcome{display:block;padding:29px 0 25px;position:relative}
+  .welcome h1{font-size:clamp(27px,8.05vw,41px);line-height:1.1;margin:13px 0 16px}
+  html[lang=en] .welcome h1{font-size:clamp(23px,6.5vw,35px);margin-bottom:20px}
+  .canals{position:absolute;top:44px;right:-4px;width:42%;max-width:199px}
+  .intro p{line-height:1.55;font-size:14px;max-width:450px}
+  .eyebrow{font-size:10px;letter-spacing:1.4px;gap:8px}.eyebrow:before{width:20px}
+  .courses{grid-template-columns:1fr;gap:14px}
+  .course{border-radius:16px;padding:17px 19px 15px}
+  .course-head{align-items:center}.course-head p{font-size:12.5px;margin-top:1px}
+  .icon{width:42px;height:42px;border-radius:11px}.icon svg{width:25px;height:25px}
+  .landing h2,.ct h2{font-size:22px}.course>p{margin:12px 0;font-size:13.5px;line-height:1.5}
+  .meta{font-size:12px;gap:18px;padding-bottom:12px}
+  .open{padding-top:12px}.open svg{width:20px;height:20px}
+  .guides{margin:34px 0 46px}.links{font-size:13px}.ct{padding-bottom:14px}
+  .row{display:grid;grid-template-columns:1fr auto;gap:4px 16px;line-height:1.45;padding:15px 0;font-size:15px}
+  .row small{width:auto;font-size:12px}.row svg{grid-column:2;grid-row:1/3}
+}
+@media(max-width:359px){
+  .course{padding-inline:14px}.course-head p{font-size:11.7px}.meta{gap:10px}.ct h2{font-size:19px}
+  .canals{top:48px;width:40%}html[lang=en] .welcome h1{font-size:22.5px}
+}
+@media(min-width:520px) and (max-width:660px){.canals{top:32px}}
+@media(prefers-reduced-motion:reduce){.course:hover,.course:hover .open svg,.links:hover svg,.row:hover svg{transform:none}}

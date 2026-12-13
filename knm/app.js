@@ -670,9 +670,9 @@
       <div class="trainer-subbar">
         <div class="trainer-subbar-inner">
           <nav class="nav-tabs" role="tablist" aria-label="${esc(t("KNM trainer sections", "Разделы тренажёра KNM"))}">
-            <button class="nav-tab ${ui.view === "home" || ui.view === "results" ? "active" : ""}" role="tab" aria-selected="${ui.view === "home" || ui.view === "results"}" data-action="nav" data-view="home">${t("Exams & Themes", "Экзамены и темы")}</button>
-            <button class="nav-tab ${ui.view === "flashcards" ? "active" : ""}" role="tab" aria-selected="${ui.view === "flashcards"}" data-action="nav" data-view="flashcards">${t("Glossary (NL↔EN)", "Словарь (NL↔RU)")}</button>
-            <button class="nav-tab ${ui.view === "cheatsheet" ? "active" : ""}" role="tab" aria-selected="${ui.view === "cheatsheet"}" data-action="nav" data-view="cheatsheet">${t("Cheat Sheet 2026", "Шпаргалка 2026")}</button>
+            <button class="nav-tab ${ui.view === "home" || ui.view === "results" ? "active" : ""}" role="tab" aria-selected="${ui.view === "home" || ui.view === "results"}" data-action="nav" data-view="home">${t("Tests & topics", "Тесты и темы")}</button>
+            <button class="nav-tab ${ui.view === "flashcards" ? "active" : ""}" role="tab" aria-selected="${ui.view === "flashcards"}" data-action="nav" data-view="flashcards">${t("Glossary", "Словарь")}</button>
+            <button class="nav-tab ${ui.view === "cheatsheet" ? "active" : ""}" role="tab" aria-selected="${ui.view === "cheatsheet"}" data-action="nav" data-view="cheatsheet">${t("Cheat sheet", "Шпаргалка")}</button>
           </nav>
           <div class="header-tools">
             <button class="lang-pill" data-action="toggle-instant" role="switch" aria-checked="${userState.instantCheck}" title="${t("Click to switch between instant feedback and checking at the end of the exam", "Нажмите, чтобы переключить: проверять ответ сразу или только в конце экзамена")}">
@@ -680,7 +680,7 @@
               <span class="toggle-switch ${userState.instantCheck ? "is-on" : ""}" aria-hidden="true"></span>
             </button>
             <button class="lang-pill" data-action="toggle-ru" role="switch" aria-checked="${userState.showRu}" title="${t("Click to show or hide English translation hints", "Нажмите, чтобы показать или скрыть русский перевод")}">
-              <span>${t("EN hints", "RU перевод")}</span>
+              <span>${t("Hints", "Перевод")}</span>
               <span class="toggle-switch ${userState.showRu ? "is-on" : ""}" aria-hidden="true"></span>
             </button>
             <button class="lang-pill" data-action="open-sync" title="${t("Transfer progress to another device", "Перенести прогресс на другое устройство")}">
@@ -728,6 +728,29 @@
     const passedExams = userState.examHistory.filter((e) => e.passed).length;
     const new2025Count = getNew2025Count();
 
+    const variants = [
+      t("All eight topics, from work to healthcare.", "Все восемь тем, от работы до здравоохранения."),
+      t("A second mixed set to check your progress.", "Новый набор вопросов для повторной проверки."),
+      t("Tenant rights, benefits, healthcare and the Constitution.", "Права арендаторов, пособия, медицина и Конституция."),
+      t("Taxes, elections, healthcare and civic duties.", "Налоги, выборы, здоровье и гражданские обязанности."),
+      t("Texel, Keti Koti, medical triage and rental deposits.", "Тексел, Keti Koti, медицинская помощь и залог за жильё."),
+      t("ZZP, zorgtoeslag, OVpay and the Dutch school system.", "ZZP, zorgtoeslag, OVpay и система образования.")
+    ];
+    const examCards = variants.map((description, i) => {
+      const n = i + 1;
+      const title = `Oefenexamen ${n}`;
+      const last = userState.examHistory.find(h => h.total > 0 && h.title === `KNM 2026 — ${title}`);
+      return `
+        <div class="card exam-variant-card">
+          <div class="card-meta-row">
+            <h3>${title}</h3>
+            ${last ? `<span class="tag tag-blue">${t("Last", "Последний")} ${Math.round(last.score / last.total * 100)}%</span>` : ""}
+          </div>
+          <p>${description}</p>
+          <button class="btn btn-outline btn-sm" data-action="start-exam" data-variant="${n}">${t("Start exam", "Начать экзамен")} →</button>
+        </div>`;
+    }).join("");
+
     const themeCardsHtml = window.KNM_THEMES.map((th) => {
       const qCount = getThemeQuestionCount(th.id);
       const done = getThemeDoneCount(th.id);
@@ -736,7 +759,7 @@
       return `
         <div class="card theme-card" data-action="start-theme" data-theme="${th.id}" role="button" tabindex="0">
           <div class="theme-card-top">
-            <div class="theme-num">${th.icon}</div>
+            <div class="theme-num"><svg width="24" height="24" aria-hidden="true"><use href="/topics.svg#topic-${th.id}"/></svg></div>
             <div>
               <div class="theme-title">${th.id}. ${esc(th.nl)}</div>
               <div class="theme-ru">${esc(pickLang(th.en, th.ru))}</div>
@@ -810,134 +833,41 @@
 
     return `
       ${renderHeader()}
-      <main class="container">
+      <main class="container practice">
         ${resumeBannerHtml}
-        <section class="hero-card">
+        <section class="practice-intro">
           <div>
-            <div class="hero-badge">${t("✓ Updated for KNM 2025/2026 (new eindtermen since 1 July 2025)", "✓ Актуально для KNM 2025/2026 (новые eindtermen с 1 июля 2025)")}</div>
-            <h1>${t("Inburgering Exam Trainer — KNM", "Тренажёр экзамена Inburgering — KNM")}</h1>
-            <p>
-              ${t(
-                "Realistic simulation of the computer-based <b>KNM</b> exam (DUO Facet style): <b>40 questions in 45 minutes</b> (based on courses and candidates; DUO does not publish exact question counts), 3 answer choices (A/B/C), Dutch audio read-aloud, <i>Markeren</i> flags, <i>Vragenoverzicht</i> grid, all 8 KNM themes + explanations in English.",
-                "Реалистичная симуляция компьютерного экзамена <b>KNM</b> (в формате DUO Facet): <b>40 вопросов за 45 минут</b> (по данным курсов и сдающих; DUO не публикует точное число вопросов), 3 варианта ответа (A/B/C), озвучка на нидерландском, флажки <i>Markeren</i>, сетка <i>Vragenoverzicht</i>, все 8 тем программы KNM + разбор ошибок на русском."
-              )}
-            </p>
+            <div class="caption">Inburgering · 2026</div>
+            <h1>${t("KNM practice", "Тренажёр KNM")}</h1>
+            <p>${t("Practice all 8 topics with Dutch audio and explanations in English.", "Все 8 тем с озвучкой на нидерландском и разбором ответов на русском.")}</p>
             <div class="hero-actions">
-              <button class="btn btn-orange" data-action="start-exam" data-variant="1">${t("▶ Start Mock Exam #1 (45 min)", "▶ Начать пробный экзамен №1 (45 мин)")}</button>
-              <button class="btn btn-white" data-action="start-exam" data-variant="smart">${t("⚡ Smart Mix (weak spots)", "⚡ Умный микс (слабые места)")}</button>
-              ${userState.mistakes.length > 0
-                ? `<button class="btn btn-outline" data-action="start-mistakes">${t("🔁 My Mistakes", "🔁 Мои ошибки")} (${userState.mistakes.length})</button>`
-                : ""}
+              <button class="btn btn-primary" data-action="start-exam" data-variant="1">${t("Start exam 1", "Начать экзамен №1")} →</button>
+              <button class="btn btn-outline" data-action="start-exam" data-variant="smart">${t("Smart mix", "Умный микс")}</button>
+              ${userState.mistakes.length ? `<button class="btn btn-outline" data-action="start-mistakes">${t("My mistakes", "Мои ошибки")} (${userState.mistakes.length})</button>` : ""}
             </div>
           </div>
-          <div class="hero-stats-grid">
-            <div class="stat-tile">
-              <div class="val">${totalQuestionsCount}</div>
-              <div class="lbl">${t("Questions in KNM 2026 bank", "Вопросов в базе KNM 2026")}</div>
-            </div>
-            <div class="stat-tile">
-              <div class="val">${solvedCount}/${totalQuestionsCount}</div>
-              <div class="lbl">${t("Questions practiced", "Изучено вопросов")}</div>
-            </div>
-            <div class="stat-tile">
-              <div class="val">${acc}%</div>
-              <div class="lbl">${t("Overall answer accuracy", "Общая точность ответов")}</div>
-            </div>
-            <div class="stat-tile">
-              <div class="val">${passedExams}</div>
-              <div class="lbl">${t("Mock exams ≥60% (study target)", "Пробных ≥60% (ориентир)")}</div>
-            </div>
+          <div class="dashboard">
+            <div class="metric"><strong>${t("Questions practiced", "Изучено вопросов")}</strong><b>${solvedCount} / ${totalQuestionsCount}</b></div>
+            <progress aria-label="${t("Questions practiced", "Изучено вопросов")}" value="${solvedCount}" max="${totalQuestionsCount}"></progress>
+            <div class="metric"><span>${t("Accuracy", "Точность")}</span><b>${totalAttempts ? acc+"%" : "—"}</b></div>
+            <div class="metric"><span>${t("Practice exams ≥ 60%", "Пробных с результатом ≥ 60%")}</span><b>${passedExams}</b></div>
           </div>
         </section>
 
         <div class="section-head">
-          <h2>${t("Practice Exams in DUO-Style Computer Format", "Пробные экзамены в формате компьютерного теста DUO")}</h2>
-          <span class="sub">${t("40 questions • 45 minutes • Mixed across all 8 themes • Check:", "40 вопросов • 45 минут • Вперемешку по всем 8 темам • Проверка:")} <b>${userState.instantCheck ? t("instantly after each question", "сразу после каждого вопроса") : t("at the end of the exam", "в конце экзамена")}</b></span>
+          <h2>${t("Practice exams", "Пробные экзамены")}</h2>
+          <span class="sub">${t("40 questions · 45 minutes", "40 вопросов · 45 минут")} · <a href="${langPrefix()}/guides/knm-oefenen-pdf">KNM oefenen PDF ↗</a></span>
         </div>
-        <div class="cards-grid">
-          <div class="card exam-variant-card">
-            <div class="card-meta-row">
-              <span class="tag tag-blue">Oefenexamen 1</span>
-              <span>${t("40 questions • 45 min", "40 вопросов • 45 мин")}</span>
-            </div>
-            <div style="font-weight:700; font-size:1.02rem; color:var(--duo-navy);">${t("KNM Practice Exam — Variant 1", "Пробный экзамен KNM — Вариант 1")}</div>
-            <div style="font-size:0.86rem; color:var(--text-muted); flex:1;">${t("Balanced shuffled set across all 8 KNM themes, including practical scenarios and updated 2025/2026 topics.", "Сбалансированный перемешанный набор по всем 8 темам KNM, включая практические сценарии и темы 2025/2026.")}</div>
-            <button class="btn btn-primary btn-sm" data-action="start-exam" data-variant="1">${t("Start Exam", "Запустить экзамен")}</button>
-          </div>
-
-          <div class="card exam-variant-card">
-            <div class="card-meta-row">
-              <span class="tag tag-blue">Oefenexamen 2</span>
-              <span>${t("40 questions • 45 min", "40 вопросов • 45 мин")}</span>
-            </div>
-            <div style="font-weight:700; font-size:1.02rem; color:var(--duo-navy);">${t("KNM Practice Exam — Variant 2", "Пробный экзамен KNM — Вариант 2")}</div>
-            <div style="font-size:0.86rem; color:var(--text-muted); flex:1;">${t("A second independent set of 40 questions to verify consistent readiness before your exam.", "Второй независимый комплект из 40 вопросов для проверки стабильности результата перед экзаменом.")}</div>
-            <button class="btn btn-primary btn-sm" data-action="start-exam" data-variant="2">${t("Start Exam", "Запустить экзамен")}</button>
-          </div>
-
-          <div class="card exam-variant-card">
-            <div class="card-meta-row">
-              <span class="tag tag-blue">Oefenexamen 3</span>
-              <span>${t("40 questions • 45 min", "40 вопросов • 45 мин")}</span>
-            </div>
-            <div style="font-weight:700; font-size:1.02rem; color:var(--duo-navy);">${t("KNM Practice Exam — Variant 3", "Пробный экзамен KNM — Вариант 3")}</div>
-            <div style="font-size:0.86rem; color:var(--text-muted); flex:1;">${t("Extra focus on common KNM exam traps: tenant rights, UWV/bijstand, healthcare, and the Constitution.", "Повышенное внимание к частым ловушкам KNM: права арендаторов, UWV/bijstand, медицина и конституция.")}</div>
-            <button class="btn btn-primary btn-sm" data-action="start-exam" data-variant="3">${t("Start Exam", "Запустить экзамен")}</button>
-          </div>
-
-          <div class="card exam-variant-card">
-            <div class="card-meta-row">
-              <span class="tag tag-blue">Oefenexamen 4</span>
-              <span>${t("40 questions • 45 min", "40 вопросов • 45 мин")}</span>
-            </div>
-            <div style="font-weight:700; font-size:1.02rem; color:var(--duo-navy);">${t("KNM Practice Exam — Variant 4", "Пробный экзамен KNM — Вариант 4")}</div>
-            <div style="font-size:0.86rem; color:var(--text-muted); flex:1;">${t("Fourth full independent set covering healthcare rules, taxes, voting rights, and Dutch civic duties.", "Четвёртый независимый комплект: медицина, налоги, избирательные права и гражданские обязанности.")}</div>
-            <button class="btn btn-primary btn-sm" data-action="start-exam" data-variant="4">${t("Start Exam", "Запустить экзамен")}</button>
-          </div>
-
-          <div class="card exam-variant-card">
-            <div class="card-meta-row">
-              <span class="tag tag-blue">Oefenexamen 5</span>
-              <span>${t("40 questions • 45 min", "40 вопросов • 45 мин")}</span>
-            </div>
-            <div style="font-weight:700; font-size:1.02rem; color:var(--duo-navy);">${t("KNM Practice Exam — Variant 5", "Пробный экзамен KNM — Вариант 5")}</div>
-            <div style="font-size:0.86rem; color:var(--text-muted); flex:1;">${t("Extended 2026 set covering Texel, Keti Koti, medical triage, ombudsman, BBL/ISK, and tenant deposits.", "Пятый комплект 2026: Тексел, Keti Koti, медицинская сортировка (triage), омбудсмен, BBL/ISK и залог жилья.")}</div>
-            <button class="btn btn-primary btn-sm" data-action="start-exam" data-variant="5">${t("Start Exam", "Запустить экзамен")}</button>
-          </div>
-
-          <div class="card exam-variant-card">
-            <div class="card-meta-row">
-              <span class="tag tag-blue">Oefenexamen 6</span>
-              <span>${t("40 questions • 45 min", "40 вопросов • 45 мин")}</span>
-            </div>
-            <div style="font-weight:700; font-size:1.02rem; color:var(--duo-navy);">${t("KNM Practice Exam — Variant 6", "Пробный экзамен KNM — Вариант 6")}</div>
-            <div style="font-size:0.86rem; color:var(--text-muted); flex:1;">${t("Newest 2026 topics: Participatieverklaring, bedrijfsarts, ZZP, zorgtoeslag, OVpay, notaris, 1848 & vmbo→mbo.", "Новые темы 2026: Participatieverklaring, bedrijfsarts, ZZP, zorgtoeslag, OVpay, нотариус, 1848 и vmbo→mbo.")}</div>
-            <button class="btn btn-primary btn-sm" data-action="start-exam" data-variant="6">${t("Start Exam", "Запустить экзамен")}</button>
-          </div>
-
-          <div class="card exam-variant-card new2025">
-            <div class="card-meta-row">
-              <span class="tag tag-orange">Nieuw 1 juli 2025</span>
-              <span>${new2025Count} ${t("questions • Study", "вопросов • Учебный")}</span>
-            </div>
-            <div style="font-weight:700; font-size:1.02rem; color:var(--duo-navy);">${t("Special Focus: New 2025/2026 Topics", "Спецблок: Новые темы 2025/2026")}</div>
-            <div style="font-size:0.86rem; color:var(--text-muted); flex:1;">${t("Holocaust & antisemitism, women's self-determination, Dutch law above religion/culture, DigiD & phishing.", "Холокост и антисемитизм, самоопределение женщин, закон выше религии/культуры, DigiD и фишинг.")}</div>
-            <button class="btn btn-orange btn-sm" data-action="start-new2025">${t("Practice New Topics", "Тренировать новые темы")}</button>
-          </div>
-
-          <div class="card exam-variant-card">
-            <div class="card-meta-row">
-              <span class="tag tag-green">inburgeren.nl</span>
-              <span>${t("Official DUO", "Оригинал DUO")}</span>
-            </div>
-            <div style="font-weight:700; font-size:1.02rem; color:var(--duo-navy);">${t("Official DUO Practice Exams", "Официальные пробники DUO")}</div>
-            <div style="font-size:0.86rem; color:var(--text-muted); flex:1;">${t("Public official DUO KNM sample exams (Oefenexamen 1 and 2) on the Dutch government portal.", "Открытые оригинальные экзамены DUO KNM (Oefenexamen 1 и 2) на государственном портале Нидерландов.")}</div>
-            <a class="btn btn-outline btn-sm" href="https://www.inburgeren.nl/examen-doen/oefenen.jsp" target="_blank" rel="noopener noreferrer" style="text-align:center;">${t("Open inburgeren.nl ↗", "Открыть inburgeren.nl ↗")}</a>
-          </div>
+        <div class="cards-grid variants">
+          ${examCards}
+        </div>
+        <div class="practice-extras">
+          <button data-action="start-new2025">${t("New topics since July 2025", "Новые темы с июля 2025 года")} (${new2025Count}) →</button>
+          <a href="https://www.inburgeren.nl/examen-doen/oefenen.jsp" target="_blank" rel="noopener noreferrer">${t("Official DUO practice exams", "Официальные пробники DUO")} ↗</a>
         </div>
 
         <div class="section-head">
-          <h2>${t("Practice by 8 KNM Syllabus Themes (with explanations)", "Тренировка по 8 темам программы KNM (с объяснениями)")}</h2>
+          <h2>${t("Practice by topic", "Тренировка по темам")}</h2>
           <span class="sub">${t("Instant answer check, Dutch audio, key vocabulary, and explanations in English", "Мгновенная проверка ответа, озвучка, ключевые слова и пояснение на русском")}</span>
         </div>
         <div class="cards-grid">
@@ -981,7 +911,7 @@
             <div class="option-nl">${esc(opt.nl)}</div>
             ${showRuNow && optTrans ? `<div class="option-ru">${esc(optTrans)}</div>` : ""}
           </div>
-          <button type="button" class="option-speak" data-action="speak-option" data-idx="${idx}" aria-label="${esc(t(`Listen to option ${letters[idx]}`, `Прослушать вариант ${letters[idx]}`))}" title="${t(`Listen to option ${letters[idx]}`, `Прослушать вариант ${letters[idx]}`)}">🔊</button>
+          <button type="button" class="option-speak" data-action="speak-option" data-idx="${idx}" aria-label="${esc(t(`Listen to option ${letters[idx]}`, `Прослушать вариант ${letters[idx]}`))}" title="${t(`Listen to option ${letters[idx]}`, `Прослушать вариант ${letters[idx]}`)}"><span class="sound-icon" aria-hidden="true"></span></button>
         </div>
       `;
     }).join("");
@@ -991,7 +921,7 @@
       const ok = chosen === q.correct;
       const vocabHtml = Array.isArray(q.vocab) && q.vocab.length
         ? `<div class="vocab-chips">
-            ${q.vocab.map((v) => `<button class="vocab-chip" data-action="speak-text" data-text="${esc(v.nl)}" title="${t("Click to hear pronunciation", "Нажмите, чтобы услышать произношение")}">🔊 <b>${esc(v.nl)}</b> — ${esc(pickLang(v.en, v.ru))}</button>`).join("")}
+            ${q.vocab.map((v) => `<button class="vocab-chip" data-action="speak-text" data-text="${esc(v.nl)}" title="${t("Click to hear pronunciation", "Нажмите, чтобы услышать произношение")}"><span class="sound-icon" aria-hidden="true"></span> <b>${esc(v.nl)}</b> — ${esc(pickLang(v.en, v.ru))}</button>`).join("")}
           </div>`
         : "";
       explainHtml = `
@@ -1023,7 +953,7 @@
           <div class="facet-controls">
             <button class="facet-btn" data-action="font-minus" title="${t("Decrease font size", "Уменьшить шрифт")}">A-</button>
             <button class="facet-btn" data-action="font-plus" title="${t("Increase font size", "Увеличить шрифт")}">A+</button>
-            <button class="facet-btn ${userState.autoRead ? "active" : ""}" data-action="toggle-autoread" title="${t("Automatically read each question aloud", "Автоматически зачитывать каждый вопрос")}"><span class="facet-dot"></span>🔊 ${t("Auto", "Авто")}</button>
+            <button class="facet-btn ${userState.autoRead ? "active" : ""}" data-action="toggle-autoread" title="${t("Automatically read each question aloud", "Автоматически зачитывать каждый вопрос")}"><span class="facet-dot"></span><span class="sound-icon" aria-hidden="true"></span> ${t("Auto", "Авто")}</button>
             ${s.mode === "exam"
               ? `<button class="facet-btn ${s.instantCheck ? "active" : ""}" data-action="toggle-session-instant" title="${t("Click to switch between instant feedback and checking at the end", "Нажмите, чтобы переключить: проверять ответ сразу или в конце")}"><span class="facet-dot"></span>${t("Check", "Проверка")}: ${s.instantCheck ? t("instant", "сразу") : t("at end", "в конце")}</button>`
               : ""}
@@ -1045,10 +975,10 @@
               <div class="audio-bar">
                 <div class="audio-bar-left">
                   <button class="audio-play-btn ${audioSt.speaking ? "playing" : ""}" data-action="speak-q">
-                    ${audioSt.speaking ? "⏹ Stop" : "🔊 Beluister vraag"}
+                    ${audioSt.speaking ? "Stop" : "Beluister vraag"}
                   </button>
                   <button class="audio-speed-btn" data-action="speak-all" title="${t("Listen to the question and all 3 answer options", "Прослушать вопрос и все 3 варианта ответа")}">
-                    🔊 + A/B/C
+                    <span class="sound-icon" aria-hidden="true"></span> A/B/C
                   </button>
                 </div>
                 <div style="display:flex; gap:0.25rem; align-items:center;">
@@ -1150,7 +1080,7 @@
               ${q.isNew2025 ? `<span class="tag tag-orange">★ Nieuw 2025/2026</span>` : ""}
               ${r.flagged[q.id] ? `<span class="tag tag-orange">⚑ Gemarkeerd</span>` : ""}
             </div>
-            <button class="btn btn-ghost btn-sm" data-action="speak-text" data-text="${esc((q.contextNl || "") + " " + q.questionNl)}">🔊 ${t("Listen", "Слушать")}</button>
+            <button class="btn btn-ghost btn-sm" data-action="speak-text" data-text="${esc((q.contextNl || "") + " " + q.questionNl)}"><span class="sound-icon" aria-hidden="true"></span> ${t("Listen", "Слушать")}</button>
           </div>
           ${q.contextNl ? `<div style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.35rem;">${esc(q.contextNl)}</div>` : ""}
           <div style="font-weight:700; color:var(--duo-navy); margin-bottom:0.45rem;">${esc(q.questionNl)}</div>
@@ -1175,7 +1105,7 @@
               ${esc(r.title)} ${r.autoTimeout ? t("• Time is up (auto-submitted)", "• Время вышло (автосдача)") : ""}
             </div>
             <h1 style="margin:0 0 0.35rem; font-size:1.75rem;">
-              ${r.passed ? t("🎉 Study benchmark reached (≥ 60%)", "🎉 Учебный ориентир достигнут (≥ 60%)") : t("Below 60% target — More practice needed", "Ниже ориентира 60% — Нужна ещё практика")}
+              ${r.passed ? t("Study benchmark reached (≥ 60%)", "Учебный ориентир достигнут (≥ 60%)") : t("Below 60% target — More practice needed", "Ниже ориентира 60% — Нужна ещё практика")}
             </h1>
             <div style="opacity:0.94;">
               ${t("Trainer study benchmark: at least 60%", "Учебный ориентир тренажёра: минимум 60%")} (${Math.ceil(r.total * 0.6)} ${t("of", "из")} ${r.total}; ${t("DUO does not publish exact cut scores", "точную цезуру DUO не публикует")}).
@@ -1192,7 +1122,7 @@
         <div style="display:flex; gap:0.65rem; flex-wrap:wrap; margin-bottom:1.5rem;">
           <button class="btn btn-primary" data-action="nav" data-view="home">← ${t("Back to Home", "На главную")}</button>
           ${wrongIds.length
-            ? `<button class="btn btn-orange" data-action="drill-result-wrong">🔁 ${t("Practice mistakes from this test", "Отработать ошибки из этого теста")} (${wrongIds.length})</button>`
+            ? `<button class="btn btn-orange" data-action="drill-result-wrong">${t("Practice mistakes from this test", "Отработать ошибки из этого теста")} (${wrongIds.length})</button>`
             : ""}
           <a class="btn btn-outline" href="${langPrefix()}/guides/inburgering-exam-results" data-guide-cta="results_knm">${t("DUO results & retake guide →", "Сроки результатов DUO и пересдача →")}</a>
         </div>
@@ -1272,7 +1202,7 @@
             </div>
             <div class="flashcard" data-action="flip-card">
               <div class="flashcard-term">${esc(cur.nl)}</div>
-              <button class="btn btn-outline btn-sm" data-action="speak-text" data-text="${esc(cur.nl)}">🔊 ${t("Pronunciation", "Произношение")}</button>
+              <button class="btn btn-outline btn-sm" data-action="speak-text" data-text="${esc(cur.nl)}"><span class="sound-icon" aria-hidden="true"></span> ${t("Pronunciation", "Произношение")}</button>
               ${ui.flashFlipped ? `
                 <div class="flashcard-ru">${esc(pickLang(cur.en, cur.ru))}</div>
                 <div class="flashcard-example">${esc(cur.exNl)}<br/><span style="color:var(--text-light);">${esc(pickLang(cur.exEn, cur.exRu))}</span></div>
@@ -1307,7 +1237,7 @@
               ${items.map((it) => `
                 <tr style="border-bottom:1px solid var(--border);">
                   <td style="padding:0.45rem; font-weight:700; color:var(--duo-navy); white-space:nowrap;">
-                    <button class="option-speak" data-action="speak-text" data-text="${esc(it.nl)}" style="margin-right:0.35rem;">🔊</button>
+                    <button class="option-speak" aria-label="${esc(t("Listen", "Слушать"))}" data-action="speak-text" data-text="${esc(it.nl)}" style="margin-right:0.35rem;"><span class="sound-icon" aria-hidden="true"></span></button>
                     ${esc(it.nl)}
                   </td>
                   <td style="padding:0.45rem;">${esc(pickLang(it.en, it.ru))}</td>
@@ -1335,14 +1265,14 @@
             <li>${t("<b>4 new mandatory 2025/2026 focus areas:</b> (1) <b>The Holocaust</b> and prohibition of antisemitism; (2) <b>Women's self-determination</b> (<i>zelfbeschikkingsrecht</i>); (3) <b>Dutch law ALWAYS prevails over religious and cultural rules</b>; (4) <b>Digital skills</b> (DigiD, MijnOverheid, privacy, phishing).", "<b>4 новых обязательных блока 2025/2026:</b> (1) <b>Холокост</b> и запрет антисемитизма; (2) <b>Самоопределение женщин</b> (<i>zelfbeschikkingsrecht</i>); (3) <b>Нидерландский закон ВСЕГДА выше религиозных и культурных правил</b>; (4) <b>Цифровые навыки</b> (DigiD, MijnOverheid, приватность, фишинг).")}</li>
           </ul>
           <div style="margin-top:0.85rem;">
-            <a class="btn btn-outline btn-sm" href="${langPrefix()}/guides/knm-oefenen-pdf" data-guide-cta="knm_cheatsheet_pdf">${t("📄 Printable A4 PDF Summary & Practice Set →", "📄 Печатный PDF-конспект A4 и вариант на 40 вопросов →")}</a>
+            <a class="btn btn-outline btn-sm" href="${langPrefix()}/guides/knm-oefenen-pdf" data-guide-cta="knm_cheatsheet_pdf">${t("Printable A4 PDF Summary & Practice Set →", "Печатный PDF-конспект A4 и вариант на 40 вопросов →")}</a>
           </div>
         </div>
 
         <div class="cheat-grid">
           ${window.KNM_THEMES.map((th) => `
             <div class="cheat-card">
-              <h3>${th.icon} ${th.id}. ${esc(th.nl)} <span style="font-weight:400; color:var(--text-muted);">(${esc(pickLang(th.en, th.ru))})</span></h3>
+              <h3><svg width="20" height="20" aria-hidden="true"><use href="/topics.svg#topic-${th.id}"/></svg> ${th.id}. ${esc(th.nl)} <span style="font-weight:400; color:var(--text-muted);">(${esc(pickLang(th.en, th.ru))})</span></h3>
               <ul class="cheat-list">
                 ${pickCheatPoints(th).map((pt) => `<li>${pt}</li>`).join("")}
               </ul>
@@ -1445,12 +1375,12 @@
             <label style="font-weight:700; font-size:0.86rem;">${t("Your progress code (export):", "Ваш код прогресса (экспорт):")}</label>
             <textarea id="sync-export-box" readonly rows="3" style="width:100%; margin:0.35rem 0 0.75rem; font-family:monospace; font-size:0.78rem; padding:0.5rem;">${esc(code)}</textarea>
             <div style="margin-bottom:1rem;">
-              <button class="btn btn-primary btn-sm" data-action="copy-sync">📋 ${t("Copy Code", "Скопировать код")}</button>
+              <button class="btn btn-primary btn-sm" data-action="copy-sync">${t("Copy Code", "Скопировать код")}</button>
             </div>
             <label style="font-weight:700; font-size:0.86rem;">${t("Paste code from another device (import):", "Вставить код с другого устройства (импорт):")}</label>
             <textarea id="sync-import-box" rows="3" placeholder="${t("Paste your progress code here...", "Вставьте сюда код прогресса...")}" style="width:100%; margin:0.35rem 0 0.75rem; font-family:monospace; font-size:0.78rem; padding:0.5rem;"></textarea>
             <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
-              <button class="btn btn-danger btn-sm" data-action="reset-progress">🗑 ${t("Reset All Progress", "Сбросить весь прогресс")}</button>
+              <button class="btn btn-danger btn-sm" data-action="reset-progress">${t("Reset All Progress", "Сбросить весь прогресс")}</button>
               <button class="btn btn-success btn-sm" data-action="import-sync">${t("Import", "Импортировать")}</button>
             </div>
           </div>
@@ -1824,7 +1754,7 @@
       if (btn) {
         const speaking = window.KNMAudio.getStatus().speaking;
         btn.classList.toggle("playing", speaking);
-        btn.textContent = speaking ? "⏹ Stop" : "🔊 Beluister vraag";
+        btn.textContent = speaking ? "Stop" : "Beluister vraag";
       }
     }
   });

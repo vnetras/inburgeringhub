@@ -559,15 +559,15 @@
       <div class="trainer-subbar">
         <div class="trainer-subbar-inner">
           <nav class="nav-tabs" role="tablist" aria-label="${esc(t("Schrijven A2 sections", "Разделы Schrijven A2"))}">
-            <button class="nav-tab ${ui.view === "home" || ui.view === "results" ? "active" : ""}" role="tab" aria-selected="${ui.view === "home" || ui.view === "results"}" data-action="nav" data-view="home">${t(`Exams (${window.SCHRIJVEN_EXAMS.length})`, `Экзамены (${window.SCHRIJVEN_EXAMS.length})`)}</button>
+            <button class="nav-tab ${ui.view === "home" || ui.view === "results" ? "active" : ""}" role="tab" aria-selected="${ui.view === "home" || ui.view === "results"}" data-action="nav" data-view="home">${t("Exams", "Экзамены")}</button>
             <button class="nav-tab ${ui.view === "drills" ? "active" : ""}" role="tab" aria-selected="${ui.view === "drills"}" data-action="nav" data-view="drills">${t("A2 Drills", "База A2")}</button>
-            <button class="nav-tab ${ui.view === "phrases" ? "active" : ""}" role="tab" aria-selected="${ui.view === "phrases"}" data-action="nav" data-view="phrases">${t("Phrases & Templates", "Фразы и шаблоны")}</button>
-            <button class="nav-tab ${ui.view === "guide" ? "active" : ""}" role="tab" aria-selected="${ui.view === "guide"}" data-action="nav" data-view="guide">${t("DUO Scoring", "Оценка DUO")}</button>
+            <button class="nav-tab ${ui.view === "phrases" ? "active" : ""}" role="tab" aria-selected="${ui.view === "phrases"}" data-action="nav" data-view="phrases">${t("Phrases", "Фразы")}</button>
+            <button class="nav-tab ${ui.view === "guide" ? "active" : ""}" role="tab" aria-selected="${ui.view === "guide"}" data-action="nav" data-view="guide">${t("Scoring", "Оценка")}</button>
           </nav>
 
           <div class="header-tools">
             <button class="lang-pill" data-action="toggle-ru" role="switch" aria-checked="${state.showRu}" title="${esc(t("Show or hide English hints for tasks", "Показать или скрыть русский перевод заданий"))}">
-              <span>${t("EN hints", "RU перевод")}</span>
+              <span>${t("Hints", "Перевод")}</span>
               <span class="toggle-switch ${state.showRu ? "is-on" : ""}" aria-hidden="true"></span>
             </button>
             <button class="lang-pill" data-action="open-sync-modal" title="${esc(t("Transfer progress to another device", "Перенести прогресс на другой компьютер"))}">
@@ -594,31 +594,27 @@
       const last = scoredHistory.find((h) => h.examId === ex.id);
       const badge = last
         ? `<span class="tag ${last.percent >= 65 ? "tag-green" : "tag-red"}">${last.percent >= 65 ? "≥ 65% ✓" : t("NEEDS WORK", "ПОДТЯНУТЬ")} • ${last.percent}%</span>`
-        : `<span class="tag tag-blue">${t("4 tasks • 40 min", "4 задания • 40 мин")}</span>`;
+        : "";
       const typesLine = ex.tasks.map((tk, i) => `${i + 1}. ${tk.type === "form" ? "Formulier" : tk.type === "wijkkrant" ? "Wijkkrant" : tk.type === "note" ? "Briefje" : "E-mail"}`).join(" • ");
       return `
         <div class="card">
-          <div class="card-meta-row">
-            ${badge}
-            <span>${t("4 tasks", "4 задания")}</span>
-          </div>
+          ${badge || saved ? `<div class="card-meta-row">${badge}<span>${saved ? t("Draft", "Черновик") : ""}</span></div>` : ""}
           <div style="font-weight:700; font-size:1.02rem;">${esc(ex.title)}</div>
           <div style="font-size:0.84rem; color:var(--ink-2); flex:1;">${esc(pickHint(ex.subtitleEn, ex.subtitleRu))}</div>
           <div style="font-size:0.75rem; color:var(--ink-3);">${esc(typesLine)}</div>
           <div class="card-actions">
-            <button class="btn btn-primary btn-sm" style="flex:1;" data-action="start-exam" data-exam="${ex.id}">${saved ? t("▶ Resume", "▶ Продолжить") + " " + formatTimer(saved.remainingSec) : t("▶ Start exam", "▶ Начать экзамен")}</button>
+            <button class="btn btn-outline btn-sm" style="flex:1;" data-action="start-exam" data-exam="${ex.id}">${saved ? t("Resume", "Продолжить") + " " + formatTimer(saved.remainingSec) : t("Start exam", "Начать экзамен")}</button>
             ${saved ? discardButton(ex.id) : ""}
-            <button class="btn btn-outline btn-sm" data-action="print-exam" data-exam="${ex.id}" title="${esc(t("Print an A4 paper booklet to practice with pen and paper", "Распечатать бумажный буклет A4 для письма ручкой на бумаге"))}">${t("🖨 Print A4", "🖨 Бланк")}</button>
+            <button class="btn btn-outline btn-sm print-action" data-action="print-exam" data-exam="${ex.id}" title="${esc(t("Print an A4 paper booklet to practice with pen and paper", "Распечатать бумажный буклет A4 для письма ручкой на бумаге"))}">${t("Print A4", "Бланк")}</button>
           </div>
         </div>
       `;
     }).join("");
 
     const totalExams = window.SCHRIJVEN_EXAMS.length;
-    const totalTasks = window.SCHRIJVEN_EXAMS.reduce((acc, ex) => acc + ex.tasks.length, 0);
 
     const pdfLinksHtml = window.SCHRIJVEN_DUO_SPEC.officialPdfs.map((p) => `
-      <a class="btn btn-outline btn-sm" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">📄 ${esc(pickHint(p.labelEn, p.label))} ↗</a>
+      <a class="btn btn-outline btn-sm" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(pickHint(p.labelEn, p.label))} ↗</a>
     `).join("");
 
     const extraLinksHtml = (window.SCHRIJVEN_DUO_SPEC.extraPdfSources || []).map((p) => `
@@ -656,13 +652,13 @@
     ` : "";
 
     const draftBannerHtml = draft ? `
-      <div class="paper-notice" style="background:var(--sapphire-mist); border-color:var(--accent-border); border-left-color:var(--accent);">
+      <div class="paper-notice saved-work">
         <div>
-          <b>${t("You have a saved draft:", "У вас есть сохранённый черновик:")}</b> ${esc(getExamById(draft.examId).title)} (${t(`${formatTimer(draft.remainingSec)} left`, `осталось ${formatTimer(draft.remainingSec)}`)}).
-          ${t("All typed answers are saved automatically.", "Все напечатанные тексты сохранены автоматически.")}
+          <b>${t("Saved draft ·", "Черновик ·")}</b> ${esc(getExamById(draft.examId).title)} (${t(`${formatTimer(draft.remainingSec)} left`, `осталось ${formatTimer(draft.remainingSec)}`)}).
+          ${t("Typed answers are saved. Photos are temporary.", "Текст сохраняется автоматически. Фото нужно прикрепить заново.")}
         </div>
         <div class="card-actions" style="margin-top:0;">
-          <button class="btn btn-accent btn-sm" data-action="resume-draft" data-exam="${draft.examId}">${t("▶ Resume", "▶ Продолжить")}</button>
+          <button class="btn btn-accent btn-sm" data-action="resume-draft" data-exam="${draft.examId}">${t("Resume", "Продолжить")}</button>
           ${discardButton(draft.examId)}
         </div>
       </div>
@@ -670,58 +666,36 @@
 
     return `
       ${renderHeader()}
-      <main class="container">
+      <main class="container practice">
         ${draftBannerHtml}
-        <section class="hero-card">
+        <section class="practice-intro">
           <div>
-            <div class="hero-badge">${t("Updated for Schrijven A2 (2026) • DUO-style 7 / 10 rubric & self-check", "Актуально для Schrijven A2 (2026) • Рубрика формата DUO (7 / 10 б.) и самопроверка")}</div>
-            <h1>${t("Inburgering Exam Trainer — Schrijven A2", "Тренажёр экзамена Inburgering — Schrijven A2")}</h1>
-            <p>
-              ${t(
-                "Practice in the DUO Schrijven A2 exam format: <b>4 tasks in 40 minutes</b> (E-mail, <i>Wijkkrant</i> column, picture-based form, and a note), browser spellcheck disabled, printable A4 paper booklets, <b>free built-in AI checking</b> (text &amp; handwritten photo), sample A2 answers, and a manual <b>Beoordelingsmodel</b> rubric calculator.",
-                "Тренировка в формате экзамена DUO Schrijven A2: <b>4 задания за 40 минут</b> (E-mail, колонка <i>Wijkkrant</i>, формуляр по картинкам и записка-поручение), отключённая автопроверка орфографии, печать бумажных бланков A4, <b>встроенная бесплатная AI-проверка</b> (текста и фото бланка), краткие примеры ответов A2 и ручной калькулятор рубрики <b>Beoordelingsmodel</b>."
-              )}
-            </p>
+            <div class="caption">Inburgering · 2026</div>
+            <h1>Schrijven A2</h1>
+            <p>${t("Practice emails, forms and notes. Compare your answers with samples or get AI feedback on text or handwriting.", "Пишите письма, заполняйте анкеты и сверяйтесь с образцами. ИИ проверит текст или фото рукописного ответа.")}</p>
             <div class="hero-actions">
-              <button class="btn btn-accent" data-action="start-exam" data-exam="1">${drafts.some(d => d.examId === 1) ? t("▶ Resume Proefexamen 1", "▶ Продолжить Proefexamen 1") : t("▶ Start Proefexamen 1 (40 min)", "▶ Начать Proefexamen 1 (40 мин)")}</button>
-              <button class="btn btn-outline" data-action="nav" data-view="drills">${t("🧩 A2 Grammar Drills", "🧩 Тренажёр базы A2")}</button>
-              <button class="btn btn-outline" data-action="nav" data-view="phrases">${t("💬 Ready-made A2 Phrases", "💬 Готовые фразы A2")}</button>
+              ${!draft ? `<button class="btn btn-accent" data-action="start-exam" data-exam="1">${t("Start exam 1", "Начать экзамен №1")} →</button>` : ""}
+              <button class="btn btn-outline" data-action="nav" data-view="drills">${t("A2 grammar", "Грамматика A2")}</button>
+              <button class="btn btn-outline" data-action="nav" data-view="phrases">${t("Useful phrases", "Готовые фразы")}</button>
             </div>
           </div>
-          <div class="hero-stats-grid">
-            <div class="stat-tile">
-              <div class="val">${totalExams} × 4</div>
-              <div class="lbl">${totalTasks} ${t("exam tasks", "экзаменационных задания")}</div>
-            </div>
-            <div class="stat-tile">
-              <div class="val">${bestPct}</div>
-              <div class="lbl">${t("Best self/AI score", "Лучший итог (самооценка/AI)")}</div>
-            </div>
-            <div class="stat-tile">
-              <div class="val">${passedCount}</div>
-              <div class="lbl">${t("Scored exams ≥ 65%", "Оценённых экзаменов ≥ 65%")}</div>
-            </div>
-            <div class="stat-tile">
-              <div class="val">${drillsOk}/${window.SCHRIJVEN_DRILLS.length}</div>
-              <div class="lbl">${t("A2 drills completed", "Пройдено тестов базы A2")}</div>
-            </div>
+          <div class="dashboard">
+            <div class="metric"><strong>${t("A2 drills solved", "Решено упражнений A2")}</strong><b>${drillsOk} / ${window.SCHRIJVEN_DRILLS.length}</b></div>
+            <progress aria-label="${t("A2 drills solved", "Решено упражнений A2")}" value="${drillsOk}" max="${window.SCHRIJVEN_DRILLS.length}"></progress>
+            <div class="metric"><span>${t("Best self or AI grade", "Лучший результат")}</span><b>${bestPct}</b></div>
+            <div class="metric"><span>${t("Practice exams ≥ 65%", "Пробных с результатом ≥ 65%")}</span><b>${passedCount}</b></div>
           </div>
         </section>
 
-        <div class="paper-notice">
-          <div>
-            ${t(
-              '<b>Important about the real DUO Schrijven A2 exam:</b> per <code>inburgeren.nl</code>, it is taken <b>with pen and paper</b> (4 writing tasks, 40 minutes). Click <b>“🖨 Print A4”</b> on any exam or download all 8 ready-to-print A4 booklets on the <a href="/guides/schrijven-a2-oefenexamen-pdf" style="color:inherit; text-decoration:underline; font-weight:700;">Schrijven A2 PDF booklets page</a>.',
-              '<b>Важно про реальный экзамен DUO Schrijven A2:</b> по данным <code>inburgeren.nl</code>, его сдают <b>ручкой на бумаге</b> (4 задания, 40 минут). Нажмите <b>«🖨 Бланк»</b> на любом варианте или скачайте все 8 готовых A4-буклетов на <a href="/ru/guides/schrijven-a2-oefenexamen-pdf" style="color:inherit; text-decoration:underline; font-weight:700;">странице PDF-буклетов Schrijven A2</a>.'
-            )}
-          </div>
+        <div class="paper-note">
+          ${t("The DUO writing exam is on paper. Practice by hand with", "Письменный экзамен DUO сдают на бумаге. Для тренировки от руки скачайте")}
+          <a href="${langPrefix()}/guides/schrijven-a2-oefenexamen-pdf">${t("printable A4 booklets", "бланки A4 в PDF")} ↗</a>
         </div>
-
         <div class="section-head">
-          <h2>${t(`${totalExams} complete practice exams (DUO format: 40 min / 4 tasks)`, `${totalExams} полных вариантов экзамена (формат DUO: 40 минут / 4 задания)`)}</h2>
-          <span class="sub">${t("Formulier + 3 writing tasks • Self-check checklist, model answer & Copy for AI", "Formulier + 3 текстовых задания • Чек-лист, эталон и копирование для AI")}</span>
+          <h2>${t(`${totalExams} practice exams`, `${totalExams} пробных экзаменов`)}</h2>
+          <span class="sub">${t("4 tasks · 40 minutes", "4 задания · 40 минут")}</span>
         </div>
-        <div class="cards-grid">${examCards}</div>
+        <div class="cards-grid writing-options">${examCards}</div>
 
         <div class="section-head">
           <h2>${t("Official DUO practice PDF booklets (inburgeren.nl)", "Оригинальные официальные PDF-буклеты DUO (inburgeren.nl)")}</h2>
@@ -811,9 +785,9 @@
       : "";
 
     const headTitle = ev.source === "ai"
-      ? `${t("🤖 AI Estimate (A2 criteria, not DUO)", "🤖 Оценка AI по критериям A2 (не DUO)")}: <span style="color:${passTask ? "var(--ok)" : "var(--err)"};">${ev.total} / ${ev.max} ${t("pts", "баллов")}</span>`
+      ? `${t("AI Estimate (A2 criteria, not DUO)", "Оценка AI по критериям A2 (не DUO)")}: <span style="color:${passTask ? "var(--ok)" : "var(--err)"};">${ev.total} / ${ev.max} ${t("pts", "баллов")}</span>`
       : isGraded
-        ? `${t("✍ Self-Assessment Score", "✍ Ваша самооценка по рубрике")}: <span style="color:${passTask ? "var(--ok)" : "var(--err)"};">${ev.total} / ${ev.max} ${t("pts", "баллов")}</span>`
+        ? `${t("Self-Assessment Score", "Ваша самооценка по рубрике")}: <span style="color:${passTask ? "var(--ok)" : "var(--err)"};">${ev.total} / ${ev.max} ${t("pts", "баллов")}</span>`
         : t("✓ Self-Check Checklist (no auto-score)", "✓ Чек-лист самопроверки (без авто-баллов)");
 
     const headTag = isGraded
@@ -837,6 +811,7 @@
         ${ev.zeroedByPreconditie ? `<div class="check-item err">${t("<b>Preconditie rule:</b> Adequaatheid = 0 → all other criteria are automatically zeroed!", "<b>Правило Preconditie:</b> Adequaatheid = 0 → остальные критерии автоматически обнулены!")}</div>` : ""}
         <div style="font-size:0.88rem; color:var(--ink);">${esc(ev.summaryRu)}</div>
 
+        ${isGraded ? `<progress value="${ev.total}" max="${ev.max}" aria-label="${t("Task score", "Баллы за задание")}"></progress>` : ""}
         ${transcribedHtml}
         ${aiBulletsHtml}
         ${checksHtml}
@@ -851,7 +826,7 @@
         <div class="model-box">
           <div class="model-box-head">
             <span style="font-weight:700; color:var(--accent);">${t("Sample A2 answer (example)", "Пример ответа уровня A2")}</span>
-            <button class="btn btn-outline btn-sm" data-action="speak-text" data-text="${esc(task.modelAnswerNl)}">${t("🔊 Listen NL", "🔊 Слушать NL")}</button>
+            <button class="btn btn-outline btn-sm" data-action="speak-text" data-text="${esc(task.modelAnswerNl)}"><span class="sound-icon" aria-hidden="true"></span>${t("Listen NL", "Слушать NL")}</button>
           </div>
           <div style="white-space:pre-line; font-weight:500;">${esc(task.modelAnswerNl)}</div>
           ${state.showRu ? `<div style="margin-top:0.5rem; padding-top:0.45rem; border-top:1px dashed var(--line-strong); color:var(--ink-2); font-size:0.83rem; white-space:pre-line;">${esc(pickHint(task.modelAnswerEn, task.modelAnswerRu))}</div>` : ""}
@@ -884,6 +859,7 @@
       const cls = [
         "step-pill",
         idx === s.index ? "current" : "",
+        hasAnswer(s.answers[tk.id]) ? "answered" : "",
         hasScore ? ((te.total / te.max) >= 0.65 ? "graded-ok" : "graded-err") : ""
       ].join(" ");
       const typeLabel = tk.type === "form" ? "Formulier" : tk.type === "wijkkrant" ? "Wijkkrant" : tk.type === "note" ? "Briefje" : "E-mail";
@@ -893,7 +869,7 @@
           ? `<span class="tag tag-blue">✓</span>`
           : `<span style="font-size:0.75rem; color:var(--ink-3);">—</span>`;
       return `
-        <button class="${cls}" data-action="jump-task" data-idx="${idx}">
+        <button class="${cls}" ${idx === s.index ? 'aria-current="step"' : ""} data-action="jump-task" data-idx="${idx}">
           <div>
             <div class="step-pill-title">Opdracht ${idx + 1}</div>
             <div class="step-pill-sub">${typeLabel} • ${t(`max ${tk.maxPoints} pts`, `макс. ${tk.maxPoints} б.`)}</div>
@@ -1017,7 +993,7 @@
         <img src="${ans.photoDataUrl}" alt="${esc(t("Handwritten sheet photo", "Фото рукописи"))}" />
         <div style="flex:1; font-size:0.82rem;">
           <b>${t("Handwritten sheet photo uploaded (EXIF stripped)", "Фото рукописного листа загружено (EXIF удалён)")}</b>
-          <div style="color:var(--ink-3);">${t("Click “🤖 Check with AI” to transcribe handwriting and get A2 feedback. Avoid real personal data.", "Нажмите «🤖 Проверить через AI», чтобы распознать почерк и получить разбор A2. Не пишите настоящие личные данные.")}</div>
+          <div style="color:var(--ink-3);">${t("Click “Check with AI” to transcribe handwriting and get A2 feedback. Avoid real personal data.", "Нажмите «Проверить через AI», чтобы распознать почерк и получить разбор A2. Не пишите настоящие личные данные.")}</div>
         </div>
         <button class="btn btn-outline btn-sm" data-action="clear-photo">${t("✕ Remove", "✕ Убрать")}</button>
       </div>
@@ -1037,7 +1013,7 @@
               <span>${t("EN hints", "RU перевод")}</span>
               <span class="toggle-switch ${state.showRu ? "is-on" : ""}"></span>
             </button>
-            <button class="btn btn-outline btn-sm" data-action="print-exam" data-exam="${s.exam.id}">${t("🖨 Print A4", "🖨 Печать A4")}</button>
+            <button class="btn btn-outline btn-sm" data-action="print-exam" data-exam="${s.exam.id}">${t("Print A4", "Печать A4")}</button>
             <button class="btn btn-success btn-sm" data-action="finish-exam">${t("Finish exam →", "Завершить экзамен →")}</button>
           </div>
         </div>
@@ -1048,7 +1024,7 @@
           <section class="prompt-panel">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
               <span class="tag tag-blue">Opdracht ${s.index + 1} van 4 • ${t(`max ${task.maxPoints} pts`, `макс. ${task.maxPoints} б.`)}</span>
-              <button class="btn btn-outline btn-sm" data-action="speak-text" data-text="${esc(task.contextNl + " " + (task.bulletsNl || []).join(" "))}">${t("🔊 Listen NL", "🔊 Слушать NL")}</button>
+              <button class="btn btn-outline btn-sm" data-action="speak-text" data-text="${esc(task.contextNl + " " + (task.bulletsNl || []).join(" "))}"><span class="sound-icon" aria-hidden="true"></span>${t("Listen NL", "Слушать NL")}</button>
             </div>
             <h2 class="prompt-title">${esc(task.titleNl)}</h2>
             ${state.showRu ? `<div style="font-size:0.86rem; color:var(--ink-3); margin-top:-0.55rem;">${esc(pickHint(task.titleEn, task.titleRu))}</div>` : ""}
@@ -1090,14 +1066,14 @@
             <div class="check-actions">
               <button class="btn btn-accent btn-sm" data-action="check-ai" ${ui.aiLoading ? "disabled" : ""}>
                 ${ui.aiLoading
-                  ? t("⏳ Checking…", "⏳ Проверяю…")
+                  ? t("Checking…", "Проверяю…")
                   : (ui.aiRemaining !== null
-                      ? t(`🤖 Check with AI (${ui.aiRemaining}/${ui.aiLimit})`, `🤖 Проверить AI (${ui.aiRemaining}/${ui.aiLimit})`)
-                      : t("🤖 Check with AI", "🤖 Проверить AI"))}
+                      ? t(`Check with AI (${ui.aiRemaining}/${ui.aiLimit})`, `Проверить AI (${ui.aiRemaining}/${ui.aiLimit})`)
+                      : t("Check with AI", "Проверить AI"))}
               </button>
               <button class="btn btn-outline btn-sm" data-action="check-offline">${t("Show sample", "Пример ответа")}</button>
               <label class="photo-upload-label" title="${esc(t("Upload a photo of your handwritten sheet for AI checking", "Загрузите фото рукописного листа для проверки через AI"))}">
-                ${t("📷 Photo", "📷 Фото бланка")}
+                ${t("Photo", "Фото бланка")}
                 <input type="file" accept="image/*" capture="environment" data-photo-input="1" style="display:none;" />
               </label>
             </div>
@@ -1111,7 +1087,7 @@
             ${ui.aiError ? `
               <div class="check-item err" style="display:flex; align-items:center; justify-content:space-between; gap:0.6rem; flex-wrap:wrap;">
                 <span>${esc(ui.aiError)}</span>
-                <button class="btn btn-outline btn-sm" style="background:#fff;" data-action="copy-ai-prompt">📋 ${ui.copyFeedback || t("Copy for AI", "Скопировать для AI")}</button>
+                <button class="btn btn-outline btn-sm" style="background:#fff;" data-action="copy-ai-prompt">${ui.copyFeedback || t("Copy for AI", "Скопировать для AI")}</button>
               </div>
             ` : ""}
 
@@ -1136,7 +1112,7 @@
     const bannerTitle = !r.allGraded
       ? t("Exam completed — review model answers or grade with AI", "Экзамен завершён — сверьте ответы с эталоном или через AI")
       : (r.passed
-          ? t("🎉 Study benchmark reached (≥ 65%)", "🎉 Учебный ориентир достигнут (≥ 65%)")
+          ? t("Study benchmark reached (≥ 65%)", "Учебный ориентир достигнут (≥ 65%)")
           : t("Below 65% study target — More practice needed", "Ниже ориентира 65% — Нужна ещё практика"));
     const bannerSub = r.allGraded
       ? t(
@@ -1159,13 +1135,14 @@
           <div style="text-align:right;">
             <div class="big-grade">${r.allGraded ? `${r.percent}%` : `${r.gradedCount}/4`}</div>
             <div style="font-size:0.9rem; font-weight:700;">${r.allGraded ? `${r.earned}/${r.maxTotal} ${t("pts", "баллов")}` : t("tasks scored", "оценено заданий")}</div>
+            <progress aria-label="${t("Exam result", "Результат экзамена")}" value="${r.allGraded ? r.percent : r.gradedCount}" max="${r.allGraded ? 100 : r.taskSummaries.length}"></progress>
           </div>
         </section>
 
         <div class="card-actions" style="margin-bottom:1.5rem;">
           <button class="btn btn-primary" data-action="nav" data-view="home">${t("← All exams", "← Ко всем экзаменам")}</button>
-          <button class="btn btn-outline" data-action="start-exam" data-exam="${r.examId}">${t("🔁 Retake this exam", "🔁 Пройти этот вариант заново")}</button>
-          <button class="btn btn-outline" data-action="print-exam" data-exam="${r.examId}">${t("🖨 Print A4 booklet", "🖨 Распечатать бланк A4")}</button>
+          <button class="btn btn-outline" data-action="start-exam" data-exam="${r.examId}">${t("Retake this exam", "Пройти этот вариант заново")}</button>
+          <button class="btn btn-outline" data-action="print-exam" data-exam="${r.examId}">${t("Print A4 booklet", "Распечатать бланк A4")}</button>
           <a class="btn btn-outline" href="${langPrefix()}/guides/inburgering-exam-results" data-guide-cta="results_schrijven">${t("DUO results & retake guide →", "Сроки результатов DUO и пересдача →")}</a>
         </div>
 
@@ -1177,7 +1154,7 @@
             const tagHtml = graded
               ? `<span class="tag ${ok ? "tag-green" : "tag-red"}">Opdracht ${i + 1}: ${ts.eval.total}/${ts.eval.max}</span>`
               : `<span class="tag tag-blue">Opdracht ${i + 1}: ${t("Checklist", "Чек-лист")}</span>`;
-            const srcLabel = ts.eval.source === "ai" ? "🤖 AI" : (graded ? t("Self-scored", "Самооценка") : t("Not scored", "Без оценки"));
+            const srcLabel = ts.eval.source === "ai" ? "AI" : (graded ? t("Self-scored", "Самооценка") : t("Not scored", "Без оценки"));
             return `
               <div class="card" style="border-left:4px solid ${borderCol};">
                 <div class="card-meta-row">
@@ -1187,7 +1164,7 @@
                 <div style="font-weight:700;">${esc(ts.task.titleNl)}</div>
                 <div style="font-size:0.84rem; color:var(--ink-2);">${esc(ts.eval.summaryRu)}</div>
                 <div class="card-actions" style="margin-top:0.2rem;">
-                  <button class="btn btn-accent btn-sm" data-action="copy-result-ai" data-idx="${i}">📋 ${t("Copy for AI", "Скопировать для AI")}</button>
+                  <button class="btn btn-accent btn-sm" data-action="copy-result-ai" data-idx="${i}">${t("Copy for AI", "Скопировать для AI")}</button>
                 </div>
                 <div class="model-box" style="margin-top:0.25rem;">
                   <div style="font-size:0.75rem; font-weight:700; color:var(--accent); margin-bottom:0.2rem;">${t("Model A2 answer:", "Эталон A2:")}</div>
@@ -1263,7 +1240,7 @@
               <div style="font-weight:700; font-size:0.92rem;">${esc(displayNl(it.nl))}</div>
               <div style="font-size:0.82rem; color:var(--ink-2);">${esc(pickHint(it.en, it.ru))}</div>
             </div>
-            <button class="btn btn-outline btn-sm" data-action="speak-text" data-text="${esc(displayNl(it.nl))}" title="${esc(t("Listen to pronunciation", "Прослушать произношение"))}">🔊</button>
+            <button class="btn btn-outline btn-sm" data-action="speak-text" aria-label="${esc(t("Listen", "Слушать"))}" data-text="${esc(displayNl(it.nl))}" title="${esc(t("Listen to pronunciation", "Прослушать произношение"))}"><span class="sound-icon" aria-hidden="true"></span></button>
           </div>
         `).join("")}
       </div>
@@ -1321,7 +1298,7 @@
               <li>${t("<b>Coherentie (0–1):</b> linking words (<i>en, maar, want, omdat</i>) and reference words (<i>hij, zij, die, dat</i>)", "<b>Coherentie (0–1):</b> связки (<i>en, maar, want, omdat</i>) и указательные/личные местоимения (<i>hij, zij, die, dat</i>)")}</li>
             </ul>
             <div style="margin-top:auto; padding-top:0.35rem; font-size:0.82rem;">
-              <a href="https://duo.nl/zakelijk/images/beoordelingsmodel-vrij-schrijven-en-correspondentie.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:700;">📄 ${t("Official DUO PDF (Vrij schrijven / Correspondentie) ↗", "Официальный PDF DUO (Vrij schrijven / Correspondentie) ↗")}</a>
+              <a href="https://duo.nl/zakelijk/images/beoordelingsmodel-vrij-schrijven-en-correspondentie.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:700;">${t("Official DUO PDF (Vrij schrijven / Correspondentie) ↗", "Официальный PDF DUO (Vrij schrijven / Correspondentie) ↗")}</a>
             </div>
           </div>
 
@@ -1335,7 +1312,7 @@
               <li>${t("<i>Grammatica and Coherentie are not graded separately in the official Formulier model.</i>", "<i>В официальной модели Formulier грамматика и связность отдельно не оцениваются.</i>")}</li>
             </ul>
             <div style="margin-top:auto; padding-top:0.35rem; font-size:0.82rem;">
-              <a href="https://duo.nl/zakelijk/images/beoordelingsmodel-schrijven-a2-formulieren.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:700;">📄 ${t("Official DUO PDF (Formulier) ↗", "Официальный PDF DUO (Formulier) ↗")}</a>
+              <a href="https://duo.nl/zakelijk/images/beoordelingsmodel-schrijven-a2-formulieren.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:700;">${t("Official DUO PDF (Formulier) ↗", "Официальный PDF DUO (Formulier) ↗")}</a>
             </div>
           </div>
 
@@ -1375,7 +1352,7 @@
           <div style="display:flex; flex-direction:column; gap:0.65rem;">
             <label class="duo-form-label">${t("Your export code:", "Ваш код экспорта:")}</label>
             <textarea id="sync-export" class="write-textarea compact" readonly>${esc(code)}</textarea>
-            <button class="btn btn-outline btn-sm" style="align-self:flex-start;" data-action="copy-sync">${t("📋 Copy code", "📋 Скопировать код")}</button>
+            <button class="btn btn-outline btn-sm" style="align-self:flex-start;" data-action="copy-sync">${t("Copy code", "Скопировать код")}</button>
             <label class="duo-form-label" style="margin-top:0.35rem;">${t("Paste a code from another device to import:", "Вставьте код с другого устройства для импорта:")}</label>
             <textarea id="sync-import" class="write-textarea compact" placeholder="${esc(t("Paste code here...", "Вставьте код сюда..."))}"></textarea>
             <div class="card-actions" style="justify-content:flex-end;">
@@ -1429,6 +1406,8 @@
 
   function answerChanged(task) {
     const s = ui.session;
+    const idx = s.exam.tasks.indexOf(task);
+    document.querySelector(`.step-pill[data-idx="${idx}"]`)?.classList.toggle("answered", hasAnswer(s.answers[task.id]));
     s.revisions[task.id] = (s.revisions[task.id] || 0) + 1;
     if (s.evals[task.id]) {
       delete s.evals[task.id];
