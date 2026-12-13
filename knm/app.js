@@ -180,11 +180,39 @@
     } catch (e) {}
   }
 
+  function syncThemeUrl(id) {
+    const url = new URL(location.href);
+    const hash = new URLSearchParams(url.hash.slice(1));
+    if (url.searchParams.has("theme")) url.searchParams.delete("theme");
+    if (id) url.hash = "theme=" + id;
+    else if (hash.has("theme")) {
+      hash.delete("theme");
+      url.hash = hash.toString();
+    }
+    if (url.href !== location.href) history.replaceState(history.state, "", url);
+  }
+
+  // Keep the existing exam slot. Opening a topic must never replace it.
+  function sessionKey(trackKey) {
+    return /^theme_[1-8]$/.test(trackKey) ? ACTIVE_SESSION_KEY + "_" + trackKey : ACTIVE_SESSION_KEY;
+  }
+
+  // Older releases stored topics in the same slot as timed exams.
+  try {
+    const legacy = JSON.parse(localStorage.getItem(ACTIVE_SESSION_KEY));
+    const key = sessionKey(legacy?.trackKey);
+    if (key !== ACTIVE_SESSION_KEY) {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(legacy));
+      localStorage.removeItem(ACTIVE_SESSION_KEY);
+    }
+  } catch (e) {}
+
   function saveActiveSession() {
     try {
       const s = ui.session;
       if (!s || ui.view !== "facet") return;
-      localStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify({
+      localStorage.setItem(sessionKey(s.trackKey), JSON.stringify({
+        savedAt: Date.now(),
         mode: s.mode,
         title: s.title,
         trackKey: s.trackKey,
@@ -201,15 +229,15 @@
     } catch (e) {}
   }
 
-  function loadActiveSession() {
+  function loadActiveSession(trackKey) {
     try {
-      const raw = localStorage.getItem(ACTIVE_SESSION_KEY);
+      const raw = localStorage.getItem(sessionKey(trackKey));
       if (!raw) return null;
       const d = JSON.parse(raw);
       if (!d || !Array.isArray(d.questions) || !d.questions.length) return null;
       // Expire drafts older than 24h
       if (d.startedAt && Date.now() - d.startedAt > 24 * 60 * 60 * 1000) {
-        clearActiveSession();
+        clearActiveSession(trackKey);
         return null;
       }
       return d;
@@ -218,9 +246,9 @@
     }
   }
 
-  function clearActiveSession() {
+  function clearActiveSession(trackKey) {
     try {
-      localStorage.removeItem(ACTIVE_SESSION_KEY);
+      localStorage.removeItem(sessionKey(trackKey));
     } catch (e) {}
   }
 
@@ -411,11 +439,51 @@
     }
   }
 
+  function tickExam() {
+    const s = ui.session;
+    if (ui.view !== "facet" || s?.mode !== "exam") return;
+    const elapsed = Math.max(0, Math.floor((Date.now() - s.startedAt) / 1000));
+    s.remainingSec = Math.max(0, s.totalSec - elapsed);
+    if (!s.remainingSec) {
+      finishSession(true);
+      return true;
+    }
+    updateTimerDom();
+  }
+
+  function showSession(session) {
+    ui.session = session;
+    ui.modal = null;
+    ui.view = "facet";
+    const topic = /^theme_([1-8])$/.exec(session.trackKey);
+    syncThemeUrl(topic?.[1]);
+    if (session.mode === "exam") {
+      if (tickExam()) return; // A saved attempt may already be out of time.
+      ui.timerId = setInterval(tickExam, 1000);
+    }
+    saveActiveSession();
+    render();
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) tickExam();
+  });
+
   function startSession({ mode, title, questions, durationMin, trackKey }) {
     window.KNMAudio.stop();
     stopTimer();
     if (!questions.length) {
       alert(t("No questions available for the selected mode.", "Нет вопросов для выбранного режима."));
+      return;
+    }
+    const saved = loadActiveSession(trackKey);
+    if (saved && saved.trackKey === trackKey && (mode === "exam" || trackKey?.startsWith("theme_"))) {
+      showSession(saved);
+      return;
+    }
+    if (saved && (saved.index || Object.keys(saved.answers || {}).length || Object.keys(saved.flagged || {}).length) &&
+        !confirm(t(`Replace the unfinished attempt “${saved.title}”?`, `Заменить незавершённую попытку «${saved.title}»?`))) {
+      render();
       return;
     }
     if (typeof window.ihTrack === "function") {
@@ -438,7 +506,7 @@
       };
     });
 
-    ui.session = {
+    showSession({
       mode, // "exam" | "study"
       title,
       trackKey: trackKey || title,
@@ -452,53 +520,17 @@
       totalSec: (durationMin || 45) * 60,
       instantCheck: mode === "study" ? true : userState.instantCheck,
       studyShowRu: userState.showRu,
-    };
-    ui.modal = null;
-    ui.view = "facet";
-    saveActiveSession();
-
-    if (mode === "exam") {
-      ui.timerId = setInterval(() => {
-        if (!ui.session || ui.view !== "facet") {
-          stopTimer();
-          return;
-        }
-        ui.session.remainingSec = Math.max(0, ui.session.totalSec - Math.floor((Date.now() - ui.session.startedAt) / 1000));
-        updateTimerDom();
-        if (ui.session.remainingSec <= 0) {
-          finishSession(true);
-        }
-      }, 1000);
-    }
-
-    render();
+    });
     if (userState.autoRead) {
       setTimeout(() => window.KNMAudio.speakQuestion(questions[0], false), 200);
     }
   }
 
-  function resumeSavedSession() {
-    const saved = loadActiveSession();
+  function resumeSavedSession(saved) {
     if (!saved) { render(); return; }
     window.KNMAudio.stop();
     stopTimer();
-    const elapsed = Math.max(0, Math.floor((Date.now() - (saved.startedAt || Date.now())) / 1000));
-    const remainingSec = saved.mode === "exam" ? Math.max(60, (saved.totalSec || 2700) - elapsed) : (saved.totalSec || 2700);
-    ui.session = {
-      ...saved,
-      remainingSec,
-    };
-    ui.modal = null;
-    ui.view = "facet";
-    if (saved.mode === "exam") {
-      ui.timerId = setInterval(() => {
-        if (!ui.session || ui.view !== "facet") { stopTimer(); return; }
-        ui.session.remainingSec -= 1;
-        updateTimerDom();
-        if (ui.session.remainingSec <= 0) finishSession(true);
-      }, 1000);
-    }
-    render();
+    showSession(saved);
   }
 
   function updateTimerDom() {
@@ -610,7 +642,8 @@
     const total = s.questions.length;
     const percent = Math.round((correctCount / Math.max(total, 1)) * 100);
     const passed = percent >= window.KNM_EXAM_SPEC.passPercent;
-    const durationSec = Math.round((Date.now() - s.startedAt) / 1000);
+    const elapsedSec = Math.max(0, Math.round((Date.now() - s.startedAt) / 1000));
+    const durationSec = s.mode === "exam" ? Math.min(s.totalSec, elapsedSec) : elapsedSec;
 
     if (s.mode === "exam") {
       userState.examHistory.unshift({
@@ -658,7 +691,8 @@
     ui.resultsFilter = "all";
     ui.modal = null;
     ui.session = null;
-    clearActiveSession();
+    clearActiveSession(s.trackKey);
+    syncThemeUrl();
     ui.view = "results";
     render();
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -751,7 +785,10 @@
         </div>`;
     }).join("");
 
+    const topicDrafts = window.KNM_THEMES.map(th => loadActiveSession(`theme_${th.id}`))
+      .filter(Boolean).sort((a, b) => (b.savedAt || b.startedAt) - (a.savedAt || a.startedAt));
     const themeCardsHtml = window.KNM_THEMES.map((th) => {
+      const draft = topicDrafts.find(d => d.trackKey === `theme_${th.id}`);
       const qCount = getThemeQuestionCount(th.id);
       const done = getThemeDoneCount(th.id);
       const pct = qCount ? Math.round((done / qCount) * 100) : 0;
@@ -772,7 +809,7 @@
           </div>
           <div class="progress-track"><div class="progress-fill ${barCls}" style="width:${pct}%"></div></div>
           <div class="theme-card-cta">
-            <span>${t("Practice theme", "Тренировать тему")} →</span>
+            <span>${draft ? t("Resume", "Продолжить") : t("Practice theme", "Тренировать тему")} →</span>
             <a href="${langPrefix()}/knm/themes/${THEME_SLUGS[th.id]}" data-theme-guide-link="1" style="font-size:0.78rem; color:var(--text-muted); text-decoration:underline;">${t("Topic guide", "Разбор темы")}</a>
           </div>
         </div>
@@ -815,7 +852,7 @@
       `
       : "";
 
-    const savedSession = loadActiveSession();
+    const savedSession = loadActiveSession() || topicDrafts[0];
     const resumeBannerHtml = savedSession
       ? `
         <div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:0.85rem; flex-wrap:wrap; margin-bottom:1.15rem; border-left:4px solid var(--accent); background:var(--sapphire-mist);">
@@ -824,8 +861,8 @@
             <div style="font-size:0.84rem; color:var(--ink-2);">${t("Answered", "Отвечено")}: ${Object.keys(savedSession.answers || {}).length}/${savedSession.questions.length}</div>
           </div>
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-            <button class="btn btn-primary btn-sm" data-action="resume-session">${t("Resume", "Продолжить")} →</button>
-            <button class="btn btn-outline btn-sm" data-action="discard-session">${t("Discard", "Сбросить")}</button>
+            <button class="btn btn-primary btn-sm" data-action="resume-session" data-track="${esc(savedSession.trackKey)}">${t("Resume", "Продолжить")} →</button>
+            <button class="btn btn-outline btn-sm" data-action="discard-session" data-track="${esc(savedSession.trackKey)}">${t("Discard", "Сбросить")}</button>
           </div>
         </div>
       `
@@ -1454,6 +1491,8 @@
     if (e.target.closest("[data-theme-guide-link]")) return;
     const btn = e.target.closest("[data-action]");
     if (!btn) return;
+    // A throttled tab can receive input before its next scheduled timer tick.
+    if (tickExam()) return;
     const action = btn.dataset.action;
 
     if (action === "speak-option" || action === "speak-text") {
@@ -1507,6 +1546,7 @@
         if (ui.session) {
           ui.session.instantCheck = !ui.session.instantCheck;
           userState.instantCheck = ui.session.instantCheck;
+          saveActiveSession();
           saveState();
           render();
         }
@@ -1563,17 +1603,18 @@
         if (ui.session?.mode === "exam" && !confirm(t("Abort mock exam? Your current attempt will not be saved.", "Прервать пробный экзамен? Текущая попытка не сохранится."))) break;
         window.KNMAudio.stop();
         stopTimer();
+        clearActiveSession(ui.session.trackKey);
+        syncThemeUrl();
         ui.session = null;
-        clearActiveSession();
         ui.modal = null;
         ui.view = "home";
         render();
         break;
       case "resume-session":
-        runWithData("questions", () => resumeSavedSession());
+        runWithData("questions", () => resumeSavedSession(loadActiveSession(btn.dataset.track)));
         break;
       case "discard-session":
-        clearActiveSession();
+        clearActiveSession(btn.dataset.track);
         render();
         break;
       case "pick-option":
@@ -1624,6 +1665,7 @@
         if (ui.session) {
           ui.session.studyShowRu = !ui.session.studyShowRu;
           userState.showRu = ui.session.studyShowRu;
+          saveActiveSession();
           saveState();
           render();
         }
@@ -1736,7 +1778,7 @@
       render();
       return;
     }
-    if (ui.view !== "facet" || !ui.session || ui.modal) return;
+    if (ui.view !== "facet" || !ui.session || ui.modal || tickExam()) return;
     if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
     const k = e.key.toLowerCase();
     if (k === "1" || k === "a") selectOption(0);
@@ -1774,15 +1816,12 @@
   function readInitTheme() {
     const hashRaw = (window.location.hash || "").replace(/^#/, "");
     const fromHash = Number(new URLSearchParams(hashRaw).get("theme"));
-    if (fromHash >= 1 && fromHash <= 8) return fromHash;
+    if (Number.isInteger(fromHash) && fromHash >= 1 && fromHash <= 8) return fromHash;
     const fromSearch = Number(new URLSearchParams(window.location.search).get("theme"));
-    return fromSearch >= 1 && fromSearch <= 8 ? fromSearch : 0;
+    return Number.isInteger(fromSearch) && fromSearch >= 1 && fromSearch <= 8 ? fromSearch : 0;
   }
   const initThemeParam = readInitTheme();
   if (initThemeParam >= 1 && initThemeParam <= 8) {
-    if (window.location.search) {
-      try { history.replaceState(null, "", window.location.pathname + "#theme=" + initThemeParam); } catch (e) {}
-    }
     const th = getTheme(initThemeParam);
     runWithData(initThemeParam <= 4 ? "theme14" : "theme58", () => {
       const qs = getAllQuestions().filter((q) => q.theme === initThemeParam);

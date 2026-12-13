@@ -279,22 +279,31 @@
       Object.values(ans.fields || {}).some(v => String(v).trim()));
   }
 
+  function syncExamUrl(id) {
+    const url = new URL(location.href);
+    const hash = new URLSearchParams(url.hash.slice(1));
+    if (url.searchParams.has("exam")) url.searchParams.delete("exam");
+    if (id) url.hash = "exam=" + id;
+    else if (hash.has("exam")) {
+      hash.delete("exam");
+      url.hash = hash.toString();
+    }
+    if (url.href !== location.href) history.replaceState(history.state, "", url);
+  }
+
   function leaveExam() {
     stopTimer();
     window.SchrijvenAudio.stop();
     ui.session = null;
     ui.aiLoading = false;
-    const url = new URL(location.href);
-    if (url.searchParams.has("exam")) {
-      url.searchParams.delete("exam");
-      history.replaceState(history.state, "", url);
-    }
+    syncExamUrl();
   }
 
   function startExam(examId) {
     window.SchrijvenAudio.stop();
     stopTimer();
     const exam = getExamById(examId);
+    syncExamUrl(exam.id);
     const resumeDraft = loadDraft(exam.id);
     const duration = (exam.durationMin || 40) * 60;
     const remainingSec = Number.isFinite(resumeDraft?.remainingSec)
@@ -1703,9 +1712,6 @@
   }
   const initExamParam = readInitExam();
   if (initExamParam) {
-    if (window.location.search) {
-      try { history.replaceState(null, "", window.location.pathname + "#exam=" + initExamParam); } catch (e) {}
-    }
     startExam(initExamParam);
   } else {
     render();
