@@ -501,11 +501,13 @@ Please provide in English:
 
     if (!resp.ok) {
       const code = data?.error || `http_${resp.status}`;
+      const apiLimit = typeof data?.limit === "number" ? data.limit : null;
+      const limitSuffix = apiLimit !== null ? ` (${apiLimit}/${apiLimit})` : "";
       const err = new Error(
         code === "ip_limit"
           ? (isRu
-              ? "Дневной лимит AI-проверок исчерпан (8/8). Нажмите бесплатную кнопку «Скопировать для AI» — она без ограничений."
-              : "Daily AI limit reached (8/8). Use the free “Copy for AI” button — it has no limit.")
+              ? `Дневной лимит AI-проверок исчерпан${limitSuffix}. Нажмите бесплатную кнопку «Скопировать для AI» — она без ограничений.`
+              : `Daily AI limit reached${limitSuffix}. Use the free “Copy for AI” button — it has no limit.`)
           : code === "global_limit"
             ? (isRu
                 ? "Общий дневной лимит сайта на AI-проверку исчерпан. Используйте «Скопировать для AI» или попробуйте завтра."
@@ -528,11 +530,13 @@ Please provide in English:
       );
       err.code = code;
       err.remaining = typeof data?.remaining === "number" ? data.remaining : null;
+      err.limit = apiLimit;
       throw err;
     }
 
     return {
       source: "ai",
+      schemaVersion: 2,
       scores: data.scores || {},
       total: data.total,
       max: data.max,
@@ -543,7 +547,7 @@ Please provide in English:
       corrections: Array.isArray(data.corrections) ? data.corrections : [],
       summaryRu: data.summaryRu || (isRu ? "AI-проверка завершена." : "AI evaluation complete."),
       remaining: typeof data.remaining === "number" ? data.remaining : null,
-      limit: typeof data.limit === "number" ? data.limit : 8
+      limit: typeof data.limit === "number" ? data.limit : 30
     };
   }
 

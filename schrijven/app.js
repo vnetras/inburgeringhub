@@ -321,7 +321,7 @@
       const savedEv = resumeDraft?.evals?.[tk.id];
       if (savedEv) {
         if (savedEv.source === "ai") {
-          evals[tk.id] = savedEv;
+          evals[tk.id] = savedEv.schemaVersion >= 2 ? savedEv : { ...savedEv, legacySaved: true };
         } else {
           evals[tk.id] = window.SchrijvenEvaluator.evaluateOffline(tk, answers[tk.id], curLang);
         }
@@ -646,7 +646,7 @@
     const dateLocale = getLang() === "ru" ? "ru-RU" : "en-GB";
     const historyHtml = scoredHistory.length ? `
       <div class="section-head">
-        <h2>${t("Your self-assessed / AI-graded exam history", "История оценённых экзаменов (самооценка / AI)")}</h2>
+        <h2>${t("Exam history", "История результатов")}</h2>
         <span class="sub">${t("Trainer study benchmark: ≥ 65% (DUO does not publish exact cut scores)", "Учебный ориентир тренажёра: ≥ 65% (точную цезуру DUO не публикует)")}</span>
       </div>
       <div class="card" style="overflow-x:auto;">
@@ -704,7 +704,7 @@
           <div class="dashboard">
             <div class="metric"><strong>${t("A2 drills solved", "Решено упражнений A2")}</strong><b>${drillsOk} / ${window.SCHRIJVEN_DRILLS.length}</b></div>
             <progress aria-label="${t("A2 drills solved", "Решено упражнений A2")}" value="${drillsOk}" max="${window.SCHRIJVEN_DRILLS.length}"></progress>
-            <div class="metric"><span>${t("Best self or AI grade", "Лучший результат")}</span><b>${bestPct}</b></div>
+            <div class="metric"><span>${t("Best result", "Лучший результат")}</span><b>${bestPct}</b></div>
             <div class="metric"><span>${t("Practice exams ≥ 65%", "Пробных с результатом ≥ 65%")}</span><b>${passedCount}</b></div>
           </div>
         </section>
@@ -807,9 +807,12 @@
         </div>`
       : "";
 
-    const headTitle = isAi
-      ? `${t("AI Estimate (A2 criteria, not DUO)", "Оценка AI по критериям A2 (не DUO)")}: <span style="color:${passTask ? "var(--ok)" : "var(--err)"};">${ev.total} / ${ev.max} ${t("pts", "баллов")}</span>`
-      : t("✓ Self-Check Checklist (no auto-score)", "✓ Чек-лист самопроверки (без авто-баллов)");
+    const isLegacySaved = !!(isAi && ev.legacySaved);
+    const headTitle = isLegacySaved
+      ? `${t("Saved result (re-check with AI for an updated score)", "Сохранённая оценка (проверьте через AI для нового разбора)")}: <span style="color:${passTask ? "var(--ok)" : "var(--err)"};">${ev.total} / ${ev.max} ${t("pts", "баллов")}</span>`
+      : isAi
+        ? `${t("AI Estimate (A2 criteria, not DUO)", "Оценка AI по критериям A2 (не DUO)")}: <span style="color:${passTask ? "var(--ok)" : "var(--err)"};">${ev.total} / ${ev.max} ${t("pts", "баллов")}</span>`
+        : t("✓ Self-Check Checklist (no auto-score)", "✓ Чек-лист самопроверки (без авто-баллов)");
 
     const headTag = isGraded
       ? `<span class="tag ${passTask ? "tag-green" : "tag-red"}">${passTask ? t("≥ 65% study target", "Ориентир ≥ 65%") : t("Needs improvement", "Нужна доработка")}</span>`
@@ -1098,7 +1101,7 @@
             ${ui.aiError ? `
               <div class="check-item err" style="display:flex; align-items:center; justify-content:space-between; gap:0.6rem; flex-wrap:wrap;">
                 <span>${esc(ui.aiError)}</span>
-                <button class="btn btn-outline btn-sm" style="background:#fff;" data-action="copy-ai-prompt">${ui.copyFeedback || t("Copy for AI", "Скопировать для AI")}</button>
+                ${!ev ? `<button class="btn btn-outline btn-sm" style="background:#fff;" data-action="copy-ai-prompt">${ui.copyFeedback || t("Copy for AI", "Скопировать для AI")}</button>` : ""}
               </div>
             ` : ""}
 
@@ -1125,10 +1128,11 @@
       : (r.passed
           ? t("Study benchmark reached (≥ 65%)", "Учебный ориентир достигнут (≥ 65%)")
           : t("Below 65% study target — More practice needed", "Ниже ориентира 65% — Нужна ещё практика"));
+    const hasLegacySaved = !!(r.taskSummaries && r.taskSummaries.some((ts) => ts.evalRes && ts.evalRes.legacySaved));
     const bannerSub = r.allGraded
       ? t(
-          `AI rubric estimate: <b>${r.earned} of ${r.maxTotal} points</b> (${r.percent}%) • Trainer target: <b>≥ 65%</b> (DUO does not publish exact cut scores) • Time: <b>${formatTimer(r.durationSec)}</b>`,
-          `Оценка AI по рубрике: <b>${r.earned} из ${r.maxTotal} баллов</b> (${r.percent}%) • Учебный ориентир: <b>≥ 65%</b> (точную цезуру DUO не публикует) • Время: <b>${formatTimer(r.durationSec)}</b>`
+          `${hasLegacySaved ? "Saved rubric score" : "AI rubric estimate"}: <b>${r.earned} of ${r.maxTotal} points</b> (${r.percent}%) • Trainer target: <b>≥ 65%</b> (DUO does not publish exact cut scores) • Time: <b>${formatTimer(r.durationSec)}</b>`,
+          `${hasLegacySaved ? "Сохранённый итог по рубрике" : "Оценка AI по рубрике"}: <b>${r.earned} из ${r.maxTotal} баллов</b> (${r.percent}%) • Учебный ориентир: <b>≥ 65%</b> (точную цезуру DUO не публикует) • Время: <b>${formatTimer(r.durationSec)}</b>`
         )
       : t(
           `Time: <b>${formatTimer(r.durationSec)}</b> • Offline checklist does not calculate exam scores automatically. Compare each task against the model answer or use <b>Copy for AI</b> below.`,
@@ -1655,6 +1659,7 @@
       } catch (err) {
         if (isCurrent() && session.exam.tasks[session.index] === task) ui.aiError = err.message || String(err);
         if (typeof err.remaining === "number") ui.aiRemaining = err.remaining;
+        if (typeof err.limit === "number") ui.aiLimit = err.limit;
         if (apiCalled && typeof window.ihTrack === "function") {
           window.ihTrack("ai_grade_submit", {
             exam_type: "schrijven",

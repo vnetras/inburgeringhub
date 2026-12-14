@@ -380,6 +380,7 @@ body.exam-active .trainer-subbar { position: static; }
 .step-pill.current { border-color: var(--accent); background: var(--sapphire-mist); box-shadow: 0 0 0 3px rgba(29, 63, 138, 0.12); }
 .step-pill.graded-ok { border-color: var(--ok); }
 .step-pill.graded-err { border-color: var(--err); }
+.step-pill > div { min-width: 0; }
 .step-pill-title { font-size: 0.82rem; font-weight: 700; color: var(--ink); }
 .step-pill-sub { font-size: 0.72rem; color: var(--ink-3); }
 
@@ -506,14 +507,6 @@ body.exam-active .trainer-subbar { position: static; }
   padding: 0.55rem 0.7rem; display: flex; flex-direction: column; gap: 0.32rem;
 }
 .rubric-cell-head { display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 700; color: var(--ink-2); }
-.rubric-btns { display: flex; gap: 4px; }
-.rubric-pt-btn {
-  flex: 1; padding: 0.26rem 0; border-radius: 6px; border: 1px solid var(--line-strong);
-  background: var(--bg); font-size: 0.78rem; font-weight: 700; cursor: pointer; color: var(--ink);
-  transition: background-color 130ms var(--ease-out), border-color 130ms var(--ease-out), color 130ms var(--ease-out);
-}
-.rubric-pt-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-.rubric-pt-btn.active.zero { background: var(--err); border-color: var(--err); }
 
 .check-list { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.85rem; }
 .check-item { padding: 0.38rem 0.6rem; border-radius: var(--radius-xs); }
@@ -658,6 +651,9 @@ body.exam-active .trainer-subbar { position: static; }
   .duo-email-body { padding: 0.75rem; }
   .btn { white-space: normal; text-align: center; max-width: 100%; }
   .check-actions .btn, .check-actions .photo-upload-label { white-space: nowrap; }
+}
+@media (max-width: 400px) {
+  .step-pill { padding: 0.48rem 0.55rem; gap: 0.35rem; }
 }
 
 /* ===== A4 PAPER BOOKLET PRINT MODE ===== */
