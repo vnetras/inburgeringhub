@@ -320,16 +320,10 @@
     for (const tk of exam.tasks) {
       const savedEv = resumeDraft?.evals?.[tk.id];
       if (savedEv) {
-        if (savedEv.source !== "ai" && savedEv.lang !== curLang) {
-          const fresh = window.SchrijvenEvaluator.evaluateOffline(tk, answers[tk.id], curLang);
-          const mergedRubric = window.SchrijvenEvaluator.computeRubricTotal(tk.type, savedEv.scores || {});
-          evals[tk.id] = {
-            ...fresh,
-            ...mergedRubric,
-            source: mergedRubric.graded ? "self" : "offline"
-          };
-        } else {
+        if (savedEv.source === "ai") {
           evals[tk.id] = savedEv;
+        } else {
+          evals[tk.id] = window.SchrijvenEvaluator.evaluateOffline(tk, answers[tk.id], curLang);
         }
       }
     }
@@ -747,7 +741,8 @@
   function renderRubricBox(task, ev) {
     if (!ev) return "";
     const isForm = task.type === "form";
-    const isGraded = !!(ev.graded && typeof ev.total === "number");
+    const isAi = ev.source === "ai";
+    const isGraded = !!(isAi && ev.graded && typeof ev.total === "number");
     const passTask = isGraded && (ev.total / ev.max) >= 0.65;
     const boxCls = !isGraded ? "neutral" : (passTask ? "pass" : "fail");
 
@@ -765,21 +760,21 @@
           { key: "coherentie", label: "Coherentie", max: 1 }
         ];
 
-    const rubricCells = criteria.map((c) => {
-      const val = ev.scores ? ev.scores[c.key] : null;
-      const hasVal = val !== null && val !== undefined;
-      const btns = [];
-      for (let p = 0; p <= c.max; p++) {
-        const cls = hasVal && p === val ? (p === 0 && c.key === "adequaatheid" ? "active zero" : "active") : "";
-        btns.push(`<button class="rubric-pt-btn ${cls}" data-action="set-rubric" data-key="${c.key}" data-val="${p}">${p}</button>`);
-      }
-      return `
-        <div class="rubric-cell">
-          <div class="rubric-cell-head"><span>${c.label}</span><span>${hasVal ? `${val}/${c.max}` : `—/${c.max}`}</span></div>
-          <div class="rubric-btns">${btns.join("")}</div>
-        </div>
-      `;
-    }).join("");
+    const rubricCells = isAi
+      ? criteria.map((c) => {
+          const val = ev.scores ? ev.scores[c.key] : null;
+          const hasVal = val !== null && val !== undefined;
+          const zeroed = hasVal && val === 0 && c.key === "adequaatheid";
+          return `
+            <div class="rubric-cell">
+              <div class="rubric-cell-head">
+                <span>${c.label}</span>
+                <span style="font-weight:800; color:${zeroed ? "var(--err)" : "var(--ink)"};">${hasVal ? `${val}/${c.max}` : `—/${c.max}`}</span>
+              </div>
+            </div>
+          `;
+        }).join("")
+      : "";
 
     const checksHtml = ev.checks && ev.checks.length
       ? `<div class="check-list">${ev.checks.map((c) => `<div class="check-item ${c.level}">${esc(c.text)}</div>`).join("")}</div>`
@@ -812,11 +807,9 @@
         </div>`
       : "";
 
-    const headTitle = ev.source === "ai"
+    const headTitle = isAi
       ? `${t("AI Estimate (A2 criteria, not DUO)", "Оценка AI по критериям A2 (не DUO)")}: <span style="color:${passTask ? "var(--ok)" : "var(--err)"};">${ev.total} / ${ev.max} ${t("pts", "баллов")}</span>`
-      : isGraded
-        ? `${t("Self-Assessment Score", "Ваша самооценка по рубрике")}: <span style="color:${passTask ? "var(--ok)" : "var(--err)"};">${ev.total} / ${ev.max} ${t("pts", "баллов")}</span>`
-        : t("✓ Self-Check Checklist (no auto-score)", "✓ Чек-лист самопроверки (без авто-баллов)");
+      : t("✓ Self-Check Checklist (no auto-score)", "✓ Чек-лист самопроверки (без авто-баллов)");
 
     const headTag = isGraded
       ? `<span class="tag ${passTask ? "tag-green" : "tag-red"}">${passTask ? t("≥ 65% study target", "Ориентир ≥ 65%") : t("Needs improvement", "Нужна доработка")}</span>`
@@ -840,16 +833,11 @@
         <div style="font-size:0.88rem; color:var(--ink);">${esc(ev.summaryRu)}</div>
 
         ${isGraded ? `<progress value="${ev.total}" max="${ev.max}" aria-label="${t("Task score", "Баллы за задание")}"></progress>` : ""}
+        ${isAi ? `<div class="rubric-grid">${rubricCells}</div>` : ""}
         ${transcribedHtml}
         ${aiBulletsHtml}
         ${checksHtml}
         ${correctionsHtml}
-        ${ev.source === "ai" ? `
-          <div style="font-size:0.78rem; color:var(--ink-3);">
-            ${t("Official rubric reference:", "Официальная модель оценки:")}
-            <a href="${duoPdfUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600;">${duoPdfLabel} ↗</a>
-          </div>
-        ` : ""}
 
         <div class="model-box">
           <div class="model-box-head">
@@ -860,16 +848,12 @@
           ${state.showRu ? `<div style="margin-top:0.5rem; padding-top:0.45rem; border-top:1px dashed var(--line-strong); color:var(--ink-2); font-size:0.83rem; white-space:pre-line;">${esc(pickHint(task.modelAnswerEn, task.modelAnswerRu))}</div>` : ""}
         </div>
 
-        <div>
-          <div style="font-size:0.78rem; color:var(--ink-2); margin-bottom:0.35rem;">
-            ${t(
-              `Self-assessment calculator based on <a href="${duoPdfUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600;">${duoPdfLabel} ↗</a>: compare with the sample answer or AI feedback, then click points below.`,
-              `Калькулятор самооценки по <a href="${duoPdfUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600;">${duoPdfLabel} ↗</a>: сверьтесь с примером ответа или разбором AI и проставьте баллы ниже.`
-            )}
-          </div>
-          ${hasAnswer(ui.session.answers[task.id])
-            ? `<div class="rubric-grid">${rubricCells}</div>`
-            : `<p>${t("Write an answer or add a photo to score this task.", "Для самооценки напишите ответ или добавьте фото.")}</p>`}
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:0.65rem; flex-wrap:wrap; font-size:0.78rem; color:var(--ink-3);">
+          <span>
+            ${t("Official rubric reference:", "Официальная модель оценки:")}
+            <a href="${duoPdfUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600;">${duoPdfLabel} ↗</a>
+          </span>
+          <button class="btn btn-outline btn-sm" data-action="copy-ai-prompt">${ui.copyFeedback || t("Copy for external AI", "Скопировать для своего AI")}</button>
         </div>
       </div>
     `;
@@ -1143,8 +1127,8 @@
           : t("Below 65% study target — More practice needed", "Ниже ориентира 65% — Нужна ещё практика"));
     const bannerSub = r.allGraded
       ? t(
-          `Self/AI rubric score: <b>${r.earned} of ${r.maxTotal} points</b> (${r.percent}%) • Trainer target: <b>≥ 65%</b> (DUO does not publish exact cut scores) • Time: <b>${formatTimer(r.durationSec)}</b>`,
-          `Оценка (самооценка / AI): <b>${r.earned} из ${r.maxTotal} баллов</b> (${r.percent}%) • Учебный ориентир: <b>≥ 65%</b> (точную цезуру DUO не публикует) • Время: <b>${formatTimer(r.durationSec)}</b>`
+          `AI rubric estimate: <b>${r.earned} of ${r.maxTotal} points</b> (${r.percent}%) • Trainer target: <b>≥ 65%</b> (DUO does not publish exact cut scores) • Time: <b>${formatTimer(r.durationSec)}</b>`,
+          `Оценка AI по рубрике: <b>${r.earned} из ${r.maxTotal} баллов</b> (${r.percent}%) • Учебный ориентир: <b>≥ 65%</b> (точную цезуру DUO не публикует) • Время: <b>${formatTimer(r.durationSec)}</b>`
         )
       : t(
           `Time: <b>${formatTimer(r.durationSec)}</b> • Offline checklist does not calculate exam scores automatically. Compare each task against the model answer or use <b>Copy for AI</b> below.`,
@@ -1592,36 +1576,11 @@
       if (!ui.session) return;
       const task = ui.session.exam.tasks[ui.session.index];
       const existing = ui.session.evals[task.id];
-      const curLang = getLang();
-      if (!existing) {
-        ui.session.evals[task.id] = window.SchrijvenEvaluator.evaluateOffline(task, ui.session.answers[task.id], curLang);
-      } else if (existing.source !== "ai" && existing.lang !== curLang) {
-        const fresh = window.SchrijvenEvaluator.evaluateOffline(task, ui.session.answers[task.id], curLang);
-        const mergedRubric = window.SchrijvenEvaluator.computeRubricTotal(task.type, existing.scores || {});
-        ui.session.evals[task.id] = {
-          ...fresh,
-          ...mergedRubric,
-          source: mergedRubric.graded ? "self" : "offline"
-        };
+      if (!existing || existing.source !== "ai") {
+        ui.session.evals[task.id] = window.SchrijvenEvaluator.evaluateOffline(task, ui.session.answers[task.id], getLang());
       }
       saveDraft();
       ui.aiError = "";
-      render();
-    } else if (act === "set-rubric") {
-      if (!ui.session) return;
-      const task = ui.session.exam.tasks[ui.session.index];
-      const ev = ui.session.evals[task.id];
-      if (!ev || !hasAnswer(ui.session.answers[task.id])) return;
-      const key = btn.dataset.key;
-      const val = Number(btn.dataset.val);
-      const nextRaw = { ...(ev.scores || {}), [key]: val };
-      const recomputed = window.SchrijvenEvaluator.computeRubricTotal(task.type, nextRaw);
-      ui.session.evals[task.id] = {
-        ...ev,
-        ...recomputed,
-        source: ev.source === "ai" ? "ai" : (recomputed.graded ? "self" : "offline")
-      };
-      saveDraft();
       render();
     } else if (act === "copy-result-ai") {
       if (!ui.results) return;

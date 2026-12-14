@@ -194,8 +194,8 @@ window.SchrijvenEvaluator = (function () {
         ...emptyRubric,
         checks,
         summaryRu: isRu
-          ? `Чек-лист самопроверки: заполнено полей ${validCount}/${totalFields}, совпадений по ключевым словам ${bulletHits}/${totalBullets}. Автопроверка не выставляет баллы и не оценивает смысл — сверьте открытые поля с эталоном ниже, нажмите «Скопировать для AI» или оцените себя вручную в таблице.`
-          : `Self-check checklist: valid fields ${validCount}/${totalFields}, keyword matches ${bulletHits}/${totalBullets}. Offline check does not assign points or judge meaning — compare open answers with the model answer below, click “Copy for AI”, or score yourself manually in the rubric.`
+          ? `Чек-лист самопроверки: заполнено полей ${validCount}/${totalFields}, совпадений по ключевым словам ${bulletHits}/${totalBullets}. Автопроверка не выставляет баллы — сверьте открытые поля с примером ответа ниже, нажмите «Проверить AI» или скопируйте ответ для своего AI.`
+          : `Self-check checklist: valid fields ${validCount}/${totalFields}, keyword matches ${bulletHits}/${totalBullets}. Offline check does not assign points — compare open answers with the sample answer below, click “Check with AI”, or copy for an external AI.`
       };
     }
 
@@ -379,8 +379,8 @@ window.SchrijvenEvaluator = (function () {
       wordCount,
       sentenceCount: rawSentences.length,
       summaryRu: isRu
-        ? `Чек-лист самопроверки: слов — ${wordCount}, предложений — ${rawSentences.length}, совпадений по пунктам — ${bulletHits}/${totalBullets}. Офлайн-проверка не выставляет баллы и не оценивает смысл или грамматику целиком — сверьте текст с эталоном ниже, нажмите «Скопировать для AI» или выставьте баллы самооценки вручную.`
-        : `Self-check checklist: ${wordCount} words, ${rawSentences.length} sentences, ${bulletHits}/${totalBullets} keyword matches. Offline check does not assign a score or evaluate full grammar and meaning — compare your text with the model answer below, click “Copy for AI”, or score yourself manually in the rubric.`
+        ? `Чек-лист самопроверки: слов — ${wordCount}, предложений — ${rawSentences.length}, совпадений по пунктам — ${bulletHits}/${totalBullets}. Офлайн-проверка не выставляет баллы — сверьте текст с примером ответа ниже, нажмите «Проверить AI» или скопируйте ответ для своего AI.`
+        : `Self-check checklist: ${wordCount} words, ${rawSentences.length} sentences, ${bulletHits}/${totalBullets} keyword matches. Offline check does not assign a score — compare your text with the sample answer below, click “Check with AI”, or copy for an external AI.`
     };
   }
 
