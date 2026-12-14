@@ -742,7 +742,7 @@ export const TASKS_BY_ID = {
       "Schrijf wanneer u wilt afspreken."
     ],
     "pictures": [],
-    "modelAnswerNl": "Gefeliciteerd met je nieuwe baan!\nIk wil graag met je afspreken om het te vieren.\nZullen we samen uit eten gaan bij het Italiaanse restaurant?\nIk vind dat heel leuk, want het eten is lekker en we kunnen gezellig praten.\nKun je zaterdagavond om 19.00 uur?\n\n[Uw naam]"
+    "modelAnswerNl": "Gefeliciteerd met je nieuwe baan!\nIk wil graag met je afspreken om het te vieren.\nZullen we samen uit eten gaan bij het Italiaanse restaurant?\nIk vind dat heel leuk, want het eten is lekker en we kunnen gezellig praten.\nKun je zaterdag om 19.00 uur afspreken?\n\n[Uw naam]"
   },
   "e9_t2": {
     "id": "e9_t2",
@@ -752,10 +752,10 @@ export const TASKS_BY_ID = {
     "bulletsNl": [
       "Vertel dat u niet fijn kunt werken.",
       "Vertel ook waarom u niet fijn kunt werken.",
-      "Schrijf uw manager wat u wilt."
+      "Schrijf wat u graag wilt."
     ],
     "pictures": [],
-    "modelAnswerNl": "Ik wil u vertellen dat ik in het magazijn niet fijn kan werken.\nDe gangpaden staan elke avond vol met lege dozen en karren, dus ik kan niet goed doorlopen.\nIk wil graag dat de collega's overdag de lege dozen op tijd opruimen.\n\n[Uw naam]"
+    "modelAnswerNl": "Ik kan niet goed werken in het magazijn.\nEr staan veel dozen en karren in de gang.\nIk kan er niet langs.\nKunt u zorgen dat de gang vrij blijft?\n\n[Uw naam]"
   },
   "e9_t3": {
     "id": "e9_t3",
@@ -769,7 +769,7 @@ export const TASKS_BY_ID = {
       "Vertel waarom u niet kunt komen."
     ],
     "pictures": [],
-    "modelAnswerNl": "Alvast gefeliciteerd met je verjaardag!\nBedankt voor de leuke uitnodiging voor je feest.\nIk kan zaterdag helaas niet komen.\nMijn ouders komen dat weekend bij mij op bezoek.\n\n[Uw naam]"
+    "modelAnswerNl": "Alvast gefeliciteerd met je verjaardag!\nBedankt voor de leuke uitnodiging voor je feest.\nIk kan zaterdag helaas niet komen, want mijn ouders komen op bezoek.\n\n[Uw naam]"
   },
   "e9_t4": {
     "id": "e9_t4",
@@ -782,6 +782,6 @@ export const TASKS_BY_ID = {
       "Bedank de buren."
     ],
     "pictures": [],
-    "modelAnswerNl": "In de hal bij de voordeur staan vaak veel fietsen, en daardoor kunnen wij er moeilijk langs.\nWilt u alstublieft uw fiets buiten of in de berging zetten?\nAlvast hartelijk bedankt voor uw begrip!\n\n[Uw naam]"
+    "modelAnswerNl": "Er staan vaak veel fietsen in de hal.\nMet de kinderwagen kan ik er moeilijk langs.\nWilt u alstublieft uw fiets buiten of in de berging zetten?\nAlvast hartelijk bedankt voor uw begrip!\n\n[Uw naam]"
   }
 };

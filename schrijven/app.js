@@ -315,11 +315,30 @@
         : initTaskAnswer(tk);
     }
 
+    const evals = {};
+    const curLang = getLang();
+    for (const tk of exam.tasks) {
+      const savedEv = resumeDraft?.evals?.[tk.id];
+      if (savedEv) {
+        if (savedEv.source !== "ai" && savedEv.lang !== curLang) {
+          const fresh = window.SchrijvenEvaluator.evaluateOffline(tk, answers[tk.id], curLang);
+          const mergedRubric = window.SchrijvenEvaluator.computeRubricTotal(tk.type, savedEv.scores || {});
+          evals[tk.id] = {
+            ...fresh,
+            ...mergedRubric,
+            source: mergedRubric.graded ? "self" : "offline"
+          };
+        } else {
+          evals[tk.id] = savedEv;
+        }
+      }
+    }
+
     ui.session = {
       exam,
       index: resumeDraft ? Math.min(3, Math.max(0, Number(resumeDraft.index) || 0)) : 0,
       answers,
-      evals: resumeDraft?.evals || {}, // { [taskId]: evalResult }
+      evals, // { [taskId]: evalResult }
       revisions: {}, // Ignore AI results for an earlier revision of an answer.
       deadline: Date.now() + remainingSec * 1000,
       remainingSec
@@ -1017,7 +1036,6 @@
           </div>
           <div id="exam-timer" class="timer-box ${s.remainingSec <= 180 ? "danger" : s.remainingSec <= 600 ? "warn" : ""}">⏱ ${formatTimer(s.remainingSec)}</div>
           <div class="exam-controls">
-            ${renderLangSwitch()}
             <button class="lang-pill" data-action="toggle-ru" role="switch" aria-checked="${state.showRu}">
               <span>${t("EN hints", "RU перевод")}</span>
               <span class="toggle-switch ${state.showRu ? "is-on" : ""}"></span>
@@ -1573,7 +1591,19 @@
     } else if (act === "check-offline") {
       if (!ui.session) return;
       const task = ui.session.exam.tasks[ui.session.index];
-      ui.session.evals[task.id] ??= window.SchrijvenEvaluator.evaluateOffline(task, ui.session.answers[task.id], getLang());
+      const existing = ui.session.evals[task.id];
+      const curLang = getLang();
+      if (!existing) {
+        ui.session.evals[task.id] = window.SchrijvenEvaluator.evaluateOffline(task, ui.session.answers[task.id], curLang);
+      } else if (existing.source !== "ai" && existing.lang !== curLang) {
+        const fresh = window.SchrijvenEvaluator.evaluateOffline(task, ui.session.answers[task.id], curLang);
+        const mergedRubric = window.SchrijvenEvaluator.computeRubricTotal(task.type, existing.scores || {});
+        ui.session.evals[task.id] = {
+          ...fresh,
+          ...mergedRubric,
+          source: mergedRubric.graded ? "self" : "offline"
+        };
+      }
       saveDraft();
       ui.aiError = "";
       render();

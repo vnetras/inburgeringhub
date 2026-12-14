@@ -190,6 +190,7 @@ window.SchrijvenEvaluator = (function () {
       const emptyRubric = computeRubricTotal("form", {});
       return {
         source: "offline",
+        lang: isRu ? "ru" : "en",
         ...emptyRubric,
         checks,
         summaryRu: isRu
@@ -223,20 +224,29 @@ window.SchrijvenEvaluator = (function () {
       .filter((s) => s.length >= 3);
     const properSentences = rawSentences.filter((s) => /^[A-ZÀ-ÿ]/.test(s) && /[.!?]$/.test(s) && s.split(/\s+/).length >= 2);
     const minS = task.minSentences || 3;
+    const explicitMin = /minimaal\s+(drie|3|vier|4)\s+zinnen/i.test(task.instructionNl || "");
 
     if (rawSentences.length < minS) {
       checks.push({
         level: "err",
         text: isRu
-          ? `Слишком мало предложений: найдено ${rawSentences.length}, требуется минимум ${minS} полных предложения («Schrijf in hele zinnen»).`
-          : `Too few sentences: found ${rawSentences.length}, minimum required is ${minS} full sentences ('Schrijf in hele zinnen').`
+          ? (explicitMin
+            ? `Слишком мало предложений: найдено ${rawSentences.length}, в задании требуется минимум ${minS} полных предложения («Schrijf in hele zinnen»).`
+            : `Мало предложений: найдено ${rawSentences.length}, ориентир тренажёра — от ${minS} полных предложений («Schrijf in hele zinnen»).`)
+          : (explicitMin
+            ? `Too few sentences: found ${rawSentences.length}, this task asks for at least ${minS} full sentences ('Schrijf in hele zinnen').`
+            : `Few sentences: found ${rawSentences.length}, trainer benchmark is ${minS}+ full sentences ('Schrijf in hele zinnen').`)
       });
     } else {
       checks.push({
         level: "ok",
         text: isRu
-          ? `✓ Количество предложений: ${rawSentences.length} (норма DUO: от ${minS}).`
-          : `✓ Sentence count: ${rawSentences.length} (DUO minimum: ${minS}).`
+          ? (explicitMin
+            ? `✓ Количество предложений: ${rawSentences.length} (минимум по заданию: ${minS}).`
+            : `✓ Количество предложений: ${rawSentences.length} (ориентир тренажёра: от ${minS}).`)
+          : (explicitMin
+            ? `✓ Sentence count: ${rawSentences.length} (task minimum: ${minS}).`
+            : `✓ Sentence count: ${rawSentences.length} (trainer benchmark: ${minS}+).`)
       });
     }
 
@@ -342,20 +352,20 @@ window.SchrijvenEvaluator = (function () {
     for (const w of warnings) checks.push({ level: "err", text: w });
 
     // Coherentie connectors
-    const hasConnector = /\b(en|maar|want|dus|omdat|daarom|ook|als|dan|toen|zodat)\b/i.test(text);
+    const hasConnector = /\b(en|of|maar|want|dus|omdat|daarom|daardoor|ook|als|dan|toen|zodat)\b/i.test(text);
     if (hasConnector) {
       checks.push({
         level: "ok",
         text: isRu
-          ? "✓ Использованы слова-связки (en / maar / want / omdat / ook / dus) — хорошо для Coherentie."
-          : "✓ Linking words used (en / maar / want / omdat / ook / dus) — good for Coherentie."
+          ? "✓ Использованы слова-связки (en / maar / want / omdat / ook / dus) — помогает связности текста (Coherentie)."
+          : "✓ Linking words used (en / maar / want / omdat / ook / dus) — supports text cohesion (Coherentie)."
       });
     } else {
       checks.push({
         level: "warn",
         text: isRu
-          ? "Добавьте хотя бы одну связку (want, maar, en, ook, dus), чтобы гарантированно получить 1/1 за Coherentie."
-          : "Add at least one linking word (want, maar, en, ook, dus) to secure 1/1 for Coherentie."
+          ? "Проверьте, понятно ли связаны предложения. Причину или логический переход удобно ввести через want, omdat, maar или dus."
+          : "Check that your sentences connect clearly. Linking words like want, omdat, maar, or dus help introduce reasons and transitions."
       });
     }
 
@@ -363,6 +373,7 @@ window.SchrijvenEvaluator = (function () {
 
     return {
       source: "offline",
+      lang: isRu ? "ru" : "en",
       ...emptyRubric,
       checks,
       wordCount,

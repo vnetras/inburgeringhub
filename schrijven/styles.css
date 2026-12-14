@@ -673,7 +673,7 @@ body.exam-active .trainer-subbar { position: static; }
     box-sizing: border-box;
     height: 266mm;
     max-height: 266mm;
-    padding: 2mm 0 0;
+    padding: 2mm 1mm 0 0;
     display: flex;
     flex-direction: column;
     break-after: page;

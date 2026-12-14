@@ -1409,9 +1409,9 @@ window.SCHRIJVEN_EXAMS = [
   // ==================== PROEFEXAMEN 9 ====================
   {
     id: 9,
-    title: "Proefexamen 9 — Feliciteren, Werkklacht, Afzeggen & Buren",
-    subtitleRu: "Поздравление друга и встреча, жалоба начальнику на работе, отказ от приглашения на ДР, записка соседям о проблеме в подъезде.",
-    subtitleEn: "Congratulating a friend + meeting up, workplace complaint to a manager, declining a birthday invite, polite note to neighbors.",
+    title: "Proefexamen 9 — Feliciteren, Probleem op het werk, Afzeggen & Buren",
+    subtitleRu: "Поздравление друга и встреча, проблема на работе менеджеру, отказ от приглашения на день рождения, записка соседям о проблеме в подъезде.",
+    subtitleEn: "Congratulating a friend + meeting up, workplace problem to a manager, declining a birthday invite, polite note to neighbors.",
     durationMin: 40,
     tasks: [
       {
@@ -1456,15 +1456,15 @@ window.SCHRIJVEN_EXAMS = [
         },
         minSentences: 4,
         bulletChecks: [
-          { labelRu: "Есть поздравление с новой работой (gefeliciteerd / proficiat / baan / werk)", labelEn: "Congratulates on the new job (gefeliciteerd / proficiat / baan / werk)", regex: "gefeliciteerd|feliciteer|proficiat|baan|werk" },
-          { labelRu: "Предложено встретиться (afspreken / zien / vieren / samen)", labelEn: "Suggests meeting up (afspreken / zien / vieren / samen)", regex: "afsprek|zien|vieren|samen|ontmoet" },
-          { labelRu: "Названа совместная активность (eten / bowlen / film / bioscoop / koffie / wandelen / drankje)", labelEn: "Names a shared activity (eten / bowlen / film / bioscoop / koffie / wandelen / drankje)", regex: "eten|restaurant|bowl|film|bioscoop|koffie|terras|drankje|wandel|park|fiets|koken|cafe|café" },
-          { labelRu: "Объяснено, почему это интересно (want / omdat / leuk / gezellig / lekker / praten)", labelEn: "Explains why the activity is fun (want / omdat / leuk / gezellig / lekker / praten)", regex: "want|omdat|leuk|gezellig|lekker|praten|fijn|ontspan|goed" },
-          { labelRu: "Указано, когда встретиться (день/время)", labelEn: "States when to meet (day/time)", regex: "maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|weekend|morgen|volgende\\s+week|\\d{1,2}[.:]\\d{2}|uur|avond|middag" }
+          { labelRu: "Есть поздравление (gefeliciteerd / proficiat / van harte)", labelEn: "Congratulates on the new job (gefeliciteerd / proficiat / van harte)", regex: "\\b(gefeliciteerd|feliciteer|proficiat|van\\s+harte|blij\\s+voor\\s+je)\\b" },
+          { labelRu: "Предложено встретиться или отметить (afspreken / vieren / zullen we)", labelEn: "Suggests meeting up or celebrating (afspreken / vieren / zullen we)", regex: "\\b(afsprek\\w*|afspraak|vieren|samen\\s+(iets|gaan|doen|eten|drinken|uit)|zullen\\s+we|elkaar\\s+zien)\\b" },
+          { labelRu: "Названа совместная активность (uit eten / bowlen / zwemmen / film / koffie / wandelen)", labelEn: "Names a shared activity (uit eten / bowlen / zwemmen / film / koffie / wandelen)", regex: "\\b(uit\\s+eten|restaurant|bowl\\w*|film|bioscoop|koffie\\s+drinken|terras|drankje|wandel\\w*|zwemm?\\w*|fiets\\w*|museum|park|koken|cafe|café|pannenkoek\\w*|pizza|barbecue|bbq|concert|voetbal\\w*|tennis\\w*)\\b" },
+          { labelRu: "Объяснено, почему это интересно (want / omdat / ik vind ... leuk)", labelEn: "Explains why the activity is fun (want / omdat / ik vind ... leuk)", regex: "\\b(want|omdat)\\b|\\b(ik\\s+vind|vind\\s+ik)\\b[^.!?]{0,35}\\b(leuk|gezellig|fijn|lekker)\\b" },
+          { labelRu: "Указано время/день встречи (kun je ... / op zaterdag / 19.00 uur)", labelEn: "States when to meet (kun je ... / op zaterdag / 19.00 uur)", regex: "\\b(kun\\s+je|kan\\s+je|heb\\s+je\\s+[^.!?]{0,25}tijd|op\\s+(maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)|volgende\\s+week|dit\\s+weekend|komend\\w*\\s+weekend|morgen\\w*|\\d{1,2}[.:]\\d{2}|\\d{1,2}\\s*uur|(maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)(ochtend|middag|avond))\\b" }
         ],
-        modelAnswerNl: "Gefeliciteerd met je nieuwe baan!\nIk wil graag met je afspreken om het te vieren.\nZullen we samen uit eten gaan bij het Italiaanse restaurant?\nIk vind dat heel leuk, want het eten is lekker en we kunnen gezellig praten.\nKun je zaterdagavond om 19.00 uur?\n\n[Uw naam]",
-        modelAnswerRu: "Поздравляю с новой работой!\nЯ очень хочу встретиться с тобой, чтобы это отпраздновать.\nДавай сходим вместе поужинать в итальянский ресторан?\nМне это очень нравится, потому что еда там вкусная и мы сможем уютно поболтать.\nТы можешь в субботу вечером в 19:00?\n\n[Ваше имя]",
-        modelAnswerEn: "Congratulations on your new job!\nI would love to meet up with you to celebrate.\nShall we go out for dinner together at the Italian restaurant?\nI really like that because the food is delicious and we can have a nice chat.\nAre you free on Saturday evening at 19:00?\n\n[Your name]"
+        modelAnswerNl: "Gefeliciteerd met je nieuwe baan!\nIk wil graag met je afspreken om het te vieren.\nZullen we samen uit eten gaan bij het Italiaanse restaurant?\nIk vind dat heel leuk, want het eten is lekker en we kunnen gezellig praten.\nKun je zaterdag om 19.00 uur afspreken?\n\n[Uw naam]",
+        modelAnswerRu: "Поздравляю с новой работой!\nЯ очень хочу встретиться с тобой, чтобы это отпраздновать.\nДавай сходим вместе поужинать в итальянский ресторан?\nМне это очень нравится, потому что еда там вкусная и мы сможем уютно поболтать.\nТы можешь встретиться в субботу в 19:00?\n\n[Ваше имя]",
+        modelAnswerEn: "Congratulations on your new job!\nI would love to meet up with you to celebrate.\nShall we go out for dinner together at the Italian restaurant?\nI really like that because the food is delicious and we can have a nice chat.\nCan you meet up on Saturday at 19:00?\n\n[Your name]"
       },
       {
         id: "e9_t2",
@@ -1472,25 +1472,25 @@ window.SCHRIJVEN_EXAMS = [
         tone: "formal",
         maxPoints: 10,
         titleNl: "Probleem op het werk melden aan uw manager",
-        titleRu: "Жалоба начальнику на неудобные условия работы",
+        titleRu: "Проблема на работе — письмо менеджеру",
         titleEn: "Report a workplace problem to your manager",
         contextNl: "U werkt elke avond vanaf 18.00 uur in het magazijn van een winkel. De gangpaden staan vaak vol met lege dozen en karren, waardoor u niet goed kunt werken. U stuurt een e-mail aan uw manager, meneer De Vries.",
-        contextRu: "Вы работаете каждый вечер с 18:00 на складе магазина. Проходы часто заставлены пустыми коробками и тележками, из-за чего вы не можете нормально работать. Напишите e-mail начальнику, господину Де Врису.",
+        contextRu: "Вы работаете каждый вечер с 18:00 на складе магазина. Проходы часто заставлены пустыми коробками и тележками, из-за чего вы не можете нормально работать. Напишите e-mail менеджеру, господину Де Врису.",
         contextEn: "You work every evening from 18:00 in a store warehouse. The aisles are often blocked with empty boxes and carts, making it hard to do your job. Send an email to your manager, Mr. De Vries.",
         bulletsNl: [
           "Vertel dat u niet fijn kunt werken.",
           "Vertel ook waarom u niet fijn kunt werken.",
-          "Schrijf uw manager wat u wilt."
+          "Schrijf wat u graag wilt."
         ],
         bulletsRu: [
           "Сообщите, что вам неудобно работать.",
           "Объясните, почему именно вы не можете нормально работать.",
-          "Напишите начальнику, чего вы хотите (ваша просьба/решение)."
+          "Напишите, чего вы хотите (ваша просьба/решение)."
         ],
         bulletsEn: [
           "Explain that you cannot work comfortably.",
           "Explain why you cannot work properly.",
-          "Write to your manager what you want to happen."
+          "Write what you would like to happen."
         ],
         instructionNl: "Schrijf de e-mail. Schrijf in hele zinnen.",
         emailMeta: {
@@ -1502,13 +1502,13 @@ window.SCHRIJVEN_EXAMS = [
         },
         minSentences: 3,
         bulletChecks: [
-          { labelRu: "Сказано, что неудобно работать (niet fijn / niet goed werken / probleem / lastig)", labelEn: "States you cannot work comfortably (niet fijn / niet goed werken / probleem / lastig)", regex: "niet\\s+(fijn|goed)|vervelend|probleem|lastig|moeilijk|werken" },
-          { labelRu: "Объяснена причина (dozen / karren / gangpad / magazijn / vol / doorlopen)", labelEn: "Explains the reason (dozen / karren / gangpad / magazijn / vol / doorlopen)", regex: "dozen|doos|kar|gangpad|magazijn|vol|spullen|doorlopen|weg|plaats" },
-          { labelRu: "Сформулирована просьба к начальнику (opruimen / wil graag / kunt u / collega / oplossing)", labelEn: "States what you want from the manager (opruimen / wil graag / kunt u / collega / oplossing)", regex: "opruim|weg|wil\\s+graag|kunt\\s+u|vraag|collega|oplossing|praten|afspraak|leeg" }
+          { labelRu: "Сказано, что неудобно работать (niet fijn / niet goed werken / probleem / lastig)", labelEn: "States you cannot work comfortably (niet fijn / niet goed werken / probleem / lastig)", regex: "\\b(niet\\s+(fijn|goed|prettig|veilig)\\s+werken|kan\\s+[^.!?]{0,20}niet\\s+(fijn|goed)|vervelend|probleem|lastig|moeilijk\\s+(werken|om\\s+te\\s+werken)|klacht)\\b" },
+          { labelRu: "Объяснена причина (dozen / karren / in de gang / vol / niet langs)", labelEn: "Explains the reason (dozen / karren / in de gang / vol / niet langs)", regex: "\\b(dozen|doos|karren|kar|gangpad\\w*|in\\s+de\\s+gang|vol\\s+met|niet\\s+(er\\s+)?langs|niet\\s+doorlopen|in\\s+de\\s+weg|blokkeer\\w*)\\b" },
+          { labelRu: "Сформулирована просьба к менеджеру (kunt u / wilt u / opruimen / gang vrij)", labelEn: "States what you want from the manager (kunt u / wilt u / opruimen / gang vrij)", regex: "\\b(opruim\\w*|weg\\s*haal\\w*|weghalen|zorgen\\s+dat|vrij\\s+blijf\\w*|leeg\\s+blijf\\w*|wil\\s+graag\\s+dat|kunt\\s+u|wilt\\s+u|zou\\s+u|oplossing|praten\\s+over)\\b" }
         ],
-        modelAnswerNl: "Ik wil u vertellen dat ik in het magazijn niet fijn kan werken.\nDe gangpaden staan elke avond vol met lege dozen en karren, dus ik kan niet goed doorlopen.\nIk wil graag dat de collega's overdag de lege dozen op tijd opruimen.\n\n[Uw naam]",
-        modelAnswerRu: "Я хочу сообщить вам, что мне неудобно работать на складе.\nПроходы каждый вечер заставлены пустыми коробками и тележками, поэтому я не могу нормально пройти.\nЯ хотел(а) бы, чтобы коллеги днём вовремя убирали пустые коробки.\n\n[Ваше имя]",
-        modelAnswerEn: "I want to let you know that I cannot work comfortably in the warehouse.\nThe aisles are full of empty boxes and carts every evening, so I cannot walk through properly.\nI would like the daytime colleagues to clear away the empty boxes on time.\n\n[Your name]"
+        modelAnswerNl: "Ik kan niet goed werken in het magazijn.\nEr staan veel dozen en karren in de gang.\nIk kan er niet langs.\nKunt u zorgen dat de gang vrij blijft?\n\n[Uw naam]",
+        modelAnswerRu: "Я не могу нормально работать на складе.\nВ проходе стоит много коробок и тележек.\nЯ не могу там пройти.\nНе могли бы вы позаботиться о том, чтобы проход оставался свободным?\n\n[Ваше имя]",
+        modelAnswerEn: "I cannot work properly in the warehouse.\nThere are many boxes and carts in the aisle.\nI cannot get past them.\nCould you make sure the aisle stays clear?\n\n[Your name]"
       },
       {
         id: "e9_t3",
@@ -1549,14 +1549,14 @@ window.SCHRIJVEN_EXAMS = [
         },
         minSentences: 3,
         bulletChecks: [
-          { labelRu: "Есть поздравление с днём рождения (gefeliciteerd / jarig / verjaardag)", labelEn: "Congratulates on birthday (gefeliciteerd / jarig / verjaardag)", regex: "gefeliciteerd|feliciteer|proficiat|verjaardag|jarig" },
-          { labelRu: "Есть благодарность за приглашение (bedankt / dank / uitnodiging)", labelEn: "Thanks for the invitation (bedankt / dank / uitnodiging)", regex: "bedank|dank|uitnodiging" },
-          { labelRu: "Указано, что не можете прийти (niet komen / kan niet / helaas / jammer)", labelEn: "States you cannot attend (niet komen / kan niet / helaas / jammer)", regex: "niet\\s+komen|kan\\s+(helaas\\s+)?niet|kunt\\s+niet|helaas|jammer|afzeg" },
-          { labelRu: "Объяснена причина (ouders / bezoek / familie / want / omdat)", labelEn: "Explains the reason (ouders / bezoek / familie / want / omdat)", regex: "ouders|vader|moeder|bezoek|familie|want|omdat" }
+          { labelRu: "Есть поздравление (gefeliciteerd / van harte / proficiat)", labelEn: "Congratulates on birthday (gefeliciteerd / van harte / proficiat)", regex: "\\b(gefeliciteerd|feliciteer|proficiat|van\\s+harte|fijne\\s+verjaardag)\\b" },
+          { labelRu: "Есть благодарность (bedankt / dank je wel)", labelEn: "Thanks for the invitation (bedankt / dank je wel)", regex: "\\b(bedank\\w*|dank\\s+(je|u))\\b" },
+          { labelRu: "Указано, что не сможете прийти (kan niet komen / ben er niet bij)", labelEn: "States you cannot attend (kan niet komen / ben er niet bij)", regex: "\\b(niet\\s+komen|kan\\s+([^.!?]{0,20}\\s+)?niet\\s+(komen|erbij)|kom\\s+([^.!?]{0,15}\\s+)?niet|ben\\s+er\\s+([^.!?]{0,20}\\s+)?niet\\s+bij|afzeg\\w*|lukt\\s+([^.!?]{0,15}\\s+)?niet)\\b" },
+          { labelRu: "Объяснена причина (want / omdat / ouders komen op bezoek)", labelEn: "Explains the reason (want / omdat / ouders komen op bezoek)", regex: "\\b(want|omdat|op\\s+bezoek|familie\\s+komt|ben\\s+weg|op\\s+vakantie|moet\\s+werken)\\b" }
         ],
-        modelAnswerNl: "Alvast gefeliciteerd met je verjaardag!\nBedankt voor de leuke uitnodiging voor je feest.\nIk kan zaterdag helaas niet komen.\nMijn ouders komen dat weekend bij mij op bezoek.\n\n[Uw naam]",
-        modelAnswerRu: "Заранее поздравляю с днём рождения!\nСпасибо за классное приглашение на праздник.\nВ субботу я, к сожалению, не смогу прийти.\nНа эти выходные ко мне приезжают родители.\n\n[Ваше имя]",
-        modelAnswerEn: "Happy birthday in advance!\nThank you for the lovely invitation to your party.\nUnfortunately, I cannot come on Saturday.\nMy parents are coming to visit me that weekend.\n\n[Your name]"
+        modelAnswerNl: "Alvast gefeliciteerd met je verjaardag!\nBedankt voor de leuke uitnodiging voor je feest.\nIk kan zaterdag helaas niet komen, want mijn ouders komen op bezoek.\n\n[Uw naam]",
+        modelAnswerRu: "Заранее поздравляю с днём рождения!\nСпасибо за классное приглашение на праздник.\nВ субботу я, к сожалению, не смогу прийти, потому что ко мне приезжают родители.\n\n[Ваше имя]",
+        modelAnswerEn: "Happy birthday in advance!\nThank you for the lovely invitation to your party.\nUnfortunately, I cannot come on Saturday because my parents are coming to visit.\n\n[Your name]"
       },
       {
         id: "e9_t4",
@@ -1592,13 +1592,13 @@ window.SCHRIJVEN_EXAMS = [
         },
         minSentences: 3,
         bulletChecks: [
-          { labelRu: "Описана проблема (fietsen / hal / voordeur / moeilijk langs / vol / blokkeren)", labelEn: "Describes the problem (fietsen / hal / voordeur / moeilijk langs / vol / blokkeren)", regex: "fiets|hal|gang|voordeur|deur|langs|door|kinderwagen|boodschappen|vol|staan" },
-          { labelRu: "Сформулирована просьба к соседям (buiten / schuur / berging / rek / niet in de hal / wilt u / zet)", labelEn: "States what you want neighbors to do (buiten / schuur / berging / rek / niet in de hal / wilt u / zet)", regex: "buiten|schuur|berging|rek|stalling|niet\\s+in\\s+de\\s+hal|wilt\\s+u|kunt\\s+u|zet|plaats|vrij" },
-          { labelRu: "Есть благодарность соседям (bedankt / dank / fijn / begrip)", labelEn: "Thanks the neighbors (bedankt / dank / fijn / begrip)", regex: "bedank|dank|begrip|medewerking" }
+          { labelRu: "Описана проблема (fietsen / in de hal / moeilijk langs / kinderwagen)", labelEn: "Describes the problem (fietsen / in de hal / moeilijk langs / kinderwagen)", regex: "\\b(fiets\\w*|kinderwagen|boodschappen|moeilijk\\s+langs|niet\\s+langs|in\\s+de\\s+hal|in\\s+de\\s+gang|bij\\s+de\\s+voordeur|blokkeer\\w*)\\b" },
+          { labelRu: "Сформулирована просьба к соседям (wilt u / kunt u / buiten / berging / schuur)", labelEn: "States what you want neighbors to do (wilt u / kunt u / buiten / berging / schuur)", regex: "\\b(buiten\\s+(zet|plaats|parkeer)\\w*|in\\s+de\\s+(schuur|berging|stalling)|fietsenrek|niet\\s+in\\s+de\\s+hal|wilt\\s+u|kunt\\s+u|alstublieft|hal\\s+vrij|gang\\s+vrij|ergens\\s+anders\\s+(zet|plaats)\\w*)\\b" },
+          { labelRu: "Есть благодарность соседям (bedankt / dank u wel)", labelEn: "Thanks the neighbors (bedankt / dank u wel)", regex: "\\b(bedank\\w*|dank\\s+(u|je)|hartelijk\\s+dank)\\b" }
         ],
-        modelAnswerNl: "In de hal bij de voordeur staan vaak veel fietsen, en daardoor kunnen wij er moeilijk langs.\nWilt u alstublieft uw fiets buiten of in de berging zetten?\nAlvast hartelijk bedankt voor uw begrip!\n\n[Uw naam]",
-        modelAnswerRu: "В холле у входной двери часто стоит много велосипедов, и из-за этого нам трудно пройти.\nПожалуйста, ставьте свой велосипед на улице или в кладовой (berging).\nЗаранее большое спасибо за понимание!\n\n[Ваше имя]",
-        modelAnswerEn: "There are often many bicycles in the hallway by the front door, which makes it hard for us to get past.\nCould you please park your bicycle outside or in the storage room?\nThank you very much in advance for your understanding!\n\n[Your name]"
+        modelAnswerNl: "Er staan vaak veel fietsen in de hal.\nMet de kinderwagen kan ik er moeilijk langs.\nWilt u alstublieft uw fiets buiten of in de berging zetten?\nAlvast hartelijk bedankt voor uw begrip!\n\n[Uw naam]",
+        modelAnswerRu: "В холле часто стоит много велосипедов.\nС коляской мне там трудно пройти.\nПожалуйста, ставьте свой велосипед на улице или в кладовой (berging).\nЗаранее большое спасибо за понимание!\n\n[Ваше имя]",
+        modelAnswerEn: "There are often many bicycles in the hallway.\nWith the stroller it is hard for me to get past.\nCould you please park your bicycle outside or in the storage room?\nThank you very much in advance for your understanding!\n\n[Your name]"
       }
     ]
   }
