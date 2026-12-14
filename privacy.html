@@ -66,7 +66,7 @@
         <p>In the Schrijven A2 trainer, the self-check checklist and “Copy for AI” button work 100% locally inside your browser without sending your text anywhere.</p>
         <ul>
           <li><strong>Built-in AI Check (<code>/api/grade</code>):</strong> Only activated when you click <em>Check with AI</em>. To prevent automated abuse, we lazily load <strong>Cloudflare Turnstile</strong> (Cloudflare, Inc.) on click. Your submitted answer text or compressed handwritten photo (re-encoded in your browser to remove EXIF/GPS metadata) is forwarded to the <strong>Google Gemini API</strong> (Google LLC, United States — covered by the EU–US Data Privacy Framework) solely to generate A2 study feedback. <strong>InburgeringHub does not store your answers or photos on its servers.</strong> Please use fictional personal details (no real name, address, or BSN) in practice tasks.</li>
-          <li><strong>Rate-Limit Counter (GDPR Art. 6(1)(f) — Legitimate Interest):</strong> To enforce the free daily limit (8 checks per day per IP, IPv6 truncated to <code>/64</code>), we store a pseudonymous daily salted SHA-256 hash of your IP address in Cloudflare KV for <strong>25 hours</strong>, after which it expires automatically.</li>
+          <li><strong>Rate-Limit Counter (GDPR Art. 6(1)(f) — Legitimate Interest):</strong> To enforce the free daily limit (30 checks per day per IP, IPv6 truncated to <code>/64</code>), we store a pseudonymous daily salted SHA-256 hash of your IP address in Cloudflare KV for <strong>25 hours</strong>, after which it expires automatically.</li>
         </ul>
 
         <h2>3. Hosting &amp; Cookieless First-Party Analytics (Cloudflare EU)</h2>
@@ -95,7 +95,7 @@
         <p>В тренажёре Schrijven A2 чек-лист самопроверки и кнопка «Скопировать для AI» работают на 100% внутри браузера без отправки ваших текстов куда-либо.</p>
         <ul>
           <li><strong>Встроенная AI-проверка (<code>/api/grade</code>):</strong> запускается только по вашему нажатию <em>«Проверить через AI»</em>. Для защиты от ботов при клике лениво загружается <strong>Cloudflare Turnstile</strong> (Cloudflare, Inc.). Отправленный текст или пережатое в браузере фото рукописи (при сжатии удаляются EXIF и геометки) передаются в <strong>Google Gemini API</strong> (Google LLC, США — в рамках EU–US Data Privacy Framework) исключительно для формирования учебного разбора уровня A2. <strong>Серверы InburgeringHub не сохраняют ваши ответы и фотографии.</strong> Используйте в учебных заданиях вымышленные личные данные.</li>
-          <li><strong>Счётчик дневного лимита (ст. 6(1)(f) GDPR — законный интерес):</strong> для защиты от злоупотреблений (8 проверок/день с IP, IPv6 усекается до <code>/64</code>) в Cloudflare KV на <strong>25 часов</strong> сохраняется псевдонимный солёный SHA-256 хеш IP-адреса, после чего он автоматически удаляется.</li>
+          <li><strong>Счётчик дневного лимита (ст. 6(1)(f) GDPR — законный интерес):</strong> для защиты от злоупотреблений (30 проверок/день с IP, IPv6 усекается до <code>/64</code>) в Cloudflare KV на <strong>25 часов</strong> сохраняется псевдонимный солёный SHA-256 хеш IP-адреса, после чего он автоматически удаляется.</li>
         </ul>
 
         <h2>3. Хостинг и обезличенная веб-аналитика без cookies (Cloudflare EU)</h2>

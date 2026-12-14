@@ -1,6 +1,6 @@
 import { TASKS_BY_ID } from "./_tasks.js";
 
-const IP_DAILY_LIMIT = 8;
+const IP_DAILY_LIMIT = 30;
 const GLOBAL_DAILY_LIMIT = 300;
 const KV_TTL_SECONDS = 90000; // 25 hours
 const MAX_BODY_BYTES = 2_200_000;
@@ -445,13 +445,13 @@ ${candidateSection}`;
           "Content-Type": "application/json",
           "x-goog-api-key": apiKey
         },
-        signal: AbortSignal.timeout(25_000),
+        signal: AbortSignal.timeout(35_000),
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: sysPrompt }] },
           contents: [{ role: "user", parts }],
           generationConfig: {
-            maxOutputTokens: 2048,
-            thinkingConfig: { thinkingLevel: "LOW" },
+            maxOutputTokens: 4096,
+            thinkingConfig: { thinkingLevel: "MEDIUM" },
             responseMimeType: "application/json",
             responseSchema: buildResponseSchema(isForm)
           }

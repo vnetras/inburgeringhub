@@ -231,7 +231,7 @@
     aiLoading: false,
     aiError: "",
     aiRemaining: null,
-    aiLimit: 8,
+    aiLimit: 30,
     copyFeedback: ""
   };
 
