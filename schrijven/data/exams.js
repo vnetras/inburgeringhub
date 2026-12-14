@@ -1404,6 +1404,203 @@ window.SCHRIJVEN_EXAMS = [
         modelAnswerEn: "Unfortunately, I cannot come to the first class next Monday.\nMy daughter has a school performance that evening.\nCan I make up the class or get the homework by email?\nOn the other Mondays I can attend.\n\n[Your name]"
       }
     ]
+  },
+
+  // ==================== PROEFEXAMEN 9 ====================
+  {
+    id: 9,
+    title: "Proefexamen 9 — Feliciteren, Werkklacht, Afzeggen & Buren",
+    subtitleRu: "Поздравление друга и встреча, жалоба начальнику на работе, отказ от приглашения на ДР, записка соседям о проблеме в подъезде.",
+    subtitleEn: "Congratulating a friend + meeting up, workplace complaint to a manager, declining a birthday invite, polite note to neighbors.",
+    durationMin: 40,
+    tasks: [
+      {
+        id: "e9_t1",
+        type: "email",
+        tone: "informal",
+        maxPoints: 10,
+        titleNl: "Feliciteren met een nieuwe baan",
+        titleRu: "Поздравить друга с новой работой и договориться о встрече",
+        titleEn: "Congratulate a friend on a new job and plan to meet",
+        contextNl: "Uw vriend Bram heeft een nieuwe baan gevonden. U bent heel blij voor hem. U schrijft hem een e-mail.",
+        contextRu: "Ваш друг Брам нашёл новую работу. Вы очень рады за него и пишете ему e-mail.",
+        contextEn: "Your friend Bram has found a new job. You are very happy for him and write him an email.",
+        bulletsNl: [
+          "Feliciteer Bram met zijn nieuwe baan.",
+          "Schrijf dat u graag wilt afspreken om het te vieren.",
+          "Noem een leuke activiteit om samen te doen.",
+          "Vertel waarom u dat een leuke activiteit vindt.",
+          "Schrijf wanneer u wilt afspreken."
+        ],
+        bulletsRu: [
+          "Поздравьте Брама с новой работой.",
+          "Напишите, что хотите встретиться, чтобы это отпраздновать.",
+          "Назовите интересное занятие, которое можно сделать вместе.",
+          "Объясните, почему вам нравится это занятие.",
+          "Напишите, когда вы хотите встретиться."
+        ],
+        bulletsEn: [
+          "Congratulate Bram on his new job.",
+          "Write that you would like to meet up to celebrate.",
+          "Name a fun activity to do together.",
+          "Explain why you think that is a fun activity.",
+          "Write when you would like to meet."
+        ],
+        instructionNl: "U mag de informatie zelf verzinnen. Schrijf de e-mail. Schrijf in hele zinnen.",
+        emailMeta: {
+          from: "kandidaat@mail.nl",
+          to: "bram@mail.nl",
+          subject: "Gefeliciteerd!",
+          salutation: "Hoi Bram,",
+          closing: "Groetjes,"
+        },
+        minSentences: 4,
+        bulletChecks: [
+          { labelRu: "Есть поздравление с новой работой (gefeliciteerd / proficiat / baan / werk)", labelEn: "Congratulates on the new job (gefeliciteerd / proficiat / baan / werk)", regex: "gefeliciteerd|feliciteer|proficiat|baan|werk" },
+          { labelRu: "Предложено встретиться (afspreken / zien / vieren / samen)", labelEn: "Suggests meeting up (afspreken / zien / vieren / samen)", regex: "afsprek|zien|vieren|samen|ontmoet" },
+          { labelRu: "Названа совместная активность (eten / bowlen / film / bioscoop / koffie / wandelen / drankje)", labelEn: "Names a shared activity (eten / bowlen / film / bioscoop / koffie / wandelen / drankje)", regex: "eten|restaurant|bowl|film|bioscoop|koffie|terras|drankje|wandel|park|fiets|koken|cafe|café" },
+          { labelRu: "Объяснено, почему это интересно (want / omdat / leuk / gezellig / lekker / praten)", labelEn: "Explains why the activity is fun (want / omdat / leuk / gezellig / lekker / praten)", regex: "want|omdat|leuk|gezellig|lekker|praten|fijn|ontspan|goed" },
+          { labelRu: "Указано, когда встретиться (день/время)", labelEn: "States when to meet (day/time)", regex: "maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|weekend|morgen|volgende\\s+week|\\d{1,2}[.:]\\d{2}|uur|avond|middag" }
+        ],
+        modelAnswerNl: "Gefeliciteerd met je nieuwe baan!\nIk wil graag met je afspreken om het te vieren.\nZullen we samen uit eten gaan bij het Italiaanse restaurant?\nIk vind dat heel leuk, want het eten is lekker en we kunnen gezellig praten.\nKun je zaterdagavond om 19.00 uur?\n\n[Uw naam]",
+        modelAnswerRu: "Поздравляю с новой работой!\nЯ очень хочу встретиться с тобой, чтобы это отпраздновать.\nДавай сходим вместе поужинать в итальянский ресторан?\nМне это очень нравится, потому что еда там вкусная и мы сможем уютно поболтать.\nТы можешь в субботу вечером в 19:00?\n\n[Ваше имя]",
+        modelAnswerEn: "Congratulations on your new job!\nI would love to meet up with you to celebrate.\nShall we go out for dinner together at the Italian restaurant?\nI really like that because the food is delicious and we can have a nice chat.\nAre you free on Saturday evening at 19:00?\n\n[Your name]"
+      },
+      {
+        id: "e9_t2",
+        type: "email",
+        tone: "formal",
+        maxPoints: 10,
+        titleNl: "Probleem op het werk melden aan uw manager",
+        titleRu: "Жалоба начальнику на неудобные условия работы",
+        titleEn: "Report a workplace problem to your manager",
+        contextNl: "U werkt elke avond vanaf 18.00 uur in het magazijn van een winkel. De gangpaden staan vaak vol met lege dozen en karren, waardoor u niet goed kunt werken. U stuurt een e-mail aan uw manager, meneer De Vries.",
+        contextRu: "Вы работаете каждый вечер с 18:00 на складе магазина. Проходы часто заставлены пустыми коробками и тележками, из-за чего вы не можете нормально работать. Напишите e-mail начальнику, господину Де Врису.",
+        contextEn: "You work every evening from 18:00 in a store warehouse. The aisles are often blocked with empty boxes and carts, making it hard to do your job. Send an email to your manager, Mr. De Vries.",
+        bulletsNl: [
+          "Vertel dat u niet fijn kunt werken.",
+          "Vertel ook waarom u niet fijn kunt werken.",
+          "Schrijf uw manager wat u wilt."
+        ],
+        bulletsRu: [
+          "Сообщите, что вам неудобно работать.",
+          "Объясните, почему именно вы не можете нормально работать.",
+          "Напишите начальнику, чего вы хотите (ваша просьба/решение)."
+        ],
+        bulletsEn: [
+          "Explain that you cannot work comfortably.",
+          "Explain why you cannot work properly.",
+          "Write to your manager what you want to happen."
+        ],
+        instructionNl: "Schrijf de e-mail. Schrijf in hele zinnen.",
+        emailMeta: {
+          from: "kandidaat@mail.nl",
+          to: "devries@winkelnoord.nl",
+          subject: "Werk in het magazijn",
+          salutation: "Beste meneer De Vries,",
+          closing: "Met vriendelijke groet,"
+        },
+        minSentences: 3,
+        bulletChecks: [
+          { labelRu: "Сказано, что неудобно работать (niet fijn / niet goed werken / probleem / lastig)", labelEn: "States you cannot work comfortably (niet fijn / niet goed werken / probleem / lastig)", regex: "niet\\s+(fijn|goed)|vervelend|probleem|lastig|moeilijk|werken" },
+          { labelRu: "Объяснена причина (dozen / karren / gangpad / magazijn / vol / doorlopen)", labelEn: "Explains the reason (dozen / karren / gangpad / magazijn / vol / doorlopen)", regex: "dozen|doos|kar|gangpad|magazijn|vol|spullen|doorlopen|weg|plaats" },
+          { labelRu: "Сформулирована просьба к начальнику (opruimen / wil graag / kunt u / collega / oplossing)", labelEn: "States what you want from the manager (opruimen / wil graag / kunt u / collega / oplossing)", regex: "opruim|weg|wil\\s+graag|kunt\\s+u|vraag|collega|oplossing|praten|afspraak|leeg" }
+        ],
+        modelAnswerNl: "Ik wil u vertellen dat ik in het magazijn niet fijn kan werken.\nDe gangpaden staan elke avond vol met lege dozen en karren, dus ik kan niet goed doorlopen.\nIk wil graag dat de collega's overdag de lege dozen op tijd opruimen.\n\n[Uw naam]",
+        modelAnswerRu: "Я хочу сообщить вам, что мне неудобно работать на складе.\nПроходы каждый вечер заставлены пустыми коробками и тележками, поэтому я не могу нормально пройти.\nЯ хотел(а) бы, чтобы коллеги днём вовремя убирали пустые коробки.\n\n[Ваше имя]",
+        modelAnswerEn: "I want to let you know that I cannot work comfortably in the warehouse.\nThe aisles are full of empty boxes and carts every evening, so I cannot walk through properly.\nI would like the daytime colleagues to clear away the empty boxes on time.\n\n[Your name]"
+      },
+      {
+        id: "e9_t3",
+        type: "email",
+        tone: "informal",
+        maxPoints: 10,
+        titleNl: "Afzeggen voor een verjaardagsfeest",
+        titleRu: "Вежливый отказ от приглашения коллеги на день рождения",
+        titleEn: "Politely decline a colleague's birthday invitation",
+        contextNl: "Uw collega Nadia is zaterdag jarig. Zij heeft u uitgenodigd voor haar verjaardagsfeest. U kunt helaas niet komen, want uw ouders komen dat weekend op bezoek. U stuurt haar een e-mail.",
+        contextRu: "У вашей коллеги Нади в субботу день рождения, она пригласила вас на праздник. Вы, к сожалению, не можете прийти, потому что на эти выходные приезжают ваши родители. Напишите ей e-mail.",
+        contextEn: "Your colleague Nadia has her birthday on Saturday and invited you to her birthday party. Unfortunately you cannot come because your parents are visiting that weekend. Send her an email.",
+        bulletsNl: [
+          "Feliciteer uw collega met haar verjaardag.",
+          "Bedank haar voor de uitnodiging.",
+          "Vertel dat u niet kunt komen.",
+          "Vertel waarom u niet kunt komen."
+        ],
+        bulletsRu: [
+          "Поздравьте коллегу с днём рождения.",
+          "Поблагодарите её за приглашение.",
+          "Сообщите, что вы не сможете прийти.",
+          "Объясните, почему вы не сможете прийти."
+        ],
+        bulletsEn: [
+          "Congratulate your colleague on her birthday.",
+          "Thank her for the invitation.",
+          "Tell her that you cannot come.",
+          "Explain why you cannot come."
+        ],
+        instructionNl: "Schrijf de e-mail. Schrijf in hele zinnen.",
+        emailMeta: {
+          from: "kandidaat@mail.nl",
+          to: "nadia@mail.nl",
+          subject: "RE: Uitnodiging verjaardag",
+          salutation: "Hoi Nadia,",
+          closing: "Groetjes,"
+        },
+        minSentences: 3,
+        bulletChecks: [
+          { labelRu: "Есть поздравление с днём рождения (gefeliciteerd / jarig / verjaardag)", labelEn: "Congratulates on birthday (gefeliciteerd / jarig / verjaardag)", regex: "gefeliciteerd|feliciteer|proficiat|verjaardag|jarig" },
+          { labelRu: "Есть благодарность за приглашение (bedankt / dank / uitnodiging)", labelEn: "Thanks for the invitation (bedankt / dank / uitnodiging)", regex: "bedank|dank|uitnodiging" },
+          { labelRu: "Указано, что не можете прийти (niet komen / kan niet / helaas / jammer)", labelEn: "States you cannot attend (niet komen / kan niet / helaas / jammer)", regex: "niet\\s+komen|kan\\s+(helaas\\s+)?niet|kunt\\s+niet|helaas|jammer|afzeg" },
+          { labelRu: "Объяснена причина (ouders / bezoek / familie / want / omdat)", labelEn: "Explains the reason (ouders / bezoek / familie / want / omdat)", regex: "ouders|vader|moeder|bezoek|familie|want|omdat" }
+        ],
+        modelAnswerNl: "Alvast gefeliciteerd met je verjaardag!\nBedankt voor de leuke uitnodiging voor je feest.\nIk kan zaterdag helaas niet komen.\nMijn ouders komen dat weekend bij mij op bezoek.\n\n[Uw naam]",
+        modelAnswerRu: "Заранее поздравляю с днём рождения!\nСпасибо за классное приглашение на праздник.\nВ субботу я, к сожалению, не смогу прийти.\nНа эти выходные ко мне приезжают родители.\n\n[Ваше имя]",
+        modelAnswerEn: "Happy birthday in advance!\nThank you for the lovely invitation to your party.\nUnfortunately, I cannot come on Saturday.\nMy parents are coming to visit me that weekend.\n\n[Your name]"
+      },
+      {
+        id: "e9_t4",
+        type: "note",
+        tone: "neutral",
+        maxPoints: 10,
+        titleNl: "Briefje aan de buren over fietsen in de hal",
+        titleRu: "Вежливая записка соседям о велосипедах в подъезде",
+        titleEn: "Polite note to neighbors about bicycles in the hallway",
+        contextNl: "U woont in een flat. In de kleine hal bij de voordeur staan vaak veel fietsen. Daardoor kunt u er met boodschappen of een kinderwagen moeilijk langs. U schrijft een briefje voor alle buren in uw flat.",
+        contextRu: "Вы живёте в многоквартирном доме. В маленьком холле у входной двери часто стоит много велосипедов, из-за чего трудно пройти с покупками или коляской. Напишите записку всем соседям.",
+        contextEn: "You live in an apartment building. Many bicycles are often parked in the small entrance hallway, making it hard to pass with groceries or a stroller. Write a note to all neighbors in your building.",
+        bulletsNl: [
+          "Vertel wat het probleem is.",
+          "Schrijf wat u van de buren wilt.",
+          "Bedank de buren."
+        ],
+        bulletsRu: [
+          "Расскажите, в чём заключается проблема.",
+          "Напишите, о чём вы просите соседей.",
+          "Поблагодарите соседей."
+        ],
+        bulletsEn: [
+          "Explain what the problem is.",
+          "Write what you want the neighbors to do.",
+          "Thank the neighbors."
+        ],
+        instructionNl: "Schrijf het briefje. Schrijf in hele zinnen.",
+        noteMeta: {
+          title: "Briefje bij de voordeur",
+          salutation: "Beste buren,",
+          closing: "Met vriendelijke groet,"
+        },
+        minSentences: 3,
+        bulletChecks: [
+          { labelRu: "Описана проблема (fietsen / hal / voordeur / moeilijk langs / vol / blokkeren)", labelEn: "Describes the problem (fietsen / hal / voordeur / moeilijk langs / vol / blokkeren)", regex: "fiets|hal|gang|voordeur|deur|langs|door|kinderwagen|boodschappen|vol|staan" },
+          { labelRu: "Сформулирована просьба к соседям (buiten / schuur / berging / rek / niet in de hal / wilt u / zet)", labelEn: "States what you want neighbors to do (buiten / schuur / berging / rek / niet in de hal / wilt u / zet)", regex: "buiten|schuur|berging|rek|stalling|niet\\s+in\\s+de\\s+hal|wilt\\s+u|kunt\\s+u|zet|plaats|vrij" },
+          { labelRu: "Есть благодарность соседям (bedankt / dank / fijn / begrip)", labelEn: "Thanks the neighbors (bedankt / dank / fijn / begrip)", regex: "bedank|dank|begrip|medewerking" }
+        ],
+        modelAnswerNl: "In de hal bij de voordeur staan vaak veel fietsen, en daardoor kunnen wij er moeilijk langs.\nWilt u alstublieft uw fiets buiten of in de berging zetten?\nAlvast hartelijk bedankt voor uw begrip!\n\n[Uw naam]",
+        modelAnswerRu: "В холле у входной двери часто стоит много велосипедов, и из-за этого нам трудно пройти.\nПожалуйста, ставьте свой велосипед на улице или в кладовой (berging).\nЗаранее большое спасибо за понимание!\n\n[Ваше имя]",
+        modelAnswerEn: "There are often many bicycles in the hallway by the front door, which makes it hard for us to get past.\nCould you please park your bicycle outside or in the storage room?\nThank you very much in advance for your understanding!\n\n[Your name]"
+      }
+    ]
   }
 ];
 

@@ -455,7 +455,7 @@
     ];
 
     exam.tasks.forEach((tk, idx) => {
-      const pics = tk.pictures ? `<div class="print-pics">${tk.pictures.map((k) => window.SCHRIJVEN_VISUALS.pics[k] ? window.SCHRIJVEN_VISUALS.pics[k]() : "").join("")}</div>` : "";
+      const pics = (tk.pictures && tk.pictures.length) ? `<div class="print-pics">${tk.pictures.map((k) => window.SCHRIJVEN_VISUALS.pics[k] ? window.SCHRIJVEN_VISUALS.pics[k]() : "").join("")}</div>` : "";
       const hasHeleZinnenInstr = /schrijf\s+in\s+hele\s+zinnen/i.test(tk.instructionNl || "");
       const filteredBullets = (tk.bulletsNl || []).filter((b) => !(hasHeleZinnenInstr && /^schrijf\s+in\s+hele\s+zinnen\.?$/i.test(b.trim())));
       const bullets = filteredBullets.length ? `<ul>${filteredBullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : "";
@@ -966,7 +966,7 @@
             <div class="duo-fixed-line">${esc(task.noteMeta.salutation)}</div>
             <textarea id="main-writer" class="write-textarea" data-main-text="1"
               aria-label="${esc(t("Your Dutch note answer", "Ваш ответ на нидерландском (записка)"))}"
-              placeholder="Schrijf hier drie hele zinnen over de plaatjes..."
+              placeholder="${(task.pictures && task.pictures.length) ? "Schrijf hier drie hele zinnen over de plaatjes..." : "Schrijf hier uw briefje in hele zinnen..."}"
               spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off">${esc(ans.text)}</textarea>
             <div class="duo-fixed-line">${esc(task.noteMeta.closing)}</div>
             <div class="sig-row">

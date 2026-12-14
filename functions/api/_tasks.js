@@ -728,5 +728,60 @@ export const TASKS_BY_ID = {
     ],
     "pictures": [],
     "modelAnswerNl": "Ik kan volgende week maandag helaas niet naar de eerste les komen.\nMijn dochter heeft die avond een optreden op school.\nKan ik de les inhalen of het huiswerk per e-mail krijgen?\nOp de andere maandagen kan ik wel komen.\n\n[Uw naam]"
+  },
+  "e9_t1": {
+    "id": "e9_t1",
+    "type": "email",
+    "titleNl": "Feliciteren met een nieuwe baan",
+    "contextNl": "Uw vriend Bram heeft een nieuwe baan gevonden. U bent heel blij voor hem. U schrijft hem een e-mail.",
+    "bulletsNl": [
+      "Feliciteer Bram met zijn nieuwe baan.",
+      "Schrijf dat u graag wilt afspreken om het te vieren.",
+      "Noem een leuke activiteit om samen te doen.",
+      "Vertel waarom u dat een leuke activiteit vindt.",
+      "Schrijf wanneer u wilt afspreken."
+    ],
+    "pictures": [],
+    "modelAnswerNl": "Gefeliciteerd met je nieuwe baan!\nIk wil graag met je afspreken om het te vieren.\nZullen we samen uit eten gaan bij het Italiaanse restaurant?\nIk vind dat heel leuk, want het eten is lekker en we kunnen gezellig praten.\nKun je zaterdagavond om 19.00 uur?\n\n[Uw naam]"
+  },
+  "e9_t2": {
+    "id": "e9_t2",
+    "type": "email",
+    "titleNl": "Probleem op het werk melden aan uw manager",
+    "contextNl": "U werkt elke avond vanaf 18.00 uur in het magazijn van een winkel. De gangpaden staan vaak vol met lege dozen en karren, waardoor u niet goed kunt werken. U stuurt een e-mail aan uw manager, meneer De Vries.",
+    "bulletsNl": [
+      "Vertel dat u niet fijn kunt werken.",
+      "Vertel ook waarom u niet fijn kunt werken.",
+      "Schrijf uw manager wat u wilt."
+    ],
+    "pictures": [],
+    "modelAnswerNl": "Ik wil u vertellen dat ik in het magazijn niet fijn kan werken.\nDe gangpaden staan elke avond vol met lege dozen en karren, dus ik kan niet goed doorlopen.\nIk wil graag dat de collega's overdag de lege dozen op tijd opruimen.\n\n[Uw naam]"
+  },
+  "e9_t3": {
+    "id": "e9_t3",
+    "type": "email",
+    "titleNl": "Afzeggen voor een verjaardagsfeest",
+    "contextNl": "Uw collega Nadia is zaterdag jarig. Zij heeft u uitgenodigd voor haar verjaardagsfeest. U kunt helaas niet komen, want uw ouders komen dat weekend op bezoek. U stuurt haar een e-mail.",
+    "bulletsNl": [
+      "Feliciteer uw collega met haar verjaardag.",
+      "Bedank haar voor de uitnodiging.",
+      "Vertel dat u niet kunt komen.",
+      "Vertel waarom u niet kunt komen."
+    ],
+    "pictures": [],
+    "modelAnswerNl": "Alvast gefeliciteerd met je verjaardag!\nBedankt voor de leuke uitnodiging voor je feest.\nIk kan zaterdag helaas niet komen.\nMijn ouders komen dat weekend bij mij op bezoek.\n\n[Uw naam]"
+  },
+  "e9_t4": {
+    "id": "e9_t4",
+    "type": "note",
+    "titleNl": "Briefje aan de buren over fietsen in de hal",
+    "contextNl": "U woont in een flat. In de kleine hal bij de voordeur staan vaak veel fietsen. Daardoor kunt u er met boodschappen of een kinderwagen moeilijk langs. U schrijft een briefje voor alle buren in uw flat.",
+    "bulletsNl": [
+      "Vertel wat het probleem is.",
+      "Schrijf wat u van de buren wilt.",
+      "Bedank de buren."
+    ],
+    "pictures": [],
+    "modelAnswerNl": "In de hal bij de voordeur staan vaak veel fietsen, en daardoor kunnen wij er moeilijk langs.\nWilt u alstublieft uw fiets buiten of in de berging zetten?\nAlvast hartelijk bedankt voor uw begrip!\n\n[Uw naam]"
   }
 };
