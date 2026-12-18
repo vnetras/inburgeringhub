@@ -13,7 +13,9 @@ export const TASKS_BY_ID = {
     ],
     "pictures": [],
     "modelAnswerNl": "Ik wil mijn afspraak van morgen graag verzetten.\nIk kan helaas niet komen, want ik moet werken.\nKan ik dinsdag om 14.00 uur komen?\nIk hoor graag van u.\n\n[Uw naam]",
-    "minSentences": 3
+    "minSentences": 3,
+    "sheetSalutation": "Beste mevrouw De Vries,",
+    "sheetClosing": "Vriendelijke groet,"
   },
   "e1_t2": {
     "id": "e1_t2",
@@ -97,7 +99,9 @@ export const TASKS_BY_ID = {
       "get_mail"
     ],
     "modelAnswerNl": "Bedankt dat je op mijn huis wilt passen!\nKun je de planten water geven?\nWil je ook elke dag mijn kat eten geven?\nEn kun je de post uit de brievenbus halen?\n\n[Uw naam]",
-    "minSentences": 3
+    "minSentences": 3,
+    "sheetSalutation": "Hoi Sanne,",
+    "sheetClosing": "Alvast heel erg bedankt!\nGroetjes,"
   },
   "e2_t1": {
     "id": "e2_t1",
@@ -112,7 +116,9 @@ export const TASKS_BY_ID = {
     ],
     "pictures": [],
     "modelAnswerNl": "Mijn zoon Adam is vandaag ziek en kan niet naar school komen.\nHij heeft koorts en keelpijn.\nIk denk dat hij donderdag weer op school komt.\n\n[Uw naam]",
-    "minSentences": 3
+    "minSentences": 3,
+    "sheetSalutation": "Beste juf Van Dijk,",
+    "sheetClosing": "Vriendelijke groet,"
   },
   "e2_t2": {
     "id": "e2_t2",
@@ -194,7 +200,9 @@ export const TASKS_BY_ID = {
     ],
     "pictures": [],
     "modelAnswerNl": "Kun je mij donderdag helpen?\nIk wil donderdag al om 15.00 uur naar huis, want ik heb een gesprek op school.\nKun jij tot 17.00 uur voor mij werken?\nDan werk ik zaterdag twee uur extra voor jou.\n\n[Uw naam]",
-    "minSentences": 3
+    "minSentences": 3,
+    "sheetSalutation": "Hallo Bas,",
+    "sheetClosing": "Groetjes,"
   },
   "e3_t1": {
     "id": "e3_t1",
@@ -209,7 +217,9 @@ export const TASKS_BY_ID = {
     ],
     "pictures": [],
     "modelAnswerNl": "Ik zag uw vacature en ik wil graag solliciteren bij bakkerij De Zon.\nIk heb twee jaar ervaring in een winkel en ik ben vriendelijk.\nIk kan werken op maandag, dinsdag en zaterdag.\nIk hoor graag van u.\n\n[Uw naam]",
-    "minSentences": 3
+    "minSentences": 3,
+    "sheetSalutation": "Beste meneer Smit,",
+    "sheetClosing": "Vriendelijke groet,"
   },
   "e3_t2": {
     "id": "e3_t2",
@@ -293,7 +303,9 @@ export const TASKS_BY_ID = {
       "lock_door"
     ],
     "modelAnswerNl": "Ik ben klaar met werken.\nKun je straks alle tafels schoonmaken?\nWil je ook verse koffie zetten?\nEn vergeet niet de deur op slot te doen.\n\n[Uw naam]",
-    "minSentences": 3
+    "minSentences": 3,
+    "sheetSalutation": "Hallo Tarik,",
+    "sheetClosing": "Alvast bedankt!\nGroeten,"
   },
   "e4_t1": {
     "id": "e4_t1",
@@ -310,7 +322,9 @@ export const TASKS_BY_ID = {
       "broken_chair"
     ],
     "modelAnswerNl": "Vorige week heb ik online een stoel bij u gekocht.\nVandaag kwam de stoel, maar één poot is kapot.\nIk wil graag een nieuwe stoel of mijn geld terug.\nIk hoor graag van u.\n\n[Uw naam]",
-    "minSentences": 3
+    "minSentences": 3,
+    "sheetSalutation": "Beste meneer/mevrouw,",
+    "sheetClosing": "Vriendelijke groet,"
   },
   "e4_t2": {
     "id": "e4_t2",
@@ -399,7 +413,9 @@ export const TASKS_BY_ID = {
     ],
     "pictures": [],
     "modelAnswerNl": "Volgende week ben ik jarig en ik geef een feestje!\nIk wil je graag uitnodigen.\nHet feest is zaterdag 18 mei om 15.00 uur op de Bloemenlaan 12.\nLaat je mij weten of je kunt komen?\n\n[Uw naam]",
-    "minSentences": 3
+    "minSentences": 3,
+    "sheetSalutation": "Lieve Lisa,",
+    "sheetClosing": "Liefs,"
   },
   "e5_t1": {
     "id": "e5_t1",
@@ -415,7 +431,9 @@ export const TASKS_BY_ID = {
     ],
     "pictures": [],
     "modelAnswerNl": "Ik kan morgen helaas niet bij het overleg zijn.\nMijn kind is ziek en ik moet naar de huisarts.\nHet spijt mij heel erg.\nKunt u mij later sturen wat er is besproken?\n\n[Uw naam]",
-    "minSentences": 4
+    "minSentences": 4,
+    "sheetSalutation": "Beste mevrouw Bakker,",
+    "sheetClosing": "Vriendelijke groet,"
   },
   "e5_t2": {
     "id": "e5_t2",
@@ -498,7 +516,9 @@ export const TASKS_BY_ID = {
       "water_plants"
     ],
     "modelAnswerNl": "Vanavond komen onze vrienden eten!\nKun je de woonkamer stofzuigen?\nWil je ook de borden afwassen?\nEn kun je de planten water geven?\n\n[Uw naam]",
-    "minSentences": 3
+    "minSentences": 3,
+    "sheetSalutation": "Hoi Alex,",
+    "sheetClosing": "Tot vanavond!\nGroetjes,"
   },
   "e6_t1": {
     "id": "e6_t1",
@@ -514,7 +534,9 @@ export const TASKS_BY_ID = {
     ],
     "pictures": [],
     "modelAnswerNl": "Ik wil graag mijn abonnement bij FitPlus opzeggen.\nIk wil stoppen per 1 juli.\nIk ga verhuizen naar een andere stad, dus ik kan niet meer komen.\nKunt u mij een bevestiging per e-mail sturen?\n\n[Uw naam]",
-    "minSentences": 4
+    "minSentences": 4,
+    "sheetSalutation": "Beste meneer/mevrouw,",
+    "sheetClosing": "Vriendelijke groet,"
   },
   "e6_t2": {
     "id": "e6_t2",
@@ -603,7 +625,9 @@ export const TASKS_BY_ID = {
     ],
     "pictures": [],
     "modelAnswerNl": "Bedankt voor het gezellige etentje gisteren!\nIk vond de pasta erg lekker.\nWil je volgende week vrijdag bij mij komen eten?\nDan kook ik voor jou!\n\n[Uw naam]",
-    "minSentences": 3
+    "minSentences": 3,
+    "sheetSalutation": "Hoi Jan,",
+    "sheetClosing": "Groetjes,"
   },
   "e7_t1": {
     "id": "e7_t1",
@@ -618,7 +642,9 @@ export const TASKS_BY_ID = {
     ],
     "pictures": [],
     "modelAnswerNl": "Wat vervelend dat je nog geen werk hebt. Ik geef je graag advies.\nJe kunt een cursus Nederlands doen en met je cv bij restaurants langsgaan.\nIk zeg dit, want Nederlands en een persoonlijk gesprek helpen veel.\n\n[Uw naam]",
-    "minSentences": 3
+    "minSentences": 3,
+    "sheetSalutation": "Hoi Omar,",
+    "sheetClosing": "Groetjes,"
   },
   "e7_t2": {
     "id": "e7_t2",
@@ -712,7 +738,9 @@ export const TASKS_BY_ID = {
       "child_bedtime"
     ],
     "modelAnswerNl": "Bedankt dat je vanavond wilt oppassen!\nWil je ons kind om 18.00 uur warm eten geven?\nOm 20.00 uur moet hij naar bed gaan.\nWij zijn om 22.30 uur weer thuis.\n\n[Uw naam]",
-    "minSentences": 3
+    "minSentences": 3,
+    "sheetSalutation": "Hoi Lisa,",
+    "sheetClosing": "Alvast bedankt!\nGroetjes,"
   },
   "e8_t1": {
     "id": "e8_t1",
@@ -728,7 +756,9 @@ export const TASKS_BY_ID = {
     "pictures": [],
     "modelAnswerNl": "Ik schrijf u, want ik wil graag informatie over de avondcursus Nederlands.\nIk woon twee jaar in Utrecht en ik wil niveau A2 halen.\nWanneer begint de cursus precies?\nEn hoeveel kost de cursus per maand?\nIk hoor graag van u.\n\n[Uw naam]",
     "minSentences": 4,
-    "aiCriteriaNote": "Candidate must ask TWO distinct questions about the course (e.g., cost, days, start date, duration). A single question or repeating the same question twice is incomplete for Adequaatheid."
+    "aiCriteriaNote": "Candidate must ask TWO distinct questions about the course (e.g., cost, days, start date, duration). A single question or repeating the same question twice is incomplete for Adequaatheid.",
+    "sheetSalutation": "Beste meneer/mevrouw,",
+    "sheetClosing": "Vriendelijke groet,"
   },
   "e8_t2": {
     "id": "e8_t2",
@@ -821,7 +851,9 @@ export const TASKS_BY_ID = {
     ],
     "pictures": [],
     "modelAnswerNl": "Ik kan volgende week maandag helaas niet naar de eerste les komen.\nMijn dochter heeft die avond een optreden op school.\nKan ik de les inhalen of het huiswerk per e-mail krijgen?\nOp de andere maandagen kan ik wel komen.\n\n[Uw naam]",
-    "minSentences": 3
+    "minSentences": 3,
+    "sheetSalutation": "Beste docent,",
+    "sheetClosing": "Vriendelijke groet,"
   },
   "e9_t1": {
     "id": "e9_t1",
@@ -837,7 +869,9 @@ export const TASKS_BY_ID = {
     ],
     "pictures": [],
     "modelAnswerNl": "Gefeliciteerd met je nieuwe baan!\nIk wil graag met je afspreken om het te vieren.\nZullen we samen uit eten gaan en gezellig praten?\nKun je zaterdag om 19.00 uur?\n\n[Uw naam]",
-    "minSentences": 4
+    "minSentences": 4,
+    "sheetSalutation": "Hoi Bram,",
+    "sheetClosing": "Groetjes,"
   },
   "e9_t2": {
     "id": "e9_t2",
@@ -852,7 +886,9 @@ export const TASKS_BY_ID = {
     ],
     "pictures": [],
     "modelAnswerNl": "Ik kan niet goed werken in het magazijn.\nEr staan veel dozen en karren in de gang.\nIk kan er niet langs.\nKunt u zorgen dat de gang vrij blijft?\n\n[Uw naam]",
-    "minSentences": 3
+    "minSentences": 3,
+    "sheetSalutation": "Beste meneer De Vries,",
+    "sheetClosing": "Vriendelijke groet,"
   },
   "e9_t3": {
     "id": "e9_t3",
@@ -868,7 +904,9 @@ export const TASKS_BY_ID = {
     ],
     "pictures": [],
     "modelAnswerNl": "Alvast gefeliciteerd met je verjaardag!\nBedankt voor de leuke uitnodiging voor je feest.\nIk kan zaterdag helaas niet komen, want mijn ouders komen op bezoek.\n\n[Uw naam]",
-    "minSentences": 3
+    "minSentences": 3,
+    "sheetSalutation": "Hoi Nadia,",
+    "sheetClosing": "Groetjes,"
   },
   "e9_t4": {
     "id": "e9_t4",
@@ -883,7 +921,9 @@ export const TASKS_BY_ID = {
     ],
     "pictures": [],
     "modelAnswerNl": "Er staan vaak veel fietsen in de hal.\nMet de kinderwagen kan ik er moeilijk langs.\nWilt u alstublieft uw fiets buiten of in de berging zetten?\nAlvast hartelijk bedankt voor uw begrip!\n\n[Uw naam]",
-    "minSentences": 3
+    "minSentences": 3,
+    "sheetSalutation": "Beste buren,",
+    "sheetClosing": "Vriendelijke groet,"
   },
   "e10_t1": {
     "id": "e10_t1",
@@ -900,7 +940,9 @@ export const TASKS_BY_ID = {
     "pictures": [],
     "modelAnswerNl": "Ik heb een paar vragen over het bezoek aan het museum.\nWelke kleren moet mijn zoon aan?\nHoe laat vertrekt de klas en hoe laat zijn de kinderen terug?\nMijn zoon is allergisch voor melk.\n\n[Uw naam]",
     "minSentences": 4,
-    "aiCriteriaNote": "Check all four content points: (1) clothes to wear, (2) departure/gathering time, (3) return/pick-up time (asking both times in one sentence is completely acceptable), and (4) fictional allergy."
+    "aiCriteriaNote": "Check all four content points: (1) clothes to wear, (2) departure/gathering time, (3) return/pick-up time (asking both times in one sentence is completely acceptable), and (4) fictional allergy.",
+    "sheetSalutation": "Beste mevrouw Peters,",
+    "sheetClosing": "Vriendelijke groet,"
   },
   "e10_t2": {
     "id": "e10_t2",
@@ -993,7 +1035,9 @@ export const TASKS_BY_ID = {
     "pictures": [],
     "modelAnswerNl": "Ik wil graag een afspraak maken bij de huisarts.\nIk heb keelpijn en koorts.\nIk kan vrijdag om tien uur komen.\nU kunt mij bellen op 06 12345678.\n\n[Uw naam]",
     "minSentences": 4,
-    "aiCriteriaNote": "Check all four points: (1) request for a GP appointment, (2) fictional symptoms/complaints (duration is already given in the prompt context and is NOT required in the email), (3) which day the candidate can come (a clock time alone without a day is not enough), and (4) a fictional phone number inside the email."
+    "aiCriteriaNote": "Check all four points: (1) request for a GP appointment, (2) fictional symptoms/complaints (duration is already given in the prompt context and is NOT required in the email), (3) which day the candidate can come (a clock time alone without a day is not enough), and (4) a fictional phone number inside the email.",
+    "sheetSalutation": "Beste mevrouw De Boer,",
+    "sheetClosing": "Vriendelijke groet,"
   },
   "e11_t1": {
     "id": "e11_t1",
@@ -1010,7 +1054,9 @@ export const TASKS_BY_ID = {
     "pictures": [],
     "modelAnswerNl": "Mag ik een week vrij krijgen?\nIk wil graag vrij van 10 tot en met 16 augustus.\nIk ga naar de bruiloft van mijn zus.\nHoeveel vakantie-uren heb ik nog?\n\n[Uw naam]",
     "minSentences": 4,
-    "aiCriteriaNote": "Check all four points: (1) request for time off / vacation, (2) specific period with start and end, (3) reason for leave, and (4) question asking how many vacation hours remain."
+    "aiCriteriaNote": "Check all four points: (1) request for time off / vacation, (2) specific period with start and end, (3) reason for leave, and (4) question asking how many vacation hours remain.",
+    "sheetSalutation": "Beste meneer/mevrouw,",
+    "sheetClosing": "Vriendelijke groet,"
   },
   "e11_t2": {
     "id": "e11_t2",
@@ -1074,7 +1120,9 @@ export const TASKS_BY_ID = {
     "pictures": [],
     "modelAnswerNl": "Morgen kan ik de toets niet maken, want ik moet werken.\nHet spijt mij.\nWanneer kan ik de toets inhalen?\n\n[Uw naam]",
     "minSentences": 3,
-    "aiCriteriaNote": "Check all three points: (1) reason for missing tomorrow's test, (2) clear apology, and (3) question asking when the candidate can make up / retake the test."
+    "aiCriteriaNote": "Check all three points: (1) reason for missing tomorrow's test, (2) clear apology, and (3) question asking when the candidate can make up / retake the test.",
+    "sheetSalutation": "Beste mevrouw De Wit,",
+    "sheetClosing": "Vriendelijke groet,"
   },
   "e11_t4": {
     "id": "e11_t4",
@@ -1090,6 +1138,8 @@ export const TASKS_BY_ID = {
     "pictures": [],
     "modelAnswerNl": "Mijn dochter is van de fiets gevallen.\nZe kan twee weken niet meedoen met gym.\nU kunt mij bellen op 06 12345678.\n\n[Uw naam]",
     "minSentences": 3,
-    "aiCriteriaNote": "Check all three points: (1) what happened / fictional injury, (2) how long the daughter cannot join gym class, and (3) a fictional contact phone number."
+    "aiCriteriaNote": "Check all three points: (1) what happened / fictional injury, (2) how long the daughter cannot join gym class, and (3) a fictional contact phone number.",
+    "sheetSalutation": "Beste meneer Bos,",
+    "sheetClosing": "Vriendelijke groet,"
   }
 };

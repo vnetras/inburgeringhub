@@ -755,6 +755,14 @@ window.SchrijvenEvaluator = (function () {
         }
       }
     }
+    const sheetMeta = task.emailMeta || task.noteMeta;
+    if (sheetMeta && (sheetMeta.salutation || sheetMeta.closing)) {
+      notes.push(
+        isRu
+          ? `Приветствие («${sheetMeta.salutation || ""}») и заключительная фраза («${sheetMeta.closing || ""}») УЖЕ напечатаны на бланке — НЕ снижай балл и не делай замечание, что кандидат не написал их заново.`
+          : `The salutation ("${sheetMeta.salutation || ""}") and closing ("${sheetMeta.closing || ""}") are ALREADY pre-printed on the exam sheet — do NOT deduct points or advise the candidate to add them.`
+      );
+    }
     if (task.aiCriteriaNote) {
       notes.push(isRu ? `Дополнительные критерии проверки: ${task.aiCriteriaNote}` : `Specific evaluation criteria: ${task.aiCriteriaNote}`);
     }
