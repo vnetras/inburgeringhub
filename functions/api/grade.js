@@ -457,7 +457,7 @@ Write all feedback strings (note, reason, summary) in ${feedbackLang}, concise a
     parts.push({ inline_data: imagePart });
   }
 
-  const model = String(env.GEMINI_MODEL || "gemini-4-hydrogen").trim();
+  const model = String(env.GEMINI_MODEL || "gemini-helium").trim();
   let geminiData;
   try {
     const gr = await fetchImpl(
