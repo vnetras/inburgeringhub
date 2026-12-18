@@ -993,7 +993,7 @@ export const TASKS_BY_ID = {
     "pictures": [],
     "modelAnswerNl": "Ik wil graag een afspraak maken bij de huisarts.\nIk heb keelpijn en koorts.\nIk kan vrijdag om tien uur komen.\nU kunt mij bellen op 06 12345678.\n\n[Uw naam]",
     "minSentences": 4,
-    "aiCriteriaNote": "Check all four points: (1) request for a GP appointment, (2) fictional symptoms/complaints (duration is already given in the prompt context and is NOT required in the email), (3) day/time the candidate can come, and (4) a fictional phone number inside the email."
+    "aiCriteriaNote": "Check all four points: (1) request for a GP appointment, (2) fictional symptoms/complaints (duration is already given in the prompt context and is NOT required in the email), (3) which day the candidate can come (a clock time alone without a day is not enough), and (4) a fictional phone number inside the email."
   },
   "e11_t1": {
     "id": "e11_t1",

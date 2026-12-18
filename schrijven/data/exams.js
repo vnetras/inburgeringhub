@@ -1779,14 +1779,14 @@ window.SCHRIJVEN_EXAMS = [
           closing: "Vriendelijke groet,"
         },
         minSentences: 4,
-        aiCriteriaNote: "Check all four points: (1) request for a GP appointment, (2) fictional symptoms/complaints (duration is already given in the prompt context and is NOT required in the email), (3) day/time the candidate can come, and (4) a fictional phone number inside the email.",
+        aiCriteriaNote: "Check all four points: (1) request for a GP appointment, (2) fictional symptoms/complaints (duration is already given in the prompt context and is NOT required in the email), (3) which day the candidate can come (a clock time alone without a day is not enough), and (4) a fictional phone number inside the email.",
         bulletChecks: [
           { labelRu: "Указана цель — запись к врачу (afspraak / huisarts / spreekuur / langskomen)", labelEn: "States goal — GP appointment (afspraak / huisarts / spreekuur / langskomen)", regex: "\\b(afspraak|spreekuur|langskomen|huisarts|dokter|arts)\\b" },
           { labelRu: "Описаны жалобы / симптомы (hoofdpijn / keelpijn / koorts / hoest / klachten / pijn)", labelEn: "Describes symptoms (hoofdpijn / keelpijn / koorts / hoest / klachten / pijn)", regex: "\\b(klacht\\w*|pijn|hoofdpijn|buikpijn|keelpijn|rugpijn|oorpijn|koorts|hoest\\w*|ziek|moe|duizelig|verkouden|misselijk|uitslag|jeuk|last\\s+van)\\b" },
           {
-            labelRu: "Указан день или время, когда вы можете прийти (maandag..vrijdag / ochtend / middag / uur)",
-            labelEn: "States day or time you can come (maandag..vrijdag / ochtend / middag / uur)",
-            regex: "\\b((?:maandag|dinsdag|woensdag|donderdag|vrijdag)(?:ochtend|middag|avond)?|morgen(?:ochtend|middag)?|vandaag|overmorgen|ochtend|middag|tussen\\s+\\d|\\d{1,2}[.:]\\d{2}|\\d{1,2}\\s*uur|beschikbaar|kan\\s+ik\\s+(?:op|om|deze|volgende|maandag|dinsdag|woensdag|donderdag|vrijdag|morgen|vandaag))\\b",
+            labelRu: "Указан день, когда вы можете прийти (maandag..vrijdag / morgen / дата)",
+            labelEn: "States which day you can come (maandag..vrijdag / morgen / date)",
+            regex: "\\b((?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)(?:ochtend|middag|avond)?|morgen(?:ochtend|middag)?|overmorgen|vandaag|vanmiddag|vanavond|deze\\s+week|volgende\\s+week|elke\\s+dag|alle\\s+dagen|\\d{1,2}\\s+(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)|\\d{1,2}[-./]\\d{1,2}(?:[-./]\\d{2,4})?)\\b",
             antiRegex: "\\b(sinds|niet\\s+(?:komen|langskomen|beschikbaar)|kan\\s+(?:ik\\s+)?(?:dan\\s+)?niet|lukt\\s+(?:mij\\s+|me\\s+)?niet|geen\\s+tijd|bezet)\\b"
           },
           { labelRu: "Указан вымышленный номер телефона в тексте (напр. 06 12345678)", labelEn: "Includes a fictional phone number in the text (e.g. 06 12345678)", regex: "(?:\\+31|0031|0)\\s*(?:6|[1-9]\\d)[-\\s.]?\\d(?:[-\\s.]?\\d){6,8}" }
@@ -2005,7 +2005,7 @@ window.SCHRIJVEN_EXAMS = [
             labelRu: "Указан срок освобождения от физкультуры (een week / twee weken / deze week / 3 dagen / tot ...)",
             labelEn: "States how long the child cannot join gym (een week / twee weken / deze week / 3 dagen / tot ...)",
             regex: "\\b((?:een|één|twee|drie|vier|vijf|zes|\\d+)\\s+(?:dag\\w*|wee?k\\w*|maand\\w*|lessen|keer)(?!\\s+geleden\\b)|(?:deze|volgende|komende|hele)\\s+(?:week|weken|maand|dag)|vandaag|morgen|de\\s+komende\\s+(?:dagen|weken|tijd)|tot\\s+(?:en\\s+met\\s+)?(?:maandag|dinsdag|woensdag|donderdag|vrijdag|volgende\\s+week|\\d))\\b",
-            antiRegex: "\\bgeleden\\b"
+            antiRegex: "\\b(geleden|gevallen|gebroken|verstuikt|ongeluk)\\b"
           },
           { labelRu: "Указан вымышленный номер телефона для связи (напр. 06 12345678)", labelEn: "Includes a fictional phone number for contact (e.g. 06 12345678)", regex: "(?:\\+31|0031|0)\\s*(?:6|[1-9]\\d)[-\\s.]?\\d(?:[-\\s.]?\\d){6,8}" }
         ],

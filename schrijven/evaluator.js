@@ -90,6 +90,16 @@ window.SchrijvenEvaluator = (function () {
   const DUTCH_VERB_RE = /\b(ben|bent|is|zijn|was|waren|heb|hebt|heeft|hebben|had|hadden|kan|kunt|kunnen|kon|konden|wil|wilt|willen|wilde|wilden|moet|moeten|moest|moesten|mag|mogen|mocht|zal|zult|zullen|zou|zouden|ga|gaat|gaan|ging|gingen|kom|komt|komen|kwam|kwamen|doe|doet|doen|deed|deden|sta|staat|staan|stond|stonden|lig|ligt|liggen|lag|lagen|zit|zitten|zat|zaten|word|wordt|worden|werd|werden|blijf|blijft|blijven|bleef|bleven|leer|leert|leren|leerde|geleerd|oefen|oefent|oefenen|oefende|geoefend|volg|volgt|volgen|volgde|gevolgd|spreek|spreekt|spreken|sprak|gesproken|praat|praten|praatte|gepraat|schrijf|schrijft|schrijven|schreef|geschreven|lees|leest|lezen|las|gelezen|luister|luistert|luisteren|luisterde|vind|vindt|vinden|vond|vonden|gevonden|werk|werkt|werken|werkte|gewerkt|woon|woont|wonen|woonde|gewoond|wacht|wachten|wachtte|gewacht|krijg|krijgt|krijgen|kreeg|gekregen|gebruik|gebruikt|gebruiken|gebruikte|kijk|kijkt|kijken|keek|zie|ziet|zien|zag|zagen|hoor|hoort|horen|hoorde|weet|weten|wist|help|helpt|helpen|hielp|geholpen|koop|koopt|kopen|kocht|gekocht|betaal|betaalt|betalen|betaalde|mis|mist|missen|miste|begin|begint|beginnen|begon|begonnen|stop|stopt|stoppen|stopte|maak|maakt|maken|maakte|gemaakt|neem|neemt|nemen|nam|genomen|hou|houd|houdt|houden|hield|probeer|probeert|proberen|probeerde|studeer|studeert|studeren|studeerde|ken|kent|kennen|kende|bak|bakt|bakken|bakte|bakten|speel|speelt|spelen|speelde|speelden|gespeeld|fiets|fietst|fietsen|fietste|gefietst|wandel|wandelt|wandelen|wandelde|gewandeld|zwem|zwemt|zwemmen|zwom|gezwommen|duik|duikt|duiken|dook|win|wint|winnen|won|gewonnen|verlies|verliest|verliezen|verloor|loop|loopt|lopen|liep|gelopen|ren|rent|rennen|rende|spring|springt|springen|sprong|rij|rijd|rijdt|rijden|reed|gereden|autorijden|vlieg|vliegt|vliegen|vloog|vaar|vaart|varen|voer|eet|eten|at|aten|gegeten|drink|drinkt|drinken|dronk|gedronken|slaap|slaapt|slapen|sliep|geslapen|bel|belt|bellen|belde|gebeld|stuur|stuurt|sturen|stuurde|gestuurd|vraag|vraagt|vragen|vroeg|gevraagd|geef|geeft|geven|gaf|gegeven|val|valt|vallen|viel|gevallen|breek|breekt|breken|brak|gebroken|verstuik|verstuikt|verstuikte|stinkt|lekt|lekken|ontbreekt|ontbreken|kook|kookt|koken|kookte|gekookt|reis|reist|reizen|reisde|gereisd|vier|viert|vieren|vierde|gevierd|draag|draagt|dragen|droeg|gedragen|verhuis|verhuist|verhuizen|verhuisde|verhuisd|schijn|schijnt|schijnen|regen|regent|regenen|waai|waait|waaien|waaide|sneeuw|sneeuwt|sneeuwen|bloei|bloeit|bloeien|nodig|nodigt|nodigen|uitgenodigd|bedank|bedankt|bedanken|feliciteer|feliciteert|feliciteren|gefeliciteerd|solliciteer|solliciteert|solliciteren|verzet|verzetten|ruil|ruilt|ruilen|haal|haalt|halen|haalde|gehaald|inhalen|opzeg|opzeggen|zet|zetten|leg|legt|leggen|legde|gelegd|pak|pakt|pakken|pakte|gepakt|breng|brengt|brengen|bracht|vertrek|vertrekt|vertrekken|vertrok|verzamel|verzamelt|verzamelen|bezoek|bezoekt|bezoeken|bezocht|fotografeer|fotografeert|fotograferen|schilder|schildert|schilderen|teken|tekent|tekenen|tuinier|tuiniert|tuinieren|zing|zingt|zingen|zong|zongen|gezongen|poets|poetst|poetsen|stofzuig|stofzuigt|stofzuigen|wast|wassen|afwassen|sluit|sluiten|sloot|vertel|vertelt|vertellen|vertelde|spijt|bied|biedt|bieden|voel|voelt|voelen|voelde|oppas|oppast|oppassen|past|passen|groei|groeit|groeien|groeide|opgegroeid|herkans|herkanst|herkansen|zoek|zoekt|zoeken|zocht|heet|heten|heette|kost|kosten|duurt|duren|start|starten|repareer|repareert|repareren|opruimen|ruim|ruimt|vergeet|vergeten|vergat|lukt|lukken|zeg|zegt|zeggen|zei|zeiden|laat|laten|liet|denk|denkt|denken|dacht|gym|gymt|gymmen|trouw|trouwt|trouwen|trouwde|bereik|bereikt|bereiken|schikt|omruilen|bevestig|bevestigt|bevestigen|geniet|genieten|genoot|lach|lacht|lachen|lachte|huil|huilt|huilen|huilde|trek|trekt|trekken|trok|aantrekken|droom|droomt|dromen|droomde|verkoop|verkoopt|verkopen|verkocht|huur|huurt|huren|huurde|leen|leent|lenen|leende|hoef|hoeft|hoeven|hoefde)\b/i;
 
   const DUTCH_SUBJECT_PRON_RE = /\b(ik|jij|je|u|hij|zij|ze|wij|we|jullie|het|er)\b/i;
+  const DUTCH_FRAGMENT_LEAD_RE = /^(?:de|het|een|mijn|zijn|haar|ons|onze|uw|jouw|hun|als|in|op|met|voor|naar|bij|van|over|door|aan|te|tot|uit|onder|tussen)\b/i;
+
+  function pluralRu(n, one, few, many) {
+    const abs = Math.abs(Number(n) || 0) % 100;
+    const mod10 = abs % 10;
+    if (abs >= 11 && abs <= 19) return many;
+    if (mod10 === 1) return one;
+    if (mod10 >= 2 && mod10 <= 4) return few;
+    return many;
+  }
 
   function hasDutchVerb(sentence) {
     return DUTCH_VERB_RE.test(sentence) ||
@@ -100,9 +110,10 @@ window.SchrijvenEvaluator = (function () {
     const words = String(sentence || "").trim().split(/\s+/).filter(Boolean);
     if (words.length < 2) return true;
     if (hasDutchVerb(sentence)) return false;
-    // If a subject pronoun (ik/het/hij/zij/we/...) is present, an unrecognized verb may simply be outside our dictionary -> warn, never red err.
     if (DUTCH_SUBJECT_PRON_RE.test(sentence)) return false;
-    return words.length <= 4;
+    // Only flag 2-word noun/prepositional phrases without a verb (e.g. "Als kind.", "Mijn oma.", "Een taart.")
+    // as proven verbless fragments. Any 3+ word sentence may have a noun subject + valid verb outside our list -> warn, never red err.
+    return words.length === 2 && DUTCH_FRAGMENT_LEAD_RE.test(words[0]);
   }
 
   function analyzeSentences(text) {
@@ -128,7 +139,7 @@ window.SchrijvenEvaluator = (function () {
     const antiRe = new RegExp(bc.antiRegex, "i");
     const clauses = String(targetText || "")
       .replace(/\b(mevr|dhr|mr|dr|bijv|ca|nr|a\.u\.b)\./gi, "$1\u0000")
-      .split(/(?<=[.!?])\s+|\n+|,\s*(?=maar\b)|\s+\bmaar\b\s+|\s+\ben\b\s+(?=(?:ik|wij|we|u|hij|zij|ze)\s+(?:kan|ben|wil|kom|mag|moet)\b|(?:maandag|dinsdag|woensdag|donderdag|vrijdag)\s+(?:kan|ben|wil)\b)/i)
+      .split(/(?<=[.!?])\s+|\n+|,\s*(?=(?:maar|dus|daarom|want|omdat)\b|(?:ik|wij|we|u|hij|zij|ze)\s+(?:kan|ben|wil|kom|mag|moet)\b)|\s+\b(?:maar|dus|daarom|want|omdat)\b\s+|\s+\ben\b\s+(?=(?:ik|wij|we|u|hij|zij|ze|kan|mag|moet|wil)\b|(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)\s+(?:kan|ben|wil)\b)/i)
       .map((s) => s.replace(/\u0000/g, ".").trim())
       .filter(Boolean);
     return clauses.some((cl) => posRe.test(cl) && !antiRe.test(cl));
@@ -362,7 +373,7 @@ window.SchrijvenEvaluator = (function () {
           return {
             ok: false,
             msg: isRu
-              ? `Найдено ${substantiveSentences.length} коротких фразы, но не хватает ${field.minSentences} полных предложений с глаголом (подлежащее + глагол, «hele zinnen»).`
+              ? `Найдено ${substantiveSentences.length} ${pluralRu(substantiveSentences.length, "короткая фраза", "короткие фразы", "коротких фраз")}, но не хватает ${field.minSentences} полных предложений с глаголом (подлежащее + глагол, «hele zinnen»).`
               : `Found ${substantiveSentences.length} short phrases, but fewer than ${field.minSentences} full sentences with a verb (subject + verb, 'hele zinnen').`
           };
         }
@@ -527,7 +538,7 @@ window.SchrijvenEvaluator = (function () {
           checks.push({
             level: "err",
             text: isRu
-              ? `Найдено ${rawSentences.length} коротких фраз, но не хватает ${minS} полных предложений с глаголом (подлежащее + глагол, «Schrijf in hele zinnen»).`
+              ? `Найдено ${rawSentences.length} ${pluralRu(rawSentences.length, "короткая фраза", "короткие фразы", "коротких фраз")}, но не хватает ${minS} полных предложений с глаголом (подлежащее + глагол, «Schrijf in hele zinnen»).`
               : `Found ${rawSentences.length} short phrases, but fewer than ${minS} full sentences with a verb (subject + verb, 'Schrijf in hele zinnen').`
           });
         } else {
