@@ -1141,5 +1141,217 @@ export const TASKS_BY_ID = {
     "aiCriteriaNote": "Check all three points: (1) what happened / fictional injury, (2) how long the daughter cannot join gym class, and (3) a fictional contact phone number.",
     "sheetSalutation": "Beste meneer Bos,",
     "sheetClosing": "Vriendelijke groet,"
+  },
+  "e12_t1": {
+    "id": "e12_t1",
+    "type": "email",
+    "titleNl": "Een ladder lenen",
+    "contextNl": "U wilt zaterdag een lamp ophangen. U hebt geen ladder. Uw buurman Joost heeft een ladder. U schrijft hem een e-mail.",
+    "instructionNl": "Schrijf de e-mail. Schrijf in hele zinnen.",
+    "bulletsNl": [
+      "Vraag of u zijn ladder mag lenen.",
+      "Schrijf waarvoor u de ladder nodig hebt.",
+      "Schrijf wanneer u de ladder terugbrengt."
+    ],
+    "pictures": [],
+    "modelAnswerNl": "Mag ik zaterdag je ladder lenen?\nIk heb hem nodig, want ik wil een lamp ophangen.\nIk breng de ladder zaterdagavond terug.\n\n[Uw naam]",
+    "minSentences": 3,
+    "aiCriteriaNote": "Check all three points: (1) polite request to borrow Joost's ladder, (2) reason for needing the ladder (hanging a lamp), and (3) when the candidate will return it (stating only when they want to borrow it does NOT satisfy the return-time point).",
+    "sheetSalutation": "Hoi Joost,",
+    "sheetClosing": "Groetjes,"
+  },
+  "e12_t2": {
+    "id": "e12_t2",
+    "type": "form",
+    "titleNl": "Diefstal bij de sportclub",
+    "contextNl": "U was gisteren bij de sportclub. Iemand heeft uw spullen uit een kastje gestolen. Ook is er iets kapot. U vult een formulier in voor de sportclub.",
+    "instructionNl": "Kijk naar de plaatjes. Vul het formulier in. Sommige gegevens moet u zelf bedenken.",
+    "bulletsNl": [],
+    "pictures": [
+      "stolen_blue_backpack",
+      "stolen_red_jacket",
+      "broken_locker_lock"
+    ],
+    "modelAnswerNl": "Wanneer: Gisteren om vier uur.\nSpullen weg: Mijn rugzak en mijn jas zijn weg.\nUiterlijk: Mijn rugzak is blauw met witte strepen en mijn jas is rood met een capuchon.\nKapot: Het slot van het kastje is kapot.",
+    "aiCriteriaNote": "Check each field separately (do NOT require a minimum sentence count): (1) when it happened in 'Wanneer is het gebeurd?', (2) both missing/stolen items in 'Welke spullen zijn weg?' (backpack and jacket), (3) appearance in 'Hoe zien ze eruit?' (accept colors like blue/red OR non-color details such as stripes, hood, zipper, pocket, sporty style — candidates using a black-and-white printed booklet cannot see colors!), and (4) the broken locker lock in 'Wat is er kapot?' (clearly distinguishing damage to the lock/locker from the stolen items).",
+    "formFields": [
+      {
+        "id": "naam",
+        "labelNl": "Voor- en achternaam",
+        "kind": "text"
+      },
+      {
+        "id": "telefoon",
+        "labelNl": "Telefoonnummer",
+        "kind": "text"
+      },
+      {
+        "id": "wanneer",
+        "labelNl": "Wanneer is het gebeurd?",
+        "kind": "text"
+      },
+      {
+        "id": "spullen",
+        "labelNl": "Welke spullen zijn weg?",
+        "kind": "textarea"
+      },
+      {
+        "id": "uiterlijk",
+        "labelNl": "Hoe zien ze eruit?",
+        "kind": "textarea"
+      },
+      {
+        "id": "kapot",
+        "labelNl": "Wat is er kapot?",
+        "kind": "textarea"
+      }
+    ]
+  },
+  "e12_t3": {
+    "id": "e12_t3",
+    "type": "note",
+    "titleNl": "Samen naar de voetbalclub",
+    "contextNl": "Uw dochter gaat zaterdag naar de voetbalclub. Haar vriendin Sara gaat ook. U gaat met de auto. U schrijft een briefje aan de moeder van Sara.",
+    "instructionNl": "Schrijf het briefje. Schrijf in hele zinnen.",
+    "bulletsNl": [
+      "Schrijf waarom u het briefje schrijft.",
+      "Vraag of Sara met u mee mag rijden.",
+      "Schrijf hoe laat u Sara kunt ophalen. Bedenk zelf een tijd."
+    ],
+    "pictures": [],
+    "modelAnswerNl": "Ik ga zaterdag met de auto naar de voetbalclub.\nMag Sara met ons meerijden?\nIk kan haar om negen uur ophalen.\n\n[Uw naam]",
+    "minSentences": 3,
+    "aiCriteriaNote": "Check all three points: (1) why the candidate is writing (driving to the football club on Saturday), (2) asking Sara's mother for permission for Sara to ride along, and (3) giving a specific clock time to pick Sara up.",
+    "sheetSalutation": "Hoi Kim,",
+    "sheetClosing": "Groetjes,"
+  },
+  "e12_t4": {
+    "id": "e12_t4",
+    "type": "wijkkrant",
+    "titleNl": "Wijkkrant: Mijn eerste les",
+    "contextNl": "In uw buurt is een buurthuis. U hebt daar voor het eerst een les gevolgd. U schrijft voor de wijkkrant een kort stukje over deze les.",
+    "instructionNl": "Schrijf minimaal drie zinnen op. Schrijf in hele zinnen.",
+    "bulletsNl": [
+      "Welke les hebt u gevolgd?",
+      "Wat hebt u gedaan?",
+      "Wat vond u van de les?"
+    ],
+    "pictures": [],
+    "modelAnswerNl": "Vorige week had ik mijn eerste dansles in het buurthuis.\nWe hebben samen gedanst en nieuwe stappen geleerd.\nIk vond de muziek erg leuk.",
+    "optionalPrompts": true,
+    "minSentences": 3,
+    "aiCriteriaNote": "Wijkkrant task: require at least 3 full sentences about the candidate's first lesson at the community center. The 'Denk aan' questions are optional guiding ideas only — accept any clear on-topic A2 text of at least 3 full sentences even if not every guiding question is answered."
+  },
+  "e13_t1": {
+    "id": "e13_t1",
+    "type": "email",
+    "titleNl": "Een vraag over de rekening",
+    "contextNl": "U hebt een losse les gevolgd bij Sportclub Noord. U dacht dat de les 10 euro kostte. Op de rekening staat 20 euro. U schrijft een e-mail aan de sportclub.",
+    "instructionNl": "Schrijf de e-mail. Schrijf in hele zinnen.",
+    "bulletsNl": [
+      "Schrijf over welke rekening u mailt.",
+      "Schrijf wat niet klopt op de rekening.",
+      "Vraag de sportclub om het bedrag te controleren."
+    ],
+    "pictures": [],
+    "modelAnswerNl": "Ik mail over de rekening van mijn losse les bij Sportclub Noord.\nIk dacht dat de les 10 euro kostte.\nMaar op de rekening staat 20 euro.\nKunt u het bedrag controleren?\n\n[Uw naam]",
+    "minSentences": 3,
+    "aiCriteriaNote": "Check all three points: (1) identifies which invoice the candidate is writing about (the single class at Sportclub Noord), (2) states the mismatch (expected 10 euro vs 20 euro on the bill), and (3) politely asks the club to check the amount. Do NOT require calculations, insurance terms, or a refund demand.",
+    "sheetSalutation": "Beste meneer/mevrouw,",
+    "sheetClosing": "Vriendelijke groet,"
+  },
+  "e13_t2": {
+    "id": "e13_t2",
+    "type": "note",
+    "titleNl": "Samen wandelen en eten",
+    "contextNl": "Uw vriend Tom nodigt u zaterdag uit om samen te wandelen en te eten. U wilt graag met Tom wandelen, maar u kunt niet blijven eten. U schrijft een berichtje aan Tom.",
+    "instructionNl": "Schrijf het berichtje. Schrijf in hele zinnen.",
+    "bulletsNl": [
+      "Schrijf dat u wel mee gaat wandelen.",
+      "Schrijf dat u niet kunt blijven eten.",
+      "Schrijf waarom u niet kunt blijven eten. Bedenk zelf een reden."
+    ],
+    "pictures": [],
+    "modelAnswerNl": "Ik ga zaterdag graag met je wandelen!\nIk kan helaas niet blijven eten, want mijn ouders komen op bezoek.\nTot zaterdag!\n\n[Uw naam]",
+    "minSentences": 3,
+    "aiCriteriaNote": "Check all three points: (1) clearly accepts the walk, (2) clearly declines dinner, and (3) gives a fictional reason for skipping dinner. Accepting both or declining both does NOT satisfy the task.",
+    "sheetSalutation": "Hoi Tom,",
+    "sheetClosing": "Groetjes,"
+  },
+  "e13_t3": {
+    "id": "e13_t3",
+    "type": "form",
+    "titleNl": "Vrijwilligerswerk in het buurthuis",
+    "contextNl": "U wilt vrijwilligerswerk doen in het buurthuis. U vult een aanmeldformulier in.",
+    "instructionNl": "Vul het formulier in. Sommige gegevens moet u zelf bedenken. Stel in het laatste veld ook één vraag aan het buurthuis.",
+    "bulletsNl": [],
+    "pictures": [],
+    "modelAnswerNl": "Activiteit: Koffie en thee schenken\nMoment: Maandagochtend (09.30 - 12.00 uur)\nWaarom: Ik wil graag mensen helpen en Nederlands oefenen.\nVraag: Wanneer kan ik beginnen?",
+    "aiCriteriaNote": "Check each field separately (do NOT enforce artificial word or sentence minimums): (1) fictional contact details, (2) one activity selected and one time slot selected, (3) a clear reason/motivation for volunteering in 'Waarom wilt u vrijwilligerswerk doen?', and (4) ONE actual question addressed to the organizer in the final field (writing 'nee' or a statement without a question does NOT fulfill the final field).",
+    "formFields": [
+      {
+        "id": "naam",
+        "labelNl": "Voor- en achternaam",
+        "kind": "text"
+      },
+      {
+        "id": "telefoon",
+        "labelNl": "Telefoonnummer",
+        "kind": "text"
+      },
+      {
+        "id": "email",
+        "labelNl": "E-mailadres",
+        "kind": "text"
+      },
+      {
+        "id": "activiteit",
+        "labelNl": "Waarmee wilt u helpen?",
+        "kind": "radio",
+        "options": [
+          "Koffie en thee schenken",
+          "Helpen bij de Nederlandse taalgroep",
+          "Samen koken voor ouderen"
+        ]
+      },
+      {
+        "id": "moment",
+        "labelNl": "Wanneer kunt u helpen?",
+        "kind": "radio",
+        "options": [
+          "Maandagochtend (09.30 - 12.00 uur)",
+          "Woensdagmiddag (13.30 - 16.00 uur)",
+          "Vrijdagochtend (09.30 - 12.00 uur)"
+        ]
+      },
+      {
+        "id": "motivatie",
+        "labelNl": "Waarom wilt u vrijwilligerswerk doen?",
+        "kind": "textarea"
+      },
+      {
+        "id": "vraag",
+        "labelNl": "Stel één vraag aan het buurthuis:",
+        "kind": "textarea"
+      }
+    ]
+  },
+  "e13_t4": {
+    "id": "e13_t4",
+    "type": "email",
+    "titleNl": "Een dag vrij",
+    "contextNl": "U wilt volgende week een dag vrij van uw werk. U schrijft een e-mail aan uw chef, meneer Vermeer.",
+    "instructionNl": "Schrijf de e-mail. Schrijf in hele zinnen.",
+    "bulletsNl": [
+      "Schrijf op welke dag u vrij wilt. Noem ook de datum.",
+      "Schrijf waarom u vrij wilt hebben. Bedenk zelf een reden.",
+      "Schrijf welke collega uw werk kan overnemen."
+    ],
+    "pictures": [],
+    "modelAnswerNl": "Ik wil graag op vrijdag 15 mei een dag vrij hebben.\nIk moet naar het ziekenhuis voor een afspraak.\nMijn collega Nadia kan mijn werk die dag overnemen.\n\n[Uw naam]",
+    "minSentences": 3,
+    "aiCriteriaNote": "Check all three points (aligned with DUO sample 2 task 4): (1) requests one day off with BOTH a weekday AND a date, (2) gives a fictional reason, and (3) names a SPECIFIC colleague who can cover/take over the candidate's work (asking the manager to find someone / 'Kunt u iemand zoeken?' does NOT fulfill point 3).",
+    "sheetSalutation": "Beste meneer Vermeer,",
+    "sheetClosing": "Vriendelijke groet,"
   }
 };

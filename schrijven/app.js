@@ -279,7 +279,8 @@
       Object.values(ans.fields || {}).some(v => String(v).trim()));
   }
 
-  function syncExamUrl(id) {
+  function syncExamUrl(id, mode = "replace") {
+    if (mode === "none") return;
     const url = new URL(location.href);
     const hash = new URLSearchParams(url.hash.slice(1));
     if (url.searchParams.has("exam")) url.searchParams.delete("exam");
@@ -288,22 +289,32 @@
       hash.delete("exam");
       url.hash = hash.toString();
     }
-    if (url.href !== location.href) history.replaceState(history.state, "", url);
+    if (url.href !== location.href) {
+      if (mode === "push") history.pushState(history.state, "", url);
+      else history.replaceState(history.state, "", url);
+    }
   }
 
-  function leaveExam() {
+  function leaveExam(opts = {}) {
+    const historyMode = opts.historyMode || "replace";
     stopTimer();
     window.SchrijvenAudio.stop();
     ui.session = null;
     ui.aiLoading = false;
-    syncExamUrl();
+    document.getElementById("ih-ts-cancel")?.click();
+    syncExamUrl(0, historyMode);
   }
 
-  function startExam(examId) {
+  function startExam(examId, opts = {}) {
+    const historyMode = opts.historyMode || "push";
+    if (ui.session && ui.view === "exam") {
+      ui.session.remainingSec = secondsLeft(ui.session);
+      saveDraft();
+    }
     window.SchrijvenAudio.stop();
     stopTimer();
     const exam = getExamById(examId);
-    syncExamUrl(exam.id);
+    syncExamUrl(exam.id, historyMode);
     const resumeDraft = loadDraft(exam.id);
     const duration = (exam.durationMin || 40) * 60;
     const remainingSec = Number.isFinite(resumeDraft?.remainingSec)
@@ -348,8 +359,10 @@
       });
     }
     ui.view = "exam";
+    ui.aiLoading = false;
     ui.aiError = "";
     ui.copyFeedback = "";
+    document.getElementById("ih-ts-cancel")?.click();
 
     if (remainingSec === 0) return finishExam(true);
     ui.timerId = setInterval(() => {
@@ -1526,8 +1539,14 @@
 
     const act = btn.dataset.action;
     if (act === "nav") {
-      stopTimer();
-      window.SchrijvenAudio.stop();
+      if (ui.view === "exam" && ui.session) {
+        ui.session.remainingSec = secondsLeft(ui.session);
+        saveDraft();
+        leaveExam({ historyMode: "push" });
+      } else {
+        stopTimer();
+        window.SchrijvenAudio.stop();
+      }
       ui.view = btn.dataset.view;
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1568,12 +1587,12 @@
       ui.modal = null;
       render();
     } else if (act === "start-exam" || act === "resume-draft") {
-      startExam(btn.dataset.exam);
+      startExam(btn.dataset.exam, { historyMode: "push" });
     } else if (act === "print-exam") {
       printBooklet(btn.dataset.exam);
     } else if (act === "exit-exam") {
       saveDraft();
-      leaveExam();
+      leaveExam({ historyMode: "push" });
       ui.view = "home";
       render();
     } else if (act === "jump-task") {
@@ -1735,9 +1754,31 @@
     const fromSearch = Number(new URLSearchParams(window.location.search).get("exam"));
     return fromSearch && window.SCHRIJVEN_EXAMS.some((e) => e.id === fromSearch) ? fromSearch : 0;
   }
+
+  function syncFromUrl() {
+    const targetExamId = readInitExam();
+    if (targetExamId) {
+      if (ui.view === "exam" && ui.session && ui.session.exam.id === targetExamId) return;
+      startExam(targetExamId, { historyMode: "none" });
+      return;
+    }
+    if (ui.view === "exam") {
+      if (ui.session) {
+        ui.session.remainingSec = secondsLeft(ui.session);
+        saveDraft();
+      }
+      leaveExam({ historyMode: "none" });
+      ui.view = "home";
+      render();
+    }
+  }
+
+  window.addEventListener("hashchange", syncFromUrl);
+  window.addEventListener("popstate", syncFromUrl);
+
   const initExamParam = readInitExam();
   if (initExamParam) {
-    startExam(initExamParam);
+    startExam(initExamParam, { historyMode: "replace" });
   } else {
     render();
   }

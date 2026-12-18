@@ -87,7 +87,7 @@ window.SchrijvenEvaluator = (function () {
     return { percent, passed: percent >= 65 };
   }
 
-  const DUTCH_VERB_RE = /\b(ben|bent|is|zijn|was|waren|heb|hebt|heeft|hebben|had|hadden|kan|kunt|kunnen|kon|konden|wil|wilt|willen|wilde|wilden|moet|moeten|moest|moesten|mag|mogen|mocht|zal|zult|zullen|zou|zouden|ga|gaat|gaan|ging|gingen|kom|komt|komen|kwam|kwamen|doe|doet|doen|deed|deden|sta|staat|staan|stond|stonden|lig|ligt|liggen|lag|lagen|zit|zitten|zat|zaten|word|wordt|worden|werd|werden|blijf|blijft|blijven|bleef|bleven|leer|leert|leren|leerde|geleerd|oefen|oefent|oefenen|oefende|geoefend|volg|volgt|volgen|volgde|gevolgd|spreek|spreekt|spreken|sprak|gesproken|praat|praten|praatte|gepraat|schrijf|schrijft|schrijven|schreef|geschreven|lees|leest|lezen|las|gelezen|luister|luistert|luisteren|luisterde|vind|vindt|vinden|vond|vonden|gevonden|werk|werkt|werken|werkte|gewerkt|woon|woont|wonen|woonde|gewoond|wacht|wachten|wachtte|gewacht|krijg|krijgt|krijgen|kreeg|gekregen|gebruik|gebruikt|gebruiken|gebruikte|kijk|kijkt|kijken|keek|zie|ziet|zien|zag|zagen|hoor|hoort|horen|hoorde|weet|weten|wist|help|helpt|helpen|hielp|geholpen|koop|koopt|kopen|kocht|gekocht|betaal|betaalt|betalen|betaalde|mis|mist|missen|miste|begin|begint|beginnen|begon|begonnen|stop|stopt|stoppen|stopte|maak|maakt|maken|maakte|gemaakt|neem|neemt|nemen|nam|genomen|hou|houd|houdt|houden|hield|probeer|probeert|proberen|probeerde|studeer|studeert|studeren|studeerde|ken|kent|kennen|kende|bak|bakt|bakken|bakte|bakten|speel|speelt|spelen|speelde|speelden|gespeeld|fiets|fietst|fietsen|fietste|gefietst|wandel|wandelt|wandelen|wandelde|gewandeld|zwem|zwemt|zwemmen|zwom|gezwommen|duik|duikt|duiken|dook|win|wint|winnen|won|gewonnen|verlies|verliest|verliezen|verloor|loop|loopt|lopen|liep|gelopen|ren|rent|rennen|rende|spring|springt|springen|sprong|rij|rijd|rijdt|rijden|reed|gereden|autorijden|vlieg|vliegt|vliegen|vloog|vaar|vaart|varen|voer|eet|eten|at|aten|gegeten|drink|drinkt|drinken|dronk|gedronken|slaap|slaapt|slapen|sliep|geslapen|bel|belt|bellen|belde|gebeld|stuur|stuurt|sturen|stuurde|gestuurd|vraag|vraagt|vragen|vroeg|gevraagd|geef|geeft|geven|gaf|gegeven|val|valt|vallen|viel|gevallen|breek|breekt|breken|brak|gebroken|verstuik|verstuikt|verstuikte|stinkt|lekt|lekken|ontbreekt|ontbreken|kook|kookt|koken|kookte|gekookt|reis|reist|reizen|reisde|gereisd|vier|viert|vieren|vierde|gevierd|draag|draagt|dragen|droeg|gedragen|verhuis|verhuist|verhuizen|verhuisde|verhuisd|schijn|schijnt|schijnen|regen|regent|regenen|waai|waait|waaien|waaide|sneeuw|sneeuwt|sneeuwen|bloei|bloeit|bloeien|nodig|nodigt|nodigen|uitgenodigd|bedank|bedankt|bedanken|feliciteer|feliciteert|feliciteren|gefeliciteerd|solliciteer|solliciteert|solliciteren|verzet|verzetten|ruil|ruilt|ruilen|haal|haalt|halen|haalde|gehaald|inhalen|opzeg|opzeggen|zet|zetten|leg|legt|leggen|legde|gelegd|pak|pakt|pakken|pakte|gepakt|breng|brengt|brengen|bracht|vertrek|vertrekt|vertrekken|vertrok|verzamel|verzamelt|verzamelen|bezoek|bezoekt|bezoeken|bezocht|fotografeer|fotografeert|fotograferen|schilder|schildert|schilderen|teken|tekent|tekenen|tuinier|tuiniert|tuinieren|zing|zingt|zingen|zong|zongen|gezongen|poets|poetst|poetsen|stofzuig|stofzuigt|stofzuigen|wast|wassen|afwassen|sluit|sluiten|sloot|vertel|vertelt|vertellen|vertelde|spijt|bied|biedt|bieden|voel|voelt|voelen|voelde|oppas|oppast|oppassen|past|passen|groei|groeit|groeien|groeide|opgegroeid|herkans|herkanst|herkansen|zoek|zoekt|zoeken|zocht|heet|heten|heette|kost|kosten|duurt|duren|start|starten|repareer|repareert|repareren|opruimen|ruim|ruimt|vergeet|vergeten|vergat|lukt|lukken|zeg|zegt|zeggen|zei|zeiden|laat|laten|liet|denk|denkt|denken|dacht|gym|gymt|gymmen|trouw|trouwt|trouwen|trouwde|bereik|bereikt|bereiken|schikt|omruilen|bevestig|bevestigt|bevestigen|geniet|genieten|genoot|lach|lacht|lachen|lachte|huil|huilt|huilen|huilde|trek|trekt|trekken|trok|aantrekken|droom|droomt|dromen|droomde|verkoop|verkoopt|verkopen|verkocht|huur|huurt|huren|huurde|leen|leent|lenen|leende|hoef|hoeft|hoeven|hoefde)\b/i;
+  const DUTCH_VERB_RE = /\b(ben|bent|is|zijn|was|waren|heb|hebt|heeft|hebben|had|hadden|kan|kunt|kunnen|kon|konden|wil|wilt|willen|wilde|wilden|moet|moeten|moest|moesten|mag|mogen|mocht|zal|zult|zullen|zou|zouden|ga|gaat|gaan|ging|gingen|kom|komt|komen|kwam|kwamen|doe|doet|doen|deed|deden|sta|staat|staan|stond|stonden|lig|ligt|liggen|lag|lagen|zit|zitten|zat|zaten|word|wordt|worden|werd|werden|blijf|blijft|blijven|bleef|bleven|leer|leert|leren|leerde|geleerd|oefen|oefent|oefenen|oefende|geoefend|volg|volgt|volgen|volgde|gevolgd|spreek|spreekt|spreken|sprak|gesproken|praat|praten|praatte|gepraat|schrijf|schrijft|schrijven|schreef|geschreven|lees|leest|lezen|las|gelezen|luister|luistert|luisteren|luisterde|vind|vindt|vinden|vond|vonden|gevonden|werk|werkt|werken|werkte|gewerkt|woon|woont|wonen|woonde|gewoond|wacht|wachten|wachtte|gewacht|krijg|krijgt|krijgen|kreeg|gekregen|gebruik|gebruikt|gebruiken|gebruikte|kijk|kijkt|kijken|keek|nakijk|nakijkt|nakijken|zie|ziet|zien|zag|zagen|hoor|hoort|horen|hoorde|weet|weten|wist|help|helpt|helpen|hielp|geholpen|koop|koopt|kopen|kocht|gekocht|betaal|betaalt|betalen|betaalde|mis|mist|missen|miste|begin|begint|beginnen|begon|begonnen|stop|stopt|stoppen|stopte|maak|maakt|maken|maakte|gemaakt|neem|neemt|nemen|nam|genomen|overnemen|overneemt|hou|houd|houdt|houden|hield|probeer|probeert|proberen|probeerde|studeer|studeert|studeren|studeerde|ken|kent|kennen|kende|bak|bakt|bakken|bakte|bakten|speel|speelt|spelen|speelde|speelden|gespeeld|dans|danst|dansen|danste|gedanst|fiets|fietst|fietsen|fietste|gefietst|wandel|wandelt|wandelen|wandelde|gewandeld|zwem|zwemt|zwemmen|zwom|gezwommen|duik|duikt|duiken|dook|win|wint|winnen|won|gewonnen|verlies|verliest|verliezen|verloor|loop|loopt|lopen|liep|gelopen|ren|rent|rennen|rende|spring|springt|springen|sprong|rij|rijd|rijdt|rijden|reed|gereden|autorijden|meerijd|meerijdt|meerijden|vlieg|vliegt|vliegen|vloog|vaar|vaart|varen|voer|eet|eten|at|aten|gegeten|drink|drinkt|drinken|dronk|gedronken|slaap|slaapt|slapen|sliep|geslapen|bel|belt|bellen|belde|gebeld|stuur|stuurt|sturen|stuurde|gestuurd|vraag|vraagt|vragen|vroeg|gevraagd|geef|geeft|geven|gaf|gegeven|val|valt|vallen|viel|gevallen|inval|invalt|invallen|breek|breekt|breken|brak|gebroken|verstuik|verstuikt|verstuikte|stinkt|lekt|lekken|ontbreekt|ontbreken|kook|kookt|koken|kookte|gekookt|reis|reist|reizen|reisde|gereisd|vier|viert|vieren|vierde|gevierd|draag|draagt|dragen|droeg|gedragen|verhuis|verhuist|verhuizen|verhuisde|verhuisd|schijn|schijnt|schijnen|regen|regent|regenen|waai|waait|waaien|waaide|sneeuw|sneeuwt|sneeuwen|bloei|bloeit|bloeien|nodig|nodigt|nodigen|uitgenodigd|bedank|bedankt|bedanken|feliciteer|feliciteert|feliciteren|gefeliciteerd|solliciteer|solliciteert|solliciteren|verzet|verzetten|ruil|ruilt|ruilen|haal|haalt|halen|haalde|gehaald|inhalen|ophalen|opzeg|opzeggen|zet|zetten|leg|legt|leggen|legde|gelegd|pak|pakt|pakken|pakte|gepakt|breng|brengt|brengen|bracht|terugbreng|terugbrengt|terugbrengen|vertrek|vertrekt|vertrekken|vertrok|verzamel|verzamelt|verzamelen|bezoek|bezoekt|bezoeken|bezocht|fotografeer|fotografeert|fotograferen|schilder|schildert|schilderen|geschilderd|teken|tekent|tekenen|tuinier|tuiniert|tuinieren|zing|zingt|zingen|zong|zongen|gezongen|poets|poetst|poetsen|stofzuig|stofzuigt|stofzuigen|wast|wassen|afwassen|sluit|sluiten|sloot|vertel|vertelt|vertellen|vertelde|spijt|bied|biedt|bieden|voel|voelt|voelen|voelde|oppas|oppast|oppassen|past|passen|groei|groeit|groeien|groeide|opgegroeid|herkans|herkanst|herkansen|zoek|zoekt|zoeken|zocht|heet|heten|heette|kost|kosten|kostte|duurt|duren|start|starten|repareer|repareert|repareren|opruimen|ruim|ruimt|vergeet|vergeten|vergat|lukt|lukken|zeg|zegt|zeggen|zei|zeiden|laat|laten|liet|denk|denkt|denken|dacht|gym|gymt|gymmen|trouw|trouwt|trouwen|trouwde|bereik|bereikt|bereiken|schikt|omruilen|bevestig|bevestigt|bevestigen|geniet|genieten|genoot|lach|lacht|lachen|lachte|huil|huilt|huilen|huilde|trek|trekt|trekken|trok|aantrekken|droom|droomt|dromen|droomde|verkoop|verkoopt|verkopen|verkocht|huur|huurt|huren|huurde|leen|leent|lenen|leende|geleend|hoef|hoeft|hoeven|hoefde|hang|hangt|hangen|ophangen|opgehangen|steel|steelt|stelen|stal|gestolen|klopt|kloppen|controleer|controleert|controleren|vervang|vervangt|vervangen|schenk|schenkt|schenken|mail|mailt|mailen)\b/i;
 
   const DUTCH_SUBJECT_PRON_RE = /\b(ik|jij|je|u|hij|zij|ze|wij|we|jullie|het|er)\b/i;
   const DUTCH_FRAGMENT_LEAD_RE = /^(?:de|het|een|mijn|zijn|haar|ons|onze|uw|jouw|hun|als|in|op|met|voor|naar|bij|van|over|door|aan|te|tot|uit|onder|tussen)\b/i;
@@ -143,6 +143,166 @@ window.SchrijvenEvaluator = (function () {
       .map((s) => s.replace(/\u0000/g, ".").trim())
       .filter(Boolean);
     return clauses.some((cl) => posRe.test(cl) && !antiRe.test(cl));
+  }
+
+  function hasNamedColleagueCover(text, excludeNames) {
+    const coverCueRe = /\b(overnem\w*|neemt[^.!?]{0,30}\bover\b|vervang\w*|inval\w*|valt[^.!?]{0,25}\bin\b|werkt[^.!?]{0,25}\bvoor\s+mij\b|voor\s+mij\s+(?:werk\w*|inval\w*)|mijn\s+(?:werk|dienst|taken|shift))\b/i;
+    const askManagerRe = /\b(kunt\s+u|kan\s+u|wilt\s+u|wil\s+u|zou\s+u|zoek\w*|regel\w*|iemand|een\s+(?:andere\s+)?collega|wie\s+kan)\b/i;
+    const negCoverRe = /\b(niet|geen\s+tijd|lukt\s+(?:hem|haar|mij|me)?\s*niet|is\s+ziek|op\s+vakantie)\b/i;
+    const nonNames = new Set([
+      "ik", "mijn", "uw", "u", "collega", "meneer", "mevrouw", "beste", "vriendelijke", "groet", "groetjes",
+      "hallo", "hoi", "op", "in", "de", "het", "een", "maar", "en", "want", "omdat", "dus", "dan", "ook",
+      "zij", "ze", "hij", "we", "wij", "jij", "je", "kunt", "kan", "mag", "wil", "moet", "misschien", "hopelijk",
+      "alvast", "bedankt", "volgende", "deze", "morgen", "vandaag", "overmorgen", "helaas", "graag", "werk",
+      "dienst", "taken", "shift", "maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag", "zondag",
+      "januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december",
+      ...(excludeNames || []).map((n) => String(n).toLowerCase())
+    ]);
+    const clauses = String(text || "")
+      .replace(/\b(mevr|dhr|mr|dr|bijv|ca|nr|a\.u\.b)\./gi, "$1\u0000")
+      .split(/(?<=[.!?])\s+|\n+|,\s*(?=(?:maar|dus|daarom|want|omdat)\b)|\s+\b(?:maar|dus|daarom|want|omdat)\b\s+|\s+\ben\b\s+(?=(?:mijn\s+collega\b|[A-ZÀ-Ÿ][a-zà-ÿ]{1,}\s+(?:kan|neemt|werkt|valt|vervangt|wil)\b))/i)
+      .map((s) => s.replace(/\u0000/g, ".").trim())
+      .filter(Boolean);
+    return clauses.some((cl) => {
+      if (!coverCueRe.test(cl) || askManagerRe.test(cl) || negCoverRe.test(cl)) return false;
+      const capWords = cl.match(/\b[A-ZÀ-Ÿ][a-zà-ÿ]{1,}\b/g) || [];
+      return capWords.some((w) => !nonNames.has(w.toLowerCase()));
+    });
+  }
+
+  function evaluateBothItemsDescribed(text, isRu) {
+    const raw = String(text || "").trim();
+    const item1Re = /\b(rugzak|tas|sporttas|schooltas)\b/i;
+    const item2Re = /\b(jas|jack|vest|trainingsjas|sportjas|winterjas|hoodie)\b/i;
+    const pluralRe = /\b(ze|zij|allebei|beide|spullen|dingen)\b/i;
+    const attrRe = /\b(blauw\w*|rood|rode|groen\w*|geel|gele|bruin\w*|oranje|wit\w*|zwart\w*|grijs|grijze|donker\w*|licht\w*|streep|strepen|gestreept\w*|capuchon|rits|voorvak|zijvak|vak\w*|zak\w*|groot|grote|klein\w*|sportief|sportieve|lang\w*|kort\w*|nieuw\w*|oud\w*|dik\w*|dun\w*|mooi\w*)\b/gi;
+    const attrs = (raw.match(attrRe) || []).map((w) => w.toLowerCase());
+    const uniqueAttrs = new Set(attrs);
+
+    if (attrs.length === 0) {
+      return {
+        hit: false,
+        suffix: isRu
+          ? " — опишите обе вещи (цвет или детали для ч/б печати: полоски, капюшон, молния, размер)"
+          : " — describe both items (color or non-color details like stripes, hood, zipper, size)"
+      };
+    }
+
+    const clauses = raw
+      .replace(/\b(mevr|dhr|mr|dr|bijv|ca|nr|a\.u\.b)\./gi, "$1\u0000")
+      .split(/(?<=[.!?])\s+|\n+|;\s*|,\s*|\s+\ben\b\s+(?=(?:mijn|de|het|een)\s+(?:rugzak|tas|sporttas|schooltas|jas|jack|vest|trainingsjas|sportjas|winterjas|hoodie)\s+(?:is|was|heeft|had)\b)/i)
+      .map((s) => s.replace(/\u0000/g, ".").trim())
+      .filter(Boolean);
+
+    let item1Described = false;
+    let item2Described = false;
+    let pluralDescribed = false;
+    let anyItem1 = false;
+    let anyItem2 = false;
+    let lastItem = 0;
+
+    for (const cl of clauses) {
+      const c1 = item1Re.test(cl);
+      const c2 = item2Re.test(cl);
+      const cPl = pluralRe.test(cl);
+      const cAttr = (cl.match(attrRe) || []).length > 0;
+      if (c1) anyItem1 = true;
+      if (c2) anyItem2 = true;
+      if (c1 && c2) {
+        if (cAttr) {
+          item1Described = true;
+          item2Described = true;
+        }
+        lastItem = 0;
+      } else if (c1) {
+        if (cAttr) item1Described = true;
+        lastItem = 1;
+      } else if (c2) {
+        if (cAttr) item2Described = true;
+        lastItem = 2;
+      } else if (cPl) {
+        if (cAttr) pluralDescribed = true;
+        lastItem = 0;
+      } else if (cAttr && lastItem === 1) {
+        item1Described = true;
+      } else if (cAttr && lastItem === 2) {
+        item2Described = true;
+      }
+    }
+
+    if (item1Described && item2Described) {
+      return {
+        hit: true,
+        suffix: isRu
+          ? " — совпадения найдены для обеих вещей (проверьте смысл по эталону)"
+          : " — appearance details matched for both items (verify meaning against model answer)"
+      };
+    }
+    if (pluralDescribed) {
+      return {
+        hit: true,
+        suffix: isRu
+          ? " — общие признаки найдены (проверьте, понятно ли описание обеих вещей)"
+          : " — shared appearance details matched (verify both items are clearly described)"
+      };
+    }
+    if (!anyItem1 && !anyItem2 && uniqueAttrs.size >= 2) {
+      return {
+        hit: true,
+        suffix: isRu
+          ? " — общие признаки найдены (проверьте, понятно ли описание обеих вещей)"
+          : " — shared appearance details matched (verify both items are clearly described)"
+      };
+    }
+    if (anyItem1 || anyItem2) {
+      return {
+        hit: false,
+        suffix: isRu
+          ? " — признаки указаны не для обеих вещей; проверьте, описаны ли и рюкзак, и куртка (цвет или детали: полоски, капюшон, размер)"
+          : " — appearance details were not matched for both items; check that you describe both the backpack and the jacket (color or details like stripes, hood, size)"
+      };
+    }
+    return {
+      hit: false,
+      suffix: isRu
+        ? " — найден признак только для одной вещи; проверьте, описаны ли и рюкзак, и куртка"
+        : " — only one appearance detail found; check that you describe both the backpack and the jacket"
+    };
+  }
+
+  function evaluatePickupTime(text, isRu) {
+    const normalized = String(text || "").replace(/\b(\d{1,2})\.(\d{2})\b/g, "$1:$2");
+    const timeRe = /\b(om\s+(?:een|één|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|half|kwart|\d{1,2})|\d{1,2}[.:]\d{2}|\d{1,2}\s*uur|(?:een|één|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf)\s+uur|half\s+(?:een|één|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|\d{1,2})|kwart\s+(?:voor|over))\b/i;
+    const pickupRe = /\b(ophal\w*|haal\b[^.!?]{0,40}\bop\b|kom\w*[^.!?]{0,30}\b(?:ophal\w*|bij\s+(?:jullie|jou|u)|langs|voor\s+de\s+deur)|staan\s+we\s+voor)\b/i;
+    const sentences = normalized
+      .replace(/\b(mevr|dhr|mr|dr|bijv|ca|nr|a\.u\.b)\./gi, "$1\u0000")
+      .split(/(?<=[.!?])\s+|\n+/)
+      .map((s) => s.replace(/\u0000/g, ".").trim())
+      .filter(Boolean);
+    const linked = sentences.some((s) => timeRe.test(s) && pickupRe.test(s));
+    if (linked) {
+      return {
+        hit: true,
+        suffix: isRu
+          ? " — время забора Сары распознано (проверьте смысл по эталону)"
+          : " — pickup time matched (verify meaning against model answer)"
+      };
+    }
+    const anyTime = sentences.some((s) => timeRe.test(s));
+    if (anyTime) {
+      return {
+        hit: false,
+        suffix: isRu
+          ? " — время указано, но не рядом с фразой о заборе Сары; проверьте, понятно ли, во сколько именно вы её заберёте"
+          : " — a time was found, but not clearly linked to picking Sara up; check that the pickup time itself is clear"
+      };
+    }
+    return {
+      hit: false,
+      suffix: isRu
+        ? " — проверьте, указано ли время, когда вы заберёте Сару!"
+        : " — check whether you stated what time you can pick Sara up!"
+    };
   }
 
   function evaluateDistinctQuestions(text, minQ, isRu) {
@@ -352,6 +512,11 @@ window.SchrijvenEvaluator = (function () {
           ? { ok: true, msg: isRu ? "Ответ заполнен" : "Answer filled in" }
           : { ok: false, msg: isRu ? "Слишком короткий ответ — напишите полноценную фразу по-нидерландски" : "Answer is too short — write a complete phrase in Dutch" };
         break;
+      case "shortOpen":
+        baseRes = v.length >= 4
+          ? { ok: true, msg: isRu ? "Ответ заполнен" : "Answer filled in" }
+          : { ok: false, msg: isRu ? "Слишком короткий ответ — напишите ответ по-нидерландски" : "Answer is too short — write an answer in Dutch" };
+        break;
       default:
         baseRes = { ok: true, msg: isRu ? "Заполнено" : "Filled in" };
     }
@@ -449,9 +614,18 @@ window.SchrijvenEvaluator = (function () {
       let bulletHits = 0;
       for (const bc of (task.bulletChecks || [])) {
         const targetText = bc.fieldId ? String(fields[bc.fieldId] || "").trim() : combinedOpen;
+        const bcLabel = isRu ? bc.labelRu : (bc.labelEn || bc.labelRu);
+        if (bc.checkType === "bothItemsDescribed") {
+          const bRes = evaluateBothItemsDescribed(targetText, isRu);
+          if (bRes.hit) bulletHits++;
+          checks.push({
+            level: bRes.hit ? "ok" : "warn",
+            text: `${bRes.hit ? "✓" : "?"} ${bcLabel}${bRes.suffix}`
+          });
+          continue;
+        }
         const hit = testBulletCheck(bc, targetText);
         if (hit) bulletHits++;
-        const bcLabel = isRu ? bc.labelRu : (bc.labelEn || bc.labelRu);
         checks.push({
           level: hit ? "ok" : "warn",
           text: `${hit ? "✓" : "?"} ${bcLabel}${hit ? (isRu ? " — совпадение найдено (проверьте смысл по эталону)" : " — match found (verify meaning against model answer)") : (isRu ? " — не найдено подтверждение (проверьте по эталону)" : " — not clearly matched offline (compare with the model answer)")}`
@@ -501,6 +675,28 @@ window.SchrijvenEvaluator = (function () {
         bulletCheckItems.push({
           level: qRes.hit ? "ok" : "warn",
           text: `${qRes.hit ? "✓" : "?"} ${bcLabel}${qRes.suffix}`
+        });
+        continue;
+      }
+      if (bc.checkType === "namedColleague") {
+        const hit = hasNamedColleagueCover(text, bc.excludeNames || []);
+        if (hit) bulletHits++;
+        bulletCheckItems.push({
+          level: hit ? "ok" : "warn",
+          text: `${hit ? "✓" : "?"} ${bcLabel}${
+            hit
+              ? (isRu ? " — имя коллеги и замена распознаны (проверьте смысл по эталону)" : " — named colleague and cover matched (verify meaning against model answer)")
+              : (isRu ? " — укажите имя конкретного коллеги, который подменит вас (просьба «найти кого-нибудь» или отказ замены не засчитывается)" : " — name a specific colleague who can cover for you (asking the manager to find someone or saying they cannot cover is not enough)")
+          }`
+        });
+        continue;
+      }
+      if (bc.checkType === "pickupTime") {
+        const pRes = evaluatePickupTime(text, isRu);
+        if (pRes.hit) bulletHits++;
+        bulletCheckItems.push({
+          level: pRes.hit ? "ok" : "warn",
+          text: `${pRes.hit ? "✓" : "?"} ${bcLabel}${pRes.suffix}`
         });
         continue;
       }
@@ -680,8 +876,8 @@ window.SchrijvenEvaluator = (function () {
 
     for (const w of warnings) checks.push({ level: "err", text: w });
 
-    // Coherentie connectors & DUO reference words (en/maar/want/omdat + hij/zij/ze/die/dat)
-    const hasConnector = /\b(en|of|maar|want|dus|omdat|daarom|daardoor|ook|als|dan|toen|zodat|hij|zij|ze|die|dat)\b/i.test(text);
+    // Coherentie connectors & DUO reference words (en/maar/want/omdat + hij/zij/ze/hem/haar/die/dat/daar)
+    const hasConnector = /\b(en|of|maar|want|dus|omdat|daarom|daardoor|ook|als|dan|toen|zodat|hij|zij|ze|hem|haar|die|dat|daar|daarna)\b/i.test(text);
     if (hasConnector) {
       checks.push({
         level: "ok",
