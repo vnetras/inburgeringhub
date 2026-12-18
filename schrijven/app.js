@@ -471,7 +471,13 @@
       const pics = (tk.pictures && tk.pictures.length) ? `<div class="print-pics">${tk.pictures.map((k) => window.SCHRIJVEN_VISUALS.pics[k] ? window.SCHRIJVEN_VISUALS.pics[k]() : "").join("")}</div>` : "";
       const hasHeleZinnenInstr = /schrijf\s+in\s+hele\s+zinnen/i.test(tk.instructionNl || "");
       const filteredBullets = (tk.bulletsNl || []).filter((b) => !(hasHeleZinnenInstr && /^schrijf\s+in\s+hele\s+zinnen\.?$/i.test(b.trim())));
-      const bullets = filteredBullets.length ? `<ul>${filteredBullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : "";
+      const bulletsList = filteredBullets.length ? `<ul>${filteredBullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : "";
+      let bulletsAndInstrHtml = "";
+      if (tk.optionalPrompts && filteredBullets.length) {
+        bulletsAndInstrHtml = `<p style="margin:2mm 0 1mm;"><strong>Schrijf minimaal drie zinnen op. Denk aan:</strong></p>${bulletsList}<p style="margin:2mm 0;"><strong>Schrijf in hele zinnen.</strong></p>`;
+      } else {
+        bulletsAndInstrHtml = `${bulletsList}<p style="margin:2mm 0;"><strong>${esc(tk.instructionNl)}</strong></p>`;
+      }
       let body = "";
       if (tk.type === "form") {
         body = `<table class="print-form-table">
@@ -481,7 +487,10 @@
               return `<tr><td colspan="2"><strong>${esc(f.labelNl)}</strong><br/>${f.options.map((o) => `◯ ${esc(o)}`).join("<br/>")}</td></tr>`;
             }
             if (f.kind === "textarea") {
-              return `<tr><td colspan="2" class="open-cell"><strong>${esc(f.labelNl)}</strong></td></tr>`;
+              const cellCls = (f.printSize === "lg" || f.minSentences >= 3)
+                ? "open-cell open-cell-3s"
+                : ((f.printSize === "md" || f.minSentences >= 2) ? "open-cell open-cell-2s" : "open-cell");
+              return `<tr><td colspan="2" class="${cellCls}"><strong>${esc(f.labelNl)}</strong></td></tr>`;
             }
             return `<tr><td style="width:36%;"><strong>${esc(f.labelNl)}</strong></td><td></td></tr>`;
           }).join("")}
@@ -519,8 +528,7 @@
         <h3 style="margin:0 0 3mm;">${esc(tk.titleNl)}</h3>
         <p style="margin:0 0 3mm;">${esc(tk.contextNl)}</p>
         ${pics}
-        ${bullets}
-        <p style="margin:2mm 0;"><strong>${esc(tk.instructionNl)}</strong></p>
+        ${bulletsAndInstrHtml}
         ${body}
         ${footerHtml(idx + 2)}
       </div>`);
@@ -1038,7 +1046,7 @@
           <section class="prompt-panel">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
               <span class="tag tag-blue">Opdracht ${s.index + 1} van 4 • ${t(`max ${task.maxPoints} pts`, `макс. ${task.maxPoints} б.`)}</span>
-              <button class="btn btn-outline btn-sm" data-action="speak-text" data-text="${esc(task.contextNl + " " + (task.bulletsNl || []).join(" "))}"><span class="sound-icon" aria-hidden="true"></span>${t("Listen NL", "Слушать NL")}</button>
+              <button class="btn btn-outline btn-sm" data-action="speak-text" data-text="${esc([task.contextNl, task.optionalPrompts && task.bulletsNl?.length ? "Denk aan:" : "", ...(task.bulletsNl || []), task.instructionNl || ""].filter(Boolean).join(" "))}"><span class="sound-icon" aria-hidden="true"></span>${t("Listen NL", "Слушать NL")}</button>
             </div>
             <h2 class="prompt-title">${esc(task.titleNl)}</h2>
             ${state.showRu ? `<div style="font-size:0.86rem; color:var(--ink-3); margin-top:-0.55rem;">${esc(pickHint(task.titleEn, task.titleRu))}</div>` : ""}
@@ -1047,9 +1055,11 @@
 
             ${task.pictures ? window.SCHRIJVEN_VISUALS.renderStrip(task.pictures) : ""}
 
-            ${task.bulletsNl ? `
-              <div class="bullets-box">
-                <h4>${t("Required task points (Adequaatheid)", "Обязательные пункты задания (Adequaatheid)")}</h4>
+            ${task.bulletsNl && task.bulletsNl.length ? `
+              <div class="bullets-box${task.optionalPrompts ? " optional" : ""}">
+                <h4>${task.optionalPrompts
+                  ? t("Denk aan — optional ideas (not required)", "Denk aan — необязательные ориентиры")
+                  : t("Required task points (Adequaatheid)", "Обязательные пункты задания (Adequaatheid)")}</h4>
                 <ul>
                   ${task.bulletsNl.map((b, i) => {
                     const bHint = pickHint(task.bulletsEn?.[i], task.bulletsRu?.[i]);
@@ -1068,6 +1078,12 @@
           </section>
 
           <section class="sheet-panel">
+            <div class="privacy-input-note">
+              ${t(
+                "Use fictional personal, contact, and medical details when practicing — do not enter real private data.",
+                "В тренировке используйте вымышленные личные, контактные и медицинские данные — не вводите реальные."
+              )}
+            </div>
             ${surfaceHtml}
 
             <div class="write-statusbar">
@@ -1296,8 +1312,8 @@
             <h3 style="margin:0;">${t("Preconditie: the 'Zero Rule'", "Preconditie: «Правило нуля»")}</h3>
             <p style="margin:0; font-size:0.9rem; color:var(--ink-2);">
               ${t(
-                "If <b>Adequaatheid</b> receives <b>0 points</b> (the text is unreadable, off-topic, or fails to answer the task bullets), then <b>ALL other criteria automatically drop to 0</b> (0/10 or 0/7). That is why your #1 goal at A2 is to cover <b>every single bullet</b> using clear, simple sentences!",
-                "Если критерий <b>Adequaatheid</b> получает <b>0 баллов</b> (текст нечитаем, написан не по теме или не отвечает на буллиты задания), то <b>ВСЕ остальные критерии автоматически обнуляются</b> (0/10 или 0/7). Поэтому главная задача на A2 — закрыть <b>каждый буллит</b> простыми понятными фразами!"
+                "If <b>Adequaatheid</b> receives <b>0 points</b> (the text is unreadable, off-topic, or misses the core task), then <b>ALL other criteria automatically drop to 0</b> (0/10 or 0/7). Cover every required point in emails, notes, and forms. In <b>Wijkkrant</b>, write at least three complete sentences on the topic — the questions under <i>Denk aan</i> are suggestions, and you can use your own ideas.",
+                "Если критерий <b>Adequaatheid</b> получает <b>0 баллов</b> (текст нечитаем, написан не по теме или не выполняет суть задания), то <b>ВСЕ остальные критерии автоматически обнуляются</b> (0/10 или 0/7). Закрывайте каждый обязательный пункт в письмах, записках и анкетах. В <b>Wijkkrant</b> напишите по теме минимум три полных предложения: вопросы под <i>Denk aan</i> дают идеи, можно выбрать свои примеры."
               )}
             </p>
           </div>
@@ -1306,7 +1322,7 @@
             <span class="tag tag-blue" style="align-self:flex-start;">${t("Email / Wijkkrant / Note", "Письмо / Wijkkrant / Записка")}</span>
             <h3 style="margin:0;">${t("Maximum 10 points", "Максимум 10 баллов")}</h3>
             <ul style="margin:0; padding-left:1.15rem; font-size:0.88rem; color:var(--ink-2);">
-              <li>${t("<b>Adequaatheid/begrijpelijkheid (0–3):</b> all required points covered and message is clear", "<b>Adequaatheid/begrijpelijkheid (0–3):</b> выполнены все пункты и текст понятен")}</li>
+              <li>${t("<b>Adequaatheid/begrijpelijkheid (0–3):</b> required points or topic covered clearly (in Wijkkrant, <i>Denk aan</i> prompts are optional ideas)", "<b>Adequaatheid/begrijpelijkheid (0–3):</b> раскрыты обязательные пункты или тема (в Wijkkrant вопросы <i>Denk aan</i> — ориентиры)")}</li>
               <li>${t("<b>Grammatica (0–2):</b> A2 word order (verb in 2nd position), basic verbs", "<b>Grammatica (0–2):</b> порядок слов A2 (глагол на 2-м месте), базовые глаголы")}</li>
               <li>${t("<b>Spelling (0–2):</b> basic spelling, capital letters, periods", "<b>Spelling (0–2):</b> базовая орфография, заглавные буквы, точки")}</li>
               <li>${t("<b>Woordgebruik (0–2):</b> appropriate A2 vocabulary and register", "<b>Woordgebruik (0–2):</b> уместные слова A2 и тон")}</li>

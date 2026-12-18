@@ -230,6 +230,64 @@ window.SCHRIJVEN_VISUALS = (function () {
       <path d="M60 66 H146 V82 H60 Z" fill="#3b82f6"/>
       <path d="M60 66 C76 58 128 58 146 66 Z" fill="#60a5fa"/>
     `, "#eef2ff"),
+
+    // 20. Empty supermarket shelf (lege schappen in de winkel)
+    empty_shelf: () => tile(`
+      <rect x="26" y="16" width="128" height="90" rx="5" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+      <rect x="30" y="42" width="120" height="7" fill="#64748b"/>
+      <rect x="30" y="70" width="120" height="7" fill="#64748b"/>
+      <rect x="30" y="96" width="120" height="7" fill="#64748b"/>
+      <rect x="38" y="44" width="16" height="3" rx="1" fill="#f8fafc"/>
+      <rect x="82" y="44" width="16" height="3" rx="1" fill="#f8fafc"/>
+      <rect x="124" y="44" width="16" height="3" rx="1" fill="#f8fafc"/>
+      <rect x="52" y="72" width="16" height="3" rx="1" fill="#f8fafc"/>
+      <rect x="104" y="72" width="16" height="3" rx="1" fill="#f8fafc"/>
+      <rect x="44" y="54" width="16" height="16" rx="2" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 2"/>
+      <rect x="82" y="54" width="16" height="16" rx="2" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 2"/>
+      <rect x="120" y="54" width="16" height="16" rx="2" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 2"/>
+      <circle cx="90" cy="30" r="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2.2"/>
+      <line x1="85" y1="25" x2="95" y2="35" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="95" y1="25" x2="85" y2="35" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
+    `, "#f8fafc"),
+
+    // 21. Dirty wet store floor with spilled carton/bottle (vuile / natte vloer)
+    dirty_floor: () => tile(`
+      <rect x="16" y="72" width="148" height="36" rx="4" fill="#e2e8f0"/>
+      <line x1="56" y1="72" x2="46" y2="108" stroke="#cbd5e1" stroke-width="2"/>
+      <line x1="90" y1="72" x2="90" y2="108" stroke="#cbd5e1" stroke-width="2"/>
+      <line x1="124" y1="72" x2="134" y2="108" stroke="#cbd5e1" stroke-width="2"/>
+      <ellipse cx="96" cy="88" rx="42" ry="12" fill="#93c5fd" opacity="0.85"/>
+      <ellipse cx="122" cy="95" rx="18" ry="6" fill="#60a5fa" opacity="0.75"/>
+      <g transform="rotate(-72 62 74)">
+        <rect x="46" y="64" width="32" height="18" rx="4" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+        <rect x="78" y="68" width="10" height="10" rx="2" fill="#bbf7d0" stroke="#14532d" stroke-width="2"/>
+      </g>
+      <circle cx="114" cy="79" r="3.5" fill="#78350f" opacity="0.75"/>
+      <circle cx="80" cy="94" r="3" fill="#78350f" opacity="0.75"/>
+      <circle cx="104" cy="92" r="2.5" fill="#78350f" opacity="0.75"/>
+      <polygon points="134,26 154,60 114,60" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="134" y1="37" x2="134" y2="48" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="134" cy="54" r="2" fill="#92400e"/>
+    `, "#f8fafc"),
+
+    // 22. Long queue at the checkout counter (lange rij bij de kassa)
+    long_queue: () => tile(`
+      <rect x="118" y="64" width="46" height="36" rx="4" fill="#334155"/>
+      <rect x="128" y="48" width="24" height="16" rx="3" fill="#1e293b"/>
+      <rect x="132" y="51" width="16" height="8" rx="1" fill="#38bdf8"/>
+      <circle cx="144" cy="36" r="7" fill="#0f172a"/>
+      <circle cx="30" cy="48" r="7" fill="#1d3f8a"/>
+      <path d="M22 96 V62 C22 57 38 57 38 62 V96 Z" fill="#2563eb"/>
+      <circle cx="52" cy="48" r="7" fill="#0f766e"/>
+      <path d="M44 96 V62 C44 57 60 57 60 62 V96 Z" fill="#14b8a6"/>
+      <circle cx="74" cy="48" r="7" fill="#b45309"/>
+      <path d="M66 96 V62 C66 57 82 57 82 62 V96 Z" fill="#f59e0b"/>
+      <circle cx="96" cy="48" r="7" fill="#991b1b"/>
+      <path d="M88 96 V62 C88 57 104 57 104 62 V96 Z" fill="#ef4444"/>
+      <circle cx="48" cy="24" r="11" fill="#ffffff" stroke="#dc2626" stroke-width="2.2"/>
+      <line x1="48" y1="24" x2="48" y2="17" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="48" y1="24" x2="54" y2="26" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/>
+    `, "#f8fafc"),
   };
 
   function renderStrip(keys) {

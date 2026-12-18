@@ -1,5 +1,5 @@
-// 8 Complete DUO-Style Schrijven A2 Practice Exams (32 Original Tasks)
-// Structure aligned with DUO Schrijven A2: 40 minutes, 4 tasks (1 Formulier + 3 writing tasks)
+// 11 Complete DUO-Style Schrijven A2 Practice Exams (44 Original Tasks)
+// Structure aligned with DUO Schrijven A2: 40 minutes, 4 tasks (1 Formulier + 3 writing tasks; Exam 9: 4 writing tasks)
 window.SCHRIJVEN_EXAMS = [
   // ==================== PROEFEXAMEN 1 ====================
   {
@@ -27,12 +27,12 @@ window.SCHRIJVEN_EXAMS = [
         ],
         bulletsRu: [
           "Напишите, что хотите перенести приём.",
-          "Напишите причину, почему завтра не можете прийти (придумайте сами).",
+          "Напишите причину, почему завтра не можете прийти. Придумайте её сами.",
           "Предложите новый день и время."
         ],
         bulletsEn: [
           "Write that you want to reschedule the appointment.",
-          "Explain why you cannot come tomorrow (make up a reason yourself).",
+          "Explain why you cannot come tomorrow. Make up a reason yourself.",
           "Propose a new day and time."
         ],
         instructionNl: "Schrijf de e-mail. Schrijf in hele zinnen.",
@@ -41,7 +41,7 @@ window.SCHRIJVEN_EXAMS = [
           to: "praktijk@tandartsdevries.nl",
           subject: "Afspraak verzetten",
           salutation: "Beste mevrouw De Vries,",
-          closing: "Met vriendelijke groet,"
+          closing: "Vriendelijke groet,"
         },
         minSentences: 3,
         bulletChecks: [
@@ -81,11 +81,11 @@ window.SCHRIJVEN_EXAMS = [
         ],
         instructionNl: "Schrijf minimaal drie zinnen op. Schrijf in hele zinnen.",
         leadInNl: "Dit is mijn tekst over mijn favoriete eten:",
+        optionalPrompts: true,
         minSentences: 3,
+        aiCriteriaNote: "Requires at least 3 full Dutch sentences about favorite food. The 'Denk aan' questions are optional ideas (not required points); any on-topic A2 text about food is valid.",
         bulletChecks: [
-          { labelRu: "Названо любимое блюдо (eet / kook / lekker / favoriet)", labelEn: "Names favorite dish (eet / kook / lekker / favoriet)", regex: "eet|eten|kook|koken|gerecht|soep|pasta|rijst|kip|vis|pizza|brood|groente|salade|vlees|stamppot|pannenkoek|favoriet" },
-          { labelRu: "Указано, с кем едите (met mijn familie/gezin/vrienden/man/vrouw/kinderen)", labelEn: "States who you eat with (met mijn familie/gezin/vrienden/man/vrouw/kinderen)", regex: "met\\s+mijn|familie|gezin|vriend|man|vrouw|kinderen|samen|alleen|partner|moeder|vader" },
-          { labelRu: "Объяснено, почему нравится (want / omdat / gezond / lekker / gezellig)", labelEn: "Explains why you like it (want / omdat / gezond / lekker / gezellig)", regex: "want|omdat|lekker|gezond|warm|zoet|kruidig|gezellig|vers|makkelijk|vind" }
+          { labelRu: "Текст по теме любимой еды (eten / koken / lekker / gerecht / конкретное блюдо)", labelEn: "On-topic text about favorite food (eten / koken / lekker / gerecht / specific dish)", regex: "\\b(eet|eten|kook\\w*|gekookt|gerecht|maaltijd|soep|pasta|rijst|kip|vis|pizza|brood|groente\\w*|salade|vlees|stamppot|pannenkoek\\w*|taart|koek\\w*|fruit|kaas|lekker\\w*|favoriet\\w*|restaurant|keuken|ontbijt|lunch|avondeten)\\b" }
         ],
         modelAnswerNl: "Ik eet het liefst kippensoep met brood.\nIk eet dit vaak op zondag met mijn gezin.\nIk vind dit eten heel lekker, want het is warm en gezond.",
         modelAnswerRu: "Больше всего я люблю куриный суп с хлебом.\nЯ часто ем это в воскресенье с семьёй.\nМне очень нравится эта еда, потому что она тёплая и полезная.",
@@ -99,19 +99,19 @@ window.SCHRIJVEN_EXAMS = [
         titleNl: "Reparatieformulier woningcorporatie",
         titleRu: "Бланк заявки на ремонт (по 2 фото)",
         titleEn: "Housing association repair form (from 2 photos)",
-        contextNl: "In uw huurwoning zijn twee dingen kapot. Op de plaatjes ziet u wat er kapot is. U vult het reparatieformulier van uw woningcorporatie in. Sommige gegevens moet u zelf bedenken.",
-        contextRu: "В вашей съёмной квартире сломались две вещи. На картинках показано, что именно. Заполните бланк заявки в жилищную корпорацию (часть данных придумайте сами).",
-        contextEn: "Two things are broken in your rental home. The pictures show what is broken. Fill out your housing association's repair form (make up some details yourself).",
+        contextNl: "In uw huurwoning zijn twee dingen kapot. Op de plaatjes ziet u wat er kapot is. U vult het reparatieformulier van uw woningcorporatie in.",
+        contextRu: "В вашей съёмной квартире сломались две вещи. На картинках показано, что именно. Заполните бланк заявки в жилищную корпорацию. Часть данных придумайте сами.",
+        contextEn: "Two things are broken in your rental home. The pictures show what is broken. Fill out your housing association's repair form. Make up some details yourself.",
         pictures: ["leaking_tap", "broken_window"],
-        instructionNl: "Vul het formulier volledig in. Kijk goed naar de plaatjes.",
+        instructionNl: "Vul het formulier in. Kijk naar de plaatjes. Sommige gegevens moet u zelf bedenken.",
         formTitleNl: "Reparatieformulier WoonSter",
         formFields: [
           { id: "naam", labelNl: "Voor- en achternaam", labelRu: "Имя и фамилия", labelEn: "First and last name", kind: "text", placeholder: "", validator: "name" },
-          { id: "adres", labelNl: "Adres (straat + huisnummer)", labelRu: "Адрес (улица и номер дома)", labelEn: "Address (street + house number)", kind: "text", placeholder: "", validator: "address" },
+          { id: "adres", labelNl: "Adres", labelRu: "Адрес (улица и номер дома)", labelEn: "Address (street and house number)", kind: "text", placeholder: "", validator: "address" },
           { id: "postcode", labelNl: "Postcode", labelRu: "Почтовый индекс (4 цифры + 2 буквы)", labelEn: "Postal code (4 digits + 2 letters)", kind: "text", placeholder: "", validator: "postcode" },
           { id: "woonplaats", labelNl: "Woonplaats", labelRu: "Город", labelEn: "City", kind: "text", placeholder: "", validator: "nonempty" },
           { id: "telefoon", labelNl: "Telefoonnummer", labelRu: "Номер телефона", labelEn: "Phone number", kind: "text", placeholder: "", validator: "phone" },
-          { id: "problemen", labelNl: "Wat is er kapot in uw woning? (Kijk naar de twee plaatjes)", labelRu: "Что сломано в квартире? (Смотрите на 2 картинки)", labelEn: "What is broken in your home? (Look at the 2 pictures)", kind: "textarea", placeholder: "Schrijf uw antwoord in het Nederlands...", validator: "open" },
+          { id: "problemen", labelNl: "Wat is er kapot in uw woning?", labelRu: "Что сломано в квартире?", labelEn: "What is broken in your home?", kind: "textarea", placeholder: "Schrijf uw antwoord in het Nederlands...", validator: "open" },
           { id: "wanneer", labelNl: "Wanneer bent u thuis voor de monteur?", labelRu: "Когда вы дома для мастера?", labelEn: "When are you home for the repair technician?", kind: "textarea", placeholder: "Schrijf uw antwoord in het Nederlands...", validator: "open" }
         ],
         bulletChecks: [
@@ -136,16 +136,13 @@ window.SCHRIJVEN_EXAMS = [
         contextEn: "Next week you are going on vacation for five days. Your neighbor Sanne offered to look after your house. Look at the three pictures and write a note for her.",
         pictures: ["water_plants", "feed_cat", "get_mail"],
         bulletsNl: [
-          "Vertel welke drie dingen Sanne moet doen (kijk naar de plaatjes).",
-          "Schrijf in hele zinnen."
+          "Vertel welke drie dingen Sanne moet doen."
         ],
         bulletsRu: [
-          "Напишите, какие 3 дела нужно сделать Санне (смотрите на картинки).",
-          "Пишите полными предложениями."
+          "Напишите, какие три дела нужно сделать Санне."
         ],
         bulletsEn: [
-          "Tell Sanne which three things she needs to do (look at the pictures).",
-          "Write in complete sentences."
+          "Tell Sanne which three things she needs to do."
         ],
         instructionNl: "Schrijf het briefje voor Sanne. Schrijf in hele zinnen.",
         noteMeta: {
@@ -186,17 +183,17 @@ window.SCHRIJVEN_EXAMS = [
         contextEn: "Your son or daughter is sick today and cannot go to primary school. Write an email to the teacher, Ms. Van Dijk.",
         bulletsNl: [
           "Schrijf dat uw kind vandaag ziek is en niet op school komt.",
-          "Schrijf wat uw kind heeft (bedenk zelf wat).",
+          "Schrijf wat uw kind heeft. Bedenk dit zelf.",
           "Schrijf wanneer uw kind waarschijnlijk weer op school komt."
         ],
         bulletsRu: [
           "Напишите, что ребёнок сегодня болен и не придёт в школу.",
-          "Напишите, какие симптомы / что болит (придумайте сами).",
+          "Напишите, какие у ребёнка симптомы. Придумайте их сами.",
           "Напишите, когда ребёнок предположительно снова придёт в школу."
         ],
         bulletsEn: [
           "Write that your child is sick today and will not come to school.",
-          "Write what symptoms your child has (make something up yourself).",
+          "Write what symptoms your child has. Make this up yourself.",
           "Write when your child will probably return to school."
         ],
         instructionNl: "Schrijf de e-mail. Schrijf in hele zinnen.",
@@ -205,7 +202,7 @@ window.SCHRIJVEN_EXAMS = [
           to: "m.vandijk@basisschoolzon.nl",
           subject: "Ziekmelding vandaag",
           salutation: "Beste juf Van Dijk,",
-          closing: "Met vriendelijke groet,"
+          closing: "Vriendelijke groet,"
         },
         minSentences: 3,
         bulletChecks: [
@@ -229,27 +226,27 @@ window.SCHRIJVEN_EXAMS = [
         contextRu: "Вы пишете короткий текст для районной газеты о том, каким спортом или активностью вы занимаетесь.",
         contextEn: "You receive a neighborhood newspaper every week. Everyone in the neighborhood can write something for it. Write about sports or physical activity.",
         bulletsNl: [
-          "Welke sport of beweging doet u graag?",
+          "Wat doet u graag om te bewegen?",
           "Wanneer en waar doet u dit?",
           "Met wie doet u dit?"
         ],
         bulletsRu: [
-          "Каким спортом или движением вы любите заниматься?",
+          "Чем вы любите заниматься для движения / спорта?",
           "Когда и где вы это делаете?",
           "С кем вы этим занимаетесь?"
         ],
         bulletsEn: [
-          "What sport or exercise do you enjoy?",
+          "What do you like to do to stay active?",
           "When and where do you do it?",
           "Who do you do it with?"
         ],
         instructionNl: "Schrijf minimaal drie zinnen op. Schrijf in hele zinnen.",
         leadInNl: "Dit is mijn tekst over sporten en bewegen:",
+        optionalPrompts: true,
         minSentences: 3,
+        aiCriteriaNote: "Requires at least 3 full Dutch sentences about sports or physical activity. The 'Denk aan' questions are optional ideas (not required points); any on-topic A2 text is valid.",
         bulletChecks: [
-          { labelRu: "Назван вид спорта/активности (fietsen / wandelen / zwemmen / voetbal / sportschool)", labelEn: "Names a sport/activity (fietsen / wandelen / zwemmen / voetbal / sportschool)", regex: "fiets|wandel|loop|hardloop|zwem|voetbal|tennis|yoga|sport|dans|gym|fitness" },
-          { labelRu: "Указано когда и где (park / zwembad / sportschool / week / avond / weekend)", labelEn: "States when and where (park / zwembad / sportschool / week / avond / weekend)", regex: "park|zwembad|sportschool|buiten|club|veld|bos|strand|week|avond|ochtend|weekend|zaterdag|zondag|maandag|dinsdag|woensdag|donderdag|vrijdag" },
-          { labelRu: "Указано с кем (alleen / vriend / buur / gezin / collega / groep)", labelEn: "States who with (alleen / vriend / buur / gezin / collega / groep)", regex: "alleen|met\\s+|vriend|buur|familie|gezin|collega|groep|team|man|vrouw|kinderen" }
+          { labelRu: "Текст по теме спорта и движения (sporten / bewegen / fietsen / wandelen / zwemmen / voetbal / gezond)", labelEn: "On-topic text about sports or exercise (sporten / bewegen / fietsen / wandelen / zwemmen / voetbal / gezond)", regex: "\\b(fiets\\w*|wandel\\w*|loop|lopen|hardloop\\w*|zwem\\w*|voetbal\\w*|tennis\\w*|yoga|sport\\w*|dans\\w*|gym\\w*|fitness|beweeg\\w*|bewegen|gezond\\w*|park|zwembad|sportschool|club|team)\\b" }
         ],
         modelAnswerNl: "Ik fiets en wandel graag.\nIk fiets twee keer per week in het park.\nOp zaterdag doe ik dat vaak met mijn buurman.\nHet is gezond en gezellig.",
         modelAnswerRu: "Я люблю кататься на велосипеде и гулять.\nЯ катаюсь два раза в неделю в парке.\nВ субботу я часто делаю это с соседом.\nЭто полезно и приятно.",
@@ -263,15 +260,15 @@ window.SCHRIJVEN_EXAMS = [
         titleNl: "Formulier Verloren Voorwerpen (NS)",
         titleRu: "Бланк о потерянных вещах в поезде (по 2 фото)",
         titleEn: "Lost Property Form (NS train, from 2 photos)",
-        contextNl: "U reisde gisteren met de trein naar Amsterdam. U bent twee dingen vergeten in de trein. Kijk naar de plaatjes en vul het formulier in. Sommige gegevens moet u zelf bedenken.",
-        contextRu: "Вчера вы ехали поездом в Амстердам и забыли в поезде две вещи. Посмотрите на картинки и заполните бланк утери.",
-        contextEn: "Yesterday you traveled by train to Amsterdam and left two items on the train. Look at the pictures and fill out the lost property form (make up some details yourself).",
+        contextNl: "U reisde gisteren met de trein naar Amsterdam. U bent twee dingen vergeten in de trein. U vult het formulier in.",
+        contextRu: "Вчера вы ехали поездом в Амстердам и забыли в поезде две вещи. Посмотрите на картинки и заполните бланк утери. Часть данных придумайте сами.",
+        contextEn: "Yesterday you traveled by train to Amsterdam and left two items on the train. Look at the pictures and fill out the lost property form. Make up some details yourself.",
         pictures: ["red_backpack", "black_phone"],
-        instructionNl: "Vul het formulier in. Kijk naar de plaatjes.",
+        instructionNl: "Vul het formulier in. Kijk naar de plaatjes. Sommige gegevens moet u zelf bedenken.",
         formTitleNl: "Formulier Verloren Voorwerpen",
         formFields: [
-          { id: "wat", labelNl: "Welke twee dingen bent u verloren? (Kijk naar de plaatjes)", labelRu: "Какие две вещи вы потеряли? (Смотрите на картинки)", labelEn: "Which two items did you lose? (Look at the pictures)", kind: "textarea", placeholder: "Schrijf uw antwoord in het Nederlands...", validator: "open" },
-          { id: "uiterlijk", labelNl: "Hoe zien de spullen eruit? (kleur / vorm)", labelRu: "Как выглядят вещи? (цвет / вид)", labelEn: "What do the items look like? (color / shape)", kind: "textarea", placeholder: "Schrijf uw antwoord in het Nederlands...", validator: "open" },
+          { id: "wat", labelNl: "Welke twee dingen bent u verloren?", labelRu: "Какие две вещи вы потеряли?", labelEn: "Which two items did you lose?", kind: "textarea", placeholder: "Schrijf uw antwoord in het Nederlands...", validator: "open" },
+          { id: "uiterlijk", labelNl: "Hoe zien de spullen eruit?", labelRu: "Как выглядят вещи?", labelEn: "What do the items look like?", kind: "textarea", placeholder: "Schrijf uw antwoord in het Nederlands...", validator: "open" },
           { id: "waar", labelNl: "Waar en wanneer bent u ze vergeten?", labelRu: "Где и когда вы их забыли?", labelEn: "Where and when did you leave them?", kind: "textarea", placeholder: "Schrijf uw antwoord in het Nederlands...", validator: "open" },
           { id: "naam", labelNl: "Voor- en achternaam", labelRu: "Имя и фамилия", labelEn: "First and last name", kind: "text", placeholder: "", validator: "name" },
           { id: "adres", labelNl: "Adres", labelRu: "Адрес", labelEn: "Address", kind: "text", placeholder: "", validator: "address" },
@@ -301,17 +298,17 @@ window.SCHRIJVEN_EXAMS = [
         bulletsNl: [
           "Schrijf wat u aan Bas wilt vragen.",
           "Schrijf waarom u eerder weg wilt. Bedenk zelf een reden.",
-          "Schrijf wat u terug kunt doen voor Bas (bijvoorbeeld een andere dag extra werken)."
+          "Schrijf wat u terug kunt doen voor Bas. Bedenk dit zelf."
         ],
         bulletsRu: [
           "Напишите, о чём просите Баса.",
-          "Напишите причину, почему нужно уйти раньше (придумайте сами).",
-          "Напишите, как вы можете отблагодарить / отработать за него в другой день."
+          "Напишите причину, почему хотите уйти раньше. Придумайте её сами.",
+          "Напишите, что вы можете сделать для Баса взамен. Придумайте сами."
         ],
         bulletsEn: [
           "Write what you want to ask Bas.",
-          "Explain why you want to leave early (make up a reason yourself).",
-          "Write what you can do for Bas in return (for example, work extra hours on another day)."
+          "Explain why you want to leave early. Make up a reason yourself.",
+          "Write what you can do for Bas in return. Make this up yourself."
         ],
         instructionNl: "Schrijf de e-mail. Schrijf in hele zinnen.",
         emailMeta: {
@@ -327,9 +324,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Причина (want / omdat / dokter / school / kind / afspraak)", labelEn: "Gives a reason (want / omdat / dokter / school / kind / afspraak)", regex: "want|omdat|afspraak|dokter|arts|school|kind|familie|trein|bezoek|moet" },
           { labelRu: "Предложение отработать взамен (vrijdag / zaterdag / volgende week / terug)", labelEn: "Offers to make up hours in return (vrijdag / zaterdag / volgende week / terug)", regex: "vrijdag|zaterdag|maandag|dinsdag|woensdag|volgende\\s+week|extra|voor\\s+jou|terug|ruil" }
         ],
-        modelAnswerNl: "Kun je mij donderdag helpen?\nIk wil om 15.00 uur eerder weg, want ik heb een gesprek op school.\nKun jij tot 17.00 uur voor mij werken?\nDan werk ik zaterdag twee uur extra voor jou.\n\n[Uw naam]",
-        modelAnswerRu: "Можешь помочь мне в четверг?\nЯ хочу уйти пораньше в 15:00, потому что у меня встреча в школе.\nСможешь поработать за меня до 17:00?\nТогда в субботу я поработаю два лишних часа за тебя.\n\n[Ваше имя]",
-        modelAnswerEn: "Can you help me on Thursday?\nI want to leave early at 15:00 because I have a meeting at school.\nCould you work until 17:00 for me?\nThen I will work two extra hours for you on Saturday.\n\n[Your name]"
+        modelAnswerNl: "Kun je mij donderdag helpen?\nIk wil donderdag al om 15.00 uur naar huis, want ik heb een gesprek op school.\nKun jij tot 17.00 uur voor mij werken?\nDan werk ik zaterdag twee uur extra voor jou.\n\n[Uw naam]",
+        modelAnswerRu: "Можешь помочь мне в четверг?\nВ четверг я хочу пойти домой уже в 15:00, потому что у меня встреча в школе.\nСможешь поработать за меня до 17:00?\nТогда в субботу я поработаю два лишних часа за тебя.\n\n[Ваше имя]",
+        modelAnswerEn: "Can you help me on Thursday?\nOn Thursday I would like to go home at 15:00 already, because I have a meeting at school.\nCould you work until 17:00 for me?\nThen I will work two extra hours for you on Saturday.\n\n[Your name]"
       }
     ]
   },
@@ -355,17 +352,17 @@ window.SCHRIJVEN_EXAMS = [
         contextEn: "You saw a job opening for an employee at De Zon bakery and would like to apply. Write an email to the owner, Mr. Smit.",
         bulletsNl: [
           "Schrijf dat u wilt solliciteren op de baan in de bakkerij.",
-          "Schrijf waarom u goed bent voor dit werk (ervaring of eigenschappen).",
+          "Schrijf waarom u geschikt bent voor dit werk. Bedenk dit zelf.",
           "Schrijf op welke dagen u kunt werken."
         ],
         bulletsRu: [
           "Напишите, что хотите податься на вакансию в пекарне.",
-          "Напишите, почему вы подходите для этой работы (опыт или качества).",
+          "Напишите, почему вы подходите для этой работы. Придумайте сами.",
           "Напишите, в какие дни вы можете работать."
         ],
         bulletsEn: [
           "Write that you want to apply for the job at the bakery.",
-          "Write why you are a good fit for this job (experience or qualities).",
+          "Write why you are a good fit for this job. Make this up yourself.",
           "Write which days you are available to work."
         ],
         instructionNl: "Schrijf de e-mail. Schrijf in hele zinnen.",
@@ -374,7 +371,7 @@ window.SCHRIJVEN_EXAMS = [
           to: "info@bakkerijdezon.nl",
           subject: "Sollicitatie medewerker bakkerij",
           salutation: "Beste meneer Smit,",
-          closing: "Met vriendelijke groet,"
+          closing: "Vriendelijke groet,"
         },
         minSentences: 3,
         bulletChecks: [
@@ -414,11 +411,11 @@ window.SCHRIJVEN_EXAMS = [
         ],
         instructionNl: "Schrijf minimaal drie zinnen op. Schrijf in hele zinnen.",
         leadInNl: "Dit is mijn tekst over mijn leukste vakantie:",
+        optionalPrompts: true,
         minSentences: 3,
+        aiCriteriaNote: "Requires at least 3 full Dutch sentences about a vacation. The 'Denk aan' questions are optional ideas (not required points); any on-topic A2 vacation story is valid.",
         bulletChecks: [
-          { labelRu: "Указано место отпуска (vakantie / geweest / naar / in ...)", labelEn: "Mentions vacation destination (vakantie / geweest / naar / in ...)", regex: "vakantie|geweest|naar|zee|strand|bergen|spanje|italië|frankrijk|duitsland|texel|zeeland|stad|land" },
-          { labelRu: "Указано с кем были (met mijn gezin/familie/vrienden/partner)", labelEn: "States who you went with (met mijn gezin/familie/vrienden/partner)", regex: "met\\s+|gezin|familie|vriend|man|vrouw|partner|kinderen|alleen|samen" },
-          { labelRu: "Указано, что делали (gezwommen / gewandeld / gegeten / gefietst / bezocht)", labelEn: "Describes what you did there (gezwommen / gewandeld / gegeten / gefietst / bezocht)", regex: "zwom|gezwommen|wandel|gefiets|fietst|gegeten|eten|bezocht|gekeken|gespeeld|gedaan|zon|museum" }
+          { labelRu: "Текст по теме отпуска / поездки (vakantie / reis / strand / bergen / geweest / hotel / bezocht)", labelEn: "On-topic text about a vacation / trip (vakantie / reis / strand / bergen / geweest / hotel / bezocht)", regex: "\\b(vakantie|reis\\w*|gereisd|strand|zee|bergen|hotel|camping|geweest|bezocht|gezwommen|zwom|gewandeld|gefietst|zon|zomer|vliegtuig|trein|auto|stad|land|eiland|texel|zeeland|spanje|italië|frankrijk|duitsland|turkije|marokko)\\b" }
         ],
         modelAnswerNl: "Vorig jaar ben ik op vakantie geweest op Texel.\nIk was daar één week met mijn gezin.\nWij hebben veel gefietst en op het strand gewandeld.\nHet was erg leuk.",
         modelAnswerRu: "В прошлом году я был(а) в отпуске на Текселе.\nЯ был(а) там одну неделю с семьёй.\nМы много катались на велосипеде и гуляли по пляжу.\nБыло очень здорово.",
@@ -432,11 +429,11 @@ window.SCHRIJVEN_EXAMS = [
         titleNl: "Meldingsformulier Gemeente (Problemen in de straat)",
         titleRu: "Заявление в муниципалитет о проблемах на улице (по 2 фото)",
         titleEn: "Municipal Report Form: Street problems (from 2 photos)",
-        contextNl: "In uw straat zijn twee problemen. Op de plaatjes ziet u wat er aan de hand is. U meldt dit bij de gemeente met dit formulier. Sommige gegevens moet u zelf bedenken.",
-        contextRu: "На вашей улице две проблемы — они показаны на картинках. Сообщите об этом в муниципалитет с помощью этого бланка.",
-        contextEn: "There are two problems on your street, as shown in the pictures. Report them to the municipality using this form (make up some details yourself).",
+        contextNl: "In uw straat zijn twee problemen. Op de plaatjes ziet u wat er aan de hand is. U meldt dit bij de gemeente met dit formulier.",
+        contextRu: "На вашей улице две проблемы — они показаны на картинках. Сообщите об этом в муниципалитет с помощью этого бланка. Часть данных придумайте сами.",
+        contextEn: "There are two problems on your street, shown in the pictures. Report them to the municipality using this form. Make up some details yourself.",
         pictures: ["broken_lamp", "street_trash"],
-        instructionNl: "Vul het meldingsformulier in. Kijk naar de twee plaatjes.",
+        instructionNl: "Vul het formulier in. Kijk naar de plaatjes. Sommige gegevens moet u zelf bedenken.",
         formTitleNl: "Meldingsformulier Openbare Ruimte — Gemeente",
         formFields: [
           { id: "naam", labelNl: "Voor- en achternaam", labelRu: "Имя и фамилия", labelEn: "First and last name", kind: "text", placeholder: "", validator: "name" },
@@ -445,7 +442,7 @@ window.SCHRIJVEN_EXAMS = [
           { id: "woonplaats", labelNl: "Woonplaats", labelRu: "Город", labelEn: "City", kind: "text", placeholder: "", validator: "nonempty" },
           { id: "email", labelNl: "E-mailadres", labelRu: "E-mail", labelEn: "Email address", kind: "text", placeholder: "", validator: "email" },
           { id: "straat", labelNl: "In welke straat zijn de problemen?", labelRu: "На какой улице проблемы?", labelEn: "Which street are the problems on?", kind: "text", placeholder: "", validator: "nonempty" },
-          { id: "problemen", labelNl: "Wat zijn de twee problemen? (Kijk naar de plaatjes)", labelRu: "Какие две проблемы на улице? (Смотрите на картинки)", labelEn: "What are the two problems? (Look at the pictures)", kind: "textarea", placeholder: "Schrijf uw antwoord in het Nederlands...", validator: "open" }
+          { id: "problemen", labelNl: "Wat zijn de problemen?", labelRu: "Какие проблемы на улице?", labelEn: "What are the problems?", kind: "textarea", placeholder: "Schrijf uw antwoord in het Nederlands...", validator: "open" }
         ],
         bulletChecks: [
           { labelRu: "Картинка 1: не горит / сломан уличный фонарь (lantaarnpaal / lamp / licht kapot)", labelEn: "Picture 1: broken / out streetlight (lantaarnpaal / lamp / licht kapot)", regex: "lantaarn|lamp|licht|donker|kapot|werkt\\s+niet|doet\\s+het\\s+niet" },
@@ -468,16 +465,13 @@ window.SCHRIJVEN_EXAMS = [
         contextEn: "You work in a café and your shift is over. Your colleague Tarik is coming in soon and needs to do three things before going home. Look at the pictures and write him a note.",
         pictures: ["clean_table", "make_coffee", "lock_door"],
         bulletsNl: [
-          "Vertel welke drie dingen Tarik moet doen (kijk naar de plaatjes).",
-          "Schrijf in hele zinnen."
+          "Vertel welke drie dingen Tarik moet doen."
         ],
         bulletsRu: [
-          "Напишите 3 дела, которые должен сделать Тарик (смотрите на картинки).",
-          "Пишите полными предложениями."
+          "Напишите три дела, которые должен сделать Тарик."
         ],
         bulletsEn: [
-          "Tell Tarik which three things he needs to do (look at the pictures).",
-          "Write in complete sentences."
+          "Tell Tarik which three things he needs to do."
         ],
         instructionNl: "Schrijf een briefje voor Tarik. Schrijf in hele zinnen.",
         noteMeta: {
@@ -513,32 +507,32 @@ window.SCHRIJVEN_EXAMS = [
         titleNl: "Klacht over een kapotte bestelling",
         titleRu: "Жалоба в магазин на сломанный заказ (по фото)",
         titleEn: "Complaint about a damaged order (from photo)",
-        contextNl: "U heeft vorige week online een nieuwe stoel gekocht bij winkel MeubelDirect. Vandaag is de stoel bezorgd, maar er is een probleem (kijk naar het plaatje). U schrijft een e-mail naar de klantenservice.",
-        contextRu: "На прошлой неделе вы купили стул онлайн в магазине MeubelDirect. Сегодня его доставили, но есть проблема (смотрите на картинку). Напишите письмо в службу поддержки.",
-        contextEn: "Last week you bought a new chair online from MeubelDirect. Today the chair was delivered, but there is a problem (look at the picture). Write an email to customer service.",
+        contextNl: "U heeft vorige week online een nieuwe stoel gekocht bij winkel MeubelDirect. Vandaag is de stoel bezorgd, maar er is een probleem. Kijk naar het plaatje. U schrijft een e-mail naar de klantenservice.",
+        contextRu: "На прошлой неделе вы купили стул онлайн в магазине MeubelDirect. Сегодня его доставили, но есть проблема. Посмотрите на картинку и напишите письмо в службу поддержки.",
+        contextEn: "Last week you bought a new chair online from MeubelDirect. Today the chair was delivered, but there is a problem. Look at the picture and write an email to customer service.",
         pictures: ["broken_chair"],
         bulletsNl: [
           "Schrijf wat u heeft gekocht en wanneer.",
-          "Schrijf wat er mis is met de stoel (kijk naar het plaatje).",
-          "Schrijf wat u van de winkel wilt (bijvoorbeeld een nieuwe stoel of uw geld terug)."
+          "Schrijf wat er mis is met de stoel.",
+          "Schrijf wat u van de winkel wilt."
         ],
         bulletsRu: [
           "Напишите, что и когда вы купили.",
-          "Напишите, что не так со стулом (смотрите на картинку).",
-          "Напишите, чего вы хотите от магазина (новый стул или возврат денег)."
+          "Напишите, что не так со стулом.",
+          "Напишите, чего вы хотите от магазина."
         ],
         bulletsEn: [
           "Write what you bought and when.",
-          "Explain what is wrong with the chair (look at the picture).",
-          "State what you want from the store (for example, a new chair or a refund)."
+          "Explain what is wrong with the chair.",
+          "State what you want from the store."
         ],
         instructionNl: "Schrijf de e-mail. Schrijf in hele zinnen.",
         emailMeta: {
           from: "kandidaat@mail.nl",
           to: "klantenservice@meubeldirect.nl",
           subject: "Klacht over kapotte stoel",
-          salutation: "Geachte heer/mevrouw,",
-          closing: "Met vriendelijke groet,"
+          salutation: "Beste meneer/mevrouw,",
+          closing: "Vriendelijke groet,"
         },
         minSentences: 3,
         bulletChecks: [
@@ -578,11 +572,11 @@ window.SCHRIJVEN_EXAMS = [
         ],
         instructionNl: "Schrijf minimaal drie zinnen op. Schrijf in hele zinnen.",
         leadInNl: "Dit is mijn tekst over mijn buurt:",
+        optionalPrompts: true,
         minSentences: 3,
+        aiCriteriaNote: "Requires at least 3 full Dutch sentences about living in the candidate's neighborhood. The 'Denk aan' questions are optional ideas (not required points); any on-topic A2 text about the neighborhood is valid.",
         bulletChecks: [
-          { labelRu: "Указано, как давно живёте (woon ... jaar / maanden)", labelEn: "States how long you have lived there (woon ... jaar / maanden)", regex: "woon|jaar|maand|sinds" },
-          { labelRu: "Указано, что нравится (fijn / leuk / rustig / park / winkels / buren)", labelEn: "States what you like (fijn / leuk / rustig / park / winkels / buren)", regex: "fijn|leuk|mooi|rustig|groen|park|winkel|school|buren|dichtbij|goed" },
-          { labelRu: "Указано, что можно улучшить (beter / meer / minder / parkeer / speeltuin / afval)", labelEn: "States what could be improved (beter / meer / minder / parkeer / speeltuin / afval)", regex: "beter|meer|minder|jammer|speeltuin|parkeer|auto|afval|fietspad|bankje|schoon|veilig" }
+          { labelRu: "Текст по теме вашего района (buurt / wijk / woon / buren / park / winkels / straat / rustig)", labelEn: "On-topic text about your neighborhood (buurt / wijk / woon / buren / park / winkels / straat / rustig)", regex: "\\b(buurt|wijk|woon\\w*|buren|buur\\w*|straat|park|winkel\\w*|school|speeltuin|supermarkt|rustig|groen|veilig|schoon|dichtbij|station|bus|huis|flat|woning)\\b" }
         ],
         modelAnswerNl: "Ik woon nu twee jaar in deze buurt.\nIk vind de buurt fijn, want de buren zijn vriendelijk en er is een park.\nMaar er mogen wel meer speelplekken voor kinderen komen.",
         modelAnswerRu: "Я живу в этом районе уже два года.\nМне нравится район, потому что соседи дружелюбные и есть парк.\nНо хотелось бы больше детских площадок.",
@@ -596,10 +590,10 @@ window.SCHRIJVEN_EXAMS = [
         titleNl: "Aanmeldformulier Taalcafé",
         titleRu: "Анкета записи в языковое кафе (Taalcafé)",
         titleEn: "Taalcafé Registration Form",
-        contextNl: "U wilt elke week gratis Nederlands oefenen bij het Taalcafé in de bibliotheek. U vult het aanmeldformulier in. Sommige gegevens moet u zelf bedenken.",
-        contextRu: "Вы хотите каждую неделю бесплатно практиковать нидерландский в Taalcafé при библиотеке. Заполните анкету.",
-        contextEn: "You want to practice Dutch for free every week at the library's Taalcafé. Fill out the registration form (make up some details yourself).",
-        instructionNl: "Vul het formulier volledig in.",
+        contextNl: "U wilt elke week gratis Nederlands oefenen bij het Taalcafé in de bibliotheek. U vult het aanmeldformulier in.",
+        contextRu: "Вы хотите каждую неделю бесплатно практиковать нидерландский в Taalcafé при библиотеке. Заполните анкету. Часть данных придумайте сами.",
+        contextEn: "You want to practice Dutch for free every week at the library's Taalcafé. Fill out the registration form. Make up some details yourself.",
+        instructionNl: "Vul het formulier in. Sommige gegevens moet u zelf bedenken.",
         formTitleNl: "Aanmeldformulier Taalcafé Bibliotheek",
         formFields: [
           { id: "naam", labelNl: "Voor- en achternaam", labelRu: "Имя и фамилия", labelEn: "First and last name", kind: "text", placeholder: "", validator: "name" },
@@ -624,9 +618,9 @@ window.SCHRIJVEN_EXAMS = [
           { id: "onderwerp", labelNl: "Waarover wilt u graag praten in het Taalcafé?", labelRu: "На какие темы вы хотите говорить в Taalcafé?", labelEn: "What topics would you like to talk about at Taalcafé?", kind: "textarea", placeholder: "Schrijf uw antwoord in het Nederlands...", validator: "open" }
         ],
         bulletChecks: [
-          { labelRu: "Выбрана группа (радиокнопка)", labelEn: "Group selected (radio button)", regex: "dinsdag|woensdag|vrijdag" },
-          { labelRu: "Указана причина изучения языка", labelEn: "Gives reason for practicing Dutch", regex: "beter|sprek|werk|examen|buren|nederland|leren|contact|inburger" },
-          { labelRu: "Указаны темы для разговора", labelEn: "Mentions conversation topics", regex: "werk|nieuws|leven|cultuur|eten|school|kinderen|hobby|sport|reizen|boek|wonen" }
+          { fieldId: "groep", labelRu: "Выбрана группа (радиокнопка)", labelEn: "Group selected (radio button)", regex: "dinsdag|woensdag|vrijdag" },
+          { fieldId: "waarom", labelRu: "Указана причина изучения языка", labelEn: "Gives reason for practicing Dutch", regex: "beter|sprek|praat|praten|werk|examen|buren|nederland|leren|contact|inburger|vriend|mensen|wonen|taal" },
+          { fieldId: "onderwerp", labelRu: "Указаны темы для разговора", labelEn: "Mentions conversation topics", regex: "\\b(praat|praten|spreek|spreken|over\\s+[a-zà-ÿ]{3,}|werk|nieuws|leven|cultuur|eten|koken|school|kinderen|hobby|sport|reizen|boek\\w*|wonen|muziek|film\\w*|kunst|natuur|dieren|familie|gezin|vriend\\w*|weer|stad|buurt|gezondheid|taal|nederland)\\b" }
         ],
         modelAnswerNl: "Groep: Woensdagavond 19.00 - 20.30 uur.\nWaarom oefenen: Ik wil beter Nederlands spreken voor mijn werk en examen.\nOnderwerpen: Ik praat graag over het dagelijks leven, werk en koken.",
         modelAnswerRu: "Группа: Среда вечер 19:00–20:30.\nЗачем практиковать: Я хочу лучше говорить по-нидерландски для работы и экзамена.\nТемы: Я люблю говорить о повседневной жизни, работе и готовке.",
@@ -706,14 +700,14 @@ window.SCHRIJVEN_EXAMS = [
         ],
         bulletsRu: [
           "Напишите, что не сможете быть завтра на собрании.",
-          "Напишите причину (придумайте сами).",
-          "Принесите свои извинения (обязательный пункт!).",
+          "Напишите причину. Придумайте её сами.",
+          "Принесите свои извинения.",
           "Спросите, как вы сможете позже узнать, что обсуждалось."
         ],
         bulletsEn: [
           "Write that you cannot attend the meeting tomorrow.",
-          "Give a reason why you cannot come (make up a reason yourself).",
-          "Offer your apologies (mandatory point!).",
+          "Give a reason why you cannot come. Make up a reason yourself.",
+          "Offer your apologies.",
           "Ask how you can find out later what was discussed."
         ],
         instructionNl: "Schrijf de e-mail. Schrijf in hele zinnen.",
@@ -722,7 +716,7 @@ window.SCHRIJVEN_EXAMS = [
           to: "m.bakker@bedrijf.nl",
           subject: "Werkoverleg morgen",
           salutation: "Beste mevrouw Bakker,",
-          closing: "Met vriendelijke groet,"
+          closing: "Vriendelijke groet,"
         },
         minSentences: 4,
         bulletChecks: [
@@ -763,11 +757,11 @@ window.SCHRIJVEN_EXAMS = [
         ],
         instructionNl: "Schrijf minimaal drie zinnen op. Schrijf in hele zinnen.",
         leadInNl: "Dit is mijn tekst over mijn hobby:",
+        optionalPrompts: true,
         minSentences: 3,
+        aiCriteriaNote: "Requires at least 3 full Dutch sentences about the candidate's hobby. The 'Denk aan' questions are optional ideas (not required points); any on-topic A2 text about a hobby is valid.",
         bulletChecks: [
-          { labelRu: "Названо хобби (hobby / lezen / koken / schilderen / tuinieren / muziek / foto)", labelEn: "Names a hobby (hobby / lezen / koken / schilderen / tuinieren / muziek / foto)", regex: "hobby|lezen|lees|koken|kook|bakken|schilder|teken|tuin|muziek|foto|gitaar|piano|naaien|breien|sport|fietsen|wandelen" },
-          { labelRu: "Указано когда занимаетесь (avond / weekend / week / vrije tijd / elke dag)", labelEn: "States when you do it (avond / weekend / week / vrije tijd / elke dag)", regex: "avond|weekend|week|vrije\\s+tijd|dag|zaterdag|zondag|ochtend|middag" },
-          { labelRu: "Объяснено почему нравится (want / omdat / ontspannend / leuk / blij / creatief)", labelEn: "Explains why you enjoy it (want / omdat / ontspannend / leuk / blij / creatief)", regex: "want|omdat|leuk|fijn|ontspan|rust|blij|creatief|gezellig|mooi|vind" }
+          { labelRu: "Текст по теме вашего хобби (hobby / vrije tijd / lezen / koken / sport / muziek / zingen / foto)", labelEn: "On-topic text about your hobby (hobby / vrije tijd / lezen / koken / sport / muziek / zingen / foto)", regex: "\\b(hobby\\w*|vrije\\s+tijd|lees\\w*|lezen|kook\\w*|koken|bak\\w*|schilder\\w*|teken\\w*|tuin\\w*|muziek|zing\\w*|zang|foto\\w*|gitaar|piano|naai\\w*|brei\\w*|haak\\w*|haken|sport\\w*|fiets\\w*|wandel\\w*|zwem\\w*|game\\w*|film\\w*|boek\\w*|knutsel\\w*|schak\\w*|dans\\w*|vis\\w*|klus\\w*)\\b" }
         ],
         modelAnswerNl: "Mijn hobby is fotograferen.\nIk doe dit vaak in het weekend in het park.\nIk vind het leuk, want ik ben graag buiten en ik maak mooie foto's.",
         modelAnswerRu: "Моё хобби — фотография.\nЯ часто занимаюсь этим на выходных в парке.\nМне это нравится, потому что я люблю бывать на улице и делать красивые фото.",
@@ -781,11 +775,11 @@ window.SCHRIJVEN_EXAMS = [
         titleNl: "Reparatieformulier Fietsenmaker",
         titleRu: "Бланк ремонта велосипеда (по фото)",
         titleEn: "Bike Repair Form (from photo)",
-        contextNl: "Uw fiets is kapot (kijk naar het plaatje). U brengt uw fiets naar fietsenwinkel FietsSnel en vult het reparatieformulier in. Sommige gegevens moet u zelf bedenken.",
-        contextRu: "Ваш велосипед сломался (смотрите на картинку). Вы отдаёте его в веломастерскую FietsSnel — заполните бланк ремонта.",
-        contextEn: "Your bicycle is broken (look at the picture). You bring your bike to the FietsSnel bike shop and fill out the repair form (make up some details yourself).",
+        contextNl: "Uw fiets is kapot. Kijk naar het plaatje. U brengt uw fiets naar fietsenwinkel FietsSnel en vult het reparatieformulier in.",
+        contextRu: "Ваш велосипед сломался. Посмотрите на картинку. Вы отдаёте его в веломастерскую FietsSnel — заполните бланк ремонта. Часть данных придумайте сами.",
+        contextEn: "Your bicycle is broken. Look at the picture. You bring your bike to FietsSnel bike shop and fill out the repair form. Make up some details yourself.",
         pictures: ["broken_bike"],
-        instructionNl: "Vul het formulier in. Kijk naar het plaatje.",
+        instructionNl: "Vul het formulier in. Kijk naar het plaatje. Sommige gegevens moet u zelf bedenken.",
         formTitleNl: "Reparatieformulier FietsSnel",
         formFields: [
           { id: "naam", labelNl: "Voor- en achternaam", labelRu: "Имя и фамилия", labelEn: "First and last name", kind: "text", placeholder: "", validator: "name" },
@@ -804,7 +798,7 @@ window.SCHRIJVEN_EXAMS = [
             ],
             validator: "radio"
           },
-          { id: "probleem", labelNl: "Wat is er kapot aan uw fiets? (Kijk naar het plaatje)", labelRu: "Что сломано в велосипеде? (Смотрите на картинку)", labelEn: "What is broken on your bicycle? (Look at the picture)", kind: "textarea", placeholder: "Schrijf uw antwoord in het Nederlands...", validator: "open" },
+          { id: "probleem", labelNl: "Wat is er kapot aan uw fiets?", labelRu: "Что сломано в велосипеде?", labelEn: "What is broken on your bicycle?", kind: "textarea", placeholder: "Schrijf uw antwoord in het Nederlands...", validator: "open" },
           { id: "ophalen", labelNl: "Wanneer wilt u de fiets weer ophalen?", labelRu: "Когда вы хотите забрать велосипед?", labelEn: "When would you like to pick up the bicycle?", kind: "textarea", placeholder: "Schrijf uw antwoord in het Nederlands...", validator: "open" }
         ],
         bulletChecks: [
@@ -829,16 +823,13 @@ window.SCHRIJVEN_EXAMS = [
         contextEn: "You left early for work and friends are coming over tonight. Look at the three pictures and write a note to your housemate Alex.",
         pictures: ["vacuum", "wash_dishes", "water_plants"],
         bulletsNl: [
-          "Vertel welke drie dingen Alex vandaag thuis moet doen (kijk naar de plaatjes).",
-          "Schrijf in hele zinnen."
+          "Vertel welke drie dingen Alex vandaag thuis moet doen."
         ],
         bulletsRu: [
-          "Напишите 3 дела по дому, которые должен сделать Алекс (смотрите на картинки).",
-          "Пишите полными предложениями."
+          "Напишите три дела по дому, которые должен сделать Алекс."
         ],
         bulletsEn: [
-          "Tell Alex which three household chores he needs to do today (look at the pictures).",
-          "Write in complete sentences."
+          "Tell Alex which three household chores he needs to do today."
         ],
         instructionNl: "Schrijf het briefje voor Alex. Schrijf in hele zinnen.",
         noteMeta: {
@@ -900,8 +891,8 @@ window.SCHRIJVEN_EXAMS = [
           from: "kandidaat@mail.nl",
           to: "leden@fitplus.nl",
           subject: "Opzeggen abonnement",
-          salutation: "Geachte heer/mevrouw,",
-          closing: "Met vriendelijke groet,"
+          salutation: "Beste meneer/mevrouw,",
+          closing: "Vriendelijke groet,"
         },
         minSentences: 4,
         bulletChecks: [
@@ -942,11 +933,11 @@ window.SCHRIJVEN_EXAMS = [
         ],
         instructionNl: "Schrijf minimaal drie zinnen op. Schrijf in hele zinnen.",
         leadInNl: "Dit is mijn tekst over het weer in Nederland:",
+        optionalPrompts: true,
         minSentences: 3,
+        aiCriteriaNote: "Requires at least 3 full Dutch sentences about the weather in the Netherlands. The 'Denk aan' questions are optional ideas (not required points); any on-topic A2 text about the weather is valid.",
         bulletChecks: [
-          { labelRu: "Названо время года (lente / zomer / herfst / winter)", labelEn: "Names a season (lente / zomer / herfst / winter)", regex: "lente|zomer|herfst|winter|voorjaar|najaar" },
-          { labelRu: "Указано занятие в солнечную погоду (zon / buiten / fietsen / strand / park)", labelEn: "States sunny-weather activity (zon / buiten / fietsen / strand / park)", regex: "zon|buiten|fiets|strand|park|wandel|terras|tuin|zwem" },
-          { labelRu: "Указано занятие в дождь (regen / binnen / thuis / lezen / film / thee / koken)", labelEn: "States rainy-weather activity (regen / binnen / thuis / lezen / film / thee / koken)", regex: "regen|binnen|thuis|lees|lezen|film|boek|thee|koffie|kook|koken|tv" }
+          { labelRu: "Текст по теме погоды в Нидерландах (weer / zon / regen / wind / koud / warm / lente / zomer / herfst / winter)", labelEn: "On-topic text about Dutch weather (weer / zon / regen / wind / koud / warm / lente / zomer / herfst / winter)", regex: "\\b(weer|zon\\w*|regen\\w*|wind\\w*|sneeuw\\w*|wolk\\w*|koud|warm|nat|droog|lente|zomer|herfst|winter|voorjaar|najaar|seizoen\\w*|temperatuur|graden|paraplu|jas)\\b" }
         ],
         modelAnswerNl: "Ik vind de lente het fijnste seizoen, want dan bloeien de bloemen.\nAls de zon schijnt, ga ik graag fietsen.\nAls het regent, blijf ik thuis en drink ik warme thee.",
         modelAnswerRu: "Больше всего мне нравится весна, потому что тогда цветут цветы.\nКогда светит солнце, я люблю кататься на велосипеде.\nКогда идёт дождь, я остаюсь дома и пью горячий чай.",
@@ -960,10 +951,10 @@ window.SCHRIJVEN_EXAMS = [
         titleNl: "Inschrijfformulier Zwemles / Sportclub",
         titleRu: "Анкета записи в бассейн / спортивный клуб",
         titleEn: "Swimming Lessons / Sports Club Registration Form",
-        contextNl: "U wilt sporten bij wijkcentrum De Brug. U vult het inschrijfformulier in. Sommige gegevens moet u zelf bedenken.",
-        contextRu: "Вы хотите заниматься спортом в районном центре De Brug. Заполните анкету записи.",
-        contextEn: "You want to play sports at the De Brug community center. Fill out the registration form (make up some details yourself).",
-        instructionNl: "Vul het formulier volledig in.",
+        contextNl: "U wilt sporten bij wijkcentrum De Brug. U vult het inschrijfformulier in.",
+        contextRu: "Вы хотите заниматься спортом в районном центре De Brug. Заполните анкету записи. Часть данных придумайте сами.",
+        contextEn: "You want to play sports at the De Brug community center. Fill out the registration form. Make up some details yourself.",
+        instructionNl: "Vul het formulier in. Sommige gegevens moet u zelf bedenken.",
         formTitleNl: "Inschrijfformulier Sport — Wijkcentrum De Brug",
         formFields: [
           { id: "naam", labelNl: "Voor- en achternaam", labelRu: "Имя и фамилия", labelEn: "First and last name", kind: "text", placeholder: "", validator: "name" },
@@ -1059,22 +1050,22 @@ window.SCHRIJVEN_EXAMS = [
         titleNl: "Advies geven aan een vriend",
         titleRu: "Дать совет другу по поиску работы",
         titleEn: "Give job-search advice to a friend",
-        contextNl: "Uw vriend Omar woont sinds kort in Nederland. In zijn eigen land werkte hij als kok, maar hier kan hij nog geen werk vinden. Hij vraagt u om advies. U schrijft hem een e-mail.",
-        contextRu: "Ваш друг Омар недавно живёт в Нидерландах. На родине он работал поваром, но здесь пока не может найти работу и просит у вас совета. Напишите ему e-mail.",
-        contextEn: "Your friend Omar recently moved to the Netherlands. In his home country he worked as a cook, but he cannot find a job here yet and asks you for advice. Write him an email.",
+        contextNl: "Uw vriend Omar woont pas in Nederland. Hij werkte vroeger als kok, maar hij vindt hier nog geen werk. Hij vraagt u om advies. U schrijft hem een e-mail.",
+        contextRu: "Ваш друг Омар недавно живёт в Нидерландах. Раньше он работал поваром, но здесь пока не может найти работу и просит совета. Напишите ему e-mail.",
+        contextEn: "Your friend Omar recently moved to the Netherlands. He used to work as a cook, but he cannot find a job here yet and asks you for advice. Write him an email.",
         bulletsNl: [
           "Schrijf dat u hem graag wilt helpen met een advies.",
-          "Geef een concreet advies wat Omar het beste kan doen om werk te vinden.",
+          "Geef Omar een tip om werk te vinden.",
           "Leg uit waarom u hem dit advies geeft."
         ],
         bulletsRu: [
           "Напишите, что с радостью дадите ему совет.",
-          "Дайте конкретный совет, что лучше сделать, чтобы найти работу.",
+          "Дайте Омару совет, как найти работу.",
           "Объясните, почему вы даёте именно такой совет."
         ],
         bulletsEn: [
           "Write that you are happy to help him with some advice.",
-          "Give concrete advice on what Omar can best do to find work.",
+          "Give Omar a tip on how to find work.",
           "Explain why you are giving him this advice."
         ],
         instructionNl: "Schrijf de e-mail. Schrijf in hele zinnen.",
@@ -1088,12 +1079,12 @@ window.SCHRIJVEN_EXAMS = [
         minSentences: 3,
         bulletChecks: [
           { labelRu: "Отклик / готовность помочь советом (advies / helpen / vervelend / werk)", labelEn: "Expresses willingness to help with advice (advies / helpen / vervelend / werk)", regex: "advies|help|tip|vervelend|jammer|werk" },
-          { labelRu: "Конкретный совет (cursus / Nederlands / cv / restaurant / uitzendbureau / solliciteren)", labelEn: "Gives concrete advice (cursus / Nederlands / cv / restaurant / uitzendbureau / solliciteren)", regex: "cursus|nederlands|cv|restaurant|uitzendbureau|sollicit|internet|winkel|keuken|langsgaan|beste|kunt" },
-          { labelRu: "Объяснение причины совета (want / omdat / belangrijk / helpt / sneller / meer kans)", labelEn: "Explains reason for advice (want / omdat / belangrijk / helpt / sneller / meer kans)", regex: "want|omdat|daarom|belangrijk|helpt|snel|kans|beter|goed|werkgevers" }
+          { labelRu: "Конкретный совет (cursus / Nederlands / cv / restaurant / hotel / uitzendbureau / solliciteren)", labelEn: "Gives concrete advice (cursus / Nederlands / cv / restaurant / hotel / uitzendbureau / solliciteren)", regex: "cursus|nederlands|cv|restaurant|hotel|uitzendbureau|sollicit|internet|winkel|keuken|langsgaan|beste|kunt|vraag\\s+bij" },
+          { labelRu: "Объяснение причины совета (want / omdat / belangrijk / helpt / sneller / meer kans / veel ... hebben)", labelEn: "Explains reason for advice (want / omdat / belangrijk / helpt / sneller / meer kans / veel ... hebben)", regex: "\\b(want|omdat|daarom|dus|belangrijk|helpt|helpen|snel\\w*|kans|beter|goed|makkelijk\\w*|nodig|werkgevers)\\b|\\bveel\\s+[a-zà-ÿ]+\\s+(?:hebben|zoeken|vragen|nodig)\\b|\\bhebben\\s+(?:vaak|veel|altijd|een\\s+groot|een\\s+grote)\\b|\\ber\\s+(?:is|zijn)\\s+veel\\b" }
         ],
-        modelAnswerNl: "Wat vervelend dat je nog geen werk hebt — ik geef je graag advies.\nJe kunt het beste een cursus Nederlands doen en met je cv bij restaurants langsgaan.\nIk zeg dit, want Nederlands en een persoonlijk gesprek helpen veel.\n\n[Uw naam]",
-        modelAnswerRu: "Как жаль, что у тебя ещё нет работы — я с радостью дам тебе совет.\nЛучше всего пойти на курс нидерландского и зайти с резюме в рестораны.\nЯ советую это, потому что нидерландский и личный разговор очень помогают.\n\n[Ваше имя]",
-        modelAnswerEn: "What a shame you have no job yet — I am happy to give you advice.\nYour best move is to take a Dutch course and visit restaurants with your CV.\nI say this because Dutch and a personal conversation help a lot.\n\n[Your name]"
+        modelAnswerNl: "Wat vervelend dat je nog geen werk hebt. Ik geef je graag advies.\nJe kunt een cursus Nederlands doen en met je cv bij restaurants langsgaan.\nIk zeg dit, want Nederlands en een persoonlijk gesprek helpen veel.\n\n[Uw naam]",
+        modelAnswerRu: "Как жаль, что у тебя ещё нет работы. Я с радостью дам тебе совет.\nТы можешь пойти на курс нидерландского и зайти с резюме в рестораны.\nЯ советую это, потому что нидерландский и личный разговор очень помогают.\n\n[Ваше имя]",
+        modelAnswerEn: "What a shame you have no job yet. I am happy to give you advice.\nYou can take a Dutch course and visit restaurants with your CV.\nI say this because Dutch and a personal conversation help a lot.\n\n[Your name]"
       },
       {
         id: "e7_t2",
@@ -1104,7 +1095,7 @@ window.SCHRIJVEN_EXAMS = [
         titleRu: "Районная газета: Новая учёба / профессия",
         titleEn: "Neighborhood newspaper: A new training program",
         contextNl: "U krijgt elke week een wijkkrant. Iedereen uit de buurt mag iets voor deze krant schrijven. U schrijft over een opleiding of cursus die u in de toekomst graag wilt doen.",
-        contextRu: "Напишите в районную газету короткий текст об учёбе или курсе, который вы хотели бы пройти.",
+        contextRu: "Напишите в районную газету короткий текст о курсе или профессии, которым вы хотели бы научиться.",
         contextEn: "You receive a neighborhood newspaper every week. Everyone in the neighborhood can write something for it. Write about a training program or course you would like to take in the future.",
         bulletsNl: [
           "Welke opleiding of cursus wilt u graag doen?",
@@ -1112,9 +1103,9 @@ window.SCHRIJVEN_EXAMS = [
           "Waar gaat u informatie zoeken over deze opleiding?"
         ],
         bulletsRu: [
-          "Какую учёбу или курс вы хотите пройти?",
+          "Чему вы хотели бы научиться или какой курс пройти?",
           "Почему вам интересна эта учёба?",
-          "Где вы будете искать информацию об этой учёбе?"
+          "Где вы будете искать информацию об этом курсе?"
         ],
         bulletsEn: [
           "Which training program or course would you like to take?",
@@ -1123,11 +1114,11 @@ window.SCHRIJVEN_EXAMS = [
         ],
         instructionNl: "Schrijf minimaal drie zinnen op. Schrijf in hele zinnen.",
         leadInNl: "Dit is mijn tekst over de opleiding die ik graag wil doen:",
+        optionalPrompts: true,
         minSentences: 3,
+        aiCriteriaNote: "Requires at least 3 full Dutch sentences about a training program or course the candidate wants to take. The 'Denk aan' questions are optional ideas (not required points); any on-topic A2 text is valid.",
         bulletChecks: [
-          { labelRu: "Названа выбранная учёба/курс (opleiding / cursus / zorg / techniek / it / koken / leraar)", labelEn: "Names the chosen program/course (opleiding / cursus / zorg / techniek / it / koken / leraar)", regex: "opleiding|cursus|zorg|techniek|computer|it|koken|kapper|chauffeur|leraar|verpleeg|boekhoud|studie|leren" },
-          { labelRu: "Объяснено, почему интересно (want / omdat / interessant / leuk / mensen helpen / baan)", labelEn: "Explains why it is interesting (want / omdat / interessant / leuk / mensen helpen / baan)", regex: "want|omdat|interessant|leuk|help|baan|werk|toekomst|fijn|graag" },
-          { labelRu: "Указано, где искать информацию (internet / school / bibliotheek / gemeente / website)", labelEn: "States where to look for info (internet / school / bibliotheek / gemeente / website)", regex: "internet|website|school|roc|bibliotheek|gemeente|vriend|docent|zoek|informatie" }
+          { labelRu: "Текст по теме будущей учёбы / курса (opleiding / cursus / leren / studie / school / werk / beroep)", labelEn: "On-topic text about a future course or training (opleiding / cursus / leren / studie / school / werk / beroep)", regex: "\\b(opleiding|cursus|studie|studeer\\w*|school|roc|universiteit|leer\\w*|leren|beroep|baan|werk|zorg|techniek|computer|it|koken|kapper|chauffeur|leraar|verpleeg\\w*|boekhoud\\w*|diploma|certificaat|toekomst)\\b" }
         ],
         modelAnswerNl: "Ik wil volgend jaar een opleiding in de zorg doen.\nIk vind dit interessant, want ik help graag mensen.\nIk ga informatie zoeken op internet en bij de school.",
         modelAnswerRu: "В следующем году я хочу пойти учиться в сфере ухода (zorg).\nМне это интересно, потому что я люблю помогать людям.\nЯ буду искать информацию в интернете и в колледже.",
@@ -1141,22 +1132,22 @@ window.SCHRIJVEN_EXAMS = [
         titleNl: "Schadeformulier Basisschool",
         titleRu: "Страховой бланк ущерба (по фото)",
         titleEn: "Primary School Damage Claim Form (from photo)",
-        contextNl: "Uw kind Sami zit in groep 6 van basisschool De Zon. Tijdens de pauze heeft een klasgenoot per ongeluk iets van uw kind laten vallen (kijk naar het plaatje). De school is verzekerd. Vul het schadeformulier volledig in.",
-        contextRu: "Ваш ребёнок Сами учится в 6-м классе начальной школы De Zon. На перемене одноклассник случайно уронил вещь вашего ребёнка (см. картинку). Школа застрахована — заполните бланк возмещения ущерба.",
-        contextEn: "Your child Sami is in group 6 at De Zon primary school. During recess, a classmate accidentally dropped something belonging to your child (look at the picture). The school is insured — fill out the damage claim form completely.",
+        contextNl: "Uw kind Sami zit in groep 6 van basisschool De Zon. In de pauze heeft een klasgenoot iets van uw kind laten vallen. Kijk naar het plaatje. De school is verzekerd. U vult het schadeformulier in.",
+        contextRu: "Ваш ребёнок Сами учится в 6-м классе начальной школы De Zon. На перемене одноклассник уронил вещь вашего ребёнка. Посмотрите на картинку. Школа застрахована — заполните бланк ущерба. Часть данных придумайте сами.",
+        contextEn: "Your child Sami is in group 6 at De Zon primary school. During recess, a classmate dropped something belonging to your child. Look at the picture. The school is insured — fill out the damage form. Make up some details yourself.",
         pictures: ["cracked_phone"],
-        instructionNl: "Vul het formulier volledig in. Kijk goed naar het plaatje.",
+        instructionNl: "Vul het formulier in. Kijk naar het plaatje. Sommige gegevens moet u zelf bedenken.",
         formTitleNl: "Schadeformulier Basisschool De Zon",
         formFields: [
           { id: "naam", labelNl: "Voor- en achternaam ouder", labelRu: "Имя и фамилия родителя", labelEn: "Parent's first and last name", kind: "text", placeholder: "", validator: "name" },
-          { id: "adres", labelNl: "Adres (straat + huisnummer)", labelRu: "Адрес (улица и номер дома)", labelEn: "Address (street + house number)", kind: "text", placeholder: "", validator: "address" },
+          { id: "adres", labelNl: "Adres", labelRu: "Адрес (улица и номер дома)", labelEn: "Address (street and house number)", kind: "text", placeholder: "", validator: "address" },
           { id: "postcode", labelNl: "Postcode", labelRu: "Почтовый индекс", labelEn: "Postal code", kind: "text", placeholder: "", validator: "postcode" },
           { id: "telefoon", labelNl: "Telefoonnummer", labelRu: "Номер телефона", labelEn: "Phone number", kind: "text", placeholder: "", validator: "phone" },
-          { id: "kind", labelNl: "Naam en groep van uw kind", labelRu: "Имя и класс ребёнка (Sami, groep 6)", labelEn: "Name and class of your child (Sami, groep 6)", kind: "text", placeholder: "", validator: "nonempty" },
-          { id: "bedrag", labelNl: "Hoe hoog is het schadebedrag (in euro's)?", labelRu: "Сумма ущерба в евро (придумайте сами)", labelEn: "Damage amount in euros (make up a figure)", kind: "text", placeholder: "", validator: "amount", includeInChecks: true },
-          { id: "wat", labelNl: "Wat is er beschadigd? (Kijk naar het plaatje)", labelRu: "Что именно повреждено? (Смотрите на картинку)", labelEn: "What is damaged? (Look at the picture)", kind: "textarea", placeholder: "Schrijf uw antwoord in het Nederlands...", validator: "open" },
-          { id: "gebeurd", labelNl: "Schrijf kort op wat er is gebeurd.", labelRu: "Коротко опишите, что произошло.", labelEn: "Briefly describe what happened.", kind: "textarea", placeholder: "Schrijf uw antwoord in het Nederlands...", validator: "open" },
-          { id: "handtekening", labelNl: "Handtekening (uw naam)", labelRu: "Подпись (ваше имя)", labelEn: "Signature (your name)", kind: "text", placeholder: "", validator: "nonempty" }
+          { id: "kind", labelNl: "Naam en groep van uw kind", labelRu: "Имя и класс ребёнка", labelEn: "Name and class of your child", kind: "text", placeholder: "", validator: "nonempty" },
+          { id: "bedrag", labelNl: "Hoe hoog is het schadebedrag (in euro's)?", labelRu: "Сумма ущерба в евро", labelEn: "Damage amount in euros", kind: "text", placeholder: "", validator: "amount", includeInChecks: true },
+          { id: "wat", labelNl: "Wat is er beschadigd?", labelRu: "Что именно повреждено?", labelEn: "What is damaged?", kind: "textarea", placeholder: "Schrijf uw antwoord in het Nederlands...", validator: "open" },
+          { id: "gebeurd", labelNl: "Wat is er gebeurd?", labelRu: "Что произошло?", labelEn: "What happened?", kind: "textarea", placeholder: "Schrijf uw antwoord in het Nederlands...", validator: "open" },
+          { id: "handtekening", labelNl: "Handtekening", labelRu: "Подпись (ваше имя)", labelEn: "Signature (your name)", kind: "text", placeholder: "", validator: "nonempty" }
         ],
         bulletChecks: [
           { labelRu: "Указана сумма ущерба (цифра в евро)", labelEn: "States damage amount (number in euros)", regex: "\\d+" },
@@ -1175,41 +1166,41 @@ window.SCHRIJVEN_EXAMS = [
         titleNl: "Briefje voor de oppas",
         titleRu: "Записка соседке-няне (2 дела по картинкам)",
         titleEn: "Note for the babysitter (2 tasks from pictures)",
-        contextNl: "U gaat vanavond met uw partner uit eten. Uw buurmeisje Lisa komt oppassen op uw kleine kind. Kijk naar de twee plaatjes en schrijf een briefje voor haar op de keukentafel.",
-        contextRu: "Сегодня вечером вы с партнёром идёте на ужин. Соседка Лиза приходит посидеть с вашим маленьким ребёнком. Посмотрите на 2 картинки и напишите ей записку.",
-        contextEn: "Tonight you and your partner are going out for dinner. Your young neighbor Lisa is coming to babysit your little child. Look at the two pictures and leave a note for her on the kitchen table.",
+        contextNl: "U gaat vanavond met uw partner uit eten. Uw buurmeisje Lisa komt oppassen op uw kind. Kijk naar de plaatjes. U schrijft een briefje voor haar.",
+        contextRu: "Сегодня вечером вы с партнёром идёте на ужин. Соседка Лиза приходит посидеть с вашим ребёнком. Посмотрите на картинки и напишите ей записку.",
+        contextEn: "Tonight you and your partner are going out for dinner. Your young neighbor Lisa is coming to babysit your child. Look at the pictures and write a note for her.",
         pictures: ["give_dinner", "child_bedtime"],
         bulletsNl: [
           "Bedank Lisa dat zij vanavond wil oppassen.",
-          "Schrijf twee dingen die Lisa moet doen (kijk naar de twee plaatjes).",
-          "Schrijf hoe laat u weer thuis bent en wat zij kan doen als er iets is."
+          "Schrijf twee dingen die Lisa moet doen.",
+          "Schrijf hoe laat u weer thuis bent. Bedenk zelf een tijd."
         ],
         bulletsRu: [
           "Поблагодарите Лизу за то, что она посидит с ребёнком.",
-          "Напишите 2 дела, которые нужно сделать (смотрите на 2 картинки).",
-          "Напишите, во сколько вы вернётесь и как с вами связаться."
+          "Напишите два дела, которые нужно сделать (по картинкам).",
+          "Напишите, во сколько вы вернётесь домой. Придумайте время сами."
         ],
         bulletsEn: [
           "Thank Lisa for babysitting tonight.",
-          "Write two things Lisa needs to do (look at the two pictures).",
-          "Write what time you will be back home and what she can do if anything comes up."
+          "Write two things Lisa needs to do (from the pictures).",
+          "Write what time you will be back home. Make up a time yourself."
         ],
         instructionNl: "Schrijf het briefje voor Lisa. Schrijf in hele zinnen.",
         noteMeta: {
           title: "Briefje op de keukentafel",
           salutation: "Hoi Lisa,",
-          closing: "Alvast heel erg bedankt!\nGroetjes,"
+          closing: "Alvast bedankt!\nGroetjes,"
         },
         minSentences: 3,
         bulletChecks: [
           { labelRu: "Есть благодарность за присмотр (bedankt / fijn / oppassen)", labelEn: "Includes thanks for babysitting (bedankt / fijn / oppassen)", regex: "bedank|dank|fijn|super|oppas" },
           { labelRu: "1-я картинка: покормить ребёнка (eten / diner / avondeten / melk geven)", labelEn: "Picture 1: feed the child (eten / diner / avondeten / melk geven)", regex: "eten|bord|warm|diner|melk|drinken|maaltijd|geven" },
           { labelRu: "2-я картинка: уложить спать (naar bed / slapen / pyjama)", labelEn: "Picture 2: put to bed (naar bed / slapen / pyjama)", regex: "bed|slap|slaap|uur" },
-          { labelRu: "Указано время возвращения или телефон (thuis / uur / bellen / 06)", labelEn: "States return time or phone number (thuis / uur / bellen / 06)", regex: "thuis|terug|bel|telefoon|06|bericht|app" }
+          { labelRu: "Указано время возвращения домой (thuis / terug / uur)", labelEn: "States return time (thuis / terug / uur)", regex: "thuis|terug|\\d{1,2}[.:]\\d{2}|\\d{1,2}\\s*uur|half\\s+\\w+|kwart\\s+(voor|over)" }
         ],
-        modelAnswerNl: "Bedankt dat je vanavond wilt oppassen!\nWil je ons kind om 18.00 uur warm eten en melk geven?\nOm 20.00 uur moet hij naar bed gaan.\nWij zijn om 22.30 uur thuis en je kunt ons bellen op 06-12345678.\n\n[Uw naam]",
-        modelAnswerRu: "Спасибо, что посидишь с ребёнком сегодня вечером!\nДай ему, пожалуйста, в 18:00 тёплый ужин и молоко.\nВ 20:00 ему нужно лечь в кровать.\nМы вернёмся в 22:30, и ты можешь позвонить нам на 06-12345678.\n\n[Ваше имя]",
-        modelAnswerEn: "Thank you for babysitting tonight!\nWould you give our child warm dinner and milk at 18:00?\nAt 20:00 he needs to go to bed.\nWe will be home at 22:30 and you can call us on 06-12345678.\n\n[Your name]"
+        modelAnswerNl: "Bedankt dat je vanavond wilt oppassen!\nWil je ons kind om 18.00 uur warm eten geven?\nOm 20.00 uur moet hij naar bed gaan.\nWij zijn om 22.30 uur weer thuis.\n\n[Uw naam]",
+        modelAnswerRu: "Спасибо, что посидишь с ребёнком сегодня вечером!\nДай ему, пожалуйста, в 18:00 тёплый ужин.\nВ 20:00 ему нужно лечь в кровать.\nМы вернёмся домой в 22:30.\n\n[Ваше имя]",
+        modelAnswerEn: "Thank you for babysitting tonight!\nWould you give our child warm dinner at 18:00?\nAt 20:00 he needs to go to bed.\nWe will be back home at 22:30.\n\n[Your name]"
       }
     ]
   },
@@ -1235,32 +1226,39 @@ window.SCHRIJVEN_EXAMS = [
         contextEn: "You want to take an evening Dutch course at TaalPunt language school. Write an email to the school asking for more information, introduce yourself briefly, and ask 2 questions.",
         bulletsNl: [
           "Schrijf waarom u deze e-mail stuurt.",
-          "Vertel kort iets over uzelf (bijvoorbeeld waar u woont of wat uw niveau is).",
-          "Stel zelf twee vragen over de cursus (bijvoorbeeld over de kosten, dagen of startdatum)."
+          "Vertel kort iets over uzelf.",
+          "Stel zelf twee vragen over de cursus."
         ],
         bulletsRu: [
-          "Напишите, почему вы отправляете это письмо (нужна информация о курсе).",
-          "Расскажите коротко о себе (где живёте, какой уровень или цель).",
-          "Придумайте и задайте 2 вопроса о курсе (цена, дни, дата начала и т. п.)."
+          "Напишите, почему вы отправляете это письмо.",
+          "Расскажите коротко о себе.",
+          "Задайте два своих вопроса о курсе."
         ],
         bulletsEn: [
-          "Write why you are sending this email (you want information about the course).",
-          "Briefly tell something about yourself (for example, where you live or your level).",
-          "Ask two questions of your own about the course (such as cost, days, or start date)."
+          "Write why you are sending this email.",
+          "Briefly tell something about yourself.",
+          "Ask two questions of your own about the course."
         ],
         instructionNl: "Schrijf de e-mail. Schrijf in hele zinnen.",
         emailMeta: {
           from: "kandidaat@mail.nl",
           to: "info@taalpunt.nl",
           subject: "Informatie over de cursus Nederlands",
-          salutation: "Geachte heer/mevrouw,",
-          closing: "Met vriendelijke groet,"
+          salutation: "Beste meneer/mevrouw,",
+          closing: "Vriendelijke groet,"
         },
         minSentences: 4,
+        aiCriteriaNote: "Candidate must ask TWO distinct questions about the course (e.g., cost, days, start date, duration). A single question or repeating the same question twice is incomplete for Adequaatheid.",
         bulletChecks: [
           { labelRu: "Указана цель письма (informatie / cursus Nederlands)", labelEn: "States purpose of email (informatie / cursus Nederlands)", regex: "informatie|cursus|vragen|nederlands|avondcursus" },
           { labelRu: "Есть короткая информация о себе (woon / naam / jaar / niveau / werk)", labelEn: "Includes brief info about yourself (woon / naam / jaar / niveau / werk)", regex: "woon|kom\\s+uit|jaar|niveau|a1|a2|werk|inburgering|verbeter" },
-          { labelRu: "Заданы вопросы о курсе (wanneer / hoeveel / kost / welke dagen / ?)", labelEn: "Asks questions about the course (wanneer / hoeveel / kost / welke dagen / ?)", regex: "(wanneer|hoeveel|kost|prijs|welke\\s+dag|hoe\\s+laat|hoe\\s+lang|start|begin).*\\?" }
+          {
+            labelRu: "Заданы два разных вопроса о курсе (напр. цена, дни, дата начала)",
+            labelEn: "Asks two different questions about the course (e.g. cost, days, start date)",
+            checkType: "minDistinctQuestions",
+            minQuestions: 2,
+            regex: "(wanneer|hoeveel|kost|prijs|welke\\s+dag|hoe\\s+laat|hoe\\s+lang|start|begin).*\\?"
+          }
         ],
         modelAnswerNl: "Ik schrijf u, want ik wil graag informatie over de avondcursus Nederlands.\nIk woon twee jaar in Utrecht en ik wil niveau A2 halen.\nWanneer begint de cursus precies?\nEn hoeveel kost de cursus per maand?\nIk hoor graag van u.\n\n[Uw naam]",
         modelAnswerRu: "Я пишу Вам, потому что хочу узнать о вечернем курсе нидерландского.\nЯ живу в Утрехте два года и хочу получить уровень A2.\nКогда точно начинается курс?\nИ сколько стоит курс в месяц?\nБуду рад(а) Вашему ответу.\n\n[Ваше имя]",
@@ -1294,11 +1292,11 @@ window.SCHRIJVEN_EXAMS = [
         ],
         instructionNl: "Schrijf minimaal drie zinnen op. Schrijf in hele zinnen.",
         leadInNl: "Dit is mijn tekst voor de buren in mijn nieuwe wijk:",
+        optionalPrompts: true,
         minSentences: 3,
+        aiCriteriaNote: "Requires at least 3 full Dutch sentences introducing the candidate to their new neighborhood/neighbors. The 'Denk aan' questions are optional ideas (not required points); any on-topic A2 self-introduction for neighbors is valid.",
         bulletChecks: [
-          { labelRu: "Указано имя и откуда вы (naam / heet / kom uit)", labelEn: "Gives your name and where you are from (naam / heet / kom uit)", regex: "naam|heet|ik\\s+ben|kom\\s+uit|verhui" },
-          { labelRu: "Указано, с кем живёте (woon / vrouw / man / partner / gezin / kinderen / alleen)", labelEn: "States who you live with (woon / vrouw / man / partner / gezin / kinderen / alleen)", regex: "woon|vrouw|man|partner|gezin|kind|zoon|dochter|alleen|samen" },
-          { labelRu: "Впечатление о районе или хобби (rustig / groen / leuk / fijn / fietsen / wandelen / buurt)", labelEn: "Mentions impression of neighborhood or hobby (rustig / groen / leuk / fijn / fietsen / wandelen / buurt)", regex: "rustig|groen|fijn|leuk|mooi|gezellig|park|winkel|fiets|wandel|buurt|wijk" }
+          { labelRu: "Текст-знакомство с соседями в новом районе (buren / buurt / wijk / verhuisd / woon / naam / heet)", labelEn: "On-topic introduction to neighbors in a new neighborhood (buren / buurt / wijk / verhuisd / woon / naam / heet)", regex: "\\b(buren|buur\\w*|buurt|wijk|verhuis\\w*|woon\\w*|huis|flat|straat|naam|heet|ik\\s+ben|kom\\s+uit|nieuw\\w*|gezin|familie|vrouw|man|partner|kinderen)\\b" }
         ],
         modelAnswerNl: "Hallo buren, ik ben Alex en ik kom uit Polen.\nIk woon hier met mijn vrouw en onze zoon.\nWij vinden de nieuwe buurt erg rustig en wij fietsen graag in het weekend.",
         modelAnswerRu: "Привет, соседи! Я Алекс, и я из Польши.\nЯ живу здесь с женой и нашим сыном.\nНам нравится новый район — он очень тихий, и мы любим кататься на велосипеде по выходным.",
@@ -1312,10 +1310,10 @@ window.SCHRIJVEN_EXAMS = [
         titleNl: "Sollicitatieformulier Bakkerij",
         titleRu: "Анкета соискателя на работу (пекарня-кафе)",
         titleEn: "Bakery Job Application Form",
-        contextNl: "Bakkerij Koorn zoekt nieuwe medewerkers voor de winkel en de lunchroom. U wilt graag solliciteren en vult het sollicitatieformulier in. Sommige gegevens moet u zelf bedenken.",
-        contextRu: "Пекарня-кафе Bakkerij Koorn ищет новых сотрудников. Заполните анкету соискателя (часть данных можно придумать).",
-        contextEn: "Bakkerij Koorn is looking for new staff for its shop and lunchroom. You want to apply and fill out the application form (make up some details yourself).",
-        instructionNl: "Vul het formulier volledig in.",
+        contextNl: "Bakkerij Koorn zoekt nieuwe medewerkers voor de winkel en de lunchroom. U wilt graag solliciteren en vult het sollicitatieformulier in.",
+        contextRu: "Пекарня-кафе Bakkerij Koorn ищет новых сотрудников. Заполните анкету соискателя. Часть данных придумайте сами.",
+        contextEn: "Bakkerij Koorn is looking for new staff for its shop and lunchroom. You want to apply and fill out the application form. Make up some details yourself.",
+        instructionNl: "Vul het formulier in. Sommige gegevens moet u zelf bedenken.",
         formTitleNl: "Sollicitatieformulier — Bakkerij Koorn",
         formFields: [
           { id: "naam", labelNl: "Voor- en achternaam", labelRu: "Имя и фамилия", labelEn: "First and last name", kind: "text", placeholder: "", validator: "name" },
@@ -1355,9 +1353,9 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Выбраны график и способ проезда (радиокнопки)", labelEn: "Weekend availability and commute selected (radio buttons)", regex: "(weekend|doordeweekse).*(fiets|auto|openbaar)" },
           { labelRu: "Описан опыт работы (gewerkt / winkel / café / keuken / klanten / jaar / ervaring)", labelEn: "Describes work experience (gewerkt / winkel / café / keuken / klanten / jaar / ervaring)", regex: "gewerk|werk|winkel|caf|keuken|bakker|klant|jaar|ervaring|baan|helpen|kassa" }
         ],
-        modelAnswerNl: "Startdatum: 01-05-2026.\nWeekend: Ja, ik kan in het weekend werken.\nVervoer: Met de fiets of lopend.\nWerkervaring: Ik heb twee jaar in een winkel en een café gewerkt. Ik help graag klanten.",
-        modelAnswerRu: "Дата начала: 01-05-2026.\nВыходные: Да, я могу работать по выходным.\nТранспорт: На велосипеде или пешком.\nОпыт работы: Я два года работал(а) в магазине и в кафе. Мне нравится помогать клиентам.",
-        modelAnswerEn: "Start date: 01-05-2026.\nWeekend: Yes, I can work on weekends.\nTransport: By bicycle or on foot.\nWork experience: I worked for two years in a shop and a café. I like helping customers."
+        modelAnswerNl: "Startdatum: 01-02-2027.\nWeekend: Ja, ik kan in het weekend werken.\nVervoer: Met de fiets of lopend.\nWerkervaring: Ik heb twee jaar in een winkel en een café gewerkt. Ik help graag klanten.",
+        modelAnswerRu: "Дата начала: 01-02-2027.\nВыходные: Да, я могу работать по выходным.\nТранспорт: На велосипеде или пешком.\nОпыт работы: Я два года работал(а) в магазине и в кафе. Мне нравится помогать клиентам.",
+        modelAnswerEn: "Start date: 01-02-2027.\nWeekend: Yes, I can work on weekends.\nTransport: By bicycle or on foot.\nWork experience: I worked for two years in a shop and a café. I like helping customers."
       },
       {
         id: "e8_t4",
@@ -1391,7 +1389,7 @@ window.SCHRIJVEN_EXAMS = [
           to: "docent@digicursus.nl",
           subject: "Afwezig bij de eerste les",
           salutation: "Beste docent,",
-          closing: "Met vriendelijke groet,"
+          closing: "Vriendelijke groet,"
         },
         minSentences: 3,
         bulletChecks: [
@@ -1429,24 +1427,21 @@ window.SCHRIJVEN_EXAMS = [
           "Feliciteer Bram met zijn nieuwe baan.",
           "Schrijf dat u graag wilt afspreken om het te vieren.",
           "Noem een leuke activiteit om samen te doen.",
-          "Vertel waarom u dat een leuke activiteit vindt.",
           "Schrijf wanneer u wilt afspreken."
         ],
         bulletsRu: [
           "Поздравьте Брама с новой работой.",
           "Напишите, что хотите встретиться, чтобы это отпраздновать.",
           "Назовите интересное занятие, которое можно сделать вместе.",
-          "Объясните, почему вам нравится это занятие.",
           "Напишите, когда вы хотите встретиться."
         ],
         bulletsEn: [
           "Congratulate Bram on his new job.",
           "Write that you would like to meet up to celebrate.",
           "Name a fun activity to do together.",
-          "Explain why you think that is a fun activity.",
           "Write when you would like to meet."
         ],
-        instructionNl: "U mag de informatie zelf verzinnen. Schrijf de e-mail. Schrijf in hele zinnen.",
+        instructionNl: "Bedenk de activiteit en de tijd zelf. Schrijf de e-mail. Schrijf in hele zinnen.",
         emailMeta: {
           from: "kandidaat@mail.nl",
           to: "bram@mail.nl",
@@ -1459,12 +1454,11 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Есть поздравление (gefeliciteerd / proficiat / van harte)", labelEn: "Congratulates on the new job (gefeliciteerd / proficiat / van harte)", regex: "\\b(gefeliciteerd|feliciteer|proficiat|van\\s+harte|blij\\s+voor\\s+je)\\b" },
           { labelRu: "Предложено встретиться или отметить (afspreken / vieren / zullen we)", labelEn: "Suggests meeting up or celebrating (afspreken / vieren / zullen we)", regex: "\\b(afsprek\\w*|afspraak|vieren|samen\\s+(iets|gaan|doen|eten|drinken|uit)|zullen\\s+we|elkaar\\s+zien)\\b" },
           { labelRu: "Названа совместная активность (uit eten / bowlen / zwemmen / film / koffie / wandelen)", labelEn: "Names a shared activity (uit eten / bowlen / zwemmen / film / koffie / wandelen)", regex: "\\b(uit\\s+eten|restaurant|bowl\\w*|film|bioscoop|koffie\\s+drinken|terras|drankje|wandel\\w*|zwemm?\\w*|fiets\\w*|museum|park|koken|cafe|café|pannenkoek\\w*|pizza|barbecue|bbq|concert|voetbal\\w*|tennis\\w*)\\b" },
-          { labelRu: "Объяснено, почему это интересно (want / omdat / ik vind ... leuk)", labelEn: "Explains why the activity is fun (want / omdat / ik vind ... leuk)", regex: "\\b(want|omdat)\\b|\\b(ik\\s+vind|vind\\s+ik)\\b[^.!?]{0,35}\\b(leuk|gezellig|fijn|lekker)\\b" },
-          { labelRu: "Указано время/день встречи (zaterdag / 19.00 uur / dit weekend)", labelEn: "States when to meet (zaterdag / 19.00 uur / dit weekend)", regex: "\\b((kun|kan)\\s+je\\s+[^.!?]{0,25}(maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|morgen|vanavond|vanmiddag|weekend|week|\\d{1,2})|wanneer\\s+(kun|kan|heb)\\s+je|heb\\s+je\\s+[^.!?]{0,25}tijd|op\\s+(maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)|(maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)(ochtend|middag|avond)|volgende\\s+week|dit\\s+weekend|komend\\w*\\s+weekend|vandaag|morgen\\w*|overmorgen|vanavond|vanmiddag|\\d{1,2}[.:]\\d{2}|\\d{1,2}\\s*uur|om\\s+\\d{1,2})\\b" }
+          { labelRu: "Указано время/день встречи (zaterdag / vrijdag / 19.00 uur / dit weekend)", labelEn: "States when to meet (zaterdag / vrijdag / 19.00 uur / dit weekend)", regex: "\\b((kun|kan)\\s+je\\s+[^.!?]{0,25}(maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|morgen|vanavond|vanmiddag|weekend|week|\\d{1,2})|(zullen|kunnen|gaan|willen)\\s+we\\s+[^.!?]{0,25}(maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|morgen|vanavond|vanmiddag|weekend|week|\\d{1,2})|wanneer\\s+(kun|kan|heb)\\s+je|heb\\s+je\\s+[^.!?]{0,25}tijd|op\\s+(maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)|(maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)(ochtend|middag|avond)|(?<!elke\\s)(?<!iedere\\s)(deze|volgende|komende|aanstaande)\\s+(maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|week|weekend)|dit\\s+weekend|komend\\w*\\s+weekend|vandaag|morgen\\w*|overmorgen|vanavond|vanmiddag|\\d{1,2}[.:]\\d{2}|\\d{1,2}\\s*uur|om\\s+\\d{1,2})\\b" }
         ],
-        modelAnswerNl: "Gefeliciteerd met je nieuwe baan!\nIk wil graag met je afspreken om het te vieren.\nZullen we samen uit eten gaan bij het Italiaanse restaurant?\nIk vind dat heel leuk, want het eten is lekker en we kunnen gezellig praten.\nKun je zaterdag om 19.00 uur afspreken?\n\n[Uw naam]",
-        modelAnswerRu: "Поздравляю с новой работой!\nЯ очень хочу встретиться с тобой, чтобы это отпраздновать.\nДавай сходим вместе поужинать в итальянский ресторан?\nМне это очень нравится, потому что еда там вкусная и мы сможем уютно поболтать.\nТы можешь встретиться в субботу в 19:00?\n\n[Ваше имя]",
-        modelAnswerEn: "Congratulations on your new job!\nI would love to meet up with you to celebrate.\nShall we go out for dinner together at the Italian restaurant?\nI really like that because the food is delicious and we can have a nice chat.\nCan you meet up on Saturday at 19:00?\n\n[Your name]"
+        modelAnswerNl: "Gefeliciteerd met je nieuwe baan!\nIk wil graag met je afspreken om het te vieren.\nZullen we samen uit eten gaan en gezellig praten?\nKun je zaterdag om 19.00 uur?\n\n[Uw naam]",
+        modelAnswerRu: "Поздравляю с новой работой!\nЯ хочу встретиться с тобой, чтобы это отпраздновать.\nДавай сходим вместе поужинать и уютно пообщаемся?\nТы можешь в субботу в 19:00?\n\n[Ваше имя]",
+        modelAnswerEn: "Congratulations on your new job!\nI would love to meet up with you to celebrate.\nShall we go out for dinner together and have a nice chat?\nCan you make it on Saturday at 19:00?\n\n[Your name]"
       },
       {
         id: "e9_t2",
@@ -1474,9 +1468,9 @@ window.SCHRIJVEN_EXAMS = [
         titleNl: "Probleem op het werk melden aan uw manager",
         titleRu: "Проблема на работе — письмо менеджеру",
         titleEn: "Report a workplace problem to your manager",
-        contextNl: "U werkt elke avond vanaf 18.00 uur in het magazijn van een winkel. De gangpaden staan vaak vol met lege dozen en karren, waardoor u niet goed kunt werken. U stuurt een e-mail aan uw manager, meneer De Vries.",
-        contextRu: "Вы работаете каждый вечер с 18:00 на складе магазина. Проходы часто заставлены пустыми коробками и тележками, из-за чего вы не можете нормально работать. Напишите e-mail менеджеру, господину Де Врису.",
-        contextEn: "You work every evening from 18:00 in a store warehouse. The aisles are often blocked with empty boxes and carts, making it hard to do your job. Send an email to your manager, Mr. De Vries.",
+        contextNl: "U werkt elke avond vanaf 18.00 uur in het magazijn van een winkel. In het gangpad staan vaak lege dozen en karren. Daardoor kunt u niet goed werken. U schrijft een e-mail aan uw manager, meneer De Vries.",
+        contextRu: "Вы работаете каждый вечер с 18:00 на складе магазина. В проходе часто стоят пустые коробки и тележки. Из-за этого вы не можете нормально работать. Напишите e-mail менеджеру, господину Де Врису.",
+        contextEn: "You work every evening from 18:00 in a store warehouse. Empty boxes and carts are often in the aisle. Because of that, you cannot work properly. Write an email to your manager, Mr. De Vries.",
         bulletsNl: [
           "Vertel dat u niet fijn kunt werken.",
           "Vertel ook waarom u niet fijn kunt werken.",
@@ -1484,8 +1478,8 @@ window.SCHRIJVEN_EXAMS = [
         ],
         bulletsRu: [
           "Сообщите, что вам неудобно работать.",
-          "Объясните, почему именно вы не можете нормально работать.",
-          "Напишите, чего вы хотите (ваша просьба/решение)."
+          "Объясните, почему вы не можете нормально работать.",
+          "Напишите, чего вы хотите."
         ],
         bulletsEn: [
           "Explain that you cannot work comfortably.",
@@ -1498,7 +1492,7 @@ window.SCHRIJVEN_EXAMS = [
           to: "devries@winkelnoord.nl",
           subject: "Werk in het magazijn",
           salutation: "Beste meneer De Vries,",
-          closing: "Met vriendelijke groet,"
+          closing: "Vriendelijke groet,"
         },
         minSentences: 3,
         bulletChecks: [
@@ -1551,7 +1545,7 @@ window.SCHRIJVEN_EXAMS = [
         bulletChecks: [
           { labelRu: "Есть поздравление (gefeliciteerd / van harte / proficiat)", labelEn: "Congratulates on birthday (gefeliciteerd / van harte / proficiat)", regex: "\\b(gefeliciteerd|feliciteer|proficiat|van\\s+harte|fijne\\s+verjaardag)\\b" },
           { labelRu: "Есть благодарность (bedankt / dank je wel / hartelijk dank)", labelEn: "Thanks for the invitation (bedankt / dank je wel / hartelijk dank)", regex: "\\b(bedank\\w*|dank\\s+(je|u|voor)|hartelijk\\s+dank|fijn\\s+dat\\s+je\\s+me\\s+hebt\\s+uitgenodigd)\\b" },
-          { labelRu: "Указано, что не сможете прийти (kan niet komen / ben er niet bij)", labelEn: "States you cannot attend (kan niet komen / ben er niet bij)", regex: "\\b(niet\\s+komen|kan\\s+([^.!?]{0,20}\\s+)?niet\\s+(komen|erbij)|kom\\s+([^.!?]{0,15}\\s+)?niet|ben\\s+er\\s+([^.!?]{0,20}\\s+)?niet\\s+bij|afzeg\\w*|lukt\\s+([^.!?]{0,15}\\s+)?niet)\\b" },
+          { labelRu: "Указано, что не сможете прийти (kan niet komen / kan er niet bij zijn)", labelEn: "States you cannot attend (kan niet komen / kan er niet bij zijn)", regex: "\\b(niet\\s+komen|kan\\s+([^.!?]{0,25}\\s+)?niet\\s+(komen|erbij|bij\\s+zijn)|kom\\s+([^.!?]{0,15}\\s+)?niet|ben\\s+er\\s+([^.!?]{0,20}\\s+)?niet\\s+bij|er\\s+([^.!?]{0,20}\\s+)?niet\\s+bij\\s+(zijn|kan|kunnen)|afzeg\\w*|lukt\\s+([^.!?]{0,15}\\s+)?niet)\\b" },
           { labelRu: "Объяснена причина (want / omdat / ouders komen op bezoek)", labelEn: "Explains the reason (want / omdat / ouders komen op bezoek)", regex: "\\b(want|omdat|op\\s+bezoek|komen\\s+langs|komt\\s+langs|familie\\s+komt|ben\\s+weg|op\\s+vakantie|moet\\s+werken)\\b" }
         ],
         modelAnswerNl: "Alvast gefeliciteerd met je verjaardag!\nBedankt voor de leuke uitnodiging voor je feest.\nIk kan zaterdag helaas niet komen, want mijn ouders komen op bezoek.\n\n[Uw naam]",
@@ -1588,7 +1582,7 @@ window.SCHRIJVEN_EXAMS = [
         noteMeta: {
           title: "Briefje bij de voordeur",
           salutation: "Beste buren,",
-          closing: "Met vriendelijke groet,"
+          closing: "Vriendelijke groet,"
         },
         minSentences: 3,
         bulletChecks: [
@@ -1599,6 +1593,425 @@ window.SCHRIJVEN_EXAMS = [
         modelAnswerNl: "Er staan vaak veel fietsen in de hal.\nMet de kinderwagen kan ik er moeilijk langs.\nWilt u alstublieft uw fiets buiten of in de berging zetten?\nAlvast hartelijk bedankt voor uw begrip!\n\n[Uw naam]",
         modelAnswerRu: "В холле часто стоит много велосипедов.\nС коляской мне там трудно пройти.\nПожалуйста, ставьте свой велосипед на улице или в кладовой (berging).\nЗаранее большое спасибо за понимание!\n\n[Ваше имя]",
         modelAnswerEn: "There are often many bicycles in the hallway.\nWith the stroller it is hard for me to get past.\nCould you please park your bicycle outside or in the storage room?\nThank you very much in advance for your understanding!\n\n[Your name]"
+      }
+    ]
+  },
+
+  // ==================== PROEFEXAMEN 10 ====================
+  {
+    id: 10,
+    title: "Proefexamen 10 — Museum, Taalcursus, Jeugd & Huisarts",
+    subtitleRu: "Письмо учительнице о поездке в музей (одежда, время, аллергия), анкета на вечерний курс языка, Wijkkrant о детстве, запись к семейному врачу.",
+    subtitleEn: "Email to teacher about a museum trip (clothes, times, allergy), evening Dutch course form, childhood Wijkkrant text, GP appointment email.",
+    durationMin: 40,
+    tasks: [
+      {
+        id: "e10_t1",
+        type: "email",
+        tone: "formal",
+        maxPoints: 10,
+        titleNl: "Een dag naar het museum",
+        titleRu: "Поездка в музей — письмо учительнице",
+        titleEn: "A day at the museum — email to teacher",
+        contextNl: "Uw zoon gaat met zijn klas naar een museum. U schrijft een e-mail aan zijn juf, mevrouw Peters.",
+        contextRu: "Ваш сын едет с классом в музей. Вы пишете e-mail его учительнице, госпоже Петерс.",
+        contextEn: "Your son is going to a museum with his class. You write an email to his teacher, Ms. Peters.",
+        bulletsNl: [
+          "Vraag welke kleren uw zoon aan moet doen.",
+          "Vraag hoe laat de klas vertrekt.",
+          "Vraag hoe laat de kinderen terugkomen.",
+          "Schrijf waar uw zoon allergisch voor is. Bedenk dit zelf."
+        ],
+        bulletsRu: [
+          "Спросите, какую одежду нужно надеть сыну.",
+          "Спросите, во сколько класс отправляется.",
+          "Спросите, во сколько дети вернутся.",
+          "Напишите, на что у сына аллергия. Придумайте это сами."
+        ],
+        bulletsEn: [
+          "Ask what clothes your son should wear.",
+          "Ask what time the class leaves.",
+          "Ask what time the children come back.",
+          "Write what your son is allergic to. Make this up yourself."
+        ],
+        instructionNl: "Schrijf de e-mail. Schrijf in hele zinnen.",
+        emailMeta: {
+          from: "kandidaat@mail.nl",
+          to: "peters@basisschooldeberk.nl",
+          subject: "Naar het museum",
+          salutation: "Beste mevrouw Peters,",
+          closing: "Vriendelijke groet,"
+        },
+        minSentences: 4,
+        aiCriteriaNote: "Check all four content points: (1) clothes to wear, (2) departure/gathering time, (3) return/pick-up time (asking both times in one sentence is completely acceptable), and (4) fictional allergy.",
+        bulletChecks: [
+          { labelRu: "Есть вопрос про одежду (kleren / kleding / jas / schoenen / aan)", labelEn: "Asks about clothes to wear (kleren / kleding / jas / schoenen / aan)", regex: "\\b(kleding|kleren|jas|regenjas|schoenen|laarzen|aantrek\\w*|aandoen|dragen|warme\\s+kleren)\\b|\\b(?:moet|mag|kan)\\b[^.!?]{0,20}\\baan\\b" },
+          { labelRu: "Уточнено время отправления / сбора (hoe laat / wanneer + vertrekken / weggaan / verzamelen)", labelEn: "Asks departure / gathering time (hoe laat / wanneer + vertrekken / weggaan / verzamelen)", regex: "(?:(?:hoe\\s+laat|wanneer|welke\\s+tijd)[^.!?]{0,45}\\b(verzamel\\w*|vertrek\\w*|begin\\w*|start\\w*|er\\s+zijn|op\\s+school\\s+zijn|aanwezig|breng\\w*|wegga\\w*|heenga\\w*|gaa[tn]\\s+(?:[a-zà-ÿ]+\\s+){1,2}weg)\\b|\\b(verzamel\\w*|vertrek\\w*|begin\\w*|start\\w*|er\\s+zijn|op\\s+school\\s+zijn|aanwezig|breng\\w*|gaa[tn]\\s+(?:[a-zà-ÿ]+\\s+){1,2}weg)\\b[^.!?]{0,45}\\?)" },
+          { labelRu: "Уточнено время возвращения / когда забирать (hoe laat / wanneer + terug / ophalen)", labelEn: "Asks return / pick-up time (hoe laat / wanneer + terug / ophalen)", regex: "(?:(?:hoe\\s+laat|wanneer|welke\\s+tijd)[^.!?]{0,45}\\b(terug\\w*|ophal\\w*|eindig\\w*|klaar|afgelopen|weer\\s+(?:op\\s+school|thuis|terug))\\b|\\b(terug\\w*|ophal\\w*|eindig\\w*|klaar|afgelopen|weer\\s+(?:op\\s+school|thuis))\\b[^.!?]{0,30}\\?)" },
+          { labelRu: "Указана аллергия / непереносимость (allergisch / allergie / mag geen / kan niet tegen)", labelEn: "Mentions allergy / restriction (allergisch / allergie / mag geen / kan niet tegen)", regex: "\\b(allergi\\w*|intolerant\\w*|mag\\s+geen|kan\\s+niet\\s+tegen|niet\\s+mag\\s+eten|geen\\s+(?:noten|pinda|melk|gluten|lactose|ei|eieren|fruit|vis)\\w*)\\b" }
+        ],
+        modelAnswerNl: "Ik heb een paar vragen over het bezoek aan het museum.\nWelke kleren moet mijn zoon aan?\nHoe laat vertrekt de klas en hoe laat zijn de kinderen terug?\nMijn zoon is allergisch voor melk.\n\n[Uw naam]",
+        modelAnswerRu: "У меня есть несколько вопросов о поездке в музей.\nКакую одежду нужно надеть моему сыну?\nВо сколько отправляется класс и во сколько дети вернутся?\nУ моего сына аллергия на молоко.\n\n[Ваше имя]",
+        modelAnswerEn: "I have a few questions about the museum visit.\nWhat clothes should my son wear?\nWhat time does the class leave and what time will the children be back?\nMy son is allergic to milk.\n\n[Your name]"
+      },
+      {
+        id: "e10_t2",
+        type: "form",
+        tone: "formal",
+        maxPoints: 7,
+        titleNl: "Een cursus Nederlands",
+        titleRu: "Анкета на вечерний курс нидерландского",
+        titleEn: "Evening Dutch course registration form",
+        contextNl: "U wilt Nederlands leren bij taalschool De Rijn. U werkt overdag. U kunt alleen ’s avonds naar de les.",
+        contextRu: "Вы хотите учить нидерландский в языковой школе De Rijn. Днём вы работаете и можете ходить на занятия только вечером.",
+        contextEn: "You want to learn Dutch at De Rijn language school. You work during the day and can only attend lessons in the evening.",
+        instructionNl: "Vul het formulier in. Sommige gegevens moet u zelf bedenken.",
+        formTitleNl: "Taalschool De Rijn",
+        aiCriteriaNote: "The prompt specifies the candidate works during the day and can ONLY attend in the evening ('In de avond'). Also check: native language filled in, difficulty named, and a clear answer about how they learn or learned Dutch (any length of clear A2 text is acceptable).",
+        formFields: [
+          { id: "naam", labelNl: "Voor- en achternaam", labelRu: "Имя и фамилия", labelEn: "First and last name", kind: "text", placeholder: "", validator: "name" },
+          { id: "woonplaats", labelNl: "Woonplaats", labelRu: "Город", labelEn: "City", kind: "text", placeholder: "", validator: "nonempty" },
+          { id: "telefoon", labelNl: "Telefoonnummer", labelRu: "Номер телефона", labelEn: "Phone number", kind: "text", placeholder: "", validator: "phone" },
+          { id: "email", labelNl: "E-mailadres", labelRu: "E-mail", labelEn: "Email address", kind: "text", placeholder: "", validator: "email" },
+          {
+            id: "moment",
+            labelNl: "Wanneer kunt u naar de les?",
+            labelRu: "Когда вы можете ходить на занятия?",
+            labelEn: "When can you attend lessons?",
+            kind: "radio",
+            options: [
+              "In de ochtend (09.00 - 11.30 uur)",
+              "In de middag (13.30 - 16.00 uur)",
+              "In de avond (19.00 - 21.30 uur)"
+            ],
+            validator: "radio",
+            expectedValue: "In de avond (19.00 - 21.30 uur)",
+            expectedHintRu: "По условию задания вы работаете днём и можете ходить только вечером — выберите вариант «In de avond (19.00 - 21.30 uur)».",
+            expectedHintEn: "According to the prompt you work during the day and can only attend in the evening — select 'In de avond (19.00 - 21.30 uur)'."
+          },
+          { id: "moedertaal", labelNl: "Wat is uw moedertaal?", labelRu: "Какой ваш родной язык?", labelEn: "What is your native language?", kind: "text", placeholder: "", validator: "nonempty", includeInChecks: true },
+          { id: "moeilijk", labelNl: "Wat vindt u moeilijk aan het Nederlands?", labelRu: "Что вам даётся трудно в нидерландском?", labelEn: "What do you find difficult about Dutch?", kind: "textarea", placeholder: "Schrijf uw antwoord in het Nederlands...", validator: "open" },
+          { id: "ervaring", labelNl: "Hoe leert of leerde u Nederlands?", labelRu: "Как вы учите или учили нидерландский?", labelEn: "How do you learn or did you learn Dutch?", kind: "textarea", placeholder: "Schrijf uw antwoord in het Nederlands...", validator: "open", printSize: "md" }
+        ],
+        bulletChecks: [
+          { fieldId: "moment", labelRu: "Выбрано вечернее время по условию (In de avond)", labelEn: "Evening option selected per prompt (In de avond)", regex: "avond" },
+          { fieldId: "moedertaal", labelRu: "Указан родной язык", labelEn: "States native language", regex: "[A-Za-zÀ-ÿ]{3,}" },
+          { fieldId: "moeilijk", labelRu: "Названа трудность в нидерландском (spreken / schrijven / grammatica / luisteren / woorden)", labelEn: "Names a difficulty in Dutch (spreken / schrijven / grammatica / luisteren / woorden)", regex: "\\b(spreken|praten|schrijven|lezen|luisteren|grammatica|zinsbouw|woorden|uitspraak|werkwoorden|lidwoorden|de\\s+en\\s+het|moeilijk|lastig|verstaan|snel)\\b" },
+          { fieldId: "ervaring", labelRu: "Описано, как вы учите/учили язык (cursus / geleerd / geoefend / app / boek / nieuws / praten)", labelEn: "Describes how you learn/learned Dutch (cursus / geleerd / geoefend / app / boek / nieuws / talking)", regex: "\\b(cursus|les|lessen|school|taalschool|taalcaf[eé]|taalmaatje|bibliotheek|zelfstudie|duolingo|leer\\w*|geleerd|oefen\\w*|geoefend|app|boek\\w*|video|youtube|internet|nieuws|journaal|podcast\\w*|radio|krant|televisie|tv|film\\w*|serie\\w*|buren|collega\\w*|praat|praten|spreek|spreken|thuis|zelf|jaar|maand\\w*|week|weken|niveau|a1|a2|nederlands|ervaring|begin\\w*|begonnen|volg\\w*|gevolgd)\\b" }
+        ],
+        modelAnswerNl: "Tijd: In de avond (19.00 - 21.30 uur)\nMoedertaal: Pools\nMoeilijk: Ik vind schrijven moeilijk.\nErvaring: Ik heb een cursus gevolgd. Nu oefen ik elke dag met een app.",
+        modelAnswerRu: "Время: Вечером (19:00 – 21:30)\nРодной язык: Польский\nЧто трудно: Мне трудно писать.\nОпыт: Я прошёл(прошла) курс. Сейчас я каждый день тренируюсь в приложении.",
+        modelAnswerEn: "Time: In the evening (19.00 - 21.30)\nNative language: Polish\nDifficult: I find writing difficult.\nExperience: I took a course. Now I practice every day with an app."
+      },
+      {
+        id: "e10_t3",
+        type: "wijkkrant",
+        tone: "neutral",
+        maxPoints: 10,
+        titleNl: "Mijn jeugd",
+        titleRu: "Районная газета: Моё детство",
+        titleEn: "Neighborhood newspaper: My childhood",
+        contextNl: "U krijgt elke week een wijkkrant. Deze week schrijven de buren over hun jeugd. U schrijft ook een stukje.",
+        contextRu: "Вы каждую неделю получаете районную газету. На этой неделе соседи пишут о своём детстве. Вы тоже пишете короткую заметку.",
+        contextEn: "You receive a weekly neighborhood newspaper. This week neighbors are writing about their childhood. You also write a short piece.",
+        bulletsNl: [
+          "Waar woonde u als kind?",
+          "Wat vond u van school?",
+          "Wat deed u na school?"
+        ],
+        bulletsRu: [
+          "Где вы жили в детстве?",
+          "Как вы относились к школе?",
+          "Чем вы занимались после школы?"
+        ],
+        bulletsEn: [
+          "Where did you live as a child?",
+          "What did you think of school?",
+          "What did you do after school?"
+        ],
+        instructionNl: "Schrijf minimaal drie zinnen op. Schrijf in hele zinnen.",
+        leadInNl: "Dit is mijn tekst over mijn jeugd:",
+        optionalPrompts: true,
+        minSentences: 3,
+        aiCriteriaNote: "Requires at least 3 full Dutch sentences about the candidate's childhood/past. The 'Denk aan' questions are optional ideas (not required points); any childhood story (family, grandma, cooking, hobbies, friends, school, sports, games, etc.) is completely valid.",
+        bulletChecks: [
+          { labelRu: "Текст рассказывает именно о детстве (vroeger / als kind / toen ik / basisschool / oma / jeugd)", labelEn: "Talks specifically about your childhood (vroeger / als kind / toen ik / basisschool / oma / jeugd)", regex: "\\b(vroeger|toen\\s+ik|jeugd|als\\s+kind|kind\\s+was|klein\\s+was|jong\\s+was|kinderjaren|basisschool|school\\w*|opgegroeid|gewoond|woonde|woonden|oma|opa|ouders|gezin|speelde|speelden|speelgoed|bakte|bakten|fietste|fietsten|vriendjes)\\b" }
+        ],
+        modelAnswerNl: "Als kind was ik vaak bij mijn oma.\nWe bakten samen koekjes.\nIk vond dat heel leuk.",
+        modelAnswerRu: "В детстве я часто бывал(а) у бабушки.\nМы вместе пекли печенье.\nМне это очень нравилось.",
+        modelAnswerEn: "As a child I often stayed with my grandmother.\nWe baked cookies together.\nI really enjoyed that."
+      },
+      {
+        id: "e10_t4",
+        type: "email",
+        tone: "formal",
+        maxPoints: 10,
+        titleNl: "Naar de huisarts",
+        titleRu: "Запись к семейному врачу (huisarts)",
+        titleEn: "Make an appointment with the GP (huisarts)",
+        contextNl: "U voelt zich al een paar dagen niet goed. U wilt een afspraak maken bij de huisarts. U schrijft een e-mail aan de assistente, mevrouw De Boer.",
+        contextRu: "Вы уже несколько дней плохо себя чувствуете и хотите записаться к семейному врачу. Вы пишете e-mail ассистентке, госпоже Де Бур.",
+        contextEn: "You have not felt well for a few days and want to make an appointment with the GP. You write an email to the assistant, Ms. De Boer.",
+        bulletsNl: [
+          "Vraag om een afspraak.",
+          "Schrijf wat uw klachten zijn.",
+          "Schrijf op welke dag u kunt komen.",
+          "Geef een telefoonnummer. Bedenk zelf een nummer."
+        ],
+        bulletsRu: [
+          "Попросите записать вас на приём.",
+          "Напишите, какие у вас жалобы.",
+          "Укажите, в какой день вы можете прийти.",
+          "Укажите вымышленный номер телефона."
+        ],
+        bulletsEn: [
+          "Ask for an appointment.",
+          "Write what your symptoms/complaints are.",
+          "Write which day you can come.",
+          "Give a phone number. Make up a number yourself."
+        ],
+        instructionNl: "Bedenk zelf uw klachten. Schrijf de e-mail. Schrijf in hele zinnen.",
+        emailMeta: {
+          from: "kandidaat@mail.nl",
+          to: "assistente@huisartsdelinden.nl",
+          subject: "Afspraak",
+          salutation: "Beste mevrouw De Boer,",
+          closing: "Vriendelijke groet,"
+        },
+        minSentences: 4,
+        aiCriteriaNote: "Check all four points: (1) request for a GP appointment, (2) fictional symptoms/complaints (duration is already given in the prompt context and is NOT required in the email), (3) day/time the candidate can come, and (4) a fictional phone number inside the email.",
+        bulletChecks: [
+          { labelRu: "Указана цель — запись к врачу (afspraak / huisarts / spreekuur / langskomen)", labelEn: "States goal — GP appointment (afspraak / huisarts / spreekuur / langskomen)", regex: "\\b(afspraak|spreekuur|langskomen|huisarts|dokter|arts)\\b" },
+          { labelRu: "Описаны жалобы / симптомы (hoofdpijn / keelpijn / koorts / hoest / klachten / pijn)", labelEn: "Describes symptoms (hoofdpijn / keelpijn / koorts / hoest / klachten / pijn)", regex: "\\b(klacht\\w*|pijn|hoofdpijn|buikpijn|keelpijn|rugpijn|oorpijn|koorts|hoest\\w*|ziek|moe|duizelig|verkouden|misselijk|uitslag|jeuk|last\\s+van)\\b" },
+          {
+            labelRu: "Указан день или время, когда вы можете прийти (maandag..vrijdag / ochtend / middag / uur)",
+            labelEn: "States day or time you can come (maandag..vrijdag / ochtend / middag / uur)",
+            regex: "\\b((?:maandag|dinsdag|woensdag|donderdag|vrijdag)(?:ochtend|middag|avond)?|morgen(?:ochtend|middag)?|vandaag|overmorgen|ochtend|middag|tussen\\s+\\d|\\d{1,2}[.:]\\d{2}|\\d{1,2}\\s*uur|beschikbaar|kan\\s+ik\\s+(?:op|om|deze|volgende|maandag|dinsdag|woensdag|donderdag|vrijdag|morgen|vandaag))\\b",
+            antiRegex: "\\b(sinds|niet\\s+(?:komen|langskomen|beschikbaar)|kan\\s+(?:ik\\s+)?(?:dan\\s+)?niet|lukt\\s+(?:mij\\s+|me\\s+)?niet|geen\\s+tijd|bezet)\\b"
+          },
+          { labelRu: "Указан вымышленный номер телефона в тексте (напр. 06 12345678)", labelEn: "Includes a fictional phone number in the text (e.g. 06 12345678)", regex: "(?:\\+31|0031|0)\\s*(?:6|[1-9]\\d)[-\\s.]?\\d(?:[-\\s.]?\\d){6,8}" }
+        ],
+        modelAnswerNl: "Ik wil graag een afspraak maken bij de huisarts.\nIk heb keelpijn en koorts.\nIk kan vrijdag om tien uur komen.\nU kunt mij bellen op 06 12345678.\n\n[Uw naam]",
+        modelAnswerRu: "Я хочу записаться на приём к семейному врачу.\nУ меня болит горло и температура.\nЯ могу прийти в пятницу в десять часов.\nВы можете позвонить мне по номеру 06 12345678.\n\n[Ваше имя]",
+        modelAnswerEn: "I would like to make an appointment with the GP.\nI have a sore throat and a fever.\nI can come on Friday at ten o'clock.\nYou can call me at 06 12345678.\n\n[Your name]"
+      }
+    ]
+  },
+
+  // ==================== PROEFEXAMEN 11 ====================
+  {
+    id: 11,
+    title: "Proefexamen 11 — Vakantie, Supermarkt, Toets & Gymles",
+    subtitleRu: "Запрос отпуска и остатка часов в отдел кадров, форма жалобы в супермаркет по 3 картинкам, письмо о пропущенном тесте на курсе ремонта велосипедов, записка учителю физкультуры.",
+    subtitleEn: "Vacation request & remaining hours to HR, 3-picture supermarket complaint form, email about making up a bike-repair course test, note to PE teacher.",
+    durationMin: 40,
+    tasks: [
+      {
+        id: "e11_t1",
+        type: "email",
+        tone: "formal",
+        maxPoints: 10,
+        titleNl: "Een week vrij",
+        titleRu: "Запрос отпуска и остатка часов в отдел кадров",
+        titleEn: "Requesting a week off and remaining vacation hours",
+        contextNl: "U wilt deze zomer een week vrij van uw werk. U schrijft een e-mail aan de afdeling Personeelszaken.",
+        contextRu: "Этим летом вы хотите взять неделю отпуска на работе. Вы пишете e-mail в отдел кадров (Personeelszaken).",
+        contextEn: "This summer you want to take a week off from work. You write an email to the HR department (Personeelszaken).",
+        bulletsNl: [
+          "Vraag of u vrij kunt krijgen.",
+          "Schrijf van wanneer tot wanneer u vrij wilt.",
+          "Schrijf waarom u vrij wilt. Bedenk zelf een reden.",
+          "Vraag hoeveel vakantie-uren u nog heeft."
+        ],
+        bulletsRu: [
+          "Спросите, можете ли вы взять отпуск.",
+          "Напишите, с какого по какое число вы хотите быть свободны.",
+          "Напишите, почему вы хотите взять отпуск. Придумайте причину сами.",
+          "Спросите, сколько отпускных часов у вас ещё осталось."
+        ],
+        bulletsEn: [
+          "Ask if you can get time off.",
+          "Write from when to when you want to be off.",
+          "Write why you want time off. Make up a reason yourself.",
+          "Ask how many vacation hours you still have left."
+        ],
+        instructionNl: "Schrijf de e-mail. Schrijf in hele zinnen.",
+        emailMeta: {
+          from: "kandidaat@mail.nl",
+          to: "hr@logiekbv.nl",
+          subject: "Vrij vragen",
+          salutation: "Beste meneer/mevrouw,",
+          closing: "Vriendelijke groet,"
+        },
+        minSentences: 4,
+        aiCriteriaNote: "Check all four points: (1) request for time off / vacation, (2) specific period with start and end, (3) reason for leave, and (4) question asking how many vacation hours remain.",
+        bulletChecks: [
+          { labelRu: "Есть просьба об отпуске (vrij krijgen / vakantie / verlof)", labelEn: "Requests vacation / time off (vrij krijgen / vakantie / verlof)", regex: "\\b(vakantie|verlof|vrij\\s+(krijgen|nemen|opnemen|vragen|zijn|hebben))\\b" },
+          { labelRu: "Указан период с началом и концом (van ... tot ... / t/m / диапазон дат)", labelEn: "States vacation period with start and end (van ... tot ... / t/m / date range)", regex: "(?:\\bvan\\b[^.!?]{1,35}\\b(?:tot(?:\\s+en\\s+met)?|t\\/m)\\b|\\b\\d{1,2}\\s*(?:tot(?:\\s+en\\s+met)?|t\\/m|-|–)\\s*\\d{1,2}\\s+(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)\\b|\\b\\d{1,2}[-./]\\d{1,2}(?:[-./]\\d{2,4})?\\s*(?:tot(?:\\s+en\\s+met)?|t\\/m|-|–)\\s*\\d{1,2}[-./]\\d{1,2}(?:[-./]\\d{2,4})?|\\b(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)\\b[^.!?]{0,20}\\b(?:tot(?:\\s+en\\s+met)?|t\\/m|-|–)\\b[^.!?]{0,25}\\b(?:\\d{1,2}|januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)\\b)" },
+          { labelRu: "Объяснена причина отпуска (want / omdat / familie / reis / bruiloft / bezoek)", labelEn: "Gives reason for vacation (want / omdat / familie / reis / bruiloft / bezoek)", regex: "\\b(want|omdat|familie|ouders|zus|broer|bezoek|bruiloft|feest|reis|buitenland|uitrusten|kinderen|schoolvakantie|verjaardag)\\b" },
+          { labelRu: "Есть вопрос об остатке отпускных часов (hoeveel vakantie-uren / vakantiedagen ... ?)", labelEn: "Asks about remaining vacation hours (hoeveel vakantie-uren / vakantiedagen ... ?)", regex: "(hoeveel|wat\\s+is|kunt\\s+u[^.!?]{0,25}vertellen)[^.!?]{0,50}(vakantie-?uren|verlofuren|vakantiedagen|uren|dagen|saldo|over)|\\b(vakantie-?uren|verlofuren|vakantiedagen)\\b[^.!?]{0,30}(over|rest|saldo|\\?)" }
+        ],
+        modelAnswerNl: "Mag ik een week vrij krijgen?\nIk wil graag vrij van 10 tot en met 16 augustus.\nIk ga naar de bruiloft van mijn zus.\nHoeveel vakantie-uren heb ik nog?\n\n[Uw naam]",
+        modelAnswerRu: "Могу ли я взять неделю отпуска?\nЯ хочу быть свободным(ой) с 10 по 16 августа.\nЯ еду на свадьбу сестры.\nСколько отпускных часов у меня ещё осталось?\n\n[Ваше имя]",
+        modelAnswerEn: "May I take a week off?\nI would like to be off from August 10 through August 16.\nI am going to my sister's wedding.\nHow many vacation hours do I still have left?\n\n[Your name]"
+      },
+      {
+        id: "e11_t2",
+        type: "form",
+        tone: "formal",
+        maxPoints: 7,
+        titleNl: "In de supermarkt",
+        titleRu: "Форма жалобы в супермаркет (по 3 картинкам)",
+        titleEn: "Supermarket complaint form (3 pictures)",
+        contextNl: "Gisteren deed u boodschappen bij VersMarkt. Er waren drie problemen. U wilt dit aan de supermarkt laten weten.",
+        contextRu: "Вчера вы делали покупки в супермаркете VersMarkt. Там было три проблемы. Вы хотите сообщить об этом супермаркету.",
+        contextEn: "Yesterday you went grocery shopping at VersMarkt. There were three problems. You want to let the supermarket know.",
+        pictures: ["empty_shelf", "dirty_floor", "long_queue"],
+        instructionNl: "Kijk naar de plaatjes. Vul het formulier in. Sommige gegevens moet u zelf bedenken.",
+        formTitleNl: "VersMarkt",
+        aiCriteriaNote: "Check that: (1) 'Klacht' is selected for the topic radio button, and (2) the complaint field describes all three distinct problems shown in the pictures: empty shelves (empty_shelf), dirty/wet floor with spilled bottle (dirty_floor), and a long queue at the checkout (long_queue). Combining problems into 1 or 2 sentences is completely acceptable.",
+        formFields: [
+          { id: "naam", labelNl: "Voor- en achternaam", labelRu: "Имя и фамилия", labelEn: "First and last name", kind: "text", placeholder: "", validator: "name" },
+          { id: "email", labelNl: "E-mailadres", labelRu: "E-mail", labelEn: "Email address", kind: "text", placeholder: "", validator: "email" },
+          { id: "datum", labelNl: "Wanneer was u in de winkel? (dd-mm-jjjj)", labelRu: "Когда вы были в магазине? (дд-мм-гггг)", labelEn: "When were you in the store? (dd-mm-yyyy)", kind: "text", placeholder: "", validator: "date", includeInChecks: true },
+          {
+            id: "onderwerp",
+            labelNl: "Waarover gaat uw bericht?",
+            labelRu: "О чём ваше обращение?",
+            labelEn: "What is your message about?",
+            kind: "radio",
+            options: [
+              "Klacht",
+              "Compliment",
+              "Vraag"
+            ],
+            validator: "radio",
+            expectedValue: "Klacht",
+            expectedHintRu: "По условию задания вы сообщаете о трёх проблемах — выберите вариант «Klacht».",
+            expectedHintEn: "According to the prompt you are reporting three problems — select 'Klacht'."
+          },
+          { id: "klacht", labelNl: "Welke drie problemen waren er?", labelRu: "Какие три проблемы там были? (Посмотрите на картинки.)", labelEn: "What three problems were there? (Look at the pictures.)", kind: "textarea", placeholder: "Schrijf uw antwoord in het Nederlands...", validator: "open", printSize: "lg" }
+        ],
+        bulletChecks: [
+          { fieldId: "onderwerp", labelRu: "Выбран тип обращения «Klacht»", labelEn: "Topic 'Klacht' selected", regex: "^Klacht$" },
+          {
+            fieldId: "klacht",
+            labelRu: "Проблема 1: пустые полки (lege schappen / rekken / geen producten)",
+            labelEn: "Problem 1: empty shelves (lege schappen / rekken / geen producten)",
+            regex: "(?:\\b(?:schap\\w*|rek\\w*)\\b[^.!?]{0,35}\\b(?:leeg|lege|bijna\\s+leeg|niet\\s+gevuld)\\b|\\b(?:leeg|lege)\\b[^.!?]{0,25}\\b(?:schap\\w*|rek\\w*)\\b|\\b(?:product\\w*|brood|melk|groente\\w*|fruit|eten|spullen|alles)\\b[^.!?]{0,25}\\b(?:is|was|zijn|waren)\\s+(?:bijna\\s+)?op\\b|\\b(?:uitverkocht|geen\\s+(?:product\\w*|eten|brood|groente\\w*|fruit|melk|spullen)|niets\\s+meer|niks\\s+meer|niet\\s+meer\\s+op\\s+voorraad)\\b)",
+            antiRegex: "\\b(?:niet\\s+leeg|waren\\s+vol|zijn\\s+vol|goed\\s+gevuld|genoeg\\s+producten)\\b"
+          },
+          {
+            fieldId: "klacht",
+            labelRu: "Проблема 2: грязный/мокрый пол (vies / nat / niet schoon / plas / water / fles op de vloer)",
+            labelEn: "Problem 2: dirty/wet floor (vies / nat / niet schoon / plas / water / bottle on floor)",
+            regex: "\\b(?:vies|vieze|vuil\\w*|nat|natte|plas|rommel|troep|glad|vlek\\w*|smerig\\w*|niet\\s+schoon|gevallen\\s+fles|kapotte\\s+fles)\\b|\\b(?:water|fles|sap|melk|drinken|glas)\\b[^.!?]{0,30}\\b(?:vloer|grond)\\b|\\b(?:vloer|grond)\\b[^.!?]{0,30}\\b(?:water|fles|sap|melk|drinken|glas)\\b",
+            antiRegex: "(?:\\b(?:is|was|waren)\\s+(?:heel\\s+|erg\\s+)?schoon\\b|\\bniet\\s+(?:vies|vuil|nat|glad)\\b|\\bgeen\\s+(?:rommel|troep|plas|vuil|water)\\b)"
+          },
+          {
+            fieldId: "klacht",
+            labelRu: "Проблема 3: длинная очередь на кассе (lange rij / lang wachten / druk bij de kassa)",
+            labelEn: "Problem 3: long queue at checkout (lange rij / lang wachten / druk bij de kassa)",
+            regex: "\\b(?:lange\\s+rij|heel\\s+lang\\w*\\s+rij|rij\\s+was\\s+lang|stond\\s+(?:een\\s+)?(?:lange\\s+)?rij|lang\\s+(?:moeten\\s+)?wacht\\w*|moest\\w*\\s+lang\\s+wacht\\w*|wachttijd|erg\\s+druk|heel\\s+druk|te\\s+druk|veel\\s+mensen\\s+(?:bij\\s+de\\s+kassa|in\\s+de\\s+rij)|één\\s+kassa\\s+open|1\\s+kassa\\s+open|maar\\s+een\\s+kassa|kassa\\s+(?:ging|was)\\s+langzaam)\\b",
+            antiRegex: "(?:\\bgeen\\s+(?:lange\\s+)?rij\\b|\\bniet\\s+lang\\s+(?:hoeven\\s+|moeten\\s+)?wacht\\w*|\\bniet\\s+druk\\b|\\bkorte\\s+rij\\b)"
+          }
+        ],
+        modelAnswerNl: "Onderwerp: Klacht\nProblemen: De schappen waren leeg. De vloer was nat. Bij de kassa stond een lange rij.",
+        modelAnswerRu: "Тема: Klacht (жалоба)\nПроблемы: Полки были пустыми. Пол был мокрым. На кассе стояла длинная очередь.",
+        modelAnswerEn: "Topic: Klacht (complaint)\nProblems: The shelves were empty. The floor was wet. There was a long queue at the checkout."
+      },
+      {
+        id: "e11_t3",
+        type: "email",
+        tone: "formal",
+        maxPoints: 10,
+        titleNl: "Toets inhalen",
+        titleRu: "Сдать пропущенный тест — письмо преподавателю",
+        titleEn: "Making up a missed test — email to teacher",
+        contextNl: "U volgt een cursus fietsen repareren. Morgen is er een toets. U kunt niet komen. U schrijft een e-mail aan uw docent, mevrouw De Wit.",
+        contextRu: "Вы проходите курс по ремонту велосипедов. Завтра тест, но вы не сможете прийти. Вы пишете e-mail преподавателю, госпоже Де Вит.",
+        contextEn: "You are taking a bicycle repair course. Tomorrow there is a test and you cannot attend. You write an email to your teacher, Ms. De Wit.",
+        bulletsNl: [
+          "Schrijf waarom u morgen niet kunt komen. Bedenk zelf een reden.",
+          "Bied uw excuses aan.",
+          "Vraag wanneer u de toets kunt inhalen."
+        ],
+        bulletsRu: [
+          "Напишите, почему вы завтра не сможете прийти. Придумайте причину сами.",
+          "Извинитесь.",
+          "Спросите, когда вы сможете сдать пропущенный тест."
+        ],
+        bulletsEn: [
+          "Write why you cannot come tomorrow. Make up a reason yourself.",
+          "Offer your apologies.",
+          "Ask when you can make up the test."
+        ],
+        instructionNl: "Schrijf de e-mail. Schrijf in hele zinnen.",
+        emailMeta: {
+          from: "kandidaat@mail.nl",
+          to: "dewit@cursuscentrum.nl",
+          subject: "Toets inhalen",
+          salutation: "Beste mevrouw De Wit,",
+          closing: "Vriendelijke groet,"
+        },
+        minSentences: 3,
+        aiCriteriaNote: "Check all three points: (1) reason for missing tomorrow's test, (2) clear apology, and (3) question asking when the candidate can make up / retake the test.",
+        bulletChecks: [
+          { labelRu: "Объяснена причина пропуска теста (want / omdat / ziek / arts / werk / familie / afspraak)", labelEn: "Explains reason for missing the test (want / omdat / ziek / arts / werk / familie / afspraak)", regex: "\\b(want|omdat|daarom|dus|ziek|koorts|griep|pijn|huisarts|dokter|tandarts|ziekenhuis|werk\\w*|dienst|familie|kind|dochter|zoon|ouders|afspraak|auto|trein|vertraging|buitenland|bruiloft|probleem|moet\\s+(?:werken|naar|thuis|oppassen|helpen))\\b" },
+          { labelRu: "Есть извинение (het spijt mij / sorry / excuses)", labelEn: "Includes an apology (het spijt mij / sorry / excuses)", regex: "\\b(spijt|sorry|excuses|excuseer|vervelend)\\b" },
+          { labelRu: "Есть вопрос о дате сдачи теста (wanneer / welke dag / inhalen / alsnog maken ... ?)", labelEn: "Asks when to make up the test (wanneer / welke dag / inhalen / alsnog maken ... ?)", regex: "(wanneer|welke\\s+dag|op\\s+welke\\s+datum|kan\\s+ik|mag\\s+ik)[^.!?]{0,45}(inhal\\w*|herkans\\w*|opnieuw|overdoen|alsnog|andere\\s+(dag|keer)|toets\\b[^.!?]{0,25}\\bmaken)|\\b(inhal\\w*|herkans\\w*)\\b[^.!?]{0,30}\\?" }
+        ],
+        modelAnswerNl: "Morgen kan ik de toets niet maken, want ik moet werken.\nHet spijt mij.\nWanneer kan ik de toets inhalen?\n\n[Uw naam]",
+        modelAnswerRu: "Завтра я не смогу сдать тест, потому что мне нужно работать.\nМне очень жаль.\nКогда я могу сдать пропущенный тест?\n\n[Ваше имя]",
+        modelAnswerEn: "Tomorrow I cannot take the test because I have to work.\nI am sorry.\nWhen can I make up the test?\n\n[Your name]"
+      },
+      {
+        id: "e11_t4",
+        type: "note",
+        tone: "formal",
+        maxPoints: 10,
+        titleNl: "Geen gymles",
+        titleRu: "Записка учителю физкультуры",
+        titleEn: "Note to the PE teacher",
+        contextNl: "Uw dochter kan niet meedoen met gym. U schrijft een briefje aan haar gymleraar, meneer Bos.",
+        contextRu: "Ваша дочь не может участвовать в уроке физкультуры. Вы пишете записку её учителю физкультуры, господину Босу.",
+        contextEn: "Your daughter cannot join PE (gym) class. You write a note to her PE teacher, Mr. Bos.",
+        bulletsNl: [
+          "Schrijf wat er is gebeurd. Bedenk dit zelf.",
+          "Schrijf hoe lang uw dochter niet kan meedoen.",
+          "Geef een telefoonnummer. Bedenk zelf een nummer."
+        ],
+        bulletsRu: [
+          "Напишите, что случилось. Придумайте это сами.",
+          "Напишите, как долго дочь не сможет заниматься.",
+          "Укажите вымышленный номер телефона."
+        ],
+        bulletsEn: [
+          "Write what happened. Make this up yourself.",
+          "Write how long your daughter cannot participate.",
+          "Give a phone number. Make up a number yourself."
+        ],
+        instructionNl: "Schrijf het briefje. Schrijf in hele zinnen.",
+        noteMeta: {
+          title: "Briefje voor de gymleraar",
+          salutation: "Beste meneer Bos,",
+          closing: "Vriendelijke groet,"
+        },
+        minSentences: 3,
+        aiCriteriaNote: "Check all three points: (1) what happened / fictional injury, (2) how long the daughter cannot join gym class, and (3) a fictional contact phone number.",
+        bulletChecks: [
+          { labelRu: "Описано, что случилось / травма (gevallen / gebroken / verstuikt / pijn / enkel / arm / voet)", labelEn: "Explains what happened / injury (gevallen / gebroken / verstuikt / pijn / enkel / arm / voet)", regex: "\\b(gevallen|gebroken|verstuikt|blessure|pijn|voet|enkel|been|arm|pols|knie|hand|ongeluk|fiets|spelen|ziekenhuis|dokter|gips)\\b" },
+          {
+            labelRu: "Указан срок освобождения от физкультуры (een week / twee weken / deze week / 3 dagen / tot ...)",
+            labelEn: "States how long the child cannot join gym (een week / twee weken / deze week / 3 dagen / tot ...)",
+            regex: "\\b((?:een|één|twee|drie|vier|vijf|zes|\\d+)\\s+(?:dag\\w*|wee?k\\w*|maand\\w*|lessen|keer)(?!\\s+geleden\\b)|(?:deze|volgende|komende|hele)\\s+(?:week|weken|maand|dag)|vandaag|morgen|de\\s+komende\\s+(?:dagen|weken|tijd)|tot\\s+(?:en\\s+met\\s+)?(?:maandag|dinsdag|woensdag|donderdag|vrijdag|volgende\\s+week|\\d))\\b",
+            antiRegex: "\\bgeleden\\b"
+          },
+          { labelRu: "Указан вымышленный номер телефона для связи (напр. 06 12345678)", labelEn: "Includes a fictional phone number for contact (e.g. 06 12345678)", regex: "(?:\\+31|0031|0)\\s*(?:6|[1-9]\\d)[-\\s.]?\\d(?:[-\\s.]?\\d){6,8}" }
+        ],
+        modelAnswerNl: "Mijn dochter is van de fiets gevallen.\nZe kan twee weken niet meedoen met gym.\nU kunt mij bellen op 06 12345678.\n\n[Uw naam]",
+        modelAnswerRu: "Моя дочь упала с велосипеда.\nОна две недели не сможет заниматься физкультурой.\nВы можете позвонить мне по номеру 06 12345678.\n\n[Ваше имя]",
+        modelAnswerEn: "My daughter fell off her bicycle.\nShe cannot join gym class for two weeks.\nYou can call me at 06 12345678.\n\n[Your name]"
       }
     ]
   }

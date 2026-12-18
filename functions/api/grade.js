@@ -110,6 +110,8 @@ function formatCandidateAnswer(task, answer) {
   if (!answer || typeof answer !== "object") return "";
   if (task.type === "form") {
     const fields = answer.fields && typeof answer.fields === "object" ? answer.fields : {};
+    const hasAnyValue = (task.formFields || []).some((f) => String(fields[f.id] || "").trim().length > 0);
+    if (!hasAnyValue) return "";
     return (task.formFields || [])
       .map((f) => `${f.labelNl}: ${String(fields[f.id] || "").trim().slice(0, 400) || "(empty)"}`)
       .join("\n");
@@ -401,6 +403,16 @@ export async function handleGradeRequest(request, env, { fetchImpl = fetch } = {
   const feedbackLang = isRu ? "Russian" : "English";
   const bulletsText = (task.bulletsNl || []).map((b) => `- ${b}`).join("\n");
   const picHints = task.pictures?.length ? `Visuals shown to candidate: ${task.pictures.join(", ")}.` : "";
+  const fieldConstraints = isForm && Array.isArray(task.formFields)
+    ? task.formFields.flatMap((f) => {
+        const list = [];
+        if (f.expectedValue) list.push(`- Field "${f.labelNl}": expected choice per prompt is "${f.expectedValue}".`);
+        if (f.minSentences) list.push(`- Field "${f.labelNl}": must contain at least ${f.minSentences} full Dutch sentences specifically inside this field (do not count sentences from other fields).`);
+        return list;
+      }).join("\n")
+    : "";
+  const instrLine = task.instructionNl ? `Instruction: ${task.instructionNl}` : "";
+  const criteriaNoteLine = task.aiCriteriaNote ? `Task-specific criteria: ${task.aiCriteriaNote}` : "";
 
   const rubricText = isForm ? DUO_RUBRIC_FORM : DUO_RUBRIC_VRIJ;
   const sysPrompt = `You are a Dutch NT2 teacher grading a Schrijven A2 self-study practice task.
@@ -421,13 +433,24 @@ Write all feedback strings (note, reason, summary) in ${feedbackLang}, concise a
     candidateSection = `<candidate_answer>\n${formattedText}\n</candidate_answer>`;
   }
 
-  const userPrompt = `Task: ${task.titleNl}
-Context: ${task.contextNl}
-${bulletsText ? "Required points:\n" + bulletsText : ""}
-${picHints}
-One valid A2 reference example (other valid answers are equally acceptable): ${task.modelAnswerNl}
+  const bulletsSection = bulletsText
+    ? (task.optionalPrompts
+        ? "Optional guiding ideas (Denk aan — NOT mandatory; accept any valid on-topic A2 text of at least 3 full sentences even if these specific ideas are not used):\n" + bulletsText
+        : "Required points:\n" + bulletsText)
+    : "";
 
-${candidateSection}`;
+  const userPrompt = [
+    `Task: ${task.titleNl}`,
+    `Context: ${task.contextNl}`,
+    instrLine,
+    bulletsSection,
+    fieldConstraints ? "Form field constraints:\n" + fieldConstraints : "",
+    picHints,
+    criteriaNoteLine,
+    `One valid A2 reference example (other valid answers are equally acceptable): ${task.modelAnswerNl}`,
+    "",
+    candidateSection
+  ].filter((line, idx, arr) => line !== "" || (idx > 0 && arr[idx - 1] !== "")).join("\n");
 
   const parts = [{ text: userPrompt }];
   if (imagePart) {
