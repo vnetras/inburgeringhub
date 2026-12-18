@@ -415,9 +415,13 @@ body.exam-active .trainer-subbar { position: static; }
 .bullets-box .bullet-ru { display: block; font-size: 0.82rem; color: var(--ink-2); }
 
 .picture-strip {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.65rem;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.7rem;
 }
-.picture-tile svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+.picture-tile svg,
+.picture-tile img {
+  width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
+  display: block; border-radius: 10px; border: 1px solid #d6d3c9; background: #faf6ee;
+}
 
 /* Right Panel: Authentic DUO Writing Surface */
 .sheet-panel {
@@ -724,8 +728,12 @@ body.exam-active .trainer-subbar { position: static; }
   .print-form-table .open-cell { height: 20mm; }
   .print-form-table .open-cell-2s { height: 34mm; }
   .print-form-table .open-cell-3s { height: 54mm; }
-  .print-pics { display: flex; gap: 6mm; margin: 2.5mm 0 3mm; flex-wrap: nowrap; }
-  .print-pics svg { width: 41mm; max-height: 28mm; height: auto; }
+  .print-pics { display: flex; gap: 5mm; margin: 2.5mm 0 3mm; flex-wrap: nowrap; }
+  .print-pics svg,
+  .print-pics img {
+    width: 44mm; height: 29.3mm; max-height: 30mm; object-fit: cover;
+    display: block; border-radius: 2mm; border: 0.35mm solid #cbd5e1;
+  }
   .print-footer {
     margin-top: auto;
     padding-top: 2.5mm;

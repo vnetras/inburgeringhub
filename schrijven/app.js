@@ -540,7 +540,22 @@
 
   function printBooklet(examId) {
     if (!renderPrintBooklet(examId)) return;
-    window.print();
+    const imgs = [...document.querySelectorAll("#print-booklet img")];
+    if (!imgs.length || imgs.every((img) => img.complete)) {
+      window.print();
+      return;
+    }
+    Promise.all(
+      imgs.map((img) =>
+        img.complete
+          ? Promise.resolve()
+          : new Promise((res) => {
+              img.addEventListener("load", res, { once: true });
+              img.addEventListener("error", res, { once: true });
+              setTimeout(res, 2500);
+            })
+      )
+    ).then(() => window.print());
   }
 
   window.SchrijvenBooklet = { render: renderPrintBooklet };
