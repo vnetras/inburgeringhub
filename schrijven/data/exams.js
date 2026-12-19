@@ -85,7 +85,7 @@ window.SCHRIJVEN_EXAMS = [
         minSentences: 3,
         aiCriteriaNote: "Requires at least 3 full Dutch sentences about favorite food. The 'Denk aan' questions are optional ideas (not required points); any on-topic A2 text about food is valid.",
         bulletChecks: [
-          { labelRu: "Текст по теме любимой еды (eten / koken / lekker / gerecht / конкретное блюдо)", labelEn: "On-topic text about favorite food (eten / koken / lekker / gerecht / specific dish)", regex: "\\b(eet|eten|kook\\w*|gekookt|gerecht|maaltijd|soep|pasta|rijst|kip|vis|pizza|brood|groente\\w*|salade|vlees|stamppot|pannenkoek\\w*|taart|koek\\w*|fruit|kaas|lekker\\w*|favoriet\\w*|restaurant|keuken|ontbijt|lunch|avondeten)\\b" }
+          { labelRu: "Текст по теме любимой еды (eten / koken / lekker / gerecht / конкретное блюдо)", labelEn: "On-topic text about favorite food (eten / koken / lekker / gerecht / specific dish)", regex: "\\b(eet|eten|kook\\w*|gekookt|gerecht|maaltijd|soep|pasta|rijst|kip|vis|pizza|brood|groente\\w*|salade|vlees|stamppot|pannenkoek\\w*|taart|koek\\w*|fruit|kaas|lekker\\w*|restaurant|keuken|ontbijt|lunch|avondeten|aardappel\\w*|nasi|bami|curry|friet|patat)\\b" }
         ],
         modelAnswerNl: "Ik eet het liefst kippensoep met brood.\nIk eet dit vaak op zondag met mijn gezin.\nIk vind dit eten heel lekker, want het is warm en gezond.",
         modelAnswerRu: "Больше всего я люблю куриный суп с хлебом.\nЯ часто ем это в воскресенье с семьёй.\nМне очень нравится эта еда, потому что она тёплая и полезная.",
@@ -663,7 +663,7 @@ window.SCHRIJVEN_EXAMS = [
         minSentences: 3,
         bulletChecks: [
           { labelRu: "Есть приглашение на день рождения (uitnodigen / jarig / feest)", labelEn: "Includes birthday invitation (uitnodigen / jarig / feest)", regex: "uitnodig|jarig|verjaardag|feest" },
-          { labelRu: "Указаны день, время и адрес/улица", labelEn: "Gives day, time, and address/street", regex: "maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|uur|\\d{1,2}[\\.:]\\d{2}|straat|laan|weg|plein|thuis" },
+          { checkType: "dayTimeAddress", labelRu: "Указаны день, время и адрес (улица и номер дома)", labelEn: "Gives day, time, and address (street and house number)" },
           { labelRu: "Есть вопрос, сможет ли она прийти (kun je / laat weten / kom je)", labelEn: "Asks whether she can come (kun je / laat weten / kom je)", regex: "kun\\s+je|kunt\\s+komen|kom\\s+je|of\\s+je\\s+(komt|kunt)|laat\\s+(je\\s+)?(me|mij)?\\s*weten|hoor\\s+graag" }
         ],
         modelAnswerNl: "Volgende week ben ik jarig en ik geef een feestje!\nIk wil je graag uitnodigen.\nHet feest is zaterdag 18 mei om 15.00 uur op de Bloemenlaan 12.\nLaat je mij weten of je kunt komen?\n\n[Uw naam]",
@@ -1118,7 +1118,7 @@ window.SCHRIJVEN_EXAMS = [
         minSentences: 3,
         aiCriteriaNote: "Requires at least 3 full Dutch sentences about a training program or course the candidate wants to take. The 'Denk aan' questions are optional ideas (not required points); any on-topic A2 text is valid.",
         bulletChecks: [
-          { labelRu: "Текст по теме будущей учёбы / курса (opleiding / cursus / leren / studie / school / werk / beroep)", labelEn: "On-topic text about a future course or training (opleiding / cursus / leren / studie / school / werk / beroep)", regex: "\\b(opleiding|cursus|studie|studeer\\w*|school|roc|universiteit|leer\\w*|leren|beroep|baan|werk|zorg|techniek|computer|it|koken|kapper|chauffeur|leraar|verpleeg\\w*|boekhoud\\w*|diploma|certificaat|toekomst)\\b" }
+          { labelRu: "Текст по теме будущей учёбы / курса (opleiding / cursus / leren / studie / school / werk / beroep)", labelEn: "On-topic text about a future course or training (opleiding / cursus / leren / studie / school / werk / beroep)", regex: "\\b([a-zà-ÿ]*opleiding\\w*|[a-zà-ÿ]*cursus\\w*|studie|studeer\\w*|school|roc|universiteit|leer\\w*|leren|beroep|baan|werk|zorg|techniek|computer|it|koken|kapper|chauffeur|leraar|verpleeg\\w*|boekhoud\\w*|diploma|certificaat|toekomst)\\b" }
         ],
         modelAnswerNl: "Ik wil volgend jaar een opleiding in de zorg doen.\nIk vind dit interessant, want ik help graag mensen.\nIk ga informatie zoeken op internet en bij de school.",
         modelAnswerRu: "В следующем году я хочу пойти учиться в сфере ухода (zorg).\nМне это интересно, потому что я люблю помогать людям.\nЯ буду искать информацию в интернете и в колледже.",
@@ -1150,9 +1150,9 @@ window.SCHRIJVEN_EXAMS = [
           { id: "handtekening", labelNl: "Handtekening", labelRu: "Подпись (ваше имя)", labelEn: "Signature (your name)", kind: "text", placeholder: "", validator: "nonempty" }
         ],
         bulletChecks: [
-          { labelRu: "Указана сумма ущерба (цифра в евро)", labelEn: "States damage amount (number in euros)", regex: "\\d+" },
-          { labelRu: "Назван повреждённый предмет по картинке (telefoon / scherm / glas kapot)", labelEn: "Names damaged item from picture (telefoon / scherm / glas kapot)", regex: "telefoon|mobiel|smartphone|iphone|scherm|glas|kapot|beschadig" },
-          { labelRu: "Описано, как это произошло (klasgenoot / gevallen / pauze / school)", labelEn: "Describes how it happened (klasgenoot / gevallen / pauze / school)", regex: "klasgenoot|kind|gevallen|laten\\s+vallen|pauze|school|ongeluk|speel" }
+          { fieldId: "bedrag", labelRu: "Указана сумма ущерба (цифра в евро)", labelEn: "States damage amount (number in euros)", regex: "\\d+" },
+          { fieldId: "wat", labelRu: "Назван повреждённый предмет по картинке (telefoon / mobiel / scherm)", labelEn: "Names damaged item from picture (telefoon / mobiel / scherm)", regex: "\\b(telefoon|mobiel\\w*|smartphone|iphone|gsm|scherm|beeldscherm|display|telefoonglas|glas\\s+van\\s+(?:de\\s+|het\\s+|mijn\\s+)?(?:telefoon|mobiel|scherm))\\b" },
+          { fieldId: "gebeurd", labelRu: "Описано, как одноклассник уронил телефон (klasgenoot + telefoon/hem + laten vallen)", labelEn: "Describes classmate dropping the phone (klasgenoot + telefoon/hem + laten vallen)", regex: "(?=.*\\b(klasgenoot\\w*|kind\\s+uit\\s+(?:de\\s+|zijn\\s+|haar\\s+)?klas|ander\\w*\\s+kind|medeleerling|leerling|vriendje|vriendinnetje|jongen|meisje)\\b)(?=.*\\b(telefoon|mobiel\\w*|smartphone|iphone|gsm|scherm|toestel|hem|die)\\b)(?:(?=.*\\b(?:laten|liet(?:en)?)\\b[^.!?]{0,45}\\bvallen\\b)|(?=.*\\b(gevallen|vallen|viel|gestoten|omgestoten|uit\\s+de\\s+hand|op\\s+de\\s+grond)\\b))" }
         ],
         modelAnswerNl: "Schadebedrag: 180 euro.\nWat is er beschadigd: Het scherm van de telefoon van mijn kind is kapot.\nWat is er gebeurd: Een klasgenoot heeft de telefoon tijdens de pauze laten vallen.",
         modelAnswerRu: "Сумма ущерба: 180 евро.\nЧто повреждено: Экран телефона моего ребёнка разбит.\nЧто произошло: Одноклассник уронил телефон во время перемены.",
@@ -1546,7 +1546,7 @@ window.SCHRIJVEN_EXAMS = [
           { labelRu: "Есть поздравление (gefeliciteerd / van harte / proficiat)", labelEn: "Congratulates on birthday (gefeliciteerd / van harte / proficiat)", regex: "\\b(gefeliciteerd|feliciteer|proficiat|van\\s+harte|fijne\\s+verjaardag)\\b" },
           { labelRu: "Есть благодарность (bedankt / dank je wel / hartelijk dank)", labelEn: "Thanks for the invitation (bedankt / dank je wel / hartelijk dank)", regex: "\\b(bedank\\w*|dank\\s+(je|u|voor)|hartelijk\\s+dank|fijn\\s+dat\\s+je\\s+me\\s+hebt\\s+uitgenodigd)\\b" },
           { labelRu: "Указано, что не сможете прийти (kan niet komen / kan er niet bij zijn)", labelEn: "States you cannot attend (kan niet komen / kan er niet bij zijn)", regex: "\\b(niet\\s+komen|kan\\s+([^.!?]{0,25}\\s+)?niet\\s+(komen|erbij|bij\\s+zijn)|kom\\s+([^.!?]{0,15}\\s+)?niet|ben\\s+er\\s+([^.!?]{0,20}\\s+)?niet\\s+bij|er\\s+([^.!?]{0,20}\\s+)?niet\\s+bij\\s+(zijn|kan|kunnen)|afzeg\\w*|lukt\\s+([^.!?]{0,15}\\s+)?niet)\\b" },
-          { labelRu: "Объяснена причина (want / omdat / ouders komen op bezoek)", labelEn: "Explains the reason (want / omdat / ouders komen op bezoek)", regex: "\\b(want|omdat|op\\s+bezoek|komen\\s+langs|komt\\s+langs|familie\\s+komt|ben\\s+weg|op\\s+vakantie|moet\\s+werken)\\b" }
+          { labelRu: "Объяснена причина из задания (приезжают родители: ouders / op bezoek / komen langs)", labelEn: "Explains the reason from the prompt (parents visiting: ouders / op bezoek / komen langs)", regex: "(?:\\b(?:ouders|vader\\s+en\\s+moeder|moeder\\s+en\\s+vader|familie)\\b[^.!?]{0,45}\\b(?:op\\s+bezoek|langs|naar\\s+(?:mij|me|ons)\\s+toe|bij\\s+(?:mij|me|ons)|loger\\w*)\\b|\\b(?:bezoek\\s+van|logeren)\\b[^.!?]{0,30}\\b(?:mijn\\s+|onze\\s+)?(?:ouders|vader\\s+en\\s+moeder|moeder\\s+en\\s+vader|familie)\\b)", antiRegex: "\\bik\\s+ga\\b[^.!?]{0,35}\\b(?:bij|naar)\\s+(?:mijn\\s+|onze\\s+)?(?:ouders|vader|moeder|familie|vriendin|vriend)\\b" }
         ],
         modelAnswerNl: "Alvast gefeliciteerd met je verjaardag!\nBedankt voor de leuke uitnodiging voor je feest.\nIk kan zaterdag helaas niet komen, want mijn ouders komen op bezoek.\n\n[Uw naam]",
         modelAnswerRu: "Заранее поздравляю с днём рождения!\nСпасибо за классное приглашение на праздник.\nВ субботу я, к сожалению, не смогу прийти, потому что ко мне приезжают родители.\n\n[Ваше имя]",

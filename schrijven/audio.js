@@ -23,19 +23,34 @@ window.SchrijvenAudio = (function () {
     speaking = false;
   }
 
-  function speak(text) {
-    if (!("speechSynthesis" in window) || !text) return;
+  function speak(text, opts) {
+    if (!text) return { ok: false, reason: "empty" };
+    if (!("speechSynthesis" in window) || typeof window.SpeechSynthesisUtterance !== "function") {
+      return { ok: false, reason: "unsupported" };
+    }
     stop();
     loadVoices();
+    const voices = window.speechSynthesis.getVoices() || [];
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "nl-NL";
     if (nlVoice) u.voice = nlVoice;
     u.rate = 0.92;
     u.onstart = () => { speaking = true; };
     u.onend = () => { speaking = false; };
-    u.onerror = () => { speaking = false; };
-    window.speechSynthesis.speak(u);
+    u.onerror = (ev) => {
+      speaking = false;
+      const errCode = ev && ev.error ? String(ev.error) : "unknown";
+      if (errCode === "canceled" || errCode === "interrupted") return;
+      if (opts && typeof opts.onError === "function") opts.onError(errCode);
+    };
+    try {
+      window.speechSynthesis.speak(u);
+    } catch (e) {
+      speaking = false;
+      return { ok: false, reason: "unsupported" };
+    }
+    return { ok: true, hasNlVoice: !!nlVoice, voicesLoaded: voices.length > 0 };
   }
 
-  return { speak, stop, isSpeaking: () => speaking };
+  return { speak, stop, isSpeaking: () => speaking, hasDutchVoice: () => { loadVoices(); return !!nlVoice; } };
 })();

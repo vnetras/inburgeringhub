@@ -232,8 +232,17 @@
     aiError: "",
     aiRemaining: null,
     aiLimit: 30,
-    copyFeedback: ""
+    copyFeedback: "",
+    phrasesQuery: "",
+    phrasesGroup: "",
+    phrasesFormat: "",
+    phrasesShowTrans: true,
+    phrasesRevealed: {},
+    audioNotice: ""
   };
+
+  const TAB_VIEWS = new Set(["phrases", "drills", "guide"]);
+  const SPIEKBRIEF_PDF_VER = "20261219d";
 
   function esc(str) {
     return String(str || "")
@@ -288,7 +297,20 @@
     else if (hash.has("exam")) {
       hash.delete("exam");
       url.hash = hash.toString();
+    } else if (TAB_VIEWS.has(url.hash.slice(1))) {
+      url.hash = "";
     }
+    if (url.href !== location.href) {
+      if (mode === "push") history.pushState(history.state, "", url);
+      else history.replaceState(history.state, "", url);
+    }
+  }
+
+  function syncTabUrl(view, mode = "push") {
+    if (mode === "none") return;
+    const url = new URL(location.href);
+    if (url.searchParams.has("exam")) url.searchParams.delete("exam");
+    url.hash = TAB_VIEWS.has(view) ? view : "";
     if (url.href !== location.href) {
       if (mode === "push") history.pushState(history.state, "", url);
       else history.replaceState(history.state, "", url);
@@ -307,6 +329,9 @@
 
   function startExam(examId, opts = {}) {
     const historyMode = opts.historyMode || "push";
+    const explicitTaskIndex = Number.isInteger(opts.taskIndex) && opts.taskIndex >= 0 && opts.taskIndex <= 3
+      ? opts.taskIndex
+      : null;
     if (ui.session && ui.view === "exam") {
       ui.session.remainingSec = secondsLeft(ui.session);
       saveDraft();
@@ -341,7 +366,9 @@
 
     ui.session = {
       exam,
-      index: resumeDraft ? Math.min(3, Math.max(0, Number(resumeDraft.index) || 0)) : 0,
+      index: explicitTaskIndex !== null
+        ? explicitTaskIndex
+        : (resumeDraft ? Math.min(3, Math.max(0, Number(resumeDraft.index) || 0)) : 0),
       answers,
       evals, // { [taskId]: evalResult }
       revisions: {}, // Ignore AI results for an earlier revision of an answer.
@@ -624,10 +651,12 @@
           </nav>
 
           <div class="header-tools">
-            <button class="lang-pill" data-action="toggle-ru" role="switch" aria-checked="${state.showRu}" title="${esc(t("Show or hide English hints for tasks", "Показать или скрыть русский перевод заданий"))}">
-              <span>${t("Hints", "Перевод")}</span>
-              <span class="toggle-switch ${state.showRu ? "is-on" : ""}" aria-hidden="true"></span>
-            </button>
+            ${ui.view !== "phrases" ? `
+              <button class="lang-pill" data-action="toggle-ru" role="switch" aria-checked="${state.showRu}" title="${esc(t("Show or hide English hints for tasks", "Показать или скрыть русский перевод заданий"))}">
+                <span>${t("Hints", "Перевод")}</span>
+                <span class="toggle-switch ${state.showRu ? "is-on" : ""}" aria-hidden="true"></span>
+              </button>
+            ` : ""}
             <button class="lang-pill" data-action="open-sync-modal" title="${esc(t("Transfer progress to another device", "Перенести прогресс на другой компьютер"))}">
               ${t("⇄ Sync", "⇄ Перенос")}
             </button>
@@ -1076,6 +1105,7 @@
               <span class="tag tag-blue">Opdracht ${s.index + 1} van 4 • ${t(`max ${task.maxPoints} pts`, `макс. ${task.maxPoints} б.`)}</span>
               <button class="btn btn-outline btn-sm" data-action="speak-text" data-text="${esc([task.contextNl, task.optionalPrompts && task.bulletsNl?.length ? "Denk aan:" : "", ...(task.bulletsNl || []), task.instructionNl || ""].filter(Boolean).join(" "))}"><span class="sound-icon" aria-hidden="true"></span>${t("Listen NL", "Слушать NL")}</button>
             </div>
+            <div id="audio-status-notice" class="audio-notice" role="status" aria-live="polite" style="margin:0;" ${ui.audioNotice ? "" : "hidden"}>${esc(ui.audioNotice)}</div>
             <h2 class="prompt-title">${esc(task.titleNl)}</h2>
             ${state.showRu ? `<div style="font-size:0.86rem; color:var(--ink-3); margin-top:-0.55rem;">${esc(pickHint(task.titleEn, task.titleRu))}</div>` : ""}
             <div class="prompt-context">${esc(task.contextNl)}</div>
@@ -1289,36 +1319,225 @@
     `;
   }
 
-  function renderPhrases() {
-    const groupsHtml = window.SCHRIJVEN_PHRASES.map((g) => `
-      <div class="card">
-        <h3 style="margin:0 0 0.35rem; font-size:1.02rem; color:var(--accent);">${esc(pickHint(g.groupEn, g.group))}</h3>
-        ${g.items.map((it) => `
-          <div class="phrase-row">
-            <div>
-              <div style="font-weight:700; font-size:0.92rem;">${esc(displayNl(it.nl))}</div>
-              <div style="font-size:0.82rem; color:var(--ink-2);">${esc(pickHint(it.en, it.ru))}</div>
+  function formatLabel(fmt) {
+    const map = {
+      email: t("Email", "Письмо"),
+      note: t("Note", "Записка"),
+      form: t("Form", "Анкета"),
+      wijkkrant: t("Wijkkrant", "Газета")
+    };
+    return map[fmt] || fmt;
+  }
+
+  function toneBadgeHtml(tone) {
+    if (tone === "u") {
+      return `<span class="phrase-badge tone-u" title="${esc(t("Formal register (u / uw)", "Официально-вежливый стиль (u / uw)"))}">u</span>`;
+    }
+    if (tone === "je") {
+      return `<span class="phrase-badge tone-je" title="${esc(t("Informal register (je)", "Неформальный стиль (je)"))}">je</span>`;
+    }
+    return "";
+  }
+
+  function getFilteredPhraseGroups() {
+    const q = (ui.phrasesQuery || "").trim().toLowerCase();
+    const isExactTaskQuery = /^(?:[1-9]|1[0-3])\.[1-4]$/.test(q);
+    const grp = ui.phrasesGroup || "";
+    const fmt = ui.phrasesFormat || "";
+    let totalAll = 0;
+    let totalShown = 0;
+    const filtered = [];
+
+    for (const g of window.SCHRIJVEN_PHRASES) {
+      totalAll += g.items.length;
+      if (grp && g.id !== grp) continue;
+      const gTitle = pickHint(g.groupEn, g.group).toLowerCase();
+      const items = g.items.filter((it) => {
+        if (fmt && !(it.formats || []).includes(fmt)) return false;
+        if (!q) return true;
+        if (isExactTaskQuery) return (it.tasks || []).includes(q);
+        const hay = [
+          it.nl,
+          it.speakNl,
+          it.ru,
+          it.en,
+          it.noteRu,
+          it.noteEn,
+          gTitle,
+          (it.tasks || []).join(" "),
+          (it.formats || []).map(formatLabel).join(" ")
+        ].filter(Boolean).join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+      if (items.length) {
+        totalShown += items.length;
+        filtered.push({ ...g, items });
+      }
+    }
+    return { filtered, totalAll, totalShown };
+  }
+
+  function renderPhrasesResultsHtml() {
+    const { filtered } = getFilteredPhraseGroups();
+    if (!filtered.length) {
+      return `
+        <div class="card phrases-empty">
+          <div style="font-weight:700;">${t("No matching phrases found", "Подходящих фраз не найдено")}</div>
+          <div style="font-size:0.86rem; color:var(--ink-2);">${t("Try another Dutch or English keyword, or reset the filters.", "Попробуйте другое слово на нидерландском или русском либо сбросьте фильтры.")}</div>
+          <div><button class="btn btn-outline btn-sm" data-action="phrases-reset">${t("Reset filters", "Сбросить фильтры")}</button></div>
+        </div>
+      `;
+    }
+
+    return `<div class="cards-grid phrases-grid">${filtered.map((g) => `
+      <section class="card phrase-group-card">
+        <h3 class="phrase-group-title">${esc(pickHint(g.groupEn, g.group))}</h3>
+        ${g.items.map((it) => {
+          const speakText = it.speakNl || displayNl(it.nl);
+          const trans = pickHint(it.en, it.ru);
+          const note = pickHint(it.noteEn, it.noteRu);
+          const showRowTrans = ui.phrasesShowTrans || !!ui.phrasesRevealed[it.id];
+          const fmtChips = (it.formats || []).map((f) => `<span class="phrase-badge fmt">${esc(formatLabel(f))}</span>`).join("");
+          const taskLinks = (it.tasks || []).map((tk) => {
+            const parts = String(tk).split(".");
+            const exId = Number(parts[0]);
+            const tkNum = Number(parts[1] || 1);
+            return `<a class="phrase-task-link" href="${langPrefix()}/schrijven/#exam=${exId}&task=${tkNum}" data-action="jump-phrase-task" data-exam="${exId}" data-task="${tkNum}" title="${esc(t(`Open Proefexamen ${exId}, Task ${tkNum}`, `Открыть Proefexamen ${exId}, задание ${tkNum}`))}">${esc(tk)} →</a>`;
+          }).join("");
+          return `
+            <div class="phrase-row">
+              <div class="phrase-body">
+                <div class="phrase-nl" lang="nl">${esc(displayNl(it.nl))}</div>
+                ${showRowTrans ? `
+                  <div class="phrase-trans">${esc(trans)}</div>
+                  ${note ? `<div class="phrase-note">${esc(note)}</div>` : ""}
+                ` : `
+                  <button type="button" class="phrase-reveal-btn" data-action="reveal-phrase" data-id="${esc(it.id)}">${t("Show translation", "Показать перевод")}</button>
+                `}
+                <div class="phrase-meta">
+                  ${toneBadgeHtml(it.tone)}
+                  ${fmtChips}
+                  ${taskLinks}
+                </div>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm phrase-listen-btn" data-action="speak-text" aria-label="${esc(t(`Listen: ${speakText}`, `Слушать: ${speakText}`))}" data-text="${esc(speakText)}" title="${esc(t(`Listen: ${speakText}`, `Слушать: ${speakText}`))}"><span class="sound-icon" aria-hidden="true"></span></button>
             </div>
-            <button class="btn btn-outline btn-sm" data-action="speak-text" aria-label="${esc(t("Listen", "Слушать"))}" data-text="${esc(displayNl(it.nl))}" title="${esc(t("Listen to pronunciation", "Прослушать произношение"))}"><span class="sound-icon" aria-hidden="true"></span></button>
-          </div>
-        `).join("")}
-      </div>
-    `).join("");
+          `;
+        }).join("")}
+      </section>
+    `).join("")}</div>`;
+  }
+
+  function updatePhrasesResultsDom() {
+    const resEl = document.getElementById("phrases-results");
+    const cntEl = document.getElementById("phrases-count");
+    const rstEl = document.getElementById("phrases-reset-btn");
+    const { totalAll, totalShown } = getFilteredPhraseGroups();
+    if (resEl) resEl.innerHTML = renderPhrasesResultsHtml();
+    if (cntEl) cntEl.textContent = t(`Showing ${totalShown} of ${totalAll} phrases`, `Показано ${totalShown} из ${totalAll} фраз`);
+    if (rstEl) rstEl.disabled = !(ui.phrasesQuery || ui.phrasesGroup || ui.phrasesFormat);
+  }
+
+  function updateAudioNoticeDom() {
+    const el = document.getElementById("audio-status-notice");
+    if (!el) return;
+    if (ui.audioNotice) {
+      el.textContent = ui.audioNotice;
+      el.hidden = false;
+    } else {
+      el.textContent = "";
+      el.hidden = true;
+    }
+  }
+
+  function renderPhrases() {
+    const { totalAll, totalShown } = getFilteredPhraseGroups();
+    const hasFilters = !!(ui.phrasesQuery || ui.phrasesGroup || ui.phrasesFormat);
+    const pdfHref = getLang() === "ru"
+      ? `/schrijven/pdf/schrijven-a2-spiekbrief-ru.pdf?v=${SPIEKBRIEF_PDF_VER}`
+      : `/schrijven/pdf/schrijven-a2-spiekbrief-en.pdf?v=${SPIEKBRIEF_PDF_VER}`;
+    const formatOpts = [
+      { id: "", label: t("All formats", "Все форматы") },
+      { id: "email", label: t("Email", "Письмо") },
+      { id: "note", label: t("Note", "Записка") },
+      { id: "form", label: t("Form", "Анкета") },
+      { id: "wijkkrant", label: t("Wijkkrant", "Газета") }
+    ];
 
     return `
       ${renderHeader()}
-      <main class="container">
-        <div class="section-head" style="margin-top:0;">
-          <h2>${t("Ready-to-use A2 Phrase Bank (Spiekbrief)", "Готовые беспроигрышные фразы A2 (Spiekbrief)")}</h2>
-          <span class="sub">${t("Replace words in [brackets] with details from your task — memorizing 15–20 blocks covers almost every DUO A2 exam prompt", "Заменяйте слова в [скобках] на данные из вашего задания — 15–20 этих кирпичиков закрывают почти любой билет DUO A2")}</span>
+      <main class="container phrases-page">
+        <div class="phrases-head">
+          <div>
+            <h1 class="phrases-title">${t("Useful phrases for Schrijven A2", "Полезные фразы для Schrijven A2")}</h1>
+            <p class="phrases-lead">${t(
+              "Read the task first. Choose a phrase, adapt the details and check each required point. If the greeting and closing are already printed, write the body of your message and put your name in the signature field.",
+              "Сначала прочитайте задание. Выберите подходящий пример, замените детали и проверьте каждый обязательный пункт. Если приветствие и прощание уже напечатаны, впишите только основной текст и имя в поле подписи."
+            )}</p>
+          </div>
+          <div class="phrases-head-actions">
+            <a class="btn btn-outline btn-sm" href="${pdfHref}" target="_blank" rel="noopener noreferrer">${t("A4 Cheat Sheet (PDF) ↓", "Шпаргалка A4 (PDF) ↓")}</a>
+          </div>
         </div>
-        <div class="cards-grid">${groupsHtml}</div>
+
+        <details class="phrases-guide">
+          <summary>${t("Sheet layout, tone (u / je) & task formats", "Памятка по бланку: тон (u / je), приветствия и форматы")}</summary>
+          <div class="phrases-guide-grid">
+            <div>
+              <strong>${t("Pre-printed greetings & closings (emails & notes)", "Приветствие и прощание на бланке (письма и записки)")}</strong>
+              <p>${t(
+                "All 22 emails and 8 notes in the trainer already print the greeting (e.g. <span lang=\"nl\">Beste mevrouw De Vries,</span> / <span lang=\"nl\">Beste meneer/mevrouw,</span> / <span lang=\"nl\">Beste buren,</span> / <span lang=\"nl\">Hoi Sanne,</span>) and closing (<span lang=\"nl\">Met vriendelijke groet,</span> / <span lang=\"nl\">Groetjes,</span>). Write only the body text and put your name on a new line in the signature field.",
+                "Во всех 22 письмах и 8 записках тренажёра приветствие (<span lang=\"nl\">Beste mevrouw De Vries,</span> / <span lang=\"nl\">Beste meneer/mevrouw,</span> / <span lang=\"nl\">Beste buren,</span> / <span lang=\"nl\">Hoi Sanne,</span>) и прощание (<span lang=\"nl\">Met vriendelijke groet,</span> / <span lang=\"nl\">Groetjes,</span> — это именно прощание, не приветствие) уже напечатаны. Впишите основной текст, а имя — с новой строки в поле подписи."
+              )}</p>
+            </div>
+            <div>
+              <strong>${t("Tone: u, je and jouw", "Тон обращения: u, je и jouw")}</strong>
+              <p>${t(
+                "Match the greeting printed on the sheet. Use <span lang=\"nl\">u / uw</span> for formal emails and politely when addressing a group of neighbors (<span lang=\"nl\">Beste buren,</span>). For informal messages, plain <span lang=\"nl\">je</span> is normal for possessive; use <span lang=\"nl\">jouw</span> / <span lang=\"nl\">jou</span> when emphasizing contrast.",
+                "Ориентируйтесь на обращение в шапке бланка. Используйте <span lang=\"nl\">u / uw</span> в официальных письмах и вежливо для группы соседей (<span lang=\"nl\">Beste buren,</span>). В неформальных сообщениях для обычного притяжательного достаточно <span lang=\"nl\">je</span>, а <span lang=\"nl\">jouw</span> / <span lang=\"nl\">jou</span> подходят при смысловом акценте."
+              )}</p>
+            </div>
+            <div>
+              <strong>${t("Forms (12) & Wijkkrant (10)", "Формуляры (12) и Wijkkrant (10)")}</strong>
+              <p>${t(
+                "In forms (Formulier), answer each field separately (personal details, checkbox/radio, short description, number format); forms have no separate Coherentie score. In Wijkkrant, write at least 3 full sentences on the topic — the <span lang=\"nl\">Denk aan</span> questions are optional ideas.",
+                "В формулярах заполняйте каждое поле отдельно (данные, выбор, короткое описание, сумма в формате бланка); отдельного критерия Coherentie у формуляров нет. В Wijkkrant напишите минимум 3 полных предложения по теме — вопросы под <span lang=\"nl\">Denk aan</span> необязательны."
+              )}</p>
+            </div>
+          </div>
+        </details>
+
+        <section class="phrases-toolbar" aria-label="${esc(t("Filter phrases", "Фильтры фраз"))}">
+          <div class="phrases-toolbar-row">
+            <input id="phrases-search" class="phrases-search" type="search" data-phrases-search="1" value="${esc(ui.phrasesQuery)}" placeholder="${esc(t("Search NL, EN, or task (e.g. 12.3, toets, ladder)", "Поиск по NL, переводу или заданию (напр. 12.3, toets, выходной)"))}" aria-label="${esc(t("Search phrases", "Поиск по фразам"))}" />
+            <select id="phrases-group" class="phrases-select" data-phrases-group="1" aria-label="${esc(t("Filter by situation", "Фильтр по ситуации"))}">
+              <option value="">${t("All situations", "Все ситуации")}</option>
+              ${window.SCHRIJVEN_PHRASES.map((g) => `<option value="${esc(g.id)}" ${ui.phrasesGroup === g.id ? "selected" : ""}>${esc(pickHint(g.groupEn, g.group))}</option>`).join("")}
+            </select>
+            <button type="button" class="lang-pill phrases-trans-toggle" data-action="toggle-phrases-trans" role="switch" aria-checked="${ui.phrasesShowTrans}" title="${esc(t("Show or hide translations in Phrases only (does not affect exams)", "Показать или скрыть переводы только во вкладке «Фразы» (не влияет на экзамены)"))}">
+              <span>${t("Translations", "Перевод")}</span>
+              <span class="toggle-switch ${ui.phrasesShowTrans ? "is-on" : ""}" aria-hidden="true"></span>
+            </button>
+            <button id="phrases-reset-btn" type="button" class="btn btn-outline btn-sm" data-action="phrases-reset" ${hasFilters ? "" : "disabled"}>${t("Reset", "Сбросить")}</button>
+          </div>
+          <div class="phrases-toolbar-sub">
+            <div class="phrases-format-chips" role="group" aria-label="${esc(t("Filter by task format", "Фильтр по формату задания"))}">
+              ${formatOpts.map((f) => `<button type="button" class="format-chip ${ui.phrasesFormat === f.id ? "active" : ""}" data-action="phrases-format" data-format="${esc(f.id)}" aria-pressed="${ui.phrasesFormat === f.id}">${esc(f.label)}</button>`).join("")}
+            </div>
+            <div id="phrases-count" class="phrases-count" aria-live="polite">${t(`Showing ${totalShown} of ${totalAll} phrases`, `Показано ${totalShown} из ${totalAll} фраз`)}</div>
+          </div>
+        </section>
+
+        <div id="audio-status-notice" class="audio-notice" role="status" aria-live="polite" ${ui.audioNotice ? "" : "hidden"}>${esc(ui.audioNotice)}</div>
+
+        <div id="phrases-results">${renderPhrasesResultsHtml()}</div>
+
         <div class="card" style="margin-top:1.15rem; background:var(--sapphire-mist); border-color:var(--accent-border);">
-          <h3 style="margin:0 0 0.35rem; font-size:0.98rem; color:var(--accent);">${t("3 Golden Word-Order Rules at A2", "3 главных правила порядка слов на A2")}</h3>
+          <h3 style="margin:0 0 0.35rem; font-size:0.98rem; color:var(--accent);">${t("Basic A2 Word-Order Patterns", "Базовые модели порядка слов на A2")}</h3>
           <ol style="margin:0; padding-left:1.2rem; font-size:0.88rem; color:var(--ink); display:flex; flex-direction:column; gap:0.28rem;">
-            <li>${t("<b>Verb always in 2nd position:</b> after time, place, or <i>daarom / daarna</i>, invert verb and subject — <i>Morgen <b>kan</b> ik niet komen.</i>", "<b>Глагол всегда на 2-м месте:</b> после времени, места или <i>daarom / daarna</i> идёт инверсия — <i>Morgen <b>kan</b> ik niet komen.</i>")}</li>
-            <li>${t("<b><i>want / maar / en</i> vs <i>omdat / dat / als</i>:</b> keep normal order after <i>want / maar / en</i>; move the verb to the end after <i>omdat / dat / als</i> — <i>..., omdat ik ziek <b>ben</b>.</i>", "<b><i>want / maar / en</i> против <i>omdat / dat / als</i>:</b> после <i>want / maar / en</i> порядок обычный; после <i>omdat / dat / als</i> глагол уходит в конец — <i>..., omdat ik ziek <b>ben</b>.</i>")}</li>
-            <li>${t("<b>Modal verb (<i>kan / wil / moet</i>):</b> the second verb always moves to the very end as an infinitive — <i>Ik <b>wil</b> de afspraak <b>verzetten</b>.</i>", "<b>Модальный глагол (<i>kan / wil / moet</i>):</b> второй глагол всегда уходит в конец в инфинитиве — <i>Ik <b>wil</b> de afspraak <b>verzetten</b>.</i>")}</li>
+            <li>${t("<b>Declarative main clause:</b> the finite verb normally takes 2nd position (1st position can be more than one word) — <i lang=\"nl\">Volgende week <b>kan</b> ik komen.</i> Compare with a yes/no question (verb in 1st position): <i lang=\"nl\"><b>Kan</b> ik morgen komen?</i>", "<b>Повествовательное главное предложение:</b> личная форма глагола обычно стоит на 2-й позиции (1-я позиция может включать несколько слов) — <i lang=\"nl\">Volgende week <b>kan</b> ik komen.</i> Сравните с вопросом (глагол на 1-м месте): <i lang=\"nl\"><b>Kan</b> ik morgen komen?</i>")}</li>
+            <li>${t("<b><i lang=\"nl\">want / maar / en</i> vs simple subordinate clauses (<i lang=\"nl\">omdat / dat / als</i>):</b> word order stays normal after <i lang=\"nl\">want / maar / en</i>; in a simple <i lang=\"nl\">omdat</i> clause the verb moves to the end — <i lang=\"nl\">..., omdat ik ziek <b>ben</b>.</i>", "<b><i lang=\"nl\">want / maar / en</i> и простые придаточные (<i lang=\"nl\">omdat / dat / als</i>):</b> после <i lang=\"nl\">want / maar / en</i> порядок слов обычный; в простом придаточном после <i lang=\"nl\">omdat</i> глагол уходит в конец — <i lang=\"nl\">..., omdat ik ziek <b>ben</b>.</i>")}</li>
+            <li>${t("<b>Modal verb (<i lang=\"nl\">wil / kan / moet</i>):</b> basic A2 pattern puts the second verb at the end as an infinitive — <i lang=\"nl\">Ik <b>wil</b> de afspraak <b>verzetten</b>.</i>", "<b>Модальный глагол (<i lang=\"nl\">wil / kan / moet</i>):</b> базовая модель A2 ставит второй глагол в конец в инфинитиве — <i lang=\"nl\">Ik <b>wil</b> de afspraak <b>verzetten</b>.</i>")}</li>
           </ol>
         </div>
       </main>
@@ -1484,8 +1703,13 @@
 
   // ===== EVENT DELEGATION =====
   document.addEventListener("input", (e) => {
-    if (!ui.session || ui.view !== "exam") return;
     const el = e.target;
+    if (ui.view === "phrases" && el.dataset.phrasesSearch) {
+      ui.phrasesQuery = el.value;
+      updatePhrasesResultsDom();
+      return;
+    }
+    if (!ui.session || ui.view !== "exam") return;
     const task = ui.session.exam.tasks[ui.session.index];
     const ans = ui.session.answers[task.id];
     if (el.dataset.mainText) {
@@ -1505,8 +1729,13 @@
   });
 
   document.addEventListener("change", async (e) => {
-    if (!ui.session || ui.view !== "exam") return;
     const el = e.target;
+    if (ui.view === "phrases" && el.dataset.phrasesGroup) {
+      ui.phrasesGroup = el.value;
+      updatePhrasesResultsDom();
+      return;
+    }
+    if (!ui.session || ui.view !== "exam") return;
     const task = ui.session.exam.tasks[ui.session.index];
     const ans = ui.session.answers[task.id];
     if (el.dataset.photoInput && el.files && el.files[0]) {
@@ -1539,17 +1768,41 @@
 
     const act = btn.dataset.action;
     if (act === "nav") {
+      const nextView = btn.dataset.view;
       if (ui.view === "exam" && ui.session) {
         ui.session.remainingSec = secondsLeft(ui.session);
         saveDraft();
-        leaveExam({ historyMode: "push" });
+        leaveExam({ historyMode: "none" });
       } else {
         stopTimer();
         window.SchrijvenAudio.stop();
       }
-      ui.view = btn.dataset.view;
+      ui.view = nextView;
+      ui.audioNotice = "";
+      syncTabUrl(nextView, "push");
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
+    } else if (act === "phrases-format") {
+      ui.phrasesFormat = btn.dataset.format || "";
+      render();
+    } else if (act === "phrases-reset") {
+      ui.phrasesQuery = "";
+      ui.phrasesGroup = "";
+      ui.phrasesFormat = "";
+      render();
+    } else if (act === "toggle-phrases-trans") {
+      ui.phrasesShowTrans = !ui.phrasesShowTrans;
+      if (ui.phrasesShowTrans) ui.phrasesRevealed = {};
+      render();
+    } else if (act === "reveal-phrase") {
+      const pid = btn.dataset.id;
+      if (pid) ui.phrasesRevealed[pid] = true;
+      updatePhrasesResultsDom();
+    } else if (act === "jump-phrase-task") {
+      e.preventDefault();
+      const examId = Number(btn.dataset.exam);
+      const taskIdx = Math.max(0, Math.min(3, Number(btn.dataset.task || 1) - 1));
+      if (examId) startExam(examId, { historyMode: "push", taskIndex: taskIdx });
     } else if (act === "set-ui-lang") {
       e.preventDefault();
       setLang(btn.dataset.lang);
@@ -1729,7 +1982,29 @@
     } else if (act === "finish-exam") {
       finishExam(false);
     } else if (act === "speak-text") {
-      window.SchrijvenAudio.speak(btn.dataset.text || "");
+      const res = window.SchrijvenAudio.speak(btn.dataset.text || "", {
+        onError: () => {
+          ui.audioNotice = t(
+            "Dutch speech playback failed in this browser. Try Chrome, Edge, or Safari with a Dutch (nl-NL) voice.",
+            "Не удалось воспроизвести озвучку в этом браузере. Попробуйте Chrome, Edge или Safari с голосом Nederlands (nl-NL)."
+          );
+          updateAudioNoticeDom();
+        }
+      });
+      if (res && !res.ok && res.reason === "unsupported") {
+        ui.audioNotice = t(
+          "Dutch speech playback is unavailable in this browser. Try Chrome, Edge, or Safari with a Dutch (nl-NL) voice.",
+          "Озвучка недоступна в этом браузере. Попробуйте Chrome, Edge или Safari с голосом Nederlands (nl-NL)."
+        );
+      } else if (res && res.ok && res.voicesLoaded && !res.hasNlVoice) {
+        ui.audioNotice = t(
+          "No Dutch (nl-NL) voice was detected on this device — playback may use a fallback voice or remain silent.",
+          "В системе не найден нидерландский голос (nl-NL) — браузер может использовать другой голос или не воспроизвести звук."
+        );
+      } else {
+        ui.audioNotice = "";
+      }
+      updateAudioNoticeDom();
     } else if (act === "pick-drill") {
       const id = btn.dataset.id;
       const idx = Number(btn.dataset.idx);
@@ -1747,19 +2022,35 @@
     }
   });
 
-  function readInitExam() {
+  function readUrlRoute() {
     const hashRaw = (window.location.hash || "").replace(/^#/, "");
-    const fromHash = Number(new URLSearchParams(hashRaw).get("exam"));
-    if (fromHash && window.SCHRIJVEN_EXAMS.some((e) => e.id === fromHash)) return fromHash;
+    if (TAB_VIEWS.has(hashRaw)) return { view: hashRaw, examId: 0, taskIndex: null };
+    const hashParams = new URLSearchParams(hashRaw);
+    const fromHash = Number(hashParams.get("exam"));
+    if (fromHash && window.SCHRIJVEN_EXAMS.some((e) => e.id === fromHash)) {
+      const tRaw = Number(hashParams.get("task"));
+      const taskIndex = tRaw >= 1 && tRaw <= 4 ? tRaw - 1 : null;
+      return { view: "exam", examId: fromHash, taskIndex };
+    }
     const fromSearch = Number(new URLSearchParams(window.location.search).get("exam"));
-    return fromSearch && window.SCHRIJVEN_EXAMS.some((e) => e.id === fromSearch) ? fromSearch : 0;
+    if (fromSearch && window.SCHRIJVEN_EXAMS.some((e) => e.id === fromSearch)) {
+      return { view: "exam", examId: fromSearch, taskIndex: null };
+    }
+    return { view: "home", examId: 0, taskIndex: null };
   }
 
   function syncFromUrl() {
-    const targetExamId = readInitExam();
-    if (targetExamId) {
-      if (ui.view === "exam" && ui.session && ui.session.exam.id === targetExamId) return;
-      startExam(targetExamId, { historyMode: "none" });
+    const route = readUrlRoute();
+    if (route.view === "exam") {
+      if (
+        ui.view === "exam" &&
+        ui.session &&
+        ui.session.exam.id === route.examId &&
+        (route.taskIndex === null || ui.session.index === route.taskIndex)
+      ) {
+        return;
+      }
+      startExam(route.examId, { historyMode: "none", taskIndex: route.taskIndex });
       return;
     }
     if (ui.view === "exam") {
@@ -1768,7 +2059,10 @@
         saveDraft();
       }
       leaveExam({ historyMode: "none" });
-      ui.view = "home";
+    }
+    if (ui.view !== route.view) {
+      ui.view = route.view;
+      ui.audioNotice = "";
       render();
     }
   }
@@ -1776,10 +2070,11 @@
   window.addEventListener("hashchange", syncFromUrl);
   window.addEventListener("popstate", syncFromUrl);
 
-  const initExamParam = readInitExam();
-  if (initExamParam) {
-    startExam(initExamParam, { historyMode: "replace" });
+  const initRoute = readUrlRoute();
+  if (initRoute.view === "exam") {
+    startExam(initRoute.examId, { historyMode: "replace", taskIndex: initRoute.taskIndex });
   } else {
+    ui.view = initRoute.view;
     render();
   }
 })();

@@ -305,6 +305,76 @@ window.SchrijvenEvaluator = (function () {
     };
   }
 
+  function evaluateDayTimeAddress(text, isRu) {
+    const normalized = String(text || "").replace(/\b(\d{1,2})\.(\d{2})\b/g, "$1:$2");
+    const dayRe = /\b(maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|morgen|overmorgen|\d{1,2}\s+(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)|\d{1,2}[-/]\d{1,2})\b/i;
+    const timeRe = /\b(om\s+(?:een|één|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|half|kwart|\d{1,2})|\d{1,2}:\d{2}|\d{1,2}\s*uur|(?:een|één|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf)\s+uur|half\s+(?:een|één|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|\d{1,2})|kwart\s+(?:voor|over))\b/i;
+
+    const hasTime = timeRe.test(normalized);
+
+    // Strip explicit dates (dd maand, dd/mm, dd-mm-yyyy), clock times, and standalone postcodes
+    // Keep hyphenated house numbers like "Kerkstraat 8-2" intact while rejecting dates via nonStreetWords
+    const addrText = normalized
+      .replace(/\b\d{1,2}\s+(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)(?:\s+\d{4})?\b/gi, " ")
+      .replace(/\b\d{1,2}\/\d{1,2}(?:\/\d{2,4})?\b/g, " ")
+      .replace(/\b\d{1,2}-\d{1,2}-\d{2,4}\b/g, " ")
+      .replace(/\b\d{1,2}:\d{2}\b/g, " ")
+      .replace(/\b\d{1,2}\s*uur\b/gi, " ")
+      .replace(/\b\d{4}\s?[A-Za-z]{2}\b/g, " ");
+
+    const suffixStreetRe = /\b[a-zà-ÿ]{2,}(?:straat|laan|weg|plein|gracht|singel|dreef|kade|hof|pad|dijk|steeg|boulevard|baan|markt|oord|veld|wal|plaats|park)\s+\d{1,4}(?:-\d{1,3}|[a-z])?\b/gi;
+    const nonStreetWords = new Set([
+      "maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag", "zondag",
+      "januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december",
+      "om", "op", "in", "aan", "van", "tot", "voor", "na", "met", "bij", "de", "het", "een", "mijn", "onze", "ons",
+      "ik", "jij", "je", "u", "hij", "zij", "ze", "wij", "we", "dit", "dat",
+      "ben", "was", "word", "wordt", "heb", "heeft", "ga", "kom", "zie",
+      "feest", "feestje", "verjaardag", "thuis", "huis", "tuin", "achtertuin", "voortuin", "kamer", "adres",
+      "groep", "nummer", "nr", "euro", "jaar", "weken", "dagen", "uur", "minuten", "mensen", "vrienden", "personen"
+    ]);
+    const matchedAddresses = [];
+    let sm;
+    while ((sm = suffixStreetRe.exec(addrText)) !== null) {
+      matchedAddresses.push(sm[0]);
+    }
+    const capStreetRe = /\b([A-ZÀ-Ÿ][a-zà-ÿ]{2,}(?:\s+[A-ZÀ-Ÿ][a-zà-ÿ]{2,})?)\s+(\d{1,4}(?:-\d{1,3}|[a-z])?)(?!\s*(?:uur|euro|jaar|weken|dagen|minuten|graden|procent|januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)\b)\b/g;
+    let cm;
+    while ((cm = capStreetRe.exec(addrText)) !== null) {
+      const words = cm[1].toLowerCase().split(/\s+/);
+      if (words.every((w) => !nonStreetWords.has(w))) {
+        matchedAddresses.push(cm[0]);
+      }
+    }
+    const hasAddr = matchedAddresses.length > 0;
+
+    // Exclude matched street+house numbers (e.g. "Kerkstraat 8-2") before checking day/date so "8-2" is never treated as a date
+    let dayText = normalized;
+    for (const addrSpan of matchedAddresses) {
+      dayText = dayText.replace(addrSpan, " ");
+    }
+    const hasDay = dayRe.test(dayText);
+
+    if (hasDay && hasTime && hasAddr) {
+      return {
+        hit: true,
+        suffix: isRu
+          ? " — день, время и адрес распознаны (проверьте смысл по эталону)"
+          : " — day, time, and address matched (verify meaning against model answer)"
+      };
+    }
+
+    const missing = [];
+    if (!hasDay) missing.push(isRu ? "день/дата" : "day/date");
+    if (!hasTime) missing.push(isRu ? "время" : "time");
+    if (!hasAddr) missing.push(isRu ? "адрес (улица и номер дома)" : "address (street and house number)");
+    return {
+      hit: false,
+      suffix: isRu
+        ? ` — не распознано: ${missing.join(", ")} (проверьте, указаны ли все три части; одного «bij mij thuis», индекса или улицы без номера недостаточно)`
+        : ` — not clearly matched: ${missing.join(", ")} (check all three parts; 'bij mij thuis', a postcode alone, or a street without a house number is not enough)`
+    };
+  }
+
   function evaluateDistinctQuestions(text, minQ, isRu) {
     const needed = minQ || 2;
     const rawText = String(text || "").trim();
@@ -700,6 +770,15 @@ window.SchrijvenEvaluator = (function () {
         });
         continue;
       }
+      if (bc.checkType === "dayTimeAddress") {
+        const dRes = evaluateDayTimeAddress(text, isRu);
+        if (dRes.hit) bulletHits++;
+        bulletCheckItems.push({
+          level: dRes.hit ? "ok" : "warn",
+          text: `${dRes.hit ? "✓" : "?"} ${bcLabel}${dRes.suffix}`
+        });
+        continue;
+      }
       const hit = testBulletCheck(bc, text);
       if (hit) bulletHits++;
       const hitSuffix = task.optionalPrompts
@@ -875,6 +954,20 @@ window.SchrijvenEvaluator = (function () {
     }
 
     for (const w of warnings) checks.push({ level: "err", text: w });
+
+    // Soft register-consistency reminder when one email/note mixes both formal (u/uw) and informal (je/jij/jou/jouw)
+    if (task.type === "email" || task.type === "note") {
+      const hasFormal2 = /\b(u|uw)\b/i.test(text);
+      const hasInformal2 = /\b(je|jij|jou|jouw)\b/i.test(text);
+      if (hasFormal2 && hasInformal2) {
+        checks.push({
+          level: "warn",
+          text: isRu
+            ? "Тон обращения: в одном сообщении встречаются и «u/uw», и «je/jij/jouw» — сверьтесь с приветствием на бланке и старайтесь держаться одного стиля."
+            : "Register reminder: both 'u/uw' and 'je/jij/jouw' appear in the same message — check the greeting printed on the sheet and keep one consistent tone."
+        });
+      }
+    }
 
     // Coherentie connectors & DUO reference words (en/maar/want/omdat + hij/zij/ze/hem/haar/die/dat/daar)
     const hasConnector = /\b(en|of|maar|want|dus|omdat|daarom|daardoor|ook|als|dan|toen|zodat|hij|zij|ze|hem|haar|die|dat|daar|daarna)\b/i.test(text);
