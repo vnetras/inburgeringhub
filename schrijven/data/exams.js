@@ -2464,8 +2464,5 @@ window.SCHRIJVEN_DUO_SPEC = {
     { label: "Oefenexamen Schrijven A2 — №1 (PDF DUO)", labelEn: "Official DUO Schrijven A2 — #1 (PDF)", url: "https://www.inburgeren.nl/images/oefenexamen-schrijven-1.pdf" },
     { label: "Oefenexamen Schrijven A2 — №2 (PDF DUO)", labelEn: "Official DUO Schrijven A2 — #2 (PDF)", url: "https://www.inburgeren.nl/images/oefenexamen-schrijven-2.pdf" },
     { label: "Oefenexamen Schrijven A2 — №3 (PDF DUO)", labelEn: "Official DUO Schrijven A2 — #3 (PDF)", url: "https://www.inburgeren.nl/images/oefenexamen-schrijven-3.pdf" }
-  ],
-  extraPdfSources: [
-    { label: "PDF-пробники Ad Appel (adappel.nl)", labelEn: "Extra PDF Practice Tests (adappel.nl)", url: "https://www.adappel.nl/oefenexamens" }
   ]
 };

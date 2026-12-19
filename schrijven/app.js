@@ -675,9 +675,9 @@
       <a class="btn btn-outline btn-sm" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(pickHint(p.labelEn, p.label))} ↗</a>
     `).join("");
 
-    const extraLinksHtml = (window.SCHRIJVEN_DUO_SPEC.extraPdfSources || []).map((p) => `
-      <a class="btn btn-outline btn-sm" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">📚 ${esc(pickHint(p.labelEn, p.label))} ↗</a>
-    `).join("");
+    const ownPdfLibraryHtml = `
+      <a class="btn btn-outline btn-sm" href="${langPrefix()}/guides/schrijven-a2-oefenexamen-pdf">${t(`All ${totalExams} A4 PDFs + sample answers →`, `Все ${totalExams} PDF-бланков + эталоны →`)}</a>
+    `;
 
     const dateLocale = getLang() === "ru" ? "ru-RU" : "en-GB";
     const historyHtml = scoredHistory.length ? `
@@ -762,11 +762,11 @@
         <div class="card">
           <div style="font-size:0.88rem; color:var(--ink-2);">
             ${t(
-              "Before your real exam, be sure to print and complete at least one of the three official DUO booklets with pen and paper (you can also grab extra free PDFs from Ad Appel):",
-              "Перед самим экзаменом обязательно распечатайте и пройдите ручкой на бумаге хотя бы один из трёх оригинальных буклетов DUO (плюс можно взять дополнительные бесплатные PDF у Ad Appel):"
+              `Before your real exam, be sure to print and complete at least one of the three official DUO booklets with pen and paper — or use our ${totalExams} printable A4 practice booklets and sample answers:`,
+              `Перед самим экзаменом обязательно распечатайте и пройдите ручкой на бумаге хотя бы один из трёх оригинальных буклетов DUO — или скачайте наши печатные PDF-бланки A4 (${totalExams} вариантов + эталоны):`
             )}
           </div>
-          <div class="card-actions">${pdfLinksHtml}${extraLinksHtml}</div>
+          <div class="card-actions">${pdfLinksHtml}${ownPdfLibraryHtml}</div>
         </div>
 
         ${historyHtml}
