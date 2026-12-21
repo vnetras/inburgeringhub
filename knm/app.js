@@ -3,6 +3,8 @@
   const STORAGE_KEY = "knm2026_trainer_state_v1";
   const ACTIVE_SESSION_KEY = "knm2026_active_session_v1";
   const LANG_KEY = "ih_lang";
+  // Bump EDITORIAL_YEAR only after verifying KNM rules/materials for the new year; keep STORAGE_KEY unchanged.
+  const EDITORIAL_YEAR = 2026;
   const THEME_SLUGS = {
     1: "werk-en-inkomen",
     2: "omgangsvormen-waarden-en-normen",
@@ -649,6 +651,7 @@
       userState.examHistory.unshift({
         date: new Date().toISOString(),
         title: s.title,
+        trackKey: s.trackKey,
         score: correctCount,
         total,
         percent,
@@ -736,7 +739,7 @@
           <nav class="site-footer-links" aria-label="${t("Footer links", "Ссылки подвала")}">
             <a href="${langPrefix()}/">${t("Hub", "Главная")}</a>
             <a href="${langPrefix()}/schrijven/">Schrijven A2</a>
-            <a href="${langPrefix()}/guides/knm-oefenen-pdf" data-guide-cta="knm_footer_pdf">${t("KNM PDF", "KNM PDF")}</a>
+            <a href="${langPrefix()}/guides/knm-oefenen-pdf" data-guide-cta="knm_footer_pdf">${t("KNM summary & practice test (PDF)", "Конспект и тест KNM (PDF)")}</a>
             <a href="${langPrefix()}/guides/">${t("Guides", "Гайды")}</a>
             <a href="/about">${t("About", "О проекте")}</a>
             <a href="/privacy">${t("Privacy", "Конфиденциальность")}</a>
@@ -773,7 +776,14 @@
     const examCards = variants.map((description, i) => {
       const n = i + 1;
       const title = `Oefenexamen ${n}`;
-      const last = userState.examHistory.find(h => h.total > 0 && h.title === `KNM 2026 — ${title}`);
+      const examSuffix = ` — ${title}`;
+      const last = userState.examHistory.find(
+        (h) =>
+          h.total > 0 &&
+          (h.trackKey === `oefenexamen_${n}` ||
+            h.title === `KNM ${EDITORIAL_YEAR}${examSuffix}` ||
+            (typeof h.title === "string" && /^KNM \d{4} — Oefenexamen \d+$/.test(h.title) && h.title.endsWith(examSuffix)))
+      );
       return `
         <div class="card exam-variant-card">
           <div class="card-meta-row">
@@ -874,9 +884,12 @@
         ${resumeBannerHtml}
         <section class="practice-intro">
           <div>
-            <div class="caption">Inburgering · 2026</div>
+            <div class="caption">Inburgering · ${EDITORIAL_YEAR}</div>
             <h1>${t("KNM practice", "Тренажёр KNM")}</h1>
-            <p>${t("Practice all 8 topics with Dutch audio and explanations in English.", "Все 8 тем с озвучкой на нидерландском и разбором ответов на русском.")}</p>
+            <p>${t(
+              `Prepare for the KNM exam with ${totalQuestionsCount} free questions across all 8 topics, Dutch audio, 40-question timed tests and explanations in English.`,
+              `Готовьтесь к экзамену KNM по ${totalQuestionsCount} бесплатным вопросам по всем 8 темам: озвучка на нидерландском, тесты из 40 вопросов и разбор ответов на русском.`
+            )}</p>
             <div class="hero-actions">
               <button class="btn btn-primary" data-action="start-exam" data-variant="1">${t("Start exam 1", "Начать экзамен №1")} →</button>
               <button class="btn btn-outline" data-action="start-exam" data-variant="smart">${t("Smart mix", "Умный микс")}</button>
@@ -892,8 +905,8 @@
         </section>
 
         <div class="section-head">
-          <h2>${t("Practice exams", "Пробные экзамены")}</h2>
-          <span class="sub">${t("40 questions · 45 minutes", "40 вопросов · 45 минут")} · <a href="${langPrefix()}/guides/knm-oefenen-pdf">KNM oefenen PDF ↗</a></span>
+          <h2><span lang="nl">KNM-examen oefenen</span> — ${t("Free practice tests", "бесплатные тесты")}</h2>
+          <span class="sub">${t("40 questions · 45 minutes", "40 вопросов · 45 минут")} · <a href="${langPrefix()}/guides/knm-oefenen-pdf" data-guide-cta="knm_section_pdf">${t("KNM 8-theme summary & 40-question test (PDF)", "Конспект KNM по 8 темам и тест из 40 вопросов (PDF)")} ↗</a></span>
         </div>
         <div class="cards-grid variants">
           ${examCards}
@@ -1215,7 +1228,7 @@
       ${renderHeader()}
       <main class="container">
         <div class="section-head">
-          <h2>${t("KNM 2026 Woordenlijst — Vocabulary Flashcards", "KNM 2026 Woordenlijst — Карточки терминов")}</h2>
+          <h2>${t(`KNM ${EDITORIAL_YEAR} Woordenlijst — Vocabulary Flashcards`, `KNM ${EDITORIAL_YEAR} Woordenlijst — Карточки терминов`)}</h2>
           <span class="sub">${t("Mastered", "Выучено")}: <b>${knownCount}/${totalVocab}</b> ${t("key exam terms", "ключевых слов экзамена")}</span>
         </div>
 
@@ -1295,14 +1308,14 @@
       ${renderHeader()}
       <main class="container">
         <div class="card" style="background:var(--sapphire-mist); border-color:var(--accent-border); margin-bottom:1.25rem;">
-          <div style="font-weight:700; color:var(--accent); font-size:1.05rem;">${t("★ Key Updates to the KNM Exam from 1 July 2025 (current in 2026)", "★ Главное об обновлении экзамена KNM с 1 июля 2025 (актуально в 2026)")}</div>
+          <div style="font-weight:700; color:var(--accent); font-size:1.05rem;">${t(`★ Key Updates to the KNM Exam from 1 July 2025 (current in ${EDITORIAL_YEAR})`, `★ Главное об обновлении экзамена KNM с 1 июля 2025 (актуально в ${EDITORIAL_YEAR})`)}</div>
           <ul class="cheat-list" style="margin-top:0.45rem;">
             <li>${t("<b>40 questions in 45 minutes</b> on a computer (45 min per DUO; ~40 questions based on courses and candidates — DUO does not publish exact question counts or cut scores; trainer study target: <b>≥ 60%, 24/40</b>).", "<b>40 вопросов за 45 минут</b> на компьютере (45 минут по данным DUO; ~40 вопросов по данным курсов и сдающих — DUO не публикует точное число вопросов и цезуру; учебный ориентир тренажёра: <b>≥ 60%, 24/40</b>).")}</li>
             <li>${t("<b>More facts, less 'politeness':</b> the exam tests knowledge of Dutch laws, rights, obligations, and which official institution handles each issue.", "<b>Больше фактов, меньше «вежливости»:</b> проверяют знание законов, прав и обязанностей и того, какое учреждение за что отвечает.")}</li>
             <li>${t("<b>4 new mandatory 2025/2026 focus areas:</b> (1) <b>The Holocaust</b> and prohibition of antisemitism; (2) <b>Women's self-determination</b> (<i>zelfbeschikkingsrecht</i>); (3) <b>Dutch law ALWAYS prevails over religious and cultural rules</b>; (4) <b>Digital skills</b> (DigiD, MijnOverheid, privacy, phishing).", "<b>4 новых обязательных блока 2025/2026:</b> (1) <b>Холокост</b> и запрет антисемитизма; (2) <b>Самоопределение женщин</b> (<i>zelfbeschikkingsrecht</i>); (3) <b>Нидерландский закон ВСЕГДА выше религиозных и культурных правил</b>; (4) <b>Цифровые навыки</b> (DigiD, MijnOverheid, приватность, фишинг).")}</li>
           </ul>
           <div style="margin-top:0.85rem;">
-            <a class="btn btn-outline btn-sm" href="${langPrefix()}/guides/knm-oefenen-pdf" data-guide-cta="knm_cheatsheet_pdf">${t("Printable A4 PDF Summary & Practice Set →", "Печатный PDF-конспект A4 и вариант на 40 вопросов →")}</a>
+            <a class="btn btn-outline btn-sm" href="${langPrefix()}/guides/knm-oefenen-pdf" data-guide-cta="knm_cheatsheet_pdf">${t("Printable A4 PDF Summary & Practice Set →", "Печатный PDF-конспект A4 и тест из 40 вопросов →")}</a>
           </div>
         </div>
 
@@ -1564,7 +1577,7 @@
         const v = btn.dataset.variant;
         runWithData("questions", () => {
           const qs = buildExamVariant(v);
-          const title = v === "smart" ? "KNM 2026 — Smart Mix Oefenexamen" : `KNM 2026 — Oefenexamen ${v}`;
+          const title = v === "smart" ? `KNM ${EDITORIAL_YEAR} — Smart Mix Oefenexamen` : `KNM ${EDITORIAL_YEAR} — Oefenexamen ${v}`;
           startSession({ mode: "exam", title, trackKey: `oefenexamen_${v}`, questions: qs, durationMin: 45 });
         });
         break;
@@ -1572,7 +1585,7 @@
       case "start-new2025": {
         runWithData("questions", () => {
           const qs = buildExamVariant("new2025");
-          startSession({ mode: "study", title: "Nieuw per 1 juli 2025 (2026 Focus)", trackKey: "new2025", questions: qs, durationMin: 45 });
+          startSession({ mode: "study", title: `Nieuw per 1 juli 2025 (${EDITORIAL_YEAR} Focus)`, trackKey: "new2025", questions: qs, durationMin: 45 });
         });
         break;
       }

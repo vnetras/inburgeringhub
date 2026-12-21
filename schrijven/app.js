@@ -2,6 +2,8 @@
 (function () {
   const STORAGE_KEY = "schrijven_a2_trainer_v1";
   const DRAFT_KEY = "schrijven_a2_draft_v1";
+  // Bump EDITORIAL_YEAR only after verifying DUO rules/materials for the new year.
+  const EDITORIAL_YEAR = 2026;
 
   function isRuPath() {
     const p = window.location.pathname || "/";
@@ -621,7 +623,8 @@
             </div>
             <nav class="footer-links" aria-label="${esc(t("Footer navigation", "Навигация в подвале"))}">
               <a href="${langPrefix()}/">${t("Hub", "Главная")}</a>
-              <a href="${langPrefix()}/knm/">KNM 2026</a>
+              <a href="${langPrefix()}/knm/">KNM ${EDITORIAL_YEAR}</a>
+              <a href="${langPrefix()}/guides/schrijven-a2-oefenexamen-pdf" data-guide-cta="schrijven_footer_pdf">${t("Schrijven A2 PDFs & answers", "Буклеты и ответы Schrijven A2 (PDF)")}</a>
               <a href="${langPrefix()}/guides/">${t("Guides", "Гайды")}</a>
               <a href="/about">${t("About", "О проекте")}</a>
               <a href="/privacy">${t("Privacy Policy", "Конфиденциальность")}</a>
@@ -630,8 +633,8 @@
           </div>
           <div class="footer-disclaimer">
             ${t(
-              'Independent educational resource. Not affiliated with or endorsed by DUO or the Dutch Ministry of Social Affairs and Employment (Ministerie van SZW). Official information: <a href="https://www.inburgeren.nl/" target="_blank" rel="noopener noreferrer">inburgeren.nl</a>. © 2026 InburgeringHub.',
-              'Независимый образовательный ресурс. Не связан с DUO и Министерством SZW Нидерландов. Официальная информация: <a href="https://www.inburgeren.nl/" target="_blank" rel="noopener noreferrer">inburgeren.nl</a>. © 2026 InburgeringHub.'
+              `Independent educational resource. Not affiliated with or endorsed by DUO or the Dutch Ministry of Social Affairs and Employment (Ministerie van SZW). Official information: <a href="https://www.inburgeren.nl/" target="_blank" rel="noopener noreferrer">inburgeren.nl</a>. © ${EDITORIAL_YEAR} InburgeringHub.`,
+              `Независимый образовательный ресурс. Не связан с DUO и Министерством SZW Нидерландов. Официальная информация: <a href="https://www.inburgeren.nl/" target="_blank" rel="noopener noreferrer">inburgeren.nl</a>. © ${EDITORIAL_YEAR} InburgeringHub.`
             )}
           </div>
         </div>
@@ -705,7 +708,7 @@
     `).join("");
 
     const ownPdfLibraryHtml = `
-      <a class="btn btn-outline btn-sm" href="${langPrefix()}/guides/schrijven-a2-oefenexamen-pdf">${t(`All ${totalExams} A4 PDFs + sample answers →`, `Все ${totalExams} PDF-бланков + эталоны →`)}</a>
+      <a class="btn btn-outline btn-sm" href="${langPrefix()}/guides/schrijven-a2-oefenexamen-pdf" data-guide-cta="schrijven_pdf_library">${t(`${totalExams} Schrijven A2 practice exams with answers (PDF) →`, `${totalExams} вариантов Schrijven A2 с ответами (PDF) →`)}</a>
     `;
 
     const dateLocale = getLang() === "ru" ? "ru-RU" : "en-GB";
@@ -757,9 +760,12 @@
         ${draftBannerHtml}
         <section class="practice-intro">
           <div>
-            <div class="caption">Inburgering · 2026</div>
-            <h1>Schrijven A2</h1>
-            <p>${t("Practice emails, forms and notes. Compare your answers with samples or get AI feedback on text or handwriting.", "Пишите письма, заполняйте анкеты и сверяйтесь с образцами. ИИ проверит текст или фото рукописного ответа.")}</p>
+            <div class="caption">Inburgering · ${EDITORIAL_YEAR}</div>
+            <h1 lang="nl">Schrijven A2</h1>
+            <p>${t(
+              "Practise writing emails and notes and filling in forms. Compare your answers with examples or get AI feedback on typed or handwritten work.",
+              "Тренируйтесь писать письма и записки, заполняйте анкеты. Сравните свой ответ с примером или отправьте текст или фото на проверку ИИ."
+            )}</p>
             <div class="hero-actions">
               ${!draft ? `<button class="btn btn-accent" data-action="start-exam" data-exam="1">${t("Start exam 1", "Начать экзамен №1")} →</button>` : ""}
               <button class="btn btn-outline" data-action="nav" data-view="drills">${t("A2 grammar", "Грамматика A2")}</button>
@@ -775,11 +781,13 @@
         </section>
 
         <div class="paper-note">
-          ${t("The DUO writing exam is on paper. Practice by hand with", "Письменный экзамен DUO сдают на бумаге. Для тренировки от руки скачайте")}
-          <a href="${langPrefix()}/guides/schrijven-a2-oefenexamen-pdf">${t("printable A4 booklets", "бланки A4 в PDF")} ↗</a>
+          ${t(
+            `The writing exam is on paper. Download <a href="${langPrefix()}/guides/schrijven-a2-oefenexamen-pdf" data-guide-cta="schrijven_paper_note">${totalExams} Schrijven A2 practice exams with answers (PDF) ↗</a> to practise by hand.`,
+            `На экзамене пишут от руки. Для тренировки скачайте <a href="${langPrefix()}/guides/schrijven-a2-oefenexamen-pdf" data-guide-cta="schrijven_paper_note">${totalExams} вариантов Schrijven A2 с ответами (PDF) ↗</a>`
+          )}
         </div>
         <div class="section-head">
-          <h2>${t(`${totalExams} practice exams`, `${totalExams} пробных экзаменов`)}</h2>
+          <h2><span lang="nl">Schrijven A2 oefenen</span> — ${t(`${totalExams} practice exams`, `${totalExams} пробных экзаменов`)}</h2>
           <span class="sub">${t("4 tasks · 40 minutes", "4 задания · 40 минут")}</span>
         </div>
         <div class="cards-grid writing-options">${examCards}</div>
@@ -1549,7 +1557,7 @@
       ${renderHeader()}
       <main class="container">
         <div class="section-head" style="margin-top:0;">
-          <h2>${t("DUO-Style Scoring Guide — Beoordelingsmodel Schrijven A2 (2026)", "Критерии оценки — Beoordelingsmodel Schrijven A2 (2026)")}</h2>
+          <h2>${t(`DUO-Style Scoring Guide — Beoordelingsmodel Schrijven A2 (${EDITORIAL_YEAR})`, `Критерии оценки — Beoordelingsmodel Schrijven A2 (${EDITORIAL_YEAR})`)}</h2>
           <span class="sub">${t("Aligned with public DUO sample exam booklets and grading criteria", "По материалам открытых экзаменационных буклетов и критериев DUO")}</span>
         </div>
 
