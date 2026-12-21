@@ -396,10 +396,11 @@ body.exam-active .trainer-subbar { position: static; }
   display: flex; flex-direction: column; gap: 0.95rem; min-width: 0;
 }
 .prompt-title { margin: 0; font-size: 1.22rem; color: var(--ink); }
-.prompt-context { font-size: 0.96rem; color: var(--ink); line-height: 1.58; }
+.prompt-context { font-size: 0.96rem; color: var(--ink); line-height: 1.58; white-space: pre-line; }
 .prompt-ru {
   font-size: 0.86rem; color: var(--ink-2); background: var(--bg);
   border-left: 3px solid var(--accent-border); padding: 0.6rem 0.85rem; border-radius: var(--radius-xs);
+  white-space: pre-line;
 }
 .bullets-box {
   background: var(--sapphire-mist); border: 1px solid var(--accent-border);

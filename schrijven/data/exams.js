@@ -1,4 +1,4 @@
-// 11 Complete DUO-Style Schrijven A2 Practice Exams (44 Original Tasks)
+// 14 Complete DUO-Style Schrijven A2 Practice Exams (56 Original Tasks)
 // Structure aligned with DUO Schrijven A2: 40 minutes, 4 tasks (1 Formulier + 3 writing tasks; Exam 9: 4 writing tasks)
 window.SCHRIJVEN_EXAMS = [
   // ==================== PROEFEXAMEN 1 ====================
@@ -2450,6 +2450,253 @@ window.SCHRIJVEN_EXAMS = [
         modelAnswerNl: "Ik wil graag op vrijdag 15 mei een dag vrij hebben.\nIk moet naar het ziekenhuis voor een afspraak.\nMijn collega Nadia kan mijn werk die dag overnemen.\n\n[Uw naam]",
         modelAnswerRu: "Я хочу взять один выходной в пятницу 15 мая.\nМне нужно пойти в больницу на приём.\nМоя коллега Надя сможет подменить меня в этот день.\n\n[Ваше имя]",
         modelAnswerEn: "I would like to take a day off on Friday, May 15.\nI have to go to the hospital for an appointment.\nMy colleague Nadia can take over my work that day.\n\n[Your name]"
+      }
+    ]
+  },
+
+  // ==================== PROEFEXAMEN 14 ====================
+  {
+    id: 14,
+    title: "Proefexamen 14 — Advertentie, Jeugd, Bibliotheek & Fiets",
+    subtitleRu: "Объявление о помощнике по уборке, заметка в Wijkkrant о книгах и спорте в детстве, анкета библиотеки и ответ на объявление о велосипеде.",
+    subtitleEn: "Bulletin-board ad for cleaning help, Wijkkrant text on childhood books & sport, library registration form, and email replying to a bicycle ad.",
+    tasks: [
+      {
+        id: "e14_t1",
+        type: "advert",
+        tone: "neutral",
+        maxPoints: 10,
+        titleNl: "Schoonmaakhulp gezocht",
+        titleRu: "Объявление на доске в супермаркете: ищу помощь по уборке дома",
+        titleEn: "Supermarket bulletin-board ad: looking for cleaning help",
+        contextNl: "U zoekt iemand die elke week uw huis schoonmaakt. U hangt een advertentie op het prikbord in de supermarkt.",
+        contextRu: "Вы ищете человека, который каждую неделю убирает ваш дом. Вы вешаете объявление на доску объявлений в супермаркете.",
+        contextEn: "You are looking for someone who cleans your house every week. You put an advertisement on the supermarket bulletin board.",
+        bulletsNl: [
+          "Schrijf wie u zoekt en wat die persoon moet doen.",
+          "Schrijf op welke dag en hoe laat u hulp wilt.",
+          "Schrijf hoe mensen contact met u kunnen opnemen. Bedenk zelf een telefoonnummer of e-mailadres."
+        ],
+        bulletsRu: [
+          "Напишите, кого вы ищете и что этот человек должен делать.",
+          "Напишите, в какой день и во сколько вам нужна помощь.",
+          "Напишите, как люди могут с вами связаться. Придумайте номер телефона или e-mail."
+        ],
+        bulletsEn: [
+          "Write who you are looking for and what that person should do.",
+          "Write on which day and at what time you want help.",
+          "Write how people can contact you. Make up a phone number or email address."
+        ],
+        instructionNl: "Schrijf de advertentie. Schrijf in hele zinnen.",
+        leadInNl: "Schoonmaakhulp gezocht",
+        minSentences: 3,
+        aiCriteriaNote: "Bulletin-board advertisement (Advertentie op een prikbord): do NOT require an email greeting, closing, or formal signature. Accept both formal 'u' and informal 'je' as well as natural A2 phrasing ('Ik zoek een schoonmaakster / schoonmaakhulp / iemand die mijn huis schoonmaakt'). Check all 3 required points: (1) who is sought and what cleaning task(s) they should do, (2) which day and what start time, and (3) how to contact with a fictional phone number or email address.",
+        bulletChecks: [
+          {
+            checkType: "advertCleanerTask",
+            labelRu: "Указано, кого ищете и что нужно делать по уборке (schoonmaakster / schoonmaakhulp / iemand + задача)",
+            labelEn: "States who you are looking for and what cleaning task(s) are needed"
+          },
+          {
+            checkType: "advertDayTime",
+            labelRu: "Указан день недели и время начала (напр. op woensdag om 10.00 uur / van 9 tot 12)",
+            labelEn: "States both the day and start time (e.g. op woensdag om 10.00 uur / van 9 tot 12)"
+          },
+          {
+            labelRu: "Указан способ связи и вымышленный телефон или e-mail",
+            labelEn: "States how to get in touch and gives a fictional phone number or email address",
+            allRegex: [
+              "\\b(bel\\w*|contact\\w*|mail\\w*|e-?mail\\w*|bericht\\w*|app\\w*|whatsapp|sms|bereik\\w*|telefoon\\w*|nummer|stuur\\w*|schrijf\\w*)\\b",
+              "(?:\\b0\\d[\\d\\s-]{7,11}\\d\\b|\\+31[\\d\\s-]{8,12}|[^\\s@]+@[^\\s@]+\\.[^\\s@]+)"
+            ]
+          }
+        ],
+        modelAnswerNl: "Ik zoek een schoonmaakhulp voor mijn huis. U maakt de keuken en de badkamer schoon.\nIk wil graag hulp op woensdag om 10.00 uur.\nHeeft u interesse? U kunt mij bellen op 06-12345678.",
+        modelAnswerRu: "Я ищу помощника / помощницу по уборке дома. Вы убираете кухню и ванную.\nМне нужна помощь по средам в 10:00.\nВас это интересует? Вы можете позвонить мне по номеру 06-12345678.",
+        modelAnswerEn: "I am looking for a cleaner for my house. You clean the kitchen and the bathroom.\nI would like help on Wednesday at 10:00.\nAre you interested? You can call me on 06-12345678."
+      },
+      {
+        id: "e14_t2",
+        type: "wijkkrant",
+        tone: "neutral",
+        maxPoints: 10,
+        titleNl: "Boeken en sport vroeger",
+        titleRu: "Заметка в районную газету: книги и спорт в моём детстве",
+        titleEn: "Wijkkrant article: books and sport in my childhood",
+        contextNl: "U krijgt elke week een wijkkrant. U schrijft voor de wijkkrant over boeken en sport in uw jeugd.",
+        contextRu: "Каждую неделю вы получаете районную газету (wijkkrant). Вы пишете в газету о книгах и спорте в вашем детстве.",
+        contextEn: "You receive a neighborhood newspaper every week. You write for the wijkkrant about books and sport in your childhood.",
+        optionalPrompts: true,
+        bulletsNl: [
+          "Welke boeken las u vroeger graag?",
+          "Welke sport deed u als kind?",
+          "Wat vond u leuk of niet leuk?"
+        ],
+        bulletsRu: [
+          "Какие книги вы любили читать раньше?",
+          "Каким спортом вы занимались в детстве?",
+          "Что вам нравилось или не нравилось?"
+        ],
+        bulletsEn: [
+          "Which books did you like to read when you were younger?",
+          "Which sport did you do as a child?",
+          "What did you like or dislike?"
+        ],
+        instructionNl: "Schrijf minimaal drie zinnen op. Schrijf in hele zinnen.",
+        leadInNl: "Dit is mijn tekst over boeken en sport vroeger:",
+        minSentences: 3,
+        explicitMinSentences: 3,
+        aiCriteriaNote: "Wijkkrant text with optional Denk aan guiding ideas: do NOT penalize skipping individual Denk aan bullets as long as the candidate writes at least 3 full Dutch sentences on the theme (books/reading and sport in their childhood). Simple negative answers ('Ik las niet graag.', 'Ik deed vroeger niet aan sport.') are completely valid at A2, as are both imperfectum (las, deed, speelde, zwom) and perfectum (heb gelezen, heb gezwommen).",
+        bulletChecks: [
+          {
+            checkType: "wijkkrantBooksSportPast",
+            labelRu: "Раскрыта тема заметки: книги/чтение И спорт в детстве (прошедшее время; подходят и отрицательные ответы)",
+            labelEn: "Covers the article theme: childhood books/reading AND sport (past/childhood context; negative answers are valid)"
+          }
+        ],
+        modelAnswerNl: "Als kind las ik graag boeken over dieren.\nIk zwom vaak met mijn vrienden.\nDat vond ik heel leuk.",
+        modelAnswerRu: "В детстве я любил(а) читать книги о животных.\nЯ часто плавал(а) с друзьями.\nМне это очень нравилось.",
+        modelAnswerEn: "As a child, I liked reading books about animals.\nI often went swimming with my friends.\nI really enjoyed that."
+      },
+      {
+        id: "e14_t3",
+        type: "form",
+        tone: "formal",
+        maxPoints: 7,
+        titleNl: "Inschrijfformulier bibliotheek",
+        titleRu: "Анкета записи в библиотеку",
+        titleEn: "Library registration form",
+        contextNl: "U wilt lid worden van de bibliotheek in uw stad. U wilt boeken lenen. U wilt op zaterdag naar de bibliotheek komen. Vul het inschrijfformulier in. Sommige gegevens moet u zelf bedenken.",
+        contextRu: "Вы хотите записаться в библиотеку в вашем городе. Вы хотите брать книги. Вы хотите приходить в библиотеку по субботам. Заполните регистрационную анкету. Часть данных придумайте сами.",
+        contextEn: "You want to become a member of the library in your city. You want to borrow books. You want to come to the library on Saturday. Fill in the registration form. Make up some of the details yourself.",
+        instructionNl: "Vul het formulier in. Schrijf bij de open vragen in hele zinnen.",
+        formTitleNl: "Inschrijfformulier Stadsbibliotheek",
+        formFields: [
+          { id: "naam", labelNl: "Voor- en achternaam", labelRu: "Имя и фамилия", labelEn: "First and last name", kind: "text", validator: "name", placeholder: "bijv. Samira El Amrani" },
+          { id: "adres", labelNl: "Adres", labelRu: "Улица и номер дома", labelEn: "Street and house number", kind: "text", validator: "address", placeholder: "bijv. Lindenlaan 18" },
+          { id: "postcode", labelNl: "Postcode", labelRu: "Почтовый индекс", labelEn: "Postal code", kind: "text", validator: "postcode", placeholder: "bijv. 2514 AB" },
+          { id: "woonplaats", labelNl: "Woonplaats", labelRu: "Город", labelEn: "City / town", kind: "text", validator: "nonempty", placeholder: "bijv. Den Haag" },
+          { id: "telefoon", labelNl: "Telefoonnummer", labelRu: "Номер телефона", labelEn: "Phone number", kind: "text", validator: "phone", placeholder: "bijv. 06-12345678" },
+          { id: "email", labelNl: "E-mailadres", labelRu: "Электронная почта", labelEn: "Email address", kind: "text", validator: "email", placeholder: "bijv. samira@voorbeeld.nl" },
+          {
+            id: "abonnement",
+            labelNl: "Welk abonnement kiest u?",
+            labelRu: "Какой абонемент вы выбираете?",
+            labelEn: "Which membership do you choose?",
+            kind: "radio",
+            options: [
+              "Alleen lezen in de bibliotheek",
+              "Standaard (boeken lenen)",
+              "Alleen films en muziek"
+            ],
+            expectedValue: "Standaard (boeken lenen)",
+            expectedHintRu: "По условию вы хотите брать книги — выберите «Standaard (boeken lenen)».",
+            expectedHintEn: "According to the prompt you want to borrow books — select 'Standaard (boeken lenen)'."
+          },
+          {
+            id: "watLenen",
+            labelNl: "Welke boeken wilt u graag lenen?",
+            labelRu: "Какие книги вы хотели бы брать?",
+            labelEn: "Which books would you like to borrow?",
+            kind: "textarea",
+            validator: "open",
+            minSentences: 1,
+            printSize: "sm",
+            placeholder: "bijv. Ik wil graag makkelijke Nederlandse boeken lenen."
+          },
+          {
+            id: "wanneerWaarom",
+            labelNl: "Wanneer wilt u komen? Waarom wilt u lid worden?",
+            labelRu: "Когда вы хотите приходить? Почему вы хотите стать читателем?",
+            labelEn: "When do you want to come? Why do you want to become a member?",
+            kind: "textarea",
+            validator: "open",
+            minSentences: 1,
+            printSize: "sm",
+            placeholder: "bijv. Ik wil op zaterdag komen. Ik wil lid worden, want ik lees graag."
+          }
+        ],
+        aiCriteriaNote: "Library registration form (Formulier, max 7 pts): check that all personal details use plausible fictional Dutch formatting, that the chosen membership matches borrowing books ('Standaard (boeken lenen)'), that the first open field states what books the candidate wants to borrow, and that the second open field mentions coming on Saturday ('zaterdag') and a clear reason for becoming a member in full A2 sentences.",
+        bulletChecks: [
+          {
+            fieldId: "abonnement",
+            labelRu: "Выбран абонемент «Standaard (boeken lenen)»",
+            labelEn: "Selected 'Standaard (boeken lenen)' membership",
+            regex: "standaard|boeken\\s+lenen"
+          },
+          {
+            fieldId: "watLenen",
+            checkType: "libraryBooksPositive",
+            labelRu: "Указано, какие книги хотите брать",
+            labelEn: "States which books you would like to borrow"
+          },
+          {
+            fieldId: "wanneerWaarom",
+            checkType: "librarySatAndReason",
+            labelRu: "Указан день (суббота) и причина записи в библиотеку",
+            labelEn: "States coming on Saturday and why you want to join"
+          }
+        ],
+        modelAnswerNl: "Abonnement: Standaard (boeken lenen)\nWelke boeken: Ik wil graag makkelijke Nederlandse boeken en kookboeken lenen.\nWanneer en waarom: Ik wil op zaterdag naar de bibliotheek komen. Ik wil lid worden, want ik wil beter Nederlands leren lezen.",
+        modelAnswerRu: "Абонемент: Standaard (boeken lenen)\nКакие книги: Я хотел(а) бы брать простые книги на нидерландском и кулинарные книги.\nКогда и почему: Я хочу приходить в библиотеку по субботам. Я хочу стать читателем, потому что хочу лучше научиться читать по-нидерландски.",
+        modelAnswerEn: "Membership: Standaard (boeken lenen)\nWhich books: I would like to borrow easy Dutch books and cookbooks.\nWhen and why: I want to come to the library on Saturday. I want to become a member because I want to learn to read Dutch better."
+      },
+      {
+        id: "e14_t4",
+        type: "email",
+        tone: "formal",
+        maxPoints: 10,
+        titleNl: "Reageren op een advertentie",
+        titleRu: "Ответ по e-mail на объявление о продаже велосипеда",
+        titleEn: "Replying by email to a second-hand bicycle ad",
+        contextNl: "U wilt een tweedehands fiets kopen. Op internet ziet u deze advertentie van meneer Bakker:\n\n“Te koop: mooie blauwe damesfiets. De fiets is vier jaar oud en rijdt goed. Goede remmen en goed licht.”\n\nU wilt reageren op de advertentie. U schrijft een e-mail aan meneer Bakker.",
+        contextRu: "Вы хотите купить подержанный велосипед. В интернете вы видите это объявление от господина Баккера:\n\n«Продаётся: красивый синий женский велосипед. Велосипеду четыре года, он хорошо едет. Хорошие тормоза и хороший свет.»\n\nВы хотите откликнуться на объявление. Вы пишете e-mail господину Баккеру.",
+        contextEn: "You want to buy a second-hand bicycle. Online you see this advertisement from Mr. Bakker:\n\n“For sale: nice blue women's bicycle. The bicycle is four years old and rides well. Good brakes and good lights.”\n\nYou want to reply to the advertisement. You write an email to Mr. Bakker.",
+        bulletsNl: [
+          "Schrijf dat u interesse heeft in de fiets.",
+          "Vraag hoeveel de fiets kost.",
+          "Vraag wanneer u naar de fiets kunt komen kijken."
+        ],
+        bulletsRu: [
+          "Напишите, что вы заинтересованы в велосипеде.",
+          "Спросите, сколько стоит велосипед.",
+          "Спросите, когда вы можете прийти посмотреть велосипед."
+        ],
+        bulletsEn: [
+          "Write that you are interested in the bicycle.",
+          "Ask how much the bicycle costs.",
+          "Ask when you can come look at the bicycle."
+        ],
+        instructionNl: "Schrijf de e-mail. Schrijf in hele zinnen.",
+        emailMeta: {
+          from: "kandidaat@mail.nl",
+          to: "p.bakker@voorbeeld.nl",
+          subject: "Advertentie fiets",
+          salutation: "Beste meneer Bakker,",
+          closing: "Met vriendelijke groet,"
+        },
+        minSentences: 3,
+        aiCriteriaNote: "Formal email replying to a bicycle advertisement (salutation 'Beste meneer Bakker,' and closing 'Met vriendelijke groet,' are pre-printed on the sheet). Check all 3 required points: (1) expresses interest in buying/taking the bicycle, (2) asks how much the bicycle costs, and (3) asks when the candidate can come look at / inspect it. Keep formal register ('u / uw').",
+        bulletChecks: [
+          {
+            checkType: "advertInterestPositive",
+            labelRu: "Выражен интерес к велосипеду (interesse / kopen)",
+            labelEn: "Expresses interest in the bicycle (interesse / want to buy)"
+          },
+          {
+            labelRu: "Вопрос о цене велосипеда (Hoeveel kost... / Wat is de prijs... / Hoe duur is...?)",
+            labelEn: "Asks how much the bicycle costs (Hoeveel kost... / Wat is de prijs... / Hoe duur is...?)",
+            regex: "(?:hoeveel\\s+(?:kost\\w*|is\\s+de\\s+prijs|(?:vraagt|wilt|wil)\\s+u\\b)|hoe\\s+duur\\s+(?:is|zijn)\\b|wat\\s+(?:kost\\w*|is\\s+de\\s+prijs|(?:vraagt|wilt|wil)\\s+u\\b[^.!?]*(?:voor\\s+(?:de\\s+fiets|deze\\s+fiets|uw\\s+fiets|hem|het)|ervoor))|voor\\s+hoeveel\\b|welke\\s+prijs\\b|wat\\s+u\\s+(?:ervoor|voor\\s+(?:de\\s+fiets|hem))\\s+(?:vraagt|wilt)|ervoor\\s+(?:vraagt|wilt\\s+hebben)[^.!?]*\\?|prijs\\b[^.!?]*\\?|kost\\w*\\b[^.!?]*\\?|\\b(?:vraag|vragen)\\b[^.!?]*\\b(?:prijs|kost)\\b)"
+          },
+          {
+            checkType: "advertViewingTime",
+            labelRu: "Вопрос, когда можно прийти посмотреть велосипед",
+            labelEn: "Asks when you can come look at the bicycle"
+          }
+        ],
+        modelAnswerNl: "Ik heb uw advertentie op internet gezien en ik heb interesse in de blauwe fiets.\nHoeveel kost de fiets?\nWanneer kan ik komen om naar de fiets te kijken? Ik kan deze week in de avond.\n\n[Uw naam]",
+        modelAnswerRu: "Я видел(а) Ваше объявление в интернете, и меня интересует этот синий велосипед.\nСколько стоит велосипед?\nКогда я могу прийти посмотреть велосипед? Я могу на этой неделе вечером.\n\n[Ваше имя]",
+        modelAnswerEn: "I saw your advertisement online and I am interested in the blue bicycle.\nHow much does the bicycle cost?\nWhen can I come to look at the bicycle? I am available in the evening this week.\n\n[Your name]"
       }
     ]
   }

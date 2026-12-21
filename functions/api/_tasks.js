@@ -32,7 +32,8 @@ export const TASKS_BY_ID = {
     "modelAnswerNl": "Ik eet het liefst kippensoep met brood.\nIk eet dit vaak op zondag met mijn gezin.\nIk vind dit eten heel lekker, want het is warm en gezond.",
     "optionalPrompts": true,
     "minSentences": 3,
-    "aiCriteriaNote": "Requires at least 3 full Dutch sentences about favorite food. The 'Denk aan' questions are optional ideas (not required points); any on-topic A2 text about food is valid."
+    "aiCriteriaNote": "Requires at least 3 full Dutch sentences about favorite food. The 'Denk aan' questions are optional ideas (not required points); any on-topic A2 text about food is valid.",
+    "leadInNl": "Dit is mijn tekst over mijn favoriete eten:"
   },
   "e1_t3": {
     "id": "e1_t3",
@@ -135,7 +136,8 @@ export const TASKS_BY_ID = {
     "modelAnswerNl": "Ik fiets en wandel graag.\nIk fiets twee keer per week in het park.\nOp zaterdag doe ik dat vaak met mijn buurman.\nHet is gezond en gezellig.",
     "optionalPrompts": true,
     "minSentences": 3,
-    "aiCriteriaNote": "Requires at least 3 full Dutch sentences about sports or physical activity. The 'Denk aan' questions are optional ideas (not required points); any on-topic A2 text is valid."
+    "aiCriteriaNote": "Requires at least 3 full Dutch sentences about sports or physical activity. The 'Denk aan' questions are optional ideas (not required points); any on-topic A2 text is valid.",
+    "leadInNl": "Dit is mijn tekst over sporten en bewegen:"
   },
   "e2_t3": {
     "id": "e2_t3",
@@ -236,7 +238,8 @@ export const TASKS_BY_ID = {
     "modelAnswerNl": "Vorig jaar ben ik op vakantie geweest op Texel.\nIk was daar één week met mijn gezin.\nWij hebben veel gefietst en op het strand gewandeld.\nHet was erg leuk.",
     "optionalPrompts": true,
     "minSentences": 3,
-    "aiCriteriaNote": "Requires at least 3 full Dutch sentences about a vacation. The 'Denk aan' questions are optional ideas (not required points); any on-topic A2 vacation story is valid."
+    "aiCriteriaNote": "Requires at least 3 full Dutch sentences about a vacation. The 'Denk aan' questions are optional ideas (not required points); any on-topic A2 vacation story is valid.",
+    "leadInNl": "Dit is mijn tekst over mijn leukste vakantie:"
   },
   "e3_t3": {
     "id": "e3_t3",
@@ -341,7 +344,8 @@ export const TASKS_BY_ID = {
     "modelAnswerNl": "Ik woon nu twee jaar in deze buurt.\nIk vind de buurt fijn, want de buren zijn vriendelijk en er is een park.\nMaar er mogen wel meer speelplekken voor kinderen komen.",
     "optionalPrompts": true,
     "minSentences": 3,
-    "aiCriteriaNote": "Requires at least 3 full Dutch sentences about living in the candidate's neighborhood. The 'Denk aan' questions are optional ideas (not required points); any on-topic A2 text about the neighborhood is valid."
+    "aiCriteriaNote": "Requires at least 3 full Dutch sentences about living in the candidate's neighborhood. The 'Denk aan' questions are optional ideas (not required points); any on-topic A2 text about the neighborhood is valid.",
+    "leadInNl": "Dit is mijn tekst over mijn buurt:"
   },
   "e4_t3": {
     "id": "e4_t3",
@@ -450,7 +454,8 @@ export const TASKS_BY_ID = {
     "modelAnswerNl": "Mijn hobby is fotograferen.\nIk doe dit vaak in het weekend in het park.\nIk vind het leuk, want ik ben graag buiten en ik maak mooie foto's.",
     "optionalPrompts": true,
     "minSentences": 3,
-    "aiCriteriaNote": "Requires at least 3 full Dutch sentences about the candidate's hobby. The 'Denk aan' questions are optional ideas (not required points); any on-topic A2 text about a hobby is valid."
+    "aiCriteriaNote": "Requires at least 3 full Dutch sentences about the candidate's hobby. The 'Denk aan' questions are optional ideas (not required points); any on-topic A2 text about a hobby is valid.",
+    "leadInNl": "Dit is mijn tekst over mijn hobby:"
   },
   "e5_t3": {
     "id": "e5_t3",
@@ -553,7 +558,8 @@ export const TASKS_BY_ID = {
     "modelAnswerNl": "Ik vind de lente het fijnste seizoen, want dan bloeien de bloemen.\nAls de zon schijnt, ga ik graag fietsen.\nAls het regent, blijf ik thuis en drink ik warme thee.",
     "optionalPrompts": true,
     "minSentences": 3,
-    "aiCriteriaNote": "Requires at least 3 full Dutch sentences about the weather in the Netherlands. The 'Denk aan' questions are optional ideas (not required points); any on-topic A2 text about the weather is valid."
+    "aiCriteriaNote": "Requires at least 3 full Dutch sentences about the weather in the Netherlands. The 'Denk aan' questions are optional ideas (not required points); any on-topic A2 text about the weather is valid.",
+    "leadInNl": "Dit is mijn tekst over het weer in Nederland:"
   },
   "e6_t3": {
     "id": "e6_t3",
@@ -661,7 +667,8 @@ export const TASKS_BY_ID = {
     "modelAnswerNl": "Ik wil volgend jaar een opleiding in de zorg doen.\nIk vind dit interessant, want ik help graag mensen.\nIk ga informatie zoeken op internet en bij de school.",
     "optionalPrompts": true,
     "minSentences": 3,
-    "aiCriteriaNote": "Requires at least 3 full Dutch sentences about a training program or course the candidate wants to take. The 'Denk aan' questions are optional ideas (not required points); any on-topic A2 text is valid."
+    "aiCriteriaNote": "Requires at least 3 full Dutch sentences about a training program or course the candidate wants to take. The 'Denk aan' questions are optional ideas (not required points); any on-topic A2 text is valid.",
+    "leadInNl": "Dit is mijn tekst over de opleiding die ik graag wil doen:"
   },
   "e7_t3": {
     "id": "e7_t3",
@@ -775,7 +782,8 @@ export const TASKS_BY_ID = {
     "modelAnswerNl": "Hallo buren, ik ben Alex en ik kom uit Polen.\nIk woon hier met mijn vrouw en onze zoon.\nWij vinden de nieuwe buurt erg rustig en wij fietsen graag in het weekend.",
     "optionalPrompts": true,
     "minSentences": 3,
-    "aiCriteriaNote": "Requires at least 3 full Dutch sentences introducing the candidate to their new neighborhood/neighbors. The 'Denk aan' questions are optional ideas (not required points); any on-topic A2 self-introduction for neighbors is valid."
+    "aiCriteriaNote": "Requires at least 3 full Dutch sentences introducing the candidate to their new neighborhood/neighbors. The 'Denk aan' questions are optional ideas (not required points); any on-topic A2 self-introduction for neighbors is valid.",
+    "leadInNl": "Dit is mijn tekst voor de buren in mijn nieuwe wijk:"
   },
   "e8_t3": {
     "id": "e8_t3",
@@ -1018,7 +1026,8 @@ export const TASKS_BY_ID = {
     "modelAnswerNl": "Als kind was ik vaak bij mijn oma.\nWe bakten samen koekjes.\nIk vond dat heel leuk.",
     "optionalPrompts": true,
     "minSentences": 3,
-    "aiCriteriaNote": "Requires at least 3 full Dutch sentences about the candidate's childhood/past. The 'Denk aan' questions are optional ideas (not required points); any childhood story (family, grandma, cooking, hobbies, friends, school, sports, games, etc.) is completely valid."
+    "aiCriteriaNote": "Requires at least 3 full Dutch sentences about the candidate's childhood/past. The 'Denk aan' questions are optional ideas (not required points); any childhood story (family, grandma, cooking, hobbies, friends, school, sports, games, etc.) is completely valid.",
+    "leadInNl": "Dit is mijn tekst over mijn jeugd:"
   },
   "e10_t4": {
     "id": "e10_t4",
@@ -1353,5 +1362,124 @@ export const TASKS_BY_ID = {
     "aiCriteriaNote": "Check all three points (aligned with DUO sample 2 task 4): (1) requests one day off with BOTH a weekday AND a date, (2) gives a fictional reason, and (3) names a SPECIFIC colleague who can cover/take over the candidate's work (asking the manager to find someone / 'Kunt u iemand zoeken?' does NOT fulfill point 3).",
     "sheetSalutation": "Beste meneer Vermeer,",
     "sheetClosing": "Vriendelijke groet,"
+  },
+  "e14_t1": {
+    "id": "e14_t1",
+    "type": "advert",
+    "titleNl": "Schoonmaakhulp gezocht",
+    "contextNl": "U zoekt iemand die elke week uw huis schoonmaakt. U hangt een advertentie op het prikbord in de supermarkt.",
+    "instructionNl": "Schrijf de advertentie. Schrijf in hele zinnen.",
+    "bulletsNl": [
+      "Schrijf wie u zoekt en wat die persoon moet doen.",
+      "Schrijf op welke dag en hoe laat u hulp wilt.",
+      "Schrijf hoe mensen contact met u kunnen opnemen. Bedenk zelf een telefoonnummer of e-mailadres."
+    ],
+    "pictures": [],
+    "modelAnswerNl": "Ik zoek een schoonmaakhulp voor mijn huis. U maakt de keuken en de badkamer schoon.\nIk wil graag hulp op woensdag om 10.00 uur.\nHeeft u interesse? U kunt mij bellen op 06-12345678.",
+    "minSentences": 3,
+    "aiCriteriaNote": "Bulletin-board advertisement (Advertentie op een prikbord): do NOT require an email greeting, closing, or formal signature. Accept both formal 'u' and informal 'je' as well as natural A2 phrasing ('Ik zoek een schoonmaakster / schoonmaakhulp / iemand die mijn huis schoonmaakt'). Check all 3 required points: (1) who is sought and what cleaning task(s) they should do, (2) which day and what start time, and (3) how to contact with a fictional phone number or email address.",
+    "leadInNl": "Schoonmaakhulp gezocht"
+  },
+  "e14_t2": {
+    "id": "e14_t2",
+    "type": "wijkkrant",
+    "titleNl": "Boeken en sport vroeger",
+    "contextNl": "U krijgt elke week een wijkkrant. U schrijft voor de wijkkrant over boeken en sport in uw jeugd.",
+    "instructionNl": "Schrijf minimaal drie zinnen op. Schrijf in hele zinnen.",
+    "bulletsNl": [
+      "Welke boeken las u vroeger graag?",
+      "Welke sport deed u als kind?",
+      "Wat vond u leuk of niet leuk?"
+    ],
+    "pictures": [],
+    "modelAnswerNl": "Als kind las ik graag boeken over dieren.\nIk zwom vaak met mijn vrienden.\nDat vond ik heel leuk.",
+    "optionalPrompts": true,
+    "minSentences": 3,
+    "aiCriteriaNote": "Wijkkrant text with optional Denk aan guiding ideas: do NOT penalize skipping individual Denk aan bullets as long as the candidate writes at least 3 full Dutch sentences on the theme (books/reading and sport in their childhood). Simple negative answers ('Ik las niet graag.', 'Ik deed vroeger niet aan sport.') are completely valid at A2, as are both imperfectum (las, deed, speelde, zwom) and perfectum (heb gelezen, heb gezwommen).",
+    "leadInNl": "Dit is mijn tekst over boeken en sport vroeger:"
+  },
+  "e14_t3": {
+    "id": "e14_t3",
+    "type": "form",
+    "titleNl": "Inschrijfformulier bibliotheek",
+    "contextNl": "U wilt lid worden van de bibliotheek in uw stad. U wilt boeken lenen. U wilt op zaterdag naar de bibliotheek komen. Vul het inschrijfformulier in. Sommige gegevens moet u zelf bedenken.",
+    "instructionNl": "Vul het formulier in. Schrijf bij de open vragen in hele zinnen.",
+    "bulletsNl": [],
+    "pictures": [],
+    "modelAnswerNl": "Abonnement: Standaard (boeken lenen)\nWelke boeken: Ik wil graag makkelijke Nederlandse boeken en kookboeken lenen.\nWanneer en waarom: Ik wil op zaterdag naar de bibliotheek komen. Ik wil lid worden, want ik wil beter Nederlands leren lezen.",
+    "aiCriteriaNote": "Library registration form (Formulier, max 7 pts): check that all personal details use plausible fictional Dutch formatting, that the chosen membership matches borrowing books ('Standaard (boeken lenen)'), that the first open field states what books the candidate wants to borrow, and that the second open field mentions coming on Saturday ('zaterdag') and a clear reason for becoming a member in full A2 sentences.",
+    "formFields": [
+      {
+        "id": "naam",
+        "labelNl": "Voor- en achternaam",
+        "kind": "text"
+      },
+      {
+        "id": "adres",
+        "labelNl": "Adres",
+        "kind": "text"
+      },
+      {
+        "id": "postcode",
+        "labelNl": "Postcode",
+        "kind": "text"
+      },
+      {
+        "id": "woonplaats",
+        "labelNl": "Woonplaats",
+        "kind": "text"
+      },
+      {
+        "id": "telefoon",
+        "labelNl": "Telefoonnummer",
+        "kind": "text"
+      },
+      {
+        "id": "email",
+        "labelNl": "E-mailadres",
+        "kind": "text"
+      },
+      {
+        "id": "abonnement",
+        "labelNl": "Welk abonnement kiest u?",
+        "kind": "radio",
+        "options": [
+          "Alleen lezen in de bibliotheek",
+          "Standaard (boeken lenen)",
+          "Alleen films en muziek"
+        ],
+        "expectedValue": "Standaard (boeken lenen)"
+      },
+      {
+        "id": "watLenen",
+        "labelNl": "Welke boeken wilt u graag lenen?",
+        "kind": "textarea",
+        "minSentences": 1
+      },
+      {
+        "id": "wanneerWaarom",
+        "labelNl": "Wanneer wilt u komen? Waarom wilt u lid worden?",
+        "kind": "textarea",
+        "minSentences": 1
+      }
+    ]
+  },
+  "e14_t4": {
+    "id": "e14_t4",
+    "type": "email",
+    "titleNl": "Reageren op een advertentie",
+    "contextNl": "U wilt een tweedehands fiets kopen. Op internet ziet u deze advertentie van meneer Bakker:\n\n“Te koop: mooie blauwe damesfiets. De fiets is vier jaar oud en rijdt goed. Goede remmen en goed licht.”\n\nU wilt reageren op de advertentie. U schrijft een e-mail aan meneer Bakker.",
+    "instructionNl": "Schrijf de e-mail. Schrijf in hele zinnen.",
+    "bulletsNl": [
+      "Schrijf dat u interesse heeft in de fiets.",
+      "Vraag hoeveel de fiets kost.",
+      "Vraag wanneer u naar de fiets kunt komen kijken."
+    ],
+    "pictures": [],
+    "modelAnswerNl": "Ik heb uw advertentie op internet gezien en ik heb interesse in de blauwe fiets.\nHoeveel kost de fiets?\nWanneer kan ik komen om naar de fiets te kijken? Ik kan deze week in de avond.\n\n[Uw naam]",
+    "minSentences": 3,
+    "aiCriteriaNote": "Formal email replying to a bicycle advertisement (salutation 'Beste meneer Bakker,' and closing 'Met vriendelijke groet,' are pre-printed on the sheet). Check all 3 required points: (1) expresses interest in buying/taking the bicycle, (2) asks how much the bicycle costs, and (3) asks when the candidate can come look at / inspect it. Keep formal register ('u / uw').",
+    "sheetSalutation": "Beste meneer Bakker,",
+    "sheetClosing": "Met vriendelijke groet,"
   }
 };

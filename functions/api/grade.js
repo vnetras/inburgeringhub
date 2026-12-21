@@ -121,11 +121,12 @@ function formatCandidateAnswer(task, answer) {
   if (!body && !sig) return "";
   const parts = [];
   if (task.sheetSalutation) parts.push(`[Pre-printed on sheet]: ${task.sheetSalutation}`);
+  if (task.type === "advert" && task.leadInNl) parts.push(`[Pre-printed heading]: ${task.leadInNl}`);
   if (body) parts.push(body);
   if (task.sheetClosing) {
     parts.push(`[Pre-printed on sheet]: ${task.sheetClosing}`);
     if (sig) parts.push(sig);
-  } else if (sig) {
+  } else if (sig && task.type !== "advert") {
     parts.push(`[Signature]: ${sig}`);
   }
   return parts.join("\n\n");
@@ -423,7 +424,9 @@ export async function handleGradeRequest(request, env, { fetchImpl = fetch } = {
   const instrLine = task.instructionNl ? `Instruction: ${task.instructionNl}` : "";
   const preprintedLine = (task.sheetSalutation || task.sheetClosing)
     ? `Pre-printed on the exam sheet (already provided — NEVER penalize or advise adding these, whether typed or on a handwritten photo): salutation="${task.sheetSalutation || ""}", closing="${task.sheetClosing || ""}". Evaluate only the candidate's body text (and signature name if relevant).`
-    : "";
+    : (task.type === "advert"
+        ? `Format: Short bulletin-board advertisement (Advertentie op een prikbord)${task.leadInNl ? ` with pre-printed heading "${task.leadInNl}"` : ""}. Do NOT require or advise an email greeting, closing, or formal signature.`
+        : "");
   const criteriaNoteLine = task.aiCriteriaNote ? `Task-specific criteria: ${task.aiCriteriaNote}` : "";
 
   const rubricText = isForm ? DUO_RUBRIC_FORM : DUO_RUBRIC_VRIJ;

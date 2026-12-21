@@ -87,7 +87,7 @@ window.SchrijvenEvaluator = (function () {
     return { percent, passed: percent >= 65 };
   }
 
-  const DUTCH_VERB_RE = /\b(ben|bent|is|zijn|was|waren|heb|hebt|heeft|hebben|had|hadden|kan|kunt|kunnen|kon|konden|wil|wilt|willen|wilde|wilden|moet|moeten|moest|moesten|mag|mogen|mocht|zal|zult|zullen|zou|zouden|ga|gaat|gaan|ging|gingen|kom|komt|komen|kwam|kwamen|doe|doet|doen|deed|deden|sta|staat|staan|stond|stonden|lig|ligt|liggen|lag|lagen|zit|zitten|zat|zaten|word|wordt|worden|werd|werden|blijf|blijft|blijven|bleef|bleven|leer|leert|leren|leerde|geleerd|oefen|oefent|oefenen|oefende|geoefend|volg|volgt|volgen|volgde|gevolgd|spreek|spreekt|spreken|sprak|gesproken|praat|praten|praatte|gepraat|schrijf|schrijft|schrijven|schreef|geschreven|lees|leest|lezen|las|gelezen|luister|luistert|luisteren|luisterde|vind|vindt|vinden|vond|vonden|gevonden|werk|werkt|werken|werkte|gewerkt|woon|woont|wonen|woonde|gewoond|wacht|wachten|wachtte|gewacht|krijg|krijgt|krijgen|kreeg|gekregen|gebruik|gebruikt|gebruiken|gebruikte|kijk|kijkt|kijken|keek|nakijk|nakijkt|nakijken|zie|ziet|zien|zag|zagen|hoor|hoort|horen|hoorde|weet|weten|wist|help|helpt|helpen|hielp|geholpen|koop|koopt|kopen|kocht|gekocht|betaal|betaalt|betalen|betaalde|mis|mist|missen|miste|begin|begint|beginnen|begon|begonnen|stop|stopt|stoppen|stopte|maak|maakt|maken|maakte|gemaakt|neem|neemt|nemen|nam|genomen|overnemen|overneemt|hou|houd|houdt|houden|hield|probeer|probeert|proberen|probeerde|studeer|studeert|studeren|studeerde|ken|kent|kennen|kende|bak|bakt|bakken|bakte|bakten|speel|speelt|spelen|speelde|speelden|gespeeld|dans|danst|dansen|danste|gedanst|fiets|fietst|fietsen|fietste|gefietst|wandel|wandelt|wandelen|wandelde|gewandeld|zwem|zwemt|zwemmen|zwom|gezwommen|duik|duikt|duiken|dook|win|wint|winnen|won|gewonnen|verlies|verliest|verliezen|verloor|loop|loopt|lopen|liep|gelopen|ren|rent|rennen|rende|spring|springt|springen|sprong|rij|rijd|rijdt|rijden|reed|gereden|autorijden|meerijd|meerijdt|meerijden|vlieg|vliegt|vliegen|vloog|vaar|vaart|varen|voer|eet|eten|at|aten|gegeten|drink|drinkt|drinken|dronk|gedronken|slaap|slaapt|slapen|sliep|geslapen|bel|belt|bellen|belde|gebeld|stuur|stuurt|sturen|stuurde|gestuurd|vraag|vraagt|vragen|vroeg|gevraagd|geef|geeft|geven|gaf|gegeven|val|valt|vallen|viel|gevallen|inval|invalt|invallen|breek|breekt|breken|brak|gebroken|verstuik|verstuikt|verstuikte|stinkt|lekt|lekken|ontbreekt|ontbreken|kook|kookt|koken|kookte|gekookt|reis|reist|reizen|reisde|gereisd|vier|viert|vieren|vierde|gevierd|draag|draagt|dragen|droeg|gedragen|verhuis|verhuist|verhuizen|verhuisde|verhuisd|schijn|schijnt|schijnen|regen|regent|regenen|waai|waait|waaien|waaide|sneeuw|sneeuwt|sneeuwen|bloei|bloeit|bloeien|nodig|nodigt|nodigen|uitgenodigd|bedank|bedankt|bedanken|feliciteer|feliciteert|feliciteren|gefeliciteerd|solliciteer|solliciteert|solliciteren|verzet|verzetten|ruil|ruilt|ruilen|haal|haalt|halen|haalde|gehaald|inhalen|ophalen|opzeg|opzeggen|zet|zetten|leg|legt|leggen|legde|gelegd|pak|pakt|pakken|pakte|gepakt|breng|brengt|brengen|bracht|terugbreng|terugbrengt|terugbrengen|vertrek|vertrekt|vertrekken|vertrok|verzamel|verzamelt|verzamelen|bezoek|bezoekt|bezoeken|bezocht|fotografeer|fotografeert|fotograferen|schilder|schildert|schilderen|geschilderd|teken|tekent|tekenen|tuinier|tuiniert|tuinieren|zing|zingt|zingen|zong|zongen|gezongen|poets|poetst|poetsen|stofzuig|stofzuigt|stofzuigen|wast|wassen|afwassen|sluit|sluiten|sloot|vertel|vertelt|vertellen|vertelde|spijt|bied|biedt|bieden|voel|voelt|voelen|voelde|oppas|oppast|oppassen|past|passen|groei|groeit|groeien|groeide|opgegroeid|herkans|herkanst|herkansen|zoek|zoekt|zoeken|zocht|heet|heten|heette|kost|kosten|kostte|duurt|duren|start|starten|repareer|repareert|repareren|opruimen|ruim|ruimt|vergeet|vergeten|vergat|lukt|lukken|zeg|zegt|zeggen|zei|zeiden|laat|laten|liet|denk|denkt|denken|dacht|gym|gymt|gymmen|trouw|trouwt|trouwen|trouwde|bereik|bereikt|bereiken|schikt|omruilen|bevestig|bevestigt|bevestigen|geniet|genieten|genoot|lach|lacht|lachen|lachte|huil|huilt|huilen|huilde|trek|trekt|trekken|trok|aantrekken|droom|droomt|dromen|droomde|verkoop|verkoopt|verkopen|verkocht|huur|huurt|huren|huurde|leen|leent|lenen|leende|geleend|hoef|hoeft|hoeven|hoefde|hang|hangt|hangen|ophangen|opgehangen|steel|steelt|stelen|stal|gestolen|klopt|kloppen|controleer|controleert|controleren|vervang|vervangt|vervangen|schenk|schenkt|schenken|mail|mailt|mailen)\b/i;
+  const DUTCH_VERB_RE = /\b(ben|bent|is|zijn|was|waren|heb|hebt|heeft|hebben|had|hadden|kan|kunt|kunnen|kon|konden|wil|wilt|willen|wilde|wilden|moet|moeten|moest|moesten|mag|mogen|mocht|zal|zult|zullen|zou|zouden|ga|gaat|gaan|ging|gingen|kom|komt|komen|kwam|kwamen|doe|doet|doen|deed|deden|sta|staat|staan|stond|stonden|lig|ligt|liggen|lag|lagen|zit|zitten|zat|zaten|word|wordt|worden|werd|werden|blijf|blijft|blijven|bleef|bleven|leer|leert|leren|leerde|geleerd|oefen|oefent|oefenen|oefende|geoefend|volg|volgt|volgen|volgde|gevolgd|spreek|spreekt|spreken|sprak|gesproken|praat|praten|praatte|gepraat|schrijf|schrijft|schrijven|schreef|geschreven|lees|leest|lezen|las|lazen|gelezen|luister|luistert|luisteren|luisterde|vind|vindt|vinden|vond|vonden|gevonden|werk|werkt|werken|werkte|gewerkt|woon|woont|wonen|woonde|gewoond|wacht|wachten|wachtte|gewacht|krijg|krijgt|krijgen|kreeg|gekregen|gebruik|gebruikt|gebruiken|gebruikte|kijk|kijkt|kijken|keek|bekijk|bekijkt|bekijken|bekeek|nakijk|nakijkt|nakijken|zie|ziet|zien|zag|zagen|hoor|hoort|horen|hoorde|weet|weten|wist|help|helpt|helpen|hielp|geholpen|koop|koopt|kopen|kocht|gekocht|betaal|betaalt|betalen|betaalde|mis|mist|missen|miste|begin|begint|beginnen|begon|begonnen|stop|stopt|stoppen|stopte|maak|maakt|maken|maakte|gemaakt|schoonmaak|schoonmaakt|schoonmaken|neem|neemt|nemen|nam|genomen|overnemen|overneemt|hou|houd|houdt|houden|hield|hielden|probeer|probeert|proberen|probeerde|studeer|studeert|studeren|studeerde|ken|kent|kennen|kende|bak|bakt|bakken|bakte|bakten|speel|speelt|spelen|speelde|speelden|gespeeld|dans|danst|dansen|danste|gedanst|fiets|fietst|fietsen|fietste|gefietst|wandel|wandelt|wandelen|wandelde|gewandeld|zwem|zwemt|zwemmen|zwom|zwommen|gezwommen|duik|duikt|duiken|dook|win|wint|winnen|won|gewonnen|verlies|verliest|verliezen|verloor|loop|loopt|lopen|liep|gelopen|ren|rent|rennen|rende|spring|springt|springen|sprong|rij|rijd|rijdt|rijden|reed|gereden|autorijden|meerijd|meerijdt|meerijden|vlieg|vliegt|vliegen|vloog|vaar|vaart|varen|voer|eet|eten|at|aten|gegeten|drink|drinkt|drinken|dronk|gedronken|slaap|slaapt|slapen|sliep|geslapen|bel|belt|bellen|belde|gebeld|stuur|stuurt|sturen|stuurde|gestuurd|vraag|vraagt|vragen|vroeg|gevraagd|geef|geeft|geven|gaf|gegeven|val|valt|vallen|viel|gevallen|inval|invalt|invallen|breek|breekt|breken|brak|gebroken|verstuik|verstuikt|verstuikte|stinkt|lekt|lekken|ontbreekt|ontbreken|kook|kookt|koken|kookte|gekookt|reis|reist|reizen|reisde|gereisd|vier|viert|vieren|vierde|gevierd|draag|draagt|dragen|droeg|gedragen|verhuis|verhuist|verhuizen|verhuisde|verhuisd|schijn|schijnt|schijnen|regen|regent|regenen|waai|waait|waaien|waaide|sneeuw|sneeuwt|sneeuwen|bloei|bloeit|bloeien|nodig|nodigt|nodigen|uitgenodigd|bedank|bedankt|bedanken|feliciteer|feliciteert|feliciteren|gefeliciteerd|solliciteer|solliciteert|solliciteren|verzet|verzetten|ruil|ruilt|ruilen|haal|haalt|halen|haalde|gehaald|inhalen|ophalen|opzeg|opzeggen|zet|zetten|leg|legt|leggen|legde|gelegd|pak|pakt|pakken|pakte|gepakt|breng|brengt|brengen|bracht|terugbreng|terugbrengt|terugbrengen|vertrek|vertrekt|vertrekken|vertrok|verzamel|verzamelt|verzamelen|bezoek|bezoekt|bezoeken|bezocht|fotografeer|fotografeert|fotograferen|schilder|schildert|schilderen|geschilderd|teken|tekent|tekenen|tuinier|tuiniert|tuinieren|zing|zingt|zingen|zong|zongen|gezongen|poets|poetst|poetsen|stofzuig|stofzuigt|stofzuigen|dweil|dweilt|dweilen|strijk|strijkt|strijken|was|wast|wassen|afwassen|sluit|sluiten|sloot|vertel|vertelt|vertellen|vertelde|spijt|bied|biedt|bieden|aanbied|aanbiedt|aanbieden|voel|voelt|voelen|voelde|oppas|oppast|oppassen|past|passen|groei|groeit|groeien|groeide|opgegroeid|herkans|herkanst|herkansen|zoek|zoekt|zoeken|zocht|heet|heten|heette|kost|kosten|kostte|duurt|duren|start|starten|repareer|repareert|repareren|opruimen|ruim|ruimt|vergeet|vergeten|vergat|lukt|lukken|zeg|zegt|zeggen|zei|zeiden|laat|laten|liet|denk|denkt|denken|dacht|gym|gymt|gymmen|trouw|trouwt|trouwen|trouwde|bereik|bereikt|bereiken|schikt|omruilen|bevestig|bevestigt|bevestigen|geniet|genieten|genoot|lach|lacht|lachen|lachte|huil|huilt|huilen|huilde|trek|trekt|trekken|trok|aantrekken|droom|droomt|dromen|droomde|verkoop|verkoopt|verkopen|verkocht|huur|huurt|huren|huurde|leen|leent|lenen|leende|geleend|hoef|hoeft|hoeven|hoefde|hang|hangt|hangen|ophangen|opgehangen|steel|steelt|stelen|stal|gestolen|klopt|kloppen|controleer|controleert|controleren|vervang|vervangt|vervangen|schenk|schenkt|schenken|mail|mailt|mailen|reageer|reageert|reageren|reageerde|langskom|langskomt|langskomen|sport|sporten|sportte|gesport|voetbal|voetbalt|voetballen|voetbalde|gevoetbald|tennis|tennist|tennissen|tenniste|getennist|turn|turnt|turnen|turnde|geturnd|hardloop|hardloopt|hardlopen|hardliep)\b/i;
 
   const DUTCH_SUBJECT_PRON_RE = /\b(ik|jij|je|u|hij|zij|ze|wij|we|jullie|het|er)\b/i;
   const DUTCH_FRAGMENT_LEAD_RE = /^(?:de|het|een|mijn|zijn|haar|ons|onze|uw|jouw|hun|als|in|op|met|voor|naar|bij|van|over|door|aan|te|tot|uit|onder|tussen)\b/i;
@@ -134,6 +134,9 @@ window.SchrijvenEvaluator = (function () {
   }
 
   function testBulletCheck(bc, targetText) {
+    if (Array.isArray(bc.allRegex) && bc.allRegex.length) {
+      return bc.allRegex.every((pat) => new RegExp(pat, "i").test(targetText));
+    }
     const posRe = new RegExp(bc.regex, "i");
     if (!bc.antiRegex) return posRe.test(targetText);
     const antiRe = new RegExp(bc.antiRegex, "i");
@@ -515,6 +518,257 @@ window.SchrijvenEvaluator = (function () {
     };
   }
 
+  function evaluateAdvertCleanerTask(text, isRu) {
+    const raw = String(text || "").trim();
+    const selfOfferRe = /\b(ik\s+ben\s+(?:een\s+)?schoonmaak\w*|ik\s+zoek\s+(?:schoonmaak)?werk\b|ik\s+bied\s+mij(?:zelf)?\s+aan\b|ik\s+(?:kan|wil|maak)\b[^.!?]{0,25}\buw\s+huis\b)/i;
+    if (selfOfferRe.test(raw)) {
+      return {
+        hit: false,
+        suffix: isRu
+          ? " — похоже, вы предлагаете свои услуги, а по заданию нужно искать помощника для своего дома (проверьте роль в объявлении)"
+          : " — this reads like offering your own cleaning services, whereas the task asks you to look for someone to clean your home (check the perspective)"
+      };
+    }
+    const seekRe = /\b(zoek\w*|gezocht|nodig|wil\s+graag|vraag\w*)\b/i;
+    const personRe = /\b(schoonmaak\w*|huishoud\w*|hulp|iemand|persoon|interieurverzorg\w*)\b/i;
+    const cleanActRe = /\b(schoonmak\w*|schoonmaak(?:t|te|ten)?|schoon\s+te\s+maken|poets\w*|stofzuig\w*|dweil\w*|opruim\w*|strijk\w*|afwas\w*|afwas\s+(?:te\s+)?doen|ramen\s+(?:te\s+)?(?:was\w*|lap\w*|zemen)|huishoudelijk\w*\s+werk|huishouden\s+(?:doen|helpen|bijhouden))\b|\bmaak\w*\b[^.!?]{0,35}\bschoon\b|\bhoud\w*\b[^.!?]{0,30}\bschoon\b|\bruim\w*\b[^.!?]{0,25}\bop\b|\bwas\w*\b[^.!?]{0,25}\bramen\b/i;
+    if (seekRe.test(raw) && personRe.test(raw) && cleanActRe.test(raw)) {
+      return {
+        hit: true,
+        suffix: isRu
+          ? " — поиск помощника и задача по уборке распознаны (проверьте смысл по эталону)"
+          : " — helper request and cleaning task matched (verify meaning against model answer)"
+      };
+    }
+    if (seekRe.test(raw) && personRe.test(raw)) {
+      return {
+        hit: false,
+        suffix: isRu
+          ? " — укажите конкретную задачу по уборке (например: huis schoonmaken, wc schoonmaken, ramen wassen, stofzuigen)"
+          : " — specify the cleaning task itself (e.g. huis schoonmaken, wc schoonmaken, ramen wassen, stofzuigen)"
+      };
+    }
+    return {
+      hit: false,
+      suffix: isRu
+        ? " — проверьте, написано ли, кого вы ищете и что нужно делать по уборке"
+        : " — check that you state who you are looking for and what cleaning tasks they should do"
+    };
+  }
+
+  function evaluateAdvertDayTime(text, isRu) {
+    const normalized = String(text || "").replace(/\b(\d{1,2})\.(\d{2})\b/g, "$1:$2");
+    const sentences = normalized
+      .replace(/\b(mevr|dhr|mr|dr|bijv|ca|nr|a\.u\.b)\./gi, "$1\u0000")
+      .split(/(?<=[.!?])\s+|\n+/)
+      .map((s) => s.replace(/\u0000/g, ".").trim())
+      .filter(Boolean);
+    const dayRe = /\b(maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)/i;
+    const vagueDayRe = /\b(weekend|doordeweeks)\b/i;
+    const clockTimeRe = /(?:\b\d{1,2}:\d{2}\b|\b(?:om|vanaf|rond|na|voor|tot)\s+(?:\d{1,2}|een|één|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf)(?:\s*uur)?\b|\bhalf\s+(?:een|één|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|\d{1,2})\b|\bkwart\s+(?:voor|over)\b|\bvan\s+(?:\d{1,2}(?::\d{2})?|een|één|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf)\s+tot\s+(?:\d{1,2}(?::\d{2})?|een|één|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf)\b|\btussen\s+\d{1,2}\s+en\s+\d{1,2}\b)/i;
+    const durationOnlyRe = /\b(?:een|één|twee|drie|vier|vijf|zes|paar|\d{1,2})\s+uur\b/i;
+    const isContactOnly = (cl) =>
+      /\b(bel\w*|mail\w*|e-?mail\w*|bereik\w*|contact\w*|app\w*|whatsapp|sms|bericht\w*)\b/i.test(cl)
+      && !/\b(hulp|schoon\w*|kom\w*|werk\w*|poets\w*|stofzuig\w*|dweil\w*|ramen|keuken|badkamer|wc)\b/i.test(cl);
+
+    const workClauses = sentences.filter((cl) => !isContactOnly(cl));
+    const hasDayWork = workClauses.some((cl) => dayRe.test(cl));
+    const hasClockWork = workClauses.some((cl) => clockTimeRe.test(cl));
+    if (hasDayWork && hasClockWork) {
+      return {
+        hit: true,
+        suffix: isRu
+          ? " — день и время начала распознаны (проверьте смысл по эталону)"
+          : " — day and start time matched (verify meaning against model answer)"
+      };
+    }
+    if (!hasDayWork && hasClockWork && workClauses.some((cl) => vagueDayRe.test(cl))) {
+      return {
+        hit: false,
+        suffix: isRu
+          ? " — вместо общих слов («weekend / doordeweeks») укажите конкретный день недели (напр. op vrijdag om 10.00 uur)"
+          : " — instead of general 'weekend / doordeweeks', specify a concrete day of the week (e.g. op vrijdag om 10.00 uur)"
+      };
+    }
+    const contactHasSchedule = sentences.some((cl) => isContactOnly(cl) && (dayRe.test(cl) || clockTimeRe.test(cl)));
+    if (contactHasSchedule) {
+      return {
+        hit: false,
+        suffix: isRu
+          ? " — день/время указаны рядом со звонком или контактом; проверьте, понятно ли, в какой день и во сколько нужна сама уборка"
+          : " — day/time appears only in the contact sentence; check that it is clear which day and start time you want the cleaning help"
+      };
+    }
+    if (hasDayWork && workClauses.some((cl) => durationOnlyRe.test(cl))) {
+      return {
+        hit: false,
+        suffix: isRu
+          ? " — найдена длительность («… uur»), уточните время начала (например: om 10.00 uur или van 9 tot 12)"
+          : " — a duration ('… uur') was found; check whether you stated the start time (e.g. om 10.00 uur or van 9 tot 12)"
+      };
+    }
+    return {
+      hit: false,
+      suffix: isRu
+        ? " — проверьте, указаны ли и день недели, и время начала (напр. op vrijdag om 10.00 uur)"
+        : " — check that you stated both the day and start time (e.g. op vrijdag om 10.00 uur)"
+    };
+  }
+
+  function evaluateWijkkrantBooksSportPast(text, isRu) {
+    const raw = String(text || "").trim();
+    const booksRe = /\b(boek\w*|las|lazen|lezen|gelezen|lees\w*|strip\w*|roman\w*|detectiv\w*|thriller\w*|verha\w*|sprookje\w*|bibliotheek|bieb|tijdschrift\w*|krant\w*|po[eë]zie|gedicht\w*|fictie|literatuur|prentenboek\w*|kinderboek\w*)\b/i;
+    const sportRe = /\b(sport\w*|gesport|voetbal\w*|gevoetbald|zwem\w*|zwom|zwommen|gezwommen|tennis\w*|getennist|badminton|tafeltennis|handbal\w*|honkbal|softbal|rugby|korfbal|fiets\w*|gefietst|wielren\w*|dans\w*|gedanst|ballet|turn\w*|geturnd|hardloop\w*|hardliep|hardlopen|jog\w*|renn\w*|rende|basketbal\w*|volleybal\w*|hockey\w*|judo|karate|taekwondo|boks\w*|kickboks\w*|worstel\w*|scherm\w*|golf|bowling|paardrij\w*|klim\w*|roei\w*|zeil\w*|surf\w*|ski[eë]\w*|snowboard\w*|schaats\w*|skat\w*|skeeler\w*|yoga|fitness|pilates|schaak\w*|schaken|gym\w*|atletiek|bewegen)\b/i;
+    const pastOrChildhoodRe = /\b(als\s+kind|toen\s+ik\s+(?:kind|jong|klein|op\s+school)\s+was|in\s+mijn\s+jeugd|vroeger|op\s+de\s+basisschool|toen|destijds|jaren\s+geleden|las|lazen|deed|deden|speelde|speelden|zwom|zwommen|hield|hielden|vond|vonden|ging|gingen|was|waren|had|hadden|fietste|fietsten|danste|dansten|rende|renden|liep|liepen|sportte|sportten|voetbalde|tenniste|turnde|schaatste|oefende|leerde|keek|keken|mocht|mochten|kon|konden|wilde|wilden|maakte|werkte|woonde)\b|\b(?:heb|hebt|heeft|hebben|ben|bent|is|zijn)\b[^.!?]{0,45}\bge[a-zà-ÿ]{3,}\b/i;
+    const hasBooks = booksRe.test(raw);
+    const hasSport = sportRe.test(raw);
+    const hasPast = pastOrChildhoodRe.test(raw);
+    if (hasBooks && hasSport && hasPast) {
+      return {
+        hit: true,
+        suffix: isRu
+          ? " — темы книг, спорта и детского опыта распознаны (ориентиры «Denk aan» необязательны; сверьтесь с примером)"
+          : " — books, sport, and childhood/past context matched ('Denk aan' prompts are optional; compare with sample)"
+      };
+    }
+    if (hasBooks && hasSport && !hasPast) {
+      return {
+        hit: false,
+        suffix: isRu
+          ? " — упомянуты книги и спорт, но не видно связи с детством/прошлым; проверьте, что рассказываете именно о своём детстве (напр. Als kind / Vroeger / прошедшее время)"
+          : " — books and sport appear, but childhood/past context was not matched; check that you are writing about your childhood (e.g. Als kind / Vroeger / past tense)"
+      };
+    }
+    return {
+      hit: false,
+      suffix: isRu
+        ? " — офлайн не распознаны обе части темы (книги и спорт в детстве); проверьте текст самостоятельно — ориентиры «Denk aan» необязательны"
+        : " — both parts of the theme (childhood books and sport) were not matched offline; self-check your text — 'Denk aan' prompts are optional"
+    };
+  }
+
+  function evaluateLibraryBooksPositive(text, isRu) {
+    const clauses = String(text || "").split(/(?<=[.!?])\s+|\n+|,\s*|\s+\b(?:maar|want|omdat)\b\s+/i).map((s) => s.trim()).filter(Boolean);
+    const bookGenreRe = /\b(boek\w*|roman\w*|detectiv\w*|thriller\w*|fantas\w*|biografi\w*|po[eë]zie|gedicht\w*|verha\w*|strip\w*|kinderboek\w*|kookboek\w*|studieboek\w*|leerboek\w*|reisboek\w*|prentenboek\w*|tijdschrift\w*|krant\w*|nederlands\w*|makkelijk\w*|geschiedenis\w*|dieren|reizen|natuur|wetenschap|cultuur|taal|woordenboek\w*|leesboek\w*|luisterboek\w*)\b/i;
+    const negBooksRe = /\b(geen\s+(?:boek\w*|roman\w*|verha\w*|strip\w*|tijdschrift\w*|krant\w*)|wil\s+geen\b|wil\s+niet\s+lenen|hoef\s+geen\b|leen\s+geen\b|niet\s+lenen\b|niets|niks|nooit)\b/i;
+    const hit = clauses.some((cl) => bookGenreRe.test(cl) && !negBooksRe.test(cl));
+    if (hit) {
+      return {
+        hit: true,
+        suffix: isRu
+          ? " — совпадение найдено (проверьте смысл по эталону)"
+          : " — match found (verify meaning against model answer)"
+      };
+    }
+    return {
+      hit: false,
+      suffix: isRu
+        ? " — укажите, какие именно книги вы хотите брать (отрицание «geen boeken» не отвечает на вопрос)"
+        : " — state which books or genres you want to borrow (negating with 'geen boeken' does not answer the question)"
+    };
+  }
+
+  function evaluateLibrarySatAndReason(text, isRu) {
+    const clauses = String(text || "")
+      .replace(/\b(mevr|dhr|mr|dr|bijv|ca|nr|a\.u\.b)\./gi, "$1\u0000")
+      .split(/(?<=[.!?])\s+|\n+|,\s*(?=(?:want|omdat|maar|dus)\b)|\s+\b(?=(?:want|omdat|maar)\b)/i)
+      .map((s) => s.replace(/\u0000/g, ".").trim())
+      .filter(Boolean);
+    const negSatRe = /\b(niet|geen|nooit)\b/i;
+    const hasSat = clauses.some((cl) => /\bzaterdag\w*\b/i.test(cl) && !negSatRe.test(cl));
+    const reasonCueRe = /\b(want|omdat|daarom|om\s+te)\b|\b(lees|leest|lezen|gelezen|leer|leert|leren|oefen\w*|studer\w*|huiswerk|lenen|boeken|nederlands|taal|goedkoop|goedkoper|duur|rustig|kinderen|zoon|dochter|familie|interessant|hobby|beter|nieuwe\s+woorden|kennis|plezier)\b|\bvind\w*[^.!?]{0,25}\bleuk\b|\bhoud?\s+van\b/i;
+    const hasReason = clauses.some((cl) => reasonCueRe.test(cl));
+    if (hasSat && hasReason) {
+      return {
+        hit: true,
+        suffix: isRu
+          ? " — суббота и причина записи распознаны (проверьте смысл по эталону)"
+          : " — Saturday and reason for joining matched (verify meaning against model answer)"
+      };
+    }
+    if (!hasSat && hasReason) {
+      return {
+        hit: false,
+        suffix: isRu
+          ? " — проверьте день: по условию вы хотите приходить именно в субботу (op zaterdag), а не «в выходные» или с отказом"
+          : " — check the day: the prompt asks for Saturday ('op zaterdag'), not general 'weekend' or a refusal"
+      };
+    }
+    if (hasSat && !hasReason) {
+      return {
+        hit: false,
+        suffix: isRu
+          ? " — день указан, но добавьте короткую причину, почему хотите стать читателем (одного «graag» недостаточно)"
+          : " — the day is stated, but add a short reason why you want to join ('graag' alone does not explain why)"
+      };
+    }
+    return {
+      hit: false,
+      suffix: isRu
+        ? " — проверьте, что в этом поле указаны и суббота (zaterdag), и причина записи в библиотеку"
+        : " — check that this field states both Saturday ('zaterdag') and your reason for joining"
+    };
+  }
+
+  function evaluateAdvertInterestPositive(text, isRu) {
+    const raw = String(text || "").trim();
+    const hasBike = /\b(fiets|damesfiets|advertentie|hij|hem)\b/i.test(raw);
+    const clauses = raw.split(/(?<=[.!?])\s+|\n+|,\s*|\s+\b(?:maar|want|omdat)\b\s+/i).map((s) => s.trim()).filter(Boolean);
+    const interestRe = /\b(interesse\w*|ge[iï]nteresseerd|kopen|overnemen|reageer\w*|reageren)\b/i;
+    const negInterestRe = /\b(geen\s+interesse|niet\s+ge[iï]nteresseerd|geen\b|niet\s+(?:kopen|overnemen)|hoef\b[^.!?]{0,20}\bniet)\b/i;
+    const hit = hasBike && clauses.some((cl) => interestRe.test(cl) && !negInterestRe.test(cl));
+    if (hit) {
+      return {
+        hit: true,
+        suffix: isRu
+          ? " — интерес к велосипеду распознан (проверьте смысл по эталону)"
+          : " — interest in the bicycle matched (verify meaning against model answer)"
+      };
+    }
+    return {
+      hit: false,
+      suffix: isRu
+        ? " — напишите утвердительно, что велосипед вас интересует или вы хотите его купить (отрицание «geen interesse» не подходит)"
+        : " — state positively that you are interested in or want to buy the bicycle ('geen interesse' does not fit)"
+    };
+  }
+
+  function evaluateAdvertViewingTime(text, isRu) {
+    const sentences = String(text || "")
+      .replace(/\b(mevr|dhr|mr|dr|bijv|ca|nr|a\.u\.b)\./gi, "$1\u0000")
+      .split(/(?<=[.!?])\s+|\n+/)
+      .map((s) => s.replace(/\u0000/g, ".").trim())
+      .filter(Boolean);
+    const qFrameRe = /\?|\b(wanneer|welke\s+dag|hoe\s+laat|kan\s+ik|mag\s+ik|schikt|komt\s+het|past\s+het|kunt\s+u|wilt\s+u|is\s+het\s+mogelijk)\b/i;
+    const whenCueRe = /(?:\b(?:wanneer|welke\s+dag|hoe\s+laat|schikt|komt\s+het\s+(?:u\s+)?uit|past\s+het|tijd|afspraak|bent\s+u\s+thuis|maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|morgen|overmorgen|vanochtend|vanmorgen|vanmiddag|vanavond|vandaag|straks|ochtend|middag|avond|deze\s+week|volgende\s+week|weekend)\b|\bom\s+(?:\d{1,2}(?:[.:]\d{2})?|een|één|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf)(?:\s*uur)?\b|\b\d{1,2}[.:]\d{2}\b|\bhalf\s+(?:een|één|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|\d{1,2})\b)/i;
+    const buyerViewRe = /\b(kijk\w*|bekijk\w*|zien|proefrit|afspraak)\b|\b(?:kan|mag|zou|wil)\s+(?:ik|wij|we)\b[^.!?]{0,40}\b(?:kom\w*|langs\w*)\b|\b(?:ik|wij|we)\b[^.!?]{0,30}\b(?:kom\w*|langs\w*)\b/i;
+    const sellerInviteOnly = (s) => /\bkomt\s+u\b/i.test(s) && !/\b(kijk\w*|bekijk\w*|zien|proefrit|kan\s+ik|mag\s+ik|ik\s+kom)\b/i.test(s);
+    const hit = sentences.some((s) => qFrameRe.test(s) && whenCueRe.test(s) && buyerViewRe.test(s) && !sellerInviteOnly(s));
+    if (hit) {
+      return {
+        hit: true,
+        suffix: isRu
+          ? " — вопрос о времени просмотра распознан (проверьте смысл по эталону)"
+          : " — viewing-time question matched (verify meaning against model answer)"
+      };
+    }
+    const askedViewWithoutTime = sentences.some((s) => qFrameRe.test(s) && buyerViewRe.test(s) && !whenCueRe.test(s) && !sellerInviteOnly(s));
+    if (askedViewWithoutTime) {
+      return {
+        hit: false,
+        suffix: isRu
+          ? " — добавьте вопрос о времени/дне просмотра (напр. Wanneer kan ik komen kijken? / Kan ik zaterdag langskomen?)"
+          : " — also ask WHEN you can come look (e.g. Wanneer kan ik komen kijken? / Kan ik zaterdag langskomen?)"
+      };
+    }
+    return {
+      hit: false,
+      suffix: isRu
+        ? " — проверьте, спросили ли вы, когда можно прийти посмотреть велосипед"
+        : " — check whether you asked when you can come look at the bicycle"
+    };
+  }
+
   function validateFormField(field, value, lang) {
     const isRu = resolveLang(lang) === "ru";
     const v = String(value || "").trim();
@@ -694,6 +948,24 @@ window.SchrijvenEvaluator = (function () {
           });
           continue;
         }
+        if (bc.checkType === "libraryBooksPositive") {
+          const bRes = evaluateLibraryBooksPositive(targetText, isRu);
+          if (bRes.hit) bulletHits++;
+          checks.push({
+            level: bRes.hit ? "ok" : "warn",
+            text: `${bRes.hit ? "✓" : "?"} ${bcLabel}${bRes.suffix}`
+          });
+          continue;
+        }
+        if (bc.checkType === "librarySatAndReason") {
+          const bRes = evaluateLibrarySatAndReason(targetText, isRu);
+          if (bRes.hit) bulletHits++;
+          checks.push({
+            level: bRes.hit ? "ok" : "warn",
+            text: `${bRes.hit ? "✓" : "?"} ${bcLabel}${bRes.suffix}`
+          });
+          continue;
+        }
         const hit = testBulletCheck(bc, targetText);
         if (hit) bulletHits++;
         checks.push({
@@ -776,6 +1048,51 @@ window.SchrijvenEvaluator = (function () {
         bulletCheckItems.push({
           level: dRes.hit ? "ok" : "warn",
           text: `${dRes.hit ? "✓" : "?"} ${bcLabel}${dRes.suffix}`
+        });
+        continue;
+      }
+      if (bc.checkType === "advertCleanerTask") {
+        const aRes = evaluateAdvertCleanerTask(text, isRu);
+        if (aRes.hit) bulletHits++;
+        bulletCheckItems.push({
+          level: aRes.hit ? "ok" : "warn",
+          text: `${aRes.hit ? "✓" : "?"} ${bcLabel}${aRes.suffix}`
+        });
+        continue;
+      }
+      if (bc.checkType === "advertDayTime") {
+        const aRes = evaluateAdvertDayTime(text, isRu);
+        if (aRes.hit) bulletHits++;
+        bulletCheckItems.push({
+          level: aRes.hit ? "ok" : "warn",
+          text: `${aRes.hit ? "✓" : "?"} ${bcLabel}${aRes.suffix}`
+        });
+        continue;
+      }
+      if (bc.checkType === "wijkkrantBooksSportPast") {
+        const wRes = evaluateWijkkrantBooksSportPast(text, isRu);
+        if (wRes.hit) bulletHits++;
+        bulletCheckItems.push({
+          level: wRes.hit ? "ok" : "warn",
+          text: `${wRes.hit ? "✓" : "?"} ${bcLabel}${wRes.suffix}`
+        });
+        continue;
+      }
+      if (bc.checkType === "advertInterestPositive") {
+        const iRes = evaluateAdvertInterestPositive(text, isRu);
+        if (iRes.hit) bulletHits++;
+        bulletCheckItems.push({
+          level: iRes.hit ? "ok" : "warn",
+          text: `${iRes.hit ? "✓" : "?"} ${bcLabel}${iRes.suffix}`
+        });
+        continue;
+      }
+      if (bc.checkType === "advertViewingTime") {
+        const vRes = evaluateAdvertViewingTime(text, isRu);
+        if (vRes.hit) bulletHits++;
+        bulletCheckItems.push({
+          level: vRes.hit ? "ok" : "warn",
+          text: `${vRes.hit ? "✓" : "?"} ${bcLabel}${vRes.suffix}`
         });
         continue;
       }
@@ -1015,6 +1332,7 @@ window.SchrijvenEvaluator = (function () {
     const parts = [];
     if (task.emailMeta) parts.push(`[${sheetLabel}: ${task.emailMeta.salutation}]`);
     if (task.noteMeta) parts.push(`[${sheetLabel}: ${task.noteMeta.salutation}]`);
+    if (task.type === "advert" && task.leadInNl) parts.push(`[${sheetLabel}: ${task.leadInNl}]`);
     parts.push(String(answer?.text || emptyLabel).trim());
     if (task.emailMeta) parts.push(`[${sigLabel} "${task.emailMeta.closing}"]: ${answer?.signature || missingSig}`);
     if (task.noteMeta) parts.push(`[${sigLabel} "${task.noteMeta.closing}"]: ${answer?.signature || missingSig}`);
@@ -1051,6 +1369,12 @@ window.SchrijvenEvaluator = (function () {
           ? `Приветствие («${sheetMeta.salutation || ""}») и заключительная фраза («${sheetMeta.closing || ""}») УЖЕ напечатаны на бланке — НЕ снижай балл и не делай замечание, что кандидат не написал их заново.`
           : `The salutation ("${sheetMeta.salutation || ""}") and closing ("${sheetMeta.closing || ""}") are ALREADY pre-printed on the exam sheet — do NOT deduct points or advise the candidate to add them.`
       );
+    } else if (task.type === "advert") {
+      notes.push(
+        isRu
+          ? `Формат: короткое объявление на доску объявлений (Advertentie)${task.leadInNl ? ` с напечатанным заголовком «${task.leadInNl}»` : ""}. Приветствие, прощание и подпись как в письме НЕ требуются — не снижай балл за их отсутствие.`
+          : `Format: short bulletin-board advertisement (Advertentie)${task.leadInNl ? ` with pre-printed heading "${task.leadInNl}"` : ""}. An email greeting, closing, or formal signature is NOT required — do not deduct points for omitting them.`
+      );
     }
     if (task.aiCriteriaNote) {
       notes.push(isRu ? `Дополнительные критерии проверки: ${task.aiCriteriaNote}` : `Specific evaluation criteria: ${task.aiCriteriaNote}`);
@@ -1066,18 +1390,24 @@ window.SchrijvenEvaluator = (function () {
     const extraNotes = buildFieldConstraintsNote(task, isRu);
 
     const isOptional = !!task.optionalPrompts;
+    const isAdvert = task.type === "advert";
+    const isWijk = task.type === "wijkkrant";
     if (isRu) {
+      const cohNoteRu = isAdvert
+        ? "связки и логика текста; приветствие, прощание и подпись НЕ требуются"
+        : (isWijk ? "связки и логика текста" : "связки, логика, подпись");
+      const textLabelRu = isAdvert ? "ОБЪЯВЛЕНИЯ" : "ПИСЬМА/ТЕКСТА";
       const rubric = isForm
         ? `Таблица критериев по модели DUO (Beoordelingsmodel) для ФОРМУЛЯРА (макс. 7 баллов):
 - Adequaatheid / begrijpelijkheid: 0–3 (если 0 -> всё задание = 0 по правилу Preconditie!)
 - Spelling: 0–2
 - Woordgebruik: 0–2`
-        : `Таблица критериев по модели DUO (Beoordelingsmodel) для ПИСЬМА/ТЕКСТА (макс. 10 баллов):
+        : `Таблица критериев по модели DUO (Beoordelingsmodel) для ${textLabelRu} (макс. 10 баллов):
 - Adequaatheid / begrijpelijkheid: 0–3 (${isOptional ? "раскрыта ли тема и есть ли минимум 3 полных предложения?" : "выполнены ли все пункты задания?"} если 0 -> всё задание = 0!)
 - Grammaticale correctheid: 0–2 (уровень A2: базовый порядок слов, глаголы)
 - Spelling en interpunctie: 0–2 (орфография, заглавные буквы, точки)
 - Woordgebruik: 0–2 (уместные слова A2 и тон)
-- Coherentie: 0–1 (связки, логика, подпись)`;
+- Coherentie: 0–1 (${cohNoteRu})`;
 
       const picNote = task.pictures?.length ? `\nНа картинках задания изображено: ${task.pictures.join(", ")}.` : "";
       const bulletsSectionRu = bullets
@@ -1108,17 +1438,21 @@ ${item2Ru}
 4. Вердикт: соответствует ли ответ уровню Schrijven A2 или нужна доработка.`;
     }
 
+    const cohNoteEn = isAdvert
+      ? "linking words and text logic; greeting, closing, and signature are NOT required"
+      : (isWijk ? "linking words and text logic" : "linking words, logic, signature");
+    const textLabelEn = isAdvert ? "ADVERTISEMENT" : "EMAIL / TEXT";
     const rubricEn = isForm
       ? `DUO-style Beoordelingsmodel rubric for a FORM (max 7 points):
 - Adequaatheid / begrijpelijkheid: 0–3 (if 0 -> entire task = 0 under the Preconditie rule!)
 - Spelling: 0–2
 - Woordgebruik: 0–2`
-      : `DUO-style Beoordelingsmodel rubric for an EMAIL / TEXT (max 10 points):
+      : `DUO-style Beoordelingsmodel rubric for an ${textLabelEn} (max 10 points):
 - Adequaatheid / begrijpelijkheid: 0–3 (${isOptional ? "is the topic covered in at least 3 full sentences?" : "are all required points covered?"} if 0 -> entire task = 0!)
 - Grammaticale correctheid: 0–2 (A2 level: basic word order, verbs)
 - Spelling en interpunctie: 0–2 (spelling, capital letters, punctuation)
 - Woordgebruik: 0–2 (appropriate A2 vocabulary and tone)
-- Coherentie: 0–1 (linking words, logic, signature)`;
+- Coherentie: 0–1 (${cohNoteEn})`;
 
     const picNoteEn = task.pictures?.length ? `\nVisuals shown in the task: ${task.pictures.join(", ")}.` : "";
     const bulletsSectionEn = bullets

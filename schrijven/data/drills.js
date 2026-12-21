@@ -313,7 +313,7 @@ window.SCHRIJVEN_PHRASES = [
         noteRu: "В тренировке используйте вымышленный номер телефона; вариант с почтой: U kunt mij ook een e-mail sturen.",
         noteEn: "Use a fictional phone number while practicing; email option: U kunt mij ook een e-mail sturen.",
         tone: "u",
-        formats: ["email", "note"],
+        formats: ["email", "note", "advert"],
         tasks: ["10.4", "11.4"]
       }
     ]
@@ -1048,6 +1048,30 @@ window.SCHRIJVEN_PHRASES = [
         tone: "u",
         formats: ["form"],
         tasks: ["13.3"]
+      },
+      {
+        id: "p65b",
+        nl: "Ik wil graag makkelijke Nederlandse boeken lenen.",
+        speakNl: "Ik wil graag makkelijke Nederlandse boeken lenen.",
+        ru: "Я хотел(а) бы брать простые книги на нидерландском.",
+        en: "I would like to borrow easy Dutch books.",
+        noteRu: "Ответ для поля о выборе книг в анкете библиотеки; можно также назвать жанр (romans, detectives, kookboeken).",
+        noteEn: "Answer for the book-choice field on a library form; you can also name a genre (romans, detectives, kookboeken).",
+        tone: "neutral",
+        formats: ["form"],
+        tasks: ["14.3"]
+      },
+      {
+        id: "p65c",
+        nl: "Ik wil op zaterdag komen. Ik wil lid worden, want ik lees graag.",
+        speakNl: "Ik wil op zaterdag komen. Ik wil lid worden, want ik lees graag.",
+        ru: "Я хочу приходить по субботам. Я хочу стать читателем, потому что люблю читать.",
+        en: "I want to come on Saturday. I want to become a member because I enjoy reading.",
+        noteRu: "Закрывает оба вопроса последнего поля анкеты библиотеки: конкретный день (zaterdag) и причину записи.",
+        noteEn: "Answers both questions in the final field of the library form: the specific day (zaterdag) and your reason for joining.",
+        tone: "neutral",
+        formats: ["form"],
+        tasks: ["14.3"]
       }
     ]
   },
@@ -1290,13 +1314,104 @@ window.SCHRIJVEN_PHRASES = [
         tone: "neutral",
         formats: ["wijkkrant"],
         tasks: ["7.2"]
+      },
+      {
+        id: "p82c",
+        nl: "Als kind las ik graag boeken en zwom ik vaak.",
+        speakNl: "Als kind las ik graag boeken en zwom ik vaak.",
+        ru: "В детстве я любил(а) читать книги и часто плавал(а).",
+        en: "As a child, I enjoyed reading and often went swimming.",
+        noteRu: "Прошедшее время для заметки о книгах и спорте; отрицательный ответ тоже верен: Ik las niet graag boeken en ik deed vroeger niet aan sport.",
+        noteEn: "Past tense for writing about childhood books and sport; negative answers are also valid: Ik las niet graag boeken en ik deed vroeger niet aan sport.",
+        tone: "neutral",
+        formats: ["wijkkrant"],
+        tasks: ["14.2"]
+      }
+    ]
+  },
+  {
+    id: "adverts",
+    group: "11. Объявления (Advertenties) и отклик на объявление",
+    groupEn: "11. Advertisements (Advertenties) & replying to an ad",
+    items: [
+      {
+        id: "p88",
+        nl: "Ik zoek iemand die mijn huis schoonmaakt.",
+        speakNl: "Ik zoek iemand die mijn huis schoonmaakt.",
+        ru: "Я ищу человека, который будет убирать мой дом.",
+        en: "I am looking for someone who cleans my house.",
+        noteRu: "В объявлении на доске приветствие и подпись не нужны; вариант: Ik zoek een schoonmaakhulp voor mijn huis. U maakt de keuken schoon.",
+        noteEn: "A bulletin-board ad needs no greeting or signature; alternative: Ik zoek een schoonmaakhulp voor mijn huis. U maakt de keuken schoon.",
+        tone: "neutral",
+        formats: ["advert"],
+        tasks: ["14.1"]
+      },
+      {
+        id: "p88b",
+        nl: "Ik heb elke vrijdag om tien uur hulp nodig.",
+        speakNl: "Ik heb elke vrijdag om tien uur hulp nodig.",
+        ru: "Мне нужна помощь каждую пятницу в десять часов.",
+        en: "I need help every Friday at ten o'clock.",
+        noteRu: "Указывает и день недели, и время начала (om tien uur / om 10.00 uur); просто «drie uur» — это длительность, а не время начала.",
+        noteEn: "States both the day and start time (om tien uur / om 10.00 uur); plain 'drie uur' is a duration rather than a start time.",
+        tone: "neutral",
+        formats: ["advert"],
+        tasks: ["14.1"]
+      },
+      {
+        id: "p89",
+        nl: "Ik bied een goede damesfiets aan.",
+        speakNl: "Ik bied een goede damesfiets aan.",
+        ru: "Я предлагаю (продаю) хороший женский велосипед.",
+        en: "I am offering a good women's bicycle.",
+        noteRu: "Разделяемый глагол «aanbieden» для объявлений о продаже или услуге (также: Te koop: een goede fiets. / Ik verkoop mijn fiets.).",
+        noteEn: "Separable verb 'aanbieden' for selling or offering a service (also: Te koop: een goede fiets. / Ik verkoop mijn fiets.).",
+        tone: "neutral",
+        formats: ["advert"],
+        tasks: []
+      },
+      {
+        id: "p90",
+        nl: "Heeft u interesse? U kunt mij bellen op 06-12345678.",
+        speakNl: "Heeft u interesse? U kunt mij bellen op nul zes, een twee drie vier vijf zes zeven acht.",
+        ru: "Вас это интересует? Вы можете позвонить мне по номеру 06-12345678.",
+        en: "Are you interested? You can call me on 06-12345678.",
+        noteRu: "Концовка объявления с вымышленным номером; вариант с почтой: U kunt mij mailen op anna@voorbeeld.nl.",
+        noteEn: "Ad closing with a fictional phone number; email option: U kunt mij mailen op anna@voorbeeld.nl.",
+        tone: "u",
+        formats: ["advert"],
+        tasks: ["14.1"]
+      },
+      {
+        id: "p91",
+        nl: "Ik heb uw advertentie gezien en ik heb interesse in de fiets.",
+        speakNl: "Ik heb uw advertentie gezien en ik heb interesse in de fiets.",
+        ru: "Я видел(а) Ваше объявление, и меня интересует этот велосипед.",
+        en: "I saw your advertisement and I am interested in the bicycle.",
+        noteRu: "Начало письма в ответ на объявление; короче: Ik wil uw fiets graag kopen.",
+        noteEn: "Opener when replying to an ad; shorter: Ik wil uw fiets graag kopen.",
+        tone: "u",
+        formats: ["email"],
+        tasks: ["14.4"]
+      },
+      {
+        id: "p92",
+        nl: "Hoeveel kost de fiets? Wanneer kan ik komen kijken?",
+        speakNl: "Hoeveel kost de fiets? Wanneer kan ik komen kijken?",
+        ru: "Сколько стоит велосипед? Когда я могу прийти посмотреть?",
+        en: "How much does the bicycle cost? When can I come have a look?",
+        noteRu: "Два отдельных вопроса о цене и времени просмотра; вариант про цену: Wat is de prijs van de fiets?",
+        noteEn: "Two separate questions for price and viewing time; price option: Wat is de prijs van de fiets?",
+        tone: "u",
+        formats: ["email"],
+        tasks: ["14.4"]
       }
     ]
   },
   {
     id: "linking",
-    group: "11. Как связать предложения",
-    groupEn: "11. Linking sentences",
+    group: "12. Как связать предложения",
+    groupEn: "12. Linking sentences",
     items: [
       {
         id: "p83",

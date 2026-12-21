@@ -244,7 +244,7 @@
   };
 
   const TAB_VIEWS = new Set(["phrases", "drills", "guide"]);
-  const SPIEKBRIEF_PDF_VER = "20261219d";
+  const SPIEKBRIEF_PDF_VER = "20261221d";
 
   function esc(str) {
     return String(str || "")
@@ -561,6 +561,12 @@
             <p>____________________________</p>
           </div>
         </div>`;
+      } else if (tk.type === "advert") {
+        body = `<div class="print-box">
+          <div class="print-box-top">
+            <p style="font-size:11pt; font-weight:700; border-bottom:1px solid #000; padding-bottom:2mm; margin-bottom:4mm;">${esc(tk.leadInNl || "Advertentie")}</p>
+          </div>
+        </div>`;
       } else {
         body = `<p><strong>${esc(tk.leadInNl || "")}</strong></p><div class="print-box"></div>`;
       }
@@ -568,7 +574,7 @@
       pagesHtml.push(`<div class="print-page">
         <div style="font-size:10pt; color:#444; margin-bottom:2mm;">Opdracht ${idx + 1} van 4</div>
         <h3 style="margin:0 0 3mm;">${esc(tk.titleNl)}</h3>
-        <p style="margin:0 0 3mm;">${esc(tk.contextNl)}</p>
+        <p style="margin:0 0 3mm; white-space:pre-line;">${esc(tk.contextNl)}</p>
         ${pics}
         ${bulletsAndInstrHtml}
         ${body}
@@ -685,7 +691,7 @@
       const badge = last
         ? `<span class="tag ${last.percent >= 65 ? "tag-green" : "tag-red"}">${last.percent >= 65 ? "≥ 65% ✓" : t("NEEDS WORK", "ПОДТЯНУТЬ")} • ${last.percent}%</span>`
         : "";
-      const typesLine = ex.tasks.map((tk, i) => `${i + 1}. ${tk.type === "form" ? "Formulier" : tk.type === "wijkkrant" ? "Wijkkrant" : tk.type === "note" ? "Briefje" : "E-mail"}`).join(" • ");
+      const typesLine = ex.tasks.map((tk, i) => `${i + 1}. ${tk.type === "form" ? "Formulier" : tk.type === "wijkkrant" ? "Wijkkrant" : tk.type === "note" ? "Briefje" : tk.type === "advert" ? "Advertentie" : "E-mail"}`).join(" • ");
       return `
         <div class="card">
           ${badge || saved ? `<div class="card-meta-row">${badge}<span>${saved ? t("Draft", "Черновик") : ""}</span></div>` : ""}
@@ -950,7 +956,7 @@
         hasAnswer(s.answers[tk.id]) ? "answered" : "",
         hasScore ? ((te.total / te.max) >= 0.65 ? "graded-ok" : "graded-err") : ""
       ].join(" ");
-      const typeLabel = tk.type === "form" ? "Formulier" : tk.type === "wijkkrant" ? "Wijkkrant" : tk.type === "note" ? "Briefje" : "E-mail";
+      const typeLabel = tk.type === "form" ? "Formulier" : tk.type === "wijkkrant" ? "Wijkkrant" : tk.type === "note" ? "Briefje" : tk.type === "advert" ? "Advertentie" : "E-mail";
       const pillTag = hasScore
         ? `<span class="tag ${(te.total / te.max) >= 0.65 ? "tag-green" : "tag-red"}">${te.total}/${te.max}</span>`
         : te
@@ -1053,6 +1059,19 @@
                 aria-label="${esc(t("Your name (signature)", "Ваше имя (подпись)"))}"
                 placeholder="${esc(t("Uw naam (enter your name)", "Uw naam (допишите имя)"))}" spellcheck="false" autocomplete="off" />
             </div>
+          </div>
+        </div>
+      `;
+    } else if (task.type === "advert") {
+      surfaceHtml = `
+        <div class="duo-email-frame">
+          <div class="duo-email-bar" style="background:#b45309;"><span>📌 Advertentie (Prikbord)</span><span>Opdracht ${s.index + 1}</span></div>
+          <div class="duo-email-body">
+            ${task.leadInNl ? `<div class="duo-fixed-line">${esc(task.leadInNl)}</div>` : ""}
+            <textarea id="main-writer" class="write-textarea" data-main-text="1"
+              aria-label="${esc(t("Your Dutch advertisement answer", "Ваш ответ на нидерландском (объявление)"))}"
+              placeholder="${esc(t("Schrijf hier uw advertentie in hele zinnen (no greeting or signature needed)...", "Schrijf hier uw advertentie in hele zinnen (приветствие и подпись не требуются)..."))}"
+              spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off">${esc(ans.text)}</textarea>
           </div>
         </div>
       `;
@@ -1332,7 +1351,8 @@
       email: t("Email", "Письмо"),
       note: t("Note", "Записка"),
       form: t("Form", "Анкета"),
-      wijkkrant: t("Wijkkrant", "Газета")
+      wijkkrant: t("Wijkkrant", "Газета"),
+      advert: t("Advert", "Объявление")
     };
     return map[fmt] || fmt;
   }
@@ -1349,7 +1369,7 @@
 
   function getFilteredPhraseGroups() {
     const q = (ui.phrasesQuery || "").trim().toLowerCase();
-    const isExactTaskQuery = /^(?:[1-9]|1[0-3])\.[1-4]$/.test(q);
+    const isExactTaskQuery = /^(?:[1-9]|[1-9]\d)\.[1-4]$/.test(q);
     const grp = ui.phrasesGroup || "";
     const fmt = ui.phrasesFormat || "";
     let totalAll = 0;
@@ -1469,7 +1489,8 @@
       { id: "email", label: t("Email", "Письмо") },
       { id: "note", label: t("Note", "Записка") },
       { id: "form", label: t("Form", "Анкета") },
-      { id: "wijkkrant", label: t("Wijkkrant", "Газета") }
+      { id: "wijkkrant", label: t("Wijkkrant", "Газета") },
+      { id: "advert", label: t("Advert", "Объявление") }
     ];
 
     return `
@@ -1494,8 +1515,8 @@
             <div>
               <strong>${t("Pre-printed greetings & closings (emails & notes)", "Приветствие и прощание на бланке (письма и записки)")}</strong>
               <p>${t(
-                "All 22 emails and 8 notes in the trainer already print the greeting (e.g. <span lang=\"nl\">Beste mevrouw De Vries,</span> / <span lang=\"nl\">Beste meneer/mevrouw,</span> / <span lang=\"nl\">Beste buren,</span> / <span lang=\"nl\">Hoi Sanne,</span>) and closing (<span lang=\"nl\">Met vriendelijke groet,</span> / <span lang=\"nl\">Groetjes,</span>). Write only the body text and put your name on a new line in the signature field.",
-                "Во всех 22 письмах и 8 записках тренажёра приветствие (<span lang=\"nl\">Beste mevrouw De Vries,</span> / <span lang=\"nl\">Beste meneer/mevrouw,</span> / <span lang=\"nl\">Beste buren,</span> / <span lang=\"nl\">Hoi Sanne,</span>) и прощание (<span lang=\"nl\">Met vriendelijke groet,</span> / <span lang=\"nl\">Groetjes,</span> — это именно прощание, не приветствие) уже напечатаны. Впишите основной текст, а имя — с новой строки в поле подписи."
+                "All 23 emails and 8 notes in the trainer already print the greeting (e.g. <span lang=\"nl\">Beste mevrouw De Vries,</span> / <span lang=\"nl\">Beste meneer/mevrouw,</span> / <span lang=\"nl\">Beste buren,</span> / <span lang=\"nl\">Hoi Sanne,</span>) and closing (<span lang=\"nl\">Met vriendelijke groet,</span> / <span lang=\"nl\">Groetjes,</span>). Write only the body text and put your name on a new line in the signature field.",
+                "Во всех 23 письмах и 8 записках тренажёра приветствие (<span lang=\"nl\">Beste mevrouw De Vries,</span> / <span lang=\"nl\">Beste meneer/mevrouw,</span> / <span lang=\"nl\">Beste buren,</span> / <span lang=\"nl\">Hoi Sanne,</span>) и прощание (<span lang=\"nl\">Met vriendelijke groet,</span> / <span lang=\"nl\">Groetjes,</span> — это именно прощание, не приветствие) уже напечатаны. Впишите основной текст, а имя — с новой строки в поле подписи."
               )}</p>
             </div>
             <div>
@@ -1506,10 +1527,10 @@
               )}</p>
             </div>
             <div>
-              <strong>${t("Forms (12) & Wijkkrant (10)", "Формуляры (12) и Wijkkrant (10)")}</strong>
+              <strong>${t("Forms (13), Wijkkrant (11) & Advert (1)", "Формуляры (13), Wijkkrant (11) и Объявление (1)")}</strong>
               <p>${t(
-                "In forms (Formulier), answer each field separately (personal details, checkbox/radio, short description, number format); forms have no separate Coherentie score. In Wijkkrant, write at least 3 full sentences on the topic — the <span lang=\"nl\">Denk aan</span> questions are optional ideas.",
-                "В формулярах заполняйте каждое поле отдельно (данные, выбор, короткое описание, сумма в формате бланка); отдельного критерия Coherentie у формуляров нет. В Wijkkrant напишите минимум 3 полных предложения по теме — вопросы под <span lang=\"nl\">Denk aan</span> необязательны."
+                "In forms (Formulier), answer each field separately (personal details, checkbox/radio, short description, number format); forms have no separate Coherentie score. In Wijkkrant, write at least 3 full sentences on the topic — the <span lang=\"nl\">Denk aan</span> questions are optional ideas. In a bulletin-board advert (Advertentie), no email greeting or signature is needed.",
+                "В формулярах заполняйте каждое поле отдельно (данные, выбор, короткое описание, сумма в формате бланка); отдельного критерия Coherentie у формуляров нет. В Wijkkrant напишите минимум 3 полных предложения по теме — вопросы под <span lang=\"nl\">Denk aan</span> необязательны. В объявлении на доске (Advertentie) приветствие и подпись как в письме не нужны."
               )}</p>
             </div>
           </div>
@@ -1567,14 +1588,14 @@
             <h3 style="margin:0;">${t("Preconditie: the 'Zero Rule'", "Preconditie: «Правило нуля»")}</h3>
             <p style="margin:0; font-size:0.9rem; color:var(--ink-2);">
               ${t(
-                "If <b>Adequaatheid</b> receives <b>0 points</b> (the text is unreadable, off-topic, or misses the core task), then <b>ALL other criteria automatically drop to 0</b> (0/10 or 0/7). Cover every required point in emails, notes, and forms. In <b>Wijkkrant</b>, write at least three complete sentences on the topic — the questions under <i>Denk aan</i> are suggestions, and you can use your own ideas.",
-                "Если критерий <b>Adequaatheid</b> получает <b>0 баллов</b> (текст нечитаем, написан не по теме или не выполняет суть задания), то <b>ВСЕ остальные критерии автоматически обнуляются</b> (0/10 или 0/7). Закрывайте каждый обязательный пункт в письмах, записках и анкетах. В <b>Wijkkrant</b> напишите по теме минимум три полных предложения: вопросы под <i>Denk aan</i> дают идеи, можно выбрать свои примеры."
+                "If <b>Adequaatheid</b> receives <b>0 points</b> (the text is unreadable, off-topic, or misses the core task), then <b>ALL other criteria automatically drop to 0</b> (0/10 or 0/7). Cover every required point in emails, notes, adverts, and forms. In <b>Wijkkrant</b>, write at least three complete sentences on the topic — the questions under <i>Denk aan</i> are suggestions, and you can use your own ideas.",
+                "Если критерий <b>Adequaatheid</b> получает <b>0 баллов</b> (текст нечитаем, написан не по теме или не выполняет суть задания), то <b>ВСЕ остальные критерии автоматически обнуляются</b> (0/10 или 0/7). Закрывайте каждый обязательный пункт в письмах, записках, объявлениях и анкетах. В <b>Wijkkrant</b> напишите по теме минимум три полных предложения: вопросы под <i>Denk aan</i> дают идеи, можно выбрать свои примеры."
               )}
             </p>
           </div>
 
           <div class="card">
-            <span class="tag tag-blue" style="align-self:flex-start;">${t("Email / Wijkkrant / Note", "Письмо / Wijkkrant / Записка")}</span>
+            <span class="tag tag-blue" style="align-self:flex-start;">${t("Email / Wijkkrant / Note / Advertentie", "Письмо / Wijkkrant / Записка / Advertentie")}</span>
             <h3 style="margin:0;">${t("Maximum 10 points", "Максимум 10 баллов")}</h3>
             <ul style="margin:0; padding-left:1.15rem; font-size:0.88rem; color:var(--ink-2);">
               <li>${t("<b>Adequaatheid/begrijpelijkheid (0–3):</b> required points or topic covered clearly (in Wijkkrant, <i>Denk aan</i> prompts are optional ideas)", "<b>Adequaatheid/begrijpelijkheid (0–3):</b> раскрыты обязательные пункты или тема (в Wijkkrant вопросы <i>Denk aan</i> — ориентиры)")}</li>
