@@ -1,4 +1,4 @@
-// 14 Complete DUO-Style Schrijven A2 Practice Exams (56 Original Tasks)
+// 15 Complete DUO-Style Schrijven A2 Practice Exams (60 Original Tasks)
 // Structure aligned with DUO Schrijven A2: 40 minutes, 4 tasks (1 Formulier + 3 writing tasks; Exam 9: 4 writing tasks)
 window.SCHRIJVEN_EXAMS = [
   // ==================== PROEFEXAMEN 1 ====================
@@ -2697,6 +2697,287 @@ window.SCHRIJVEN_EXAMS = [
         modelAnswerNl: "Ik heb uw advertentie op internet gezien en ik heb interesse in de blauwe fiets.\nHoeveel kost de fiets?\nWanneer kan ik komen om naar de fiets te kijken? Ik kan deze week in de avond.\n\n[Uw naam]",
         modelAnswerRu: "Я видел(а) Ваше объявление в интернете, и меня интересует этот синий велосипед.\nСколько стоит велосипед?\nКогда я могу прийти посмотреть велосипед? Я могу на этой неделе вечером.\n\n[Ваше имя]",
         modelAnswerEn: "I saw your advertisement online and I am interested in the blue bicycle.\nHow much does the bicycle cost?\nWhen can I come to look at the bicycle? I am available in the evening this week.\n\n[Your name]"
+      }
+    ]
+  },
+  // ==================== PROEFEXAMEN 15 ====================
+  {
+    id: 15,
+    title: "Proefexamen 15 — Collega's, Bestelling, Dieren & Te koop",
+    subtitleRu: "Новость о коллеге и общий подарок (e-mail), анкета возврата заказа по 2 картинкам, заметка в Wijkkrant о животном и объявление о продаже мебели по картинке.",
+    subtitleEn: "News about a colleague and a joint gift (email), return form for an online order from 2 pictures, Wijkkrant text about an animal, and an ad to sell furniture from a picture.",
+    vocab: [
+      { nl: "de baby", ru: "младенец", en: "baby" },
+      { nl: "het cadeau", ru: "подарок", en: "gift" },
+      { nl: "de trui", ru: "свитер", en: "sweater" },
+      { nl: "de maat", ru: "размер", en: "size" },
+      { nl: "het pakket", ru: "посылка", en: "parcel" },
+      { nl: "de webwinkel", ru: "интернет-магазин", en: "online shop" },
+      { nl: "de hond", ru: "собака", en: "dog" },
+      { nl: "het karakter", ru: "характер", en: "character" },
+      { nl: "de kast", ru: "шкаф", en: "wardrobe / cupboard" },
+      { nl: "het hout", ru: "дерево (материал)", en: "wood" },
+      { nl: "geboren worden — werd geboren — is geboren", ru: "родиться", en: "to be born" },
+      { nl: "betalen — betaalde — heeft betaald", ru: "платить", en: "to pay" },
+      { nl: "passen — paste — heeft gepast", ru: "подходить по размеру", en: "to fit" },
+      { nl: "terugsturen — stuurde terug — heeft teruggestuurd", ru: "отправить обратно", en: "to send back" },
+      { nl: "verkopen — verkocht — heeft verkocht", ru: "продавать", en: "to sell" },
+      { nl: "uitlaten — liet uit — heeft uitgelaten", ru: "выгуливать", en: "to walk (a dog)" },
+      { nl: "aardig", ru: "приветливый, добрый", en: "kind, nice" },
+      { nl: "lief", ru: "милый, ласковый", en: "sweet" },
+      { nl: "vrolijk", ru: "весёлый", en: "cheerful" },
+      { nl: "grappig", ru: "забавный", en: "funny" },
+      { nl: "breed", ru: "широкий", en: "wide" },
+      { nl: "zwaar", ru: "тяжёлый", en: "heavy" }
+    ],
+    tasks: [
+      {
+        id: "e15_t1",
+        type: "email",
+        tone: "informal",
+        maxPoints: 10,
+        titleNl: "Nieuws over Sara",
+        titleRu: "Письмо коллеге: новость о Саре и общий подарок",
+        titleEn: "Email to a colleague: news about Sara and a joint gift",
+        contextNl: "Uw collega Sara is vorige week moeder geworden. U wilt samen met uw collega Tom iets voor haar kopen. U schrijft een e-mail aan Tom.",
+        contextRu: "Ваша коллега Сара на прошлой неделе стала мамой. Вы хотите вместе с коллегой Томом что-то ей купить. Вы пишете Тому e-mail.",
+        contextEn: "Your colleague Sara became a mother last week. You want to buy something for her together with your colleague Tom. You write an email to Tom.",
+        bulletsNl: [
+          "Vertel Tom het nieuws over Sara.",
+          "Schrijf wat u samen wilt geven en hoeveel het kost. Bedenk dit zelf.",
+          "Vraag wanneer Tom mee kan naar Sara."
+        ],
+        bulletsRu: [
+          "Расскажите Тому новость о Саре.",
+          "Напишите, что вы хотите вместе подарить и сколько это стоит. Придумайте сами.",
+          "Спросите, когда Том может пойти с вами к Саре."
+        ],
+        bulletsEn: [
+          "Tell Tom the news about Sara.",
+          "Write what you want to give together and how much it costs. Make this up yourself.",
+          "Ask when Tom can come with you to see Sara."
+        ],
+        instructionNl: "Schrijf de e-mail. Schrijf in hele zinnen.",
+        emailMeta: {
+          from: "kandidaat@mail.nl",
+          to: "tom@voorbeeld.nl",
+          subject: "Nieuws over Sara",
+          salutation: "Hoi Tom,",
+          closing: "Groetjes,"
+        },
+        minSentences: 3,
+        aiCriteriaNote: "Informal email to a colleague (salutation 'Hoi Tom,' and closing 'Groetjes,' are pre-printed on the sheet). Check all 3 required points: (1) tells Tom the news that Sara has had a baby (any natural wording: 'De baby is geboren', 'Sara heeft een zoon / dochter', 'Sara is moeder geworden'), (2) names a concrete gift AND its price, and (3) asks Tom when he can come along to visit Sara. The gift, price, and the baby's gender are the candidate's own invention. Informal 'je / jij' fits; do not penalize a simple A2 style.",
+        bulletChecks: [
+          {
+            labelRu: "Рассказана новость о Саре (родился ребёнок / стала мамой)",
+            labelEn: "Tells the news about Sara (baby born / became a mother)",
+            regex: "\\b(baby\\w*|kind|kindje|zoon|zoontje|dochter|dochtertje|jongen|jongetje|meisje|bevallen|geboren|moeder|mama)\\b"
+          },
+          {
+            labelRu: "Назван конкретный подарок И его цена",
+            labelEn: "Names a concrete gift AND its price",
+            allRegex: [
+              "\\b(bloem\\w*|knuffel\\w*|beer|beertje|deken\\w*|kleertjes|kleren|kleding|babykleding|babykleertjes|speelgoed|\\w*boek|boekje|boeken|rompertje\\w*|taart|bon|\\w*bon|mutsje|muts|sokjes|sokken|slofjes|schoentjes|jasje|truitje|pakje|bedje|lamp|lampje|mand|fles|chocolade|speeltje|pop|luiers|kinderwagen|box|slabbetje\\w*|handdoek\\w*|ketting|geld)\\b|\\b(?:een|de|het)\\s+(?:(?!cadeau|kado|kleinigheid)[a-zà-ÿ]+\\s+){1,3}(?:kopen|geven)\\b",
+              "€\\s*\\d+|\\d\\s*(?:€|,-)|\\b\\d+(?:[.,]\\d{2})?\\s*euro\\b|\\b(?:vijf|zes|zeven|acht|negen|tien|twaalf|vijftien|twintig|vijfentwintig|dertig|vijfendertig|veertig|vijftig|zestig|honderd)\\s+euro\\b"
+            ]
+          },
+          {
+            labelRu: "Вопрос Тому, когда он может пойти к Саре (Wanneer kun je mee...?)",
+            labelEn: "Asks when Tom can come along to Sara (Wanneer kun je mee...?)",
+            regex: "(?:^|[.!?\\n])(?=(?:\\d\\.\\d|[^.!?\\n])*\\b(?:wanneer|welke\\s+dag|hoe\\s+laat|maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|zaterdagmiddag|zondagmiddag|morgen|overmorgen|weekend|week|vanmiddag|vanavond)\\b)(?=(?:\\d\\.\\d|[^.!?\\n])*\\b(?:mee\\w*|samen|ga|gaan|langs\\w*|bezoek\\w*|naar|kun|kan|kunnen|tijd)\\b)(?:\\d\\.\\d|[^.!?\\n])*\\?|\\bweten\\b[^.!?\\n]*\\b(?:wanneer|welke\\s+dag)\\b"
+          }
+        ],
+        modelAnswerNl: "Heb je het al gehoord? De baby van Sara is geboren! Het is een meisje.\nZullen we samen een cadeau kopen? Ik denk aan een warme deken. Die kost 30 euro.\nWanneer kun je mee naar Sara? Ik kan zaterdagmiddag.\n\n[Uw naam]",
+        modelAnswerRu: "Ты уже слышал? У Сары родился ребёнок! Это девочка.\nДавай вместе купим подарок? Я думаю о тёплом одеяле. Оно стоит 30 евро.\nКогда ты можешь пойти со мной к Саре? Я могу в субботу днём.\n\n[Ваше имя]",
+        modelAnswerEn: "Have you heard yet? Sara's baby has been born! It is a girl.\nShall we buy a gift together? I am thinking of a warm blanket. It costs 30 euros.\nWhen can you come with me to see Sara? I can do Saturday afternoon.\n\n[Your name]"
+      },
+      {
+        id: "e15_t2",
+        type: "form",
+        tone: "formal",
+        maxPoints: 7,
+        titleNl: "Een probleem met een bestelling",
+        titleRu: "Анкета возврата заказа в интернет-магазин (по 2 картинкам)",
+        titleEn: "Return form for an online order (from 2 pictures)",
+        contextNl: "U heeft op internet iets gekocht. Gisteren is het gekomen, maar er is een probleem. Kijk naar de plaatjes. U wilt uw geld terug. Vul het formulier in. Sommige gegevens moet u zelf bedenken.",
+        contextRu: "Вы кое-что купили в интернете. Вчера это пришло, но есть проблема. Посмотрите на картинки. Вы хотите вернуть деньги. Заполните анкету. Часть данных придумайте сами.",
+        contextEn: "You bought something online. It arrived yesterday, but there is a problem. Look at the pictures. You want your money back. Fill in the form. Make up some of the details yourself.",
+        pictures: ["blue_sweater_box", "sweater_too_small"],
+        instructionNl: "Vul het formulier in. Schrijf bij de open vragen in hele zinnen.",
+        formTitleNl: "Retourformulier webwinkel De Hoek",
+        formFields: [
+          { id: "naam", labelNl: "Voor- en achternaam", labelRu: "Имя и фамилия", labelEn: "First and last name", kind: "text", validator: "name", placeholder: "bijv. Samira El Amrani" },
+          { id: "adres", labelNl: "Adres", labelRu: "Улица и номер дома", labelEn: "Street and house number", kind: "text", validator: "address", placeholder: "bijv. Lindenlaan 18" },
+          { id: "postcode", labelNl: "Postcode", labelRu: "Почтовый индекс", labelEn: "Postal code", kind: "text", validator: "postcode", placeholder: "bijv. 2514 AB" },
+          { id: "woonplaats", labelNl: "Woonplaats", labelRu: "Город", labelEn: "City / town", kind: "text", validator: "nonempty", placeholder: "bijv. Den Haag" },
+          { id: "email", labelNl: "E-mailadres", labelRu: "Электронная почта", labelEn: "Email address", kind: "text", validator: "email", placeholder: "bijv. samira@voorbeeld.nl" },
+          { id: "betaald", labelNl: "Hoe heeft u betaald?", labelRu: "Как вы оплатили?", labelEn: "How did you pay?", kind: "text", validator: "nonempty", placeholder: "bijv. met mijn creditcard" },
+          {
+            id: "wens",
+            labelNl: "Wat wilt u van ons?",
+            labelRu: "Чего вы хотите от нас?",
+            labelEn: "What would you like from us?",
+            kind: "radio",
+            options: ["Een andere maat", "Een ander product", "Mijn geld terug"],
+            expectedValue: "Mijn geld terug",
+            expectedHintRu: "По условию вы хотите вернуть деньги — выберите «Mijn geld terug».",
+            expectedHintEn: "According to the prompt you want your money back — select 'Mijn geld terug'."
+          },
+          {
+            id: "probleem",
+            labelNl: "Wat heeft u gekocht en wat is het probleem?",
+            labelRu: "Что вы купили и в чём проблема?",
+            labelEn: "What did you buy and what is the problem?",
+            kind: "textarea",
+            validator: "open",
+            minSentences: 1,
+            printSize: "sm",
+            placeholder: "Schrijf uw antwoord in het Nederlands..."
+          },
+          {
+            id: "retour",
+            labelNl: "Hoe en wanneer krijgen wij het product van u?",
+            labelRu: "Как и когда мы получим от вас товар?",
+            labelEn: "How and when will we receive the product from you?",
+            kind: "textarea",
+            validator: "open",
+            minSentences: 1,
+            printSize: "sm",
+            placeholder: "Schrijf uw antwoord in het Nederlands..."
+          }
+        ],
+        aiCriteriaNote: "Return form for an online shop (Formulier, max 7 pts). The pictures show (1) an opened parcel with a blue knitted sweater and (2) a man wearing the same sweater, which is clearly too small for him, with a size label 'S'. Check that personal details use plausible fictional Dutch formatting, that the payment method is filled in (short answers without a verb are fine there), that the chosen wish is 'Mijn geld terug', that the first open field names the sweater (trui) and says it is too small / does not fit, and that the second open field says both HOW (send back / bring to the post) and WHEN the product will be returned, in full A2 sentences. The sweater is not damaged.",
+        bulletChecks: [
+          {
+            fieldId: "wens",
+            labelRu: "Выбрано «Mijn geld terug»",
+            labelEn: "Selected 'Mijn geld terug'",
+            regex: "geld\\s+terug"
+          },
+          {
+            fieldId: "probleem",
+            labelRu: "Назван товар с картинки (trui) и проблема: мал / не подходит (te klein / past niet)",
+            labelEn: "Names the item in the picture (trui) and the problem: too small / does not fit (te klein / past niet)",
+            allRegex: [
+              "\\b(trui|truien|sweater|pullover|vest)\\b",
+              "^(?![\\s\\S]*\\bniet\\s+te\\s+klein\\b)[\\s\\S]*(?:\\bklein\\w*\\b|\\bte\\s+(?:kort|strak|smal)\\b|\\bpas(?:t|sen)?\\b[^.!?]{0,25}\\bniet\\b|\\bniet\\b[^.!?]{0,15}\\bpas(?:t|sen)\\b|\\bverkeerde\\s+maat\\b|\\b(?:grotere|andere)\\s+maat\\b|\\bmaat\\b[^.!?]{0,20}\\b(?:niet|fout|verkeerd)\\b)"
+            ]
+          },
+          {
+            fieldId: "retour",
+            labelRu: "Сказано, как И когда вы вернёте товар (terugsturen / naar de post + день)",
+            labelEn: "States how AND when you will return the product (terugsturen / naar de post + day)",
+            allRegex: [
+              "^(?![\\s\\S]*\\bniet\\s+(?:terug|op)\\w*)[\\s\\S]*\\b(?:terug\\w*|stuur\\w*|sturen|opstu\\w*|verstu\\w*|verzend\\w*|breng\\w*|post|postkantoor|postnl|ophalen)\\b",
+              "\\b(maandag\\w*|dinsdag\\w*|woensdag\\w*|donderdag\\w*|vrijdag\\w*|zaterdag\\w*|zondag\\w*|morgen\\w*|overmorgen|vandaag|vanmiddag|vanavond|vanochtend|weekend|week|direct|meteen|binnen|over\\s+(?:een|twee|drie|\\d+)\\s+dagen?|januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)\\b|\\b\\d{1,2}[-/]\\d{1,2}\\b"
+            ]
+          }
+        ],
+        modelAnswerNl: "Hoe betaald: Met mijn creditcard\nWat wilt u: Mijn geld terug\nProbleem: Ik heb een blauwe trui gekocht. De trui past niet, want hij is te klein.\nHoe en wanneer: Ik stuur het pakket morgen terug. Ik breng het naar de post.",
+        modelAnswerRu: "Как оплатили: Моей кредитной картой\nЧего вы хотите: Mijn geld terug (вернуть деньги)\nПроблема: Я купил(а) синий свитер. Свитер не подходит, потому что он слишком маленький.\nКак и когда: Я отправлю посылку обратно завтра. Я отнесу её на почту.",
+        modelAnswerEn: "How paid: With my credit card\nWhat you want: Mijn geld terug (my money back)\nProblem: I bought a blue sweater. The sweater does not fit because it is too small.\nHow and when: I will send the parcel back tomorrow. I will take it to the post office."
+      },
+      {
+        id: "e15_t3",
+        type: "wijkkrant",
+        tone: "neutral",
+        maxPoints: 10,
+        titleNl: "Een dier",
+        titleRu: "Заметка в районную газету: животное",
+        titleEn: "Wijkkrant article: an animal",
+        contextNl: "U krijgt elke week een wijkkrant. U schrijft voor de wijkkrant over een dier. Dat kan uw eigen dier zijn of het dier van iemand anders.",
+        contextRu: "Каждую неделю вы получаете районную газету (wijkkrant). Вы пишете в газету о животном. Это может быть ваше животное или чужое.",
+        contextEn: "You receive a neighborhood newspaper every week. You write for the wijkkrant about an animal. It can be your own animal or someone else's.",
+        optionalPrompts: true,
+        bulletsNl: [
+          "Welk dier is het en van wie is het?",
+          "Hoe ziet het dier eruit en hoe is zijn karakter?",
+          "Wat heeft het dier elke dag nodig?"
+        ],
+        bulletsRu: [
+          "Какое это животное и чьё оно?",
+          "Как оно выглядит и какой у него характер?",
+          "Что ему нужно каждый день?"
+        ],
+        bulletsEn: [
+          "Which animal is it and whose is it?",
+          "What does the animal look like and what is its character?",
+          "What does the animal need every day?"
+        ],
+        instructionNl: "Schrijf minimaal drie zinnen op. Schrijf in hele zinnen.",
+        leadInNl: "Dit is mijn tekst over een dier:",
+        minSentences: 3,
+        explicitMinSentences: 3,
+        aiCriteriaNote: "Wijkkrant text with optional Denk aan guiding ideas: do NOT penalize skipping individual Denk aan bullets as long as the candidate writes at least 3 full Dutch sentences about an animal. Any animal is valid (own pet, someone else's pet, a farm or wild animal), and so is writing that they have no pet but like a certain animal.",
+        bulletChecks: [
+          {
+            labelRu: "Раскрыта тема заметки: животное (любое, своё или чужое)",
+            labelEn: "Covers the article theme: an animal (any, your own or someone else's)",
+            regex: "\\b(dier|dieren|diertje|huisdier\\w*|hond\\w*|puppy\\w*|kat|katten|kater|katje|poes\\w*|poezen|kitten\\w*|vis|vissen|goudvis\\w*|vogel\\w*|papegaai\\w*|parkiet\\w*|kanarie\\w*|konijn\\w*|hamster\\w*|cavia\\w*|paard\\w*|pony\\w*|koe|koeien|schaap|schapen|geit\\w*|kip|kippen|schildpad\\w*|muis|muizen|rat|ratten|eend\\w*|aap|apen|olifant\\w*|tijger\\w*|leeuw\\w*|slang\\w*|varken\\w*|egel\\w*|ezel\\w*|hagedis\\w*)\\b"
+          }
+        ],
+        modelAnswerNl: "Mijn buurman heeft een hond. De hond heet Max en is bruin.\nMax is lief en vrolijk. Soms is hij ook grappig.\nMijn buurman laat hem elke dag drie keer uit.",
+        modelAnswerRu: "У моего соседа есть собака. Собаку зовут Макс, она коричневая.\nМакс ласковый и весёлый. Иногда он ещё и забавный.\nМой сосед выгуливает его три раза в день.",
+        modelAnswerEn: "My neighbor has a dog. The dog is called Max and is brown.\nMax is sweet and cheerful. Sometimes he is also funny.\nMy neighbor walks him three times a day."
+      },
+      {
+        id: "e15_t4",
+        type: "advert",
+        advertOnline: true,
+        tone: "neutral",
+        maxPoints: 10,
+        titleNl: "Te koop",
+        titleRu: "Объявление в интернете: продаю мебель (по картинке)",
+        titleEn: "Online ad: selling furniture (from a picture)",
+        contextNl: "U heeft nieuwe meubels gekocht. Het oude meubel op het plaatje heeft u niet meer nodig. U zet een advertentie op internet.",
+        contextRu: "Вы купили новую мебель. Старый предмет мебели на картинке вам больше не нужен. Вы размещаете объявление в интернете.",
+        contextEn: "You have bought new furniture. You no longer need the old piece of furniture in the picture. You place an advertisement online.",
+        pictures: ["wooden_wardrobe"],
+        bulletsNl: [
+          "Schrijf wat er te koop is en waarom.",
+          "Schrijf hoe het meubel eruitziet. Kijk naar het plaatje.",
+          "Schrijf wat de prijs is en hoe mensen contact met u kunnen opnemen. Bedenk zelf een telefoonnummer of e-mailadres."
+        ],
+        bulletsRu: [
+          "Напишите, что продаётся и почему.",
+          "Напишите, как выглядит эта мебель. Посмотрите на картинку.",
+          "Напишите цену и как с вами связаться. Придумайте номер телефона или e-mail."
+        ],
+        bulletsEn: [
+          "Write what is for sale and why.",
+          "Write what the piece of furniture looks like. Look at the picture.",
+          "Write the price and how people can contact you. Make up a phone number or email address."
+        ],
+        instructionNl: "Schrijf de advertentie. Schrijf in hele zinnen.",
+        leadInNl: "Te koop",
+        minSentences: 3,
+        aiCriteriaNote: "Online for-sale advertisement (Advertentie): do NOT require an email greeting, closing, or formal signature. The picture shows an old but intact brown wooden wardrobe (kast) with two doors and one drawer, 200 cm high, 120 cm wide, price tag € 60. Check all 3 required points: (1) says that the wardrobe is for sale and why, (2) describes it with at least one correct detail from the picture (material, colour, size, doors), and (3) states the price (60 euro) and how to get in touch with a fictional phone number or email address. Accept both 'u' and 'je' if used consistently.",
+        bulletChecks: [
+          {
+            labelRu: "Указано, что продаётся (kast) И почему (want / nieuwe kast / niet meer nodig)",
+            labelEn: "States what is for sale (kast) AND why (want / nieuwe kast / niet meer nodig)",
+            allRegex: [
+              "\\b(\\w*kast|\\w*kasten|garderobe\\w*|meubel\\w*)\\b",
+              "\\b(want|omdat|daarom|dus|verhuis\\w*|verhuiz\\w*|niet\\s+(?:meer\\s+)?nodig|geen\\s+(?:plaats|plek|ruimte)|nieuwe\\s+(?:kast|meubel\\w*|woning)|nieuw\\s+(?:huis|meubel))\\b"
+            ]
+          },
+          {
+            labelRu: "Описание по картинке: материал, цвет, размер или дверцы (van hout / bruin / 120 cm breed)",
+            labelEn: "Describes it from the picture: material, colour, size, or doors (van hout / bruin / 120 cm breed)",
+            regex: "\\b(hout|houten|eiken|bruin|bruine|breed|brede|hoog|hoge|zwaar|zware|groot|grote|deur|deuren|deurtjes|lade|lades|laden)\\b|\\d\\s*(?:cm|centimeter|meter)\\b"
+          },
+          {
+            labelRu: "Указана цена с картинки (60 euro) и вымышленный телефон или e-mail",
+            labelEn: "States the price from the picture (60 euro) and a fictional phone number or email address",
+            allRegex: [
+              "€\\s*60(?!\\d)|(?:^|[^\\d])60(?:[.,]00)?\\s*(?:€|euro\\b|,-)|\\bzestig\\s+euro\\b",
+              "(?:\\b0\\d[\\d\\s-]{7,11}\\d\\b|\\+31[\\d\\s-]{8,12}|[^\\s@]+@[^\\s@]+\\.[^\\s@]+)"
+            ]
+          }
+        ],
+        modelAnswerNl: "Ik wil mijn kast verkopen, want ik heb een nieuwe kast gekocht.\nDe kast is van hout. Hij is 120 cm breed en 200 cm hoog. De kast is zwaar, dus kom met twee personen.\nDe prijs is 60 euro. U kunt mij bellen op 06-12345678.",
+        modelAnswerRu: "Я хочу продать свой шкаф, потому что купил(а) новый.\nШкаф деревянный. Его ширина 120 см, высота 200 см. Шкаф тяжёлый, поэтому приходите вдвоём.\nЦена 60 евро. Вы можете позвонить мне по номеру 06-12345678.",
+        modelAnswerEn: "I want to sell my wardrobe because I have bought a new one.\nThe wardrobe is made of wood. It is 120 cm wide and 200 cm high. The wardrobe is heavy, so come with two people.\nThe price is 60 euros. You can call me on 06-12345678."
       }
     ]
   }

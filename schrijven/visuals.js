@@ -1,6 +1,6 @@
-// Illustrated 3:2 watercolor artwork (100% text-free) for DUO Schrijven A2 picture-based tasks ("Kijk naar de plaatjes")
+// Illustrated 3:2 watercolor artwork (text-free except size/price labels on Proefexamen 15) for DUO Schrijven A2 picture-based tasks ("Kijk naar de plaatjes")
 window.SCHRIJVEN_VISUALS = (function () {
-  const IMG_VER = "20261218i";
+  const IMG_VER = "20261225a";
   const ALT_LABELS = {
     leaking_tap: "Plaatje: lekkende kraan",
     broken_window: "Plaatje: kapot raam",
@@ -26,7 +26,10 @@ window.SCHRIJVEN_VISUALS = (function () {
     long_queue: "Plaatje: lange rij bij de kassa",
     stolen_blue_backpack: "Plaatje: gestolen blauwe sportrugzak met strepen",
     stolen_red_jacket: "Plaatje: gestolen rode sportjas met capuchon",
-    broken_locker_lock: "Plaatje: kapot slot van een kastje"
+    broken_locker_lock: "Plaatje: kapot slot van een kastje",
+    blue_sweater_box: "Plaatje: blauwe trui in een open doos",
+    sweater_too_small: "Plaatje: man in een te kleine blauwe trui, maat S",
+    wooden_wardrobe: "Plaatje: houten kast, 200 cm hoog, 120 cm breed, 60 euro"
   };
 
   function tile(key) {

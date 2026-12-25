@@ -425,7 +425,7 @@ export async function handleGradeRequest(request, env, { fetchImpl = fetch } = {
   const preprintedLine = (task.sheetSalutation || task.sheetClosing)
     ? `Pre-printed on the exam sheet (already provided — NEVER penalize or advise adding these, whether typed or on a handwritten photo): salutation="${task.sheetSalutation || ""}", closing="${task.sheetClosing || ""}". Evaluate only the candidate's body text (and signature name if relevant).`
     : (task.type === "advert"
-        ? `Format: Short bulletin-board advertisement (Advertentie op een prikbord)${task.leadInNl ? ` with pre-printed heading "${task.leadInNl}"` : ""}. Do NOT require or advise an email greeting, closing, or formal signature.`
+        ? `Format: Short ${task.advertOnline ? "online advertisement (Advertentie op internet)" : "bulletin-board advertisement (Advertentie op een prikbord)"}${task.leadInNl ? ` with pre-printed heading "${task.leadInNl}"` : ""}. Do NOT require or advise an email greeting, closing, or formal signature.`
         : "");
   const criteriaNoteLine = task.aiCriteriaNote ? `Task-specific criteria: ${task.aiCriteriaNote}` : "";
 

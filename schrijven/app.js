@@ -244,7 +244,7 @@
   };
 
   const TAB_VIEWS = new Set(["phrases", "drills", "guide"]);
-  const SPIEKBRIEF_PDF_VER = "20261221d";
+  const SPIEKBRIEF_PDF_VER = "20261225a";
 
   function esc(str) {
     return String(str || "")
@@ -698,6 +698,7 @@
           <div style="font-weight:700; font-size:1.02rem;">${esc(ex.title)}</div>
           <div style="font-size:0.84rem; color:var(--ink-2); flex:1;">${esc(pickHint(ex.subtitleEn, ex.subtitleRu))}</div>
           <div style="font-size:0.75rem; color:var(--ink-3);">${esc(typesLine)}</div>
+          ${ex.vocab && ex.vocab.length ? `<details class="exam-vocab" style="font-size:0.84rem;"><summary style="cursor:pointer; font-weight:600; padding:0.35rem 0;">${t(`Useful words (${ex.vocab.length})`, `Полезные слова (${ex.vocab.length})`)}</summary><p style="margin:0.2rem 0 0.4rem; color:var(--ink-2);">${t("Learn them before you start or review them afterwards.", "Выучите до начала или повторите после проверки.")}</p><ul style="margin:0; padding-left:1.1rem;">${ex.vocab.map((w) => `<li><b lang="nl">${esc(w.nl)}</b>: ${esc(pickHint(w.en, w.ru))}</li>`).join("")}</ul></details>` : ""}
           <div class="card-actions">
             <button class="btn btn-outline btn-sm" style="flex:1;" data-action="start-exam" data-exam="${ex.id}">${saved ? t("Resume", "Продолжить") + " " + formatTimer(saved.remainingSec) : t("Start exam", "Начать экзамен")}</button>
             ${saved ? discardButton(ex.id) : ""}
@@ -1065,7 +1066,7 @@
     } else if (task.type === "advert") {
       surfaceHtml = `
         <div class="duo-email-frame">
-          <div class="duo-email-bar" style="background:#b45309;"><span>📌 Advertentie (Prikbord)</span><span>Opdracht ${s.index + 1}</span></div>
+          <div class="duo-email-bar" style="background:#b45309;"><span>📌 Advertentie (${task.advertOnline ? "Internet" : "Prikbord"})</span><span>Opdracht ${s.index + 1}</span></div>
           <div class="duo-email-body">
             ${task.leadInNl ? `<div class="duo-fixed-line">${esc(task.leadInNl)}</div>` : ""}
             <textarea id="main-writer" class="write-textarea" data-main-text="1"
@@ -1515,8 +1516,8 @@
             <div>
               <strong>${t("Pre-printed greetings & closings (emails & notes)", "Приветствие и прощание на бланке (письма и записки)")}</strong>
               <p>${t(
-                "All 23 emails and 8 notes in the trainer already print the greeting (e.g. <span lang=\"nl\">Beste mevrouw De Vries,</span> / <span lang=\"nl\">Beste meneer/mevrouw,</span> / <span lang=\"nl\">Beste buren,</span> / <span lang=\"nl\">Hoi Sanne,</span>) and closing (<span lang=\"nl\">Met vriendelijke groet,</span> / <span lang=\"nl\">Groetjes,</span>). Write only the body text and put your name on a new line in the signature field.",
-                "Во всех 23 письмах и 8 записках тренажёра приветствие (<span lang=\"nl\">Beste mevrouw De Vries,</span> / <span lang=\"nl\">Beste meneer/mevrouw,</span> / <span lang=\"nl\">Beste buren,</span> / <span lang=\"nl\">Hoi Sanne,</span>) и прощание (<span lang=\"nl\">Met vriendelijke groet,</span> / <span lang=\"nl\">Groetjes,</span> — это именно прощание, не приветствие) уже напечатаны. Впишите основной текст, а имя — с новой строки в поле подписи."
+                "All 24 emails and 8 notes in the trainer already print the greeting (e.g. <span lang=\"nl\">Beste mevrouw De Vries,</span> / <span lang=\"nl\">Beste meneer/mevrouw,</span> / <span lang=\"nl\">Beste buren,</span> / <span lang=\"nl\">Hoi Sanne,</span>) and closing (<span lang=\"nl\">Met vriendelijke groet,</span> / <span lang=\"nl\">Groetjes,</span>). Write only the body text and put your name on a new line in the signature field.",
+                "Во всех 24 письмах и 8 записках тренажёра приветствие (<span lang=\"nl\">Beste mevrouw De Vries,</span> / <span lang=\"nl\">Beste meneer/mevrouw,</span> / <span lang=\"nl\">Beste buren,</span> / <span lang=\"nl\">Hoi Sanne,</span>) и прощание (<span lang=\"nl\">Met vriendelijke groet,</span> / <span lang=\"nl\">Groetjes,</span> — это именно прощание, не приветствие) уже напечатаны. Впишите основной текст, а имя — с новой строки в поле подписи."
               )}</p>
             </div>
             <div>
@@ -1527,10 +1528,10 @@
               )}</p>
             </div>
             <div>
-              <strong>${t("Forms (13), Wijkkrant (11) & Advert (1)", "Формуляры (13), Wijkkrant (11) и Объявление (1)")}</strong>
+              <strong>${t("Forms (14), Wijkkrant (12) & Adverts (2)", "Формуляры (14), Wijkkrant (12) и Объявления (2)")}</strong>
               <p>${t(
-                "In forms (Formulier), answer each field separately (personal details, checkbox/radio, short description, number format); forms have no separate Coherentie score. In Wijkkrant, write at least 3 full sentences on the topic — the <span lang=\"nl\">Denk aan</span> questions are optional ideas. In a bulletin-board advert (Advertentie), no email greeting or signature is needed.",
-                "В формулярах заполняйте каждое поле отдельно (данные, выбор, короткое описание, сумма в формате бланка); отдельного критерия Coherentie у формуляров нет. В Wijkkrant напишите минимум 3 полных предложения по теме — вопросы под <span lang=\"nl\">Denk aan</span> необязательны. В объявлении на доске (Advertentie) приветствие и подпись как в письме не нужны."
+                "In forms (Formulier), answer each field separately (personal details, checkbox/radio, short description, number format); forms have no separate Coherentie score. In Wijkkrant, write at least 3 full sentences on the topic — the <span lang=\"nl\">Denk aan</span> questions are optional ideas. In an advert (Advertentie), no email greeting or signature is needed.",
+                "В формулярах заполняйте каждое поле отдельно (данные, выбор, короткое описание, сумма в формате бланка); отдельного критерия Coherentie у формуляров нет. В Wijkkrant напишите минимум 3 полных предложения по теме — вопросы под <span lang=\"nl\">Denk aan</span> необязательны. В объявлении (Advertentie) приветствие и подпись как в письме не нужны."
               )}</p>
             </div>
           </div>

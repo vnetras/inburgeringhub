@@ -1481,5 +1481,130 @@ export const TASKS_BY_ID = {
     "aiCriteriaNote": "Formal email replying to a bicycle advertisement (salutation 'Beste meneer Bakker,' and closing 'Met vriendelijke groet,' are pre-printed on the sheet). Check all 3 required points: (1) expresses interest in buying/taking the bicycle, (2) asks how much the bicycle costs, and (3) asks when the candidate can come look at / inspect it. Keep formal register ('u / uw').",
     "sheetSalutation": "Beste meneer Bakker,",
     "sheetClosing": "Met vriendelijke groet,"
+  },
+  "e15_t1": {
+    "id": "e15_t1",
+    "type": "email",
+    "titleNl": "Nieuws over Sara",
+    "contextNl": "Uw collega Sara is vorige week moeder geworden. U wilt samen met uw collega Tom iets voor haar kopen. U schrijft een e-mail aan Tom.",
+    "instructionNl": "Schrijf de e-mail. Schrijf in hele zinnen.",
+    "bulletsNl": [
+      "Vertel Tom het nieuws over Sara.",
+      "Schrijf wat u samen wilt geven en hoeveel het kost. Bedenk dit zelf.",
+      "Vraag wanneer Tom mee kan naar Sara."
+    ],
+    "pictures": [],
+    "modelAnswerNl": "Heb je het al gehoord? De baby van Sara is geboren! Het is een meisje.\nZullen we samen een cadeau kopen? Ik denk aan een warme deken. Die kost 30 euro.\nWanneer kun je mee naar Sara? Ik kan zaterdagmiddag.\n\n[Uw naam]",
+    "minSentences": 3,
+    "aiCriteriaNote": "Informal email to a colleague (salutation 'Hoi Tom,' and closing 'Groetjes,' are pre-printed on the sheet). Check all 3 required points: (1) tells Tom the news that Sara has had a baby (any natural wording: 'De baby is geboren', 'Sara heeft een zoon / dochter', 'Sara is moeder geworden'), (2) names a concrete gift AND its price, and (3) asks Tom when he can come along to visit Sara. The gift, price, and the baby's gender are the candidate's own invention. Informal 'je / jij' fits; do not penalize a simple A2 style.",
+    "sheetSalutation": "Hoi Tom,",
+    "sheetClosing": "Groetjes,"
+  },
+  "e15_t2": {
+    "id": "e15_t2",
+    "type": "form",
+    "titleNl": "Een probleem met een bestelling",
+    "contextNl": "U heeft op internet iets gekocht. Gisteren is het gekomen, maar er is een probleem. Kijk naar de plaatjes. U wilt uw geld terug. Vul het formulier in. Sommige gegevens moet u zelf bedenken.",
+    "instructionNl": "Vul het formulier in. Schrijf bij de open vragen in hele zinnen.",
+    "bulletsNl": [],
+    "pictures": [
+      "blue_sweater_box",
+      "sweater_too_small"
+    ],
+    "modelAnswerNl": "Hoe betaald: Met mijn creditcard\nWat wilt u: Mijn geld terug\nProbleem: Ik heb een blauwe trui gekocht. De trui past niet, want hij is te klein.\nHoe en wanneer: Ik stuur het pakket morgen terug. Ik breng het naar de post.",
+    "aiCriteriaNote": "Return form for an online shop (Formulier, max 7 pts). The pictures show (1) an opened parcel with a blue knitted sweater and (2) a man wearing the same sweater, which is clearly too small for him, with a size label 'S'. Check that personal details use plausible fictional Dutch formatting, that the payment method is filled in (short answers without a verb are fine there), that the chosen wish is 'Mijn geld terug', that the first open field names the sweater (trui) and says it is too small / does not fit, and that the second open field says both HOW (send back / bring to the post) and WHEN the product will be returned, in full A2 sentences. The sweater is not damaged.",
+    "formFields": [
+      {
+        "id": "naam",
+        "labelNl": "Voor- en achternaam",
+        "kind": "text"
+      },
+      {
+        "id": "adres",
+        "labelNl": "Adres",
+        "kind": "text"
+      },
+      {
+        "id": "postcode",
+        "labelNl": "Postcode",
+        "kind": "text"
+      },
+      {
+        "id": "woonplaats",
+        "labelNl": "Woonplaats",
+        "kind": "text"
+      },
+      {
+        "id": "email",
+        "labelNl": "E-mailadres",
+        "kind": "text"
+      },
+      {
+        "id": "betaald",
+        "labelNl": "Hoe heeft u betaald?",
+        "kind": "text"
+      },
+      {
+        "id": "wens",
+        "labelNl": "Wat wilt u van ons?",
+        "kind": "radio",
+        "options": [
+          "Een andere maat",
+          "Een ander product",
+          "Mijn geld terug"
+        ],
+        "expectedValue": "Mijn geld terug"
+      },
+      {
+        "id": "probleem",
+        "labelNl": "Wat heeft u gekocht en wat is het probleem?",
+        "kind": "textarea",
+        "minSentences": 1
+      },
+      {
+        "id": "retour",
+        "labelNl": "Hoe en wanneer krijgen wij het product van u?",
+        "kind": "textarea",
+        "minSentences": 1
+      }
+    ]
+  },
+  "e15_t3": {
+    "id": "e15_t3",
+    "type": "wijkkrant",
+    "titleNl": "Een dier",
+    "contextNl": "U krijgt elke week een wijkkrant. U schrijft voor de wijkkrant over een dier. Dat kan uw eigen dier zijn of het dier van iemand anders.",
+    "instructionNl": "Schrijf minimaal drie zinnen op. Schrijf in hele zinnen.",
+    "bulletsNl": [
+      "Welk dier is het en van wie is het?",
+      "Hoe ziet het dier eruit en hoe is zijn karakter?",
+      "Wat heeft het dier elke dag nodig?"
+    ],
+    "pictures": [],
+    "modelAnswerNl": "Mijn buurman heeft een hond. De hond heet Max en is bruin.\nMax is lief en vrolijk. Soms is hij ook grappig.\nMijn buurman laat hem elke dag drie keer uit.",
+    "optionalPrompts": true,
+    "minSentences": 3,
+    "aiCriteriaNote": "Wijkkrant text with optional Denk aan guiding ideas: do NOT penalize skipping individual Denk aan bullets as long as the candidate writes at least 3 full Dutch sentences about an animal. Any animal is valid (own pet, someone else's pet, a farm or wild animal), and so is writing that they have no pet but like a certain animal.",
+    "leadInNl": "Dit is mijn tekst over een dier:"
+  },
+  "e15_t4": {
+    "id": "e15_t4",
+    "type": "advert",
+    "titleNl": "Te koop",
+    "contextNl": "U heeft nieuwe meubels gekocht. Het oude meubel op het plaatje heeft u niet meer nodig. U zet een advertentie op internet.",
+    "instructionNl": "Schrijf de advertentie. Schrijf in hele zinnen.",
+    "bulletsNl": [
+      "Schrijf wat er te koop is en waarom.",
+      "Schrijf hoe het meubel eruitziet. Kijk naar het plaatje.",
+      "Schrijf wat de prijs is en hoe mensen contact met u kunnen opnemen. Bedenk zelf een telefoonnummer of e-mailadres."
+    ],
+    "pictures": [
+      "wooden_wardrobe"
+    ],
+    "modelAnswerNl": "Ik wil mijn kast verkopen, want ik heb een nieuwe kast gekocht.\nDe kast is van hout. Hij is 120 cm breed en 200 cm hoog. De kast is zwaar, dus kom met twee personen.\nDe prijs is 60 euro. U kunt mij bellen op 06-12345678.",
+    "advertOnline": true,
+    "minSentences": 3,
+    "aiCriteriaNote": "Online for-sale advertisement (Advertentie): do NOT require an email greeting, closing, or formal signature. The picture shows an old but intact brown wooden wardrobe (kast) with two doors and one drawer, 200 cm high, 120 cm wide, price tag € 60. Check all 3 required points: (1) says that the wardrobe is for sale and why, (2) describes it with at least one correct detail from the picture (material, colour, size, doors), and (3) states the price (60 euro) and how to get in touch with a fictional phone number or email address. Accept both 'u' and 'je' if used consistently.",
+    "leadInNl": "Te koop"
   }
 };

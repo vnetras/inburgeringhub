@@ -1372,8 +1372,8 @@ window.SchrijvenEvaluator = (function () {
     } else if (task.type === "advert") {
       notes.push(
         isRu
-          ? `Формат: короткое объявление на доску объявлений (Advertentie)${task.leadInNl ? ` с напечатанным заголовком «${task.leadInNl}»` : ""}. Приветствие, прощание и подпись как в письме НЕ требуются — не снижай балл за их отсутствие.`
-          : `Format: short bulletin-board advertisement (Advertentie)${task.leadInNl ? ` with pre-printed heading "${task.leadInNl}"` : ""}. An email greeting, closing, or formal signature is NOT required — do not deduct points for omitting them.`
+          ? `Формат: короткое объявление ${task.advertOnline ? "в интернете" : "на доску объявлений"} (Advertentie)${task.leadInNl ? ` с напечатанным заголовком «${task.leadInNl}»` : ""}. Приветствие, прощание и подпись как в письме НЕ требуются — не снижай балл за их отсутствие.`
+          : `Format: short ${task.advertOnline ? "online" : "bulletin-board"} advertisement (Advertentie)${task.leadInNl ? ` with pre-printed heading "${task.leadInNl}"` : ""}. An email greeting, closing, or formal signature is NOT required — do not deduct points for omitting them.`
       );
     }
     if (task.aiCriteriaNote) {

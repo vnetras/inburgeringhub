@@ -854,6 +854,30 @@ window.SCHRIJVEN_PHRASES = [
         tone: "je",
         formats: ["email"],
         tasks: ["7.1"]
+      },
+      {
+        id: "p93",
+        nl: "Heb je het al gehoord? De baby is geboren!",
+        speakNl: "Heb je het al gehoord? De baby is geboren!",
+        ru: "Ты уже слышал(а)? Ребёнок родился!",
+        en: "Have you heard yet? The baby has been born!",
+        noteRu: "Сообщить новость знакомому; можно и так: Sara heeft een zoon / een dochter gekregen.",
+        noteEn: "Sharing news with someone you know; also possible: Sara heeft een zoon / een dochter gekregen.",
+        tone: "je",
+        formats: ["email"],
+        tasks: ["15.1"]
+      },
+      {
+        id: "p94",
+        nl: "Zullen we samen een cadeau kopen? Wanneer kun je mee?",
+        speakNl: "Zullen we samen een cadeau kopen? Wanneer kun je mee?",
+        ru: "Давай вместе купим подарок? Когда ты можешь пойти со мной?",
+        en: "Shall we buy a gift together? When can you come along?",
+        noteRu: "Предложение сделать что-то вместе: Zullen we + samen + инфинитив в конце. Добавьте, что именно и за сколько: Een deken kost 30 euro.",
+        noteEn: "Suggesting something together: Zullen we + samen + infinitive at the end. Add what exactly and the price: Een deken kost 30 euro.",
+        tone: "je",
+        formats: ["email"],
+        tasks: ["15.1"]
       }
     ]
   },
@@ -1187,6 +1211,30 @@ window.SCHRIJVEN_PHRASES = [
         tone: "neutral",
         formats: ["form"],
         tasks: ["12.2"]
+      },
+      {
+        id: "p95",
+        nl: "De trui past niet, want hij is te klein.",
+        speakNl: "De trui past niet, want hij is te klein.",
+        ru: "Свитер не подходит, потому что он слишком маленький.",
+        en: "The sweater does not fit because it is too small.",
+        noteRu: "Глагол «passen» о размере; тот же шаблон для других вещей: De broek is te groot. / De schoenen zijn te klein.",
+        noteEn: "The verb passen for size; same pattern for other items: De broek is te groot. / De schoenen zijn te klein.",
+        tone: "neutral",
+        formats: ["form"],
+        tasks: ["15.2"]
+      },
+      {
+        id: "p96",
+        nl: "Ik stuur het pakket morgen terug.",
+        speakNl: "Ik stuur het pakket morgen terug.",
+        ru: "Я отправлю посылку обратно завтра.",
+        en: "I will send the parcel back tomorrow.",
+        noteRu: "Разделяемый глагол terugsturen: «terug» уходит в конец. С модальным: Ik wil het pakket terugsturen.",
+        noteEn: "Separable verb terugsturen: terug goes to the end. With a modal: Ik wil het pakket terugsturen.",
+        tone: "neutral",
+        formats: ["form"],
+        tasks: ["15.2"]
       }
     ]
   },
@@ -1326,6 +1374,30 @@ window.SCHRIJVEN_PHRASES = [
         tone: "neutral",
         formats: ["wijkkrant"],
         tasks: ["14.2"]
+      },
+      {
+        id: "p97",
+        nl: "Mijn buurman heeft een hond. Hij is lief en vrolijk.",
+        speakNl: "Mijn buurman heeft een hond. Hij is lief en vrolijk.",
+        ru: "У моего соседа есть собака. Она ласковая и весёлая.",
+        en: "My neighbor has a dog. It is sweet and cheerful.",
+        noteRu: "Описание животного: чьё оно и какой у него характер (aardig, grappig, rustig). Перед существительным нужно -e: een vrolijke hond.",
+        noteEn: "Describing an animal: whose it is and its character (aardig, grappig, rustig). Before a noun add -e: een vrolijke hond.",
+        tone: "neutral",
+        formats: ["wijkkrant"],
+        tasks: ["15.3"]
+      },
+      {
+        id: "p98",
+        nl: "Hij laat de hond elke dag uit.",
+        speakNl: "Hij laat de hond elke dag uit.",
+        ru: "Он выгуливает собаку каждый день.",
+        en: "He walks the dog every day.",
+        noteRu: "Разделяемый глагол uitlaten: «uit» в конце. О себе: Ik laat mijn hond elke dag uit.",
+        noteEn: "Separable verb uitlaten: uit goes to the end. About yourself: Ik laat mijn hond elke dag uit.",
+        tone: "neutral",
+        formats: ["wijkkrant"],
+        tasks: ["15.3"]
       }
     ]
   },
@@ -1380,7 +1452,7 @@ window.SCHRIJVEN_PHRASES = [
         noteEn: "Ad closing with a fictional phone number; email option: U kunt mij mailen op anna@voorbeeld.nl.",
         tone: "u",
         formats: ["advert"],
-        tasks: ["14.1"]
+        tasks: ["14.1", "15.4"]
       },
       {
         id: "p91",
@@ -1405,6 +1477,30 @@ window.SCHRIJVEN_PHRASES = [
         tone: "u",
         formats: ["email"],
         tasks: ["14.4"]
+      },
+      {
+        id: "p99",
+        nl: "Ik verkoop mijn kast, want ik heb een nieuwe kast.",
+        speakNl: "Ik verkoop mijn kast, want ik heb een nieuwe kast.",
+        ru: "Я продаю свой шкаф, потому что у меня новый шкаф.",
+        en: "I am selling my wardrobe because I have a new one.",
+        noteRu: "Что продаётся и почему. Другая причина: Ik ga verhuizen. / Ik heb geen plaats meer.",
+        noteEn: "What is for sale and why. Another reason: Ik ga verhuizen. / Ik heb geen plaats meer.",
+        tone: "neutral",
+        formats: ["advert"],
+        tasks: ["15.4"]
+      },
+      {
+        id: "p100",
+        nl: "De kast is van hout en kost 60 euro.",
+        speakNl: "De kast is van hout en kost zestig euro.",
+        ru: "Шкаф деревянный и стоит 60 евро.",
+        en: "The wardrobe is made of wood and costs 60 euros.",
+        noteRu: "Материал и цена в одном предложении. Размер: De kast is 120 cm breed en 200 cm hoog.",
+        noteEn: "Material and price in one sentence. Size: De kast is 120 cm breed en 200 cm hoog.",
+        tone: "neutral",
+        formats: ["advert"],
+        tasks: ["15.4"]
       }
     ]
   },
