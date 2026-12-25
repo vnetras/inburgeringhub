@@ -2777,14 +2777,14 @@ window.SCHRIJVEN_EXAMS = [
             labelRu: "Назван конкретный подарок И его цена",
             labelEn: "Names a concrete gift AND its price",
             allRegex: [
-              "\\b(bloem\\w*|knuffel\\w*|beer|beertje|deken\\w*|kleertjes|kleren|kleding|babykleding|babykleertjes|speelgoed|\\w*boek|boekje|boeken|rompertje\\w*|taart|bon|\\w*bon|mutsje|muts|sokjes|sokken|slofjes|schoentjes|jasje|truitje|pakje|bedje|lamp|lampje|mand|fles|chocolade|speeltje|pop|luiers|kinderwagen|box|slabbetje\\w*|handdoek\\w*|ketting|geld)\\b|\\b(?:een|de|het)\\s+(?:(?!cadeau|kado|kleinigheid)[a-zà-ÿ]+\\s+){1,3}(?:kopen|geven)\\b",
-              "€\\s*\\d+|\\d\\s*(?:€|,-)|\\b\\d+(?:[.,]\\d{2})?\\s*euro\\b|\\b(?:vijf|zes|zeven|acht|negen|tien|twaalf|vijftien|twintig|vijfentwintig|dertig|vijfendertig|veertig|vijftig|zestig|honderd)\\s+euro\\b"
+              "\\b(bloem\\w*|knuffel\\w*|beer|beertje|deken\\w*|kleertjes|kleren|kleding|babykleding|babykleertjes|speelgoed|\\w*boek|boekje|boeken|rompertje\\w*|taart|bon|\\w*bon|mutsje|muts|sokjes|sokken|slofjes|schoentjes|jasje|truitje|pakje|bedje|lamp|lampje|mand|fles|chocolade|speeltje|pop|luiers|kinderwagen|box|slabbetje\\w*|handdoek\\w*|ketting|geld|plant\\w*|kussen\\w*|kaars\\w*|foto\\w*|schilderij\\w*)\\b|\\b(?:een|de|het)\\s+(?:(?!(?:cadeau\\w*|kado\\w*|kleinigheid\\w*|iets|baby|kind|kindje|meisje|jongen|moeder)\\b)[a-zà-ÿ]+\\s+){1,3}(?:voor\\s+(?:[a-zà-ÿ]+\\s+){1,3})?(?:kopen|geven)\\b|\\bdenk(?:en)?\\s+aan\\s+(?:een|de|het)\\s+(?!(?:(?!als\\b)[a-zà-ÿ]+\\s+){0,2}(?:cadeau\\w*|kado\\w*|kleinigheid\\w*|iets|baby|kind|kindje|meisje|jongen|moeder)\\b)[a-zà-ÿ]+",
+              "€\\s*\\d+|\\d\\s*(?:€|,-)|\\b\\d+(?:[.,]\\d{2})?\\s*euro\\b|\\b(?:vijf|zes|zeven|acht|negen|tien|elf|twaalf|dertien|veertien|vijftien|zestien|zeventien|achttien|negentien|(?:(?:een|één|twee|drie|vier|vijf|zes|zeven|acht|negen)[eë]n)?(?:twintig|dertig|veertig|vijftig|zestig|zeventig|tachtig|negentig)|honderd)\\s+euro\\b"
             ]
           },
           {
             labelRu: "Вопрос Тому, когда он может пойти к Саре (Wanneer kun je mee...?)",
             labelEn: "Asks when Tom can come along to Sara (Wanneer kun je mee...?)",
-            regex: "(?:^|[.!?\\n])(?=(?:\\d\\.\\d|[^.!?\\n])*\\b(?:wanneer|welke\\s+dag|hoe\\s+laat|maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|zaterdagmiddag|zondagmiddag|morgen|overmorgen|weekend|week|vanmiddag|vanavond)\\b)(?=(?:\\d\\.\\d|[^.!?\\n])*\\b(?:mee\\w*|samen|ga|gaan|langs\\w*|bezoek\\w*|naar|kun|kan|kunnen|tijd)\\b)(?:\\d\\.\\d|[^.!?\\n])*\\?|\\bweten\\b[^.!?\\n]*\\b(?:wanneer|welke\\s+dag)\\b"
+            regex: "(?:^|[.!?\\n])(?=(?:\\d\\.\\d|[^.!?\\n])*\\b(?:wanneer|welke\\s+dag|hoe\\s+laat|(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)\\w*|vandaag|vanochtend|vanmorgen|morgen\\w*|overmorgen|weekend|week|vanmiddag|vanavond|januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)\\b)(?=(?:\\d\\.\\d|[^.!?\\n])*\\b(?:mee\\w*|samen|ga|gaan|langs\\w*|bezoek\\w*|naar|kun|kan|kunnen|tijd)\\b)(?:\\d\\.\\d|[^.!?\\n])*\\?|\\bweten\\b[^.!?\\n]*\\b(?:wanneer|welke\\s+dag)\\b"
           }
         ],
         modelAnswerNl: "Heb je het al gehoord? De baby van Sara is geboren! Het is een meisje.\nZullen we samen een cadeau kopen? Ik denk aan een warme deken. Die kost 30 euro.\nWanneer kun je mee naar Sara? Ik kan zaterdagmiddag.\n\n[Uw naam]",
@@ -2859,8 +2859,8 @@ window.SCHRIJVEN_EXAMS = [
             labelRu: "Назван товар с картинки (trui) и проблема: мал / не подходит (te klein / past niet)",
             labelEn: "Names the item in the picture (trui) and the problem: too small / does not fit (te klein / past niet)",
             allRegex: [
-              "\\b(trui|truien|sweater|pullover|vest)\\b",
-              "^(?![\\s\\S]*\\bniet\\s+te\\s+klein\\b)[\\s\\S]*(?:\\bklein\\w*\\b|\\bte\\s+(?:kort|strak|smal)\\b|\\bpas(?:t|sen)?\\b[^.!?]{0,25}\\bniet\\b|\\bniet\\b[^.!?]{0,15}\\bpas(?:t|sen)\\b|\\bverkeerde\\s+maat\\b|\\b(?:grotere|andere)\\s+maat\\b|\\bmaat\\b[^.!?]{0,20}\\b(?:niet|fout|verkeerd)\\b)"
+              "\\b(trui|truien|truitje|sweater|pullover|vest)\\b",
+              "^(?![\\s\\S]*\\bniet\\s+te\\s+klein\\b)[\\s\\S]*(?:\\bte\\s+klein\\w*\\b|\\bkleiner\\b|\\bkleine\\s+maat\\b|\\b(?:is|zit)\\s+(?:(?:mij|me|voor|heel|erg|echt|zo)\\s+){0,3}klein\\b|\\bniet\\s+groot\\s+genoeg\\b|\\bte\\s+(?:kort|strak|smal)\\b|\\bpas(?:t|sen)?\\b[^.!?]{0,25}\\bniet\\b|\\bniet\\b[^.!?]{0,15}\\bpas(?:t|sen)\\b|\\bverkeerde\\s+maat\\b|\\b(?:grotere|andere)\\s+maat\\b|\\bmaat\\b[^.!?]{0,20}\\b(?:niet|fout|verkeerd)\\b|\\bmaat\\b[^.!?]{0,15}(?<!['’])\\b(?:xs|s)\\b[\\s\\S]{0,60}\\b(?:m|l|xl|xxl)\\b|\\bmaat\\s+(?:m|l|xl|xxl)\\b[\\s\\S]{0,60}(?<!['’])\\b(?:xs|s)\\b)"
             ]
           },
           {
@@ -2868,8 +2868,8 @@ window.SCHRIJVEN_EXAMS = [
             labelRu: "Сказано, как И когда вы вернёте товар (terugsturen / naar de post + день)",
             labelEn: "States how AND when you will return the product (terugsturen / naar de post + day)",
             allRegex: [
-              "^(?![\\s\\S]*\\bniet\\s+(?:terug|op)\\w*)[\\s\\S]*\\b(?:terug\\w*|stuur\\w*|sturen|opstu\\w*|verstu\\w*|verzend\\w*|breng\\w*|post|postkantoor|postnl|ophalen)\\b",
-              "\\b(maandag\\w*|dinsdag\\w*|woensdag\\w*|donderdag\\w*|vrijdag\\w*|zaterdag\\w*|zondag\\w*|morgen\\w*|overmorgen|vandaag|vanmiddag|vanavond|vanochtend|weekend|week|direct|meteen|binnen|over\\s+(?:een|twee|drie|\\d+)\\s+dagen?|januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)\\b|\\b\\d{1,2}[-/]\\d{1,2}\\b"
+              "(?:^|[.!?,\\n]|\\bmaar\\b)(?![^.!?,\\n]*\\bniet\\s+(?:terug|op|in|naar)\\w*)[^.!?,\\n]*\\b(?:(?<!\\bgeld\\s)terug\\w*|stuur\\w*|sturen|opstu\\w*|opgestuurd|verstu\\w*|verzend\\w*|breng\\w*|post|postkantoor|postnl|ophalen|lever\\w*|inlever\\w*|afge\\w*|geef\\b[^.!?,\\n]*\\baf|\\w*pakketpunt|dhl|dpd)\\b",
+              "\\b((?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)\\w*|morgen\\w*|overmorgen|vandaag|vanmiddag|vanavond|vanochtend|vanmorgen|weekend|week|direct|meteen|binnen|over\\s+(?:een|twee|drie|\\d+)\\s+dagen?|januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)\\b|\\b\\d{1,2}[./-](?:0?[1-9]|1[0-2])\\b(?!\\s*uur)"
             ]
           }
         ],
@@ -2958,13 +2958,13 @@ window.SCHRIJVEN_EXAMS = [
             labelEn: "States what is for sale (kast) AND why (want / nieuwe kast / niet meer nodig)",
             allRegex: [
               "\\b(\\w*kast|\\w*kasten|garderobe\\w*|meubel\\w*)\\b",
-              "\\b(want|omdat|daarom|dus|verhuis\\w*|verhuiz\\w*|niet\\s+(?:meer\\s+)?nodig|geen\\s+(?:plaats|plek|ruimte)|nieuwe\\s+(?:kast|meubel\\w*|woning)|nieuw\\s+(?:huis|meubel))\\b"
+              "\\b(?:want|omdat)\\b(?![^.!?]*\\bzwaar\\b)|\\b(?:verkoop|verkopen|te\\s+koop|weg|kwijt)\\b[^.!?]*\\b(?:want|omdat)\\b|\\b(?:dus|daarom)\\b[^.!?]*\\b(?:verkoop|verkopen|te\\s+koop|weg|kwijt)\\b|\\b(?:verhuis\\w*|verhuiz\\w*|niet\\s+(?:meer\\s+)?nodig|geen\\s+(?:plaats|plek|ruimte)|nieuwe\\s+(?:kast|meubel\\w*|woning)|nieuw\\s+(?:huis|meubel)|te\\s+(?:groot|klein)|past\\s+(?:er\\s+)?niet)\\b|\\bnieuwe?\\b[^.!?]{0,25}\\b(?:gekocht|besteld)\\b|\\b(?:heb|koop|kocht)\\b[^.!?]{0,15}\\been\\s+nieuwe\\b"
             ]
           },
           {
             labelRu: "Описание по картинке: материал, цвет, размер или дверцы (van hout / bruin / 120 cm breed)",
             labelEn: "Describes it from the picture: material, colour, size, or doors (van hout / bruin / 120 cm breed)",
-            regex: "\\b(hout|houten|eiken|bruin|bruine|breed|brede|hoog|hoge|zwaar|zware|groot|grote|deur|deuren|deurtjes|lade|lades|laden)\\b|\\d\\s*(?:cm|centimeter|meter)\\b"
+            regex: "\\b(hout|houten|eiken|bruin|bruine|breed|brede|hoog|hoge|zwaar|zware|groot|grote|deur|deuren|deurtjes|la|laatje|lade|lades|laden)\\b|\\d\\s*(?:cm|centimeter|meter|m)\\b"
           },
           {
             labelRu: "Указана цена с картинки (60 euro) и вымышленный телефон или e-mail",

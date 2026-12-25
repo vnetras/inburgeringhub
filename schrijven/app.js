@@ -244,7 +244,7 @@
   };
 
   const TAB_VIEWS = new Set(["phrases", "drills", "guide"]);
-  const SPIEKBRIEF_PDF_VER = "20261225a";
+  const SPIEKBRIEF_PDF_VER = "20261225b";
 
   function esc(str) {
     return String(str || "")
