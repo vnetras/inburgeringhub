@@ -1325,6 +1325,7 @@ window.SchrijvenEvaluator = (function () {
     const sheetLabel = isRu ? "Бланк" : "Sheet";
     const sigLabel = isRu ? "Подпись под" : "Signature under";
     const missingSig = isRu ? "(не указана)" : "(not provided)";
+    if (answer?.photoDataUrl) return isRu ? "(ответ на фото — приложите фото к этому сообщению)" : "(the answer is on a photo — attach the photo to this message)";
     if (task.type === "form") {
       const fields = answer?.fields || {};
       return task.formFields.map((f) => `- ${f.labelNl}: ${fields[f.id] || emptyLabel}`).join("\n");
@@ -1493,7 +1494,7 @@ ${item2En}
       body: JSON.stringify({
         taskId: task.id,
         lang: activeLang,
-        answer,
+        answer: { ...answer, photoDataUrl: "" }, // The photo is sent once, as imageDataUrl.
         imageDataUrl: imageDataUrl || "",
         turnstileToken: turnstileToken || ""
       })
@@ -1527,6 +1528,10 @@ ${item2En}
                 ? (isRu
                     ? "Встроенная AI-проверка ещё активируется — пока воспользуйтесь кнопкой «Скопировать для AI»."
                     : "Built-in AI grading is being activated — please use “Copy for AI” in the meantime.")
+                : code === "answer_too_long"
+                  ? (isRu ? "Ответ слишком длинный для проверки — сократите текст." : "Your answer is too long to check — please shorten it.")
+                : code === "image_too_large" || code === "payload_too_large"
+                  ? (isRu ? "Фото слишком большое — обрежьте его до листа с ответом или загрузите фото поменьше." : "The photo is too large — crop it to the answer sheet or upload a smaller one.")
                 : code === "empty_answer"
                   ? (isRu
                       ? "Сначала напишите ответ или загрузите фото рукописного листа."

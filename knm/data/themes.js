@@ -217,7 +217,7 @@ window.KNM_EXAM_SPEC = {
 };
 
 window.KNM_BANK_META = {
-  assetVersion: "20261207p",
+  assetVersion: "20261227b",
   totalQuestions: 220,
   new2025Count: 21,
   glossaryCount: 116,

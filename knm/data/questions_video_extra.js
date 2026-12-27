@@ -488,9 +488,9 @@ window.KNM_QUESTIONS_VIDEO_EXTRA = [
   // ===== EXTRA THEMA 2: OMGANGSVORMEN & NORMEN (5 vragen) =====
   {
     id: "v2_21", theme: 2, visual: "normen_samen", isNew2025: false,
-    contextNl: "De collega van Elena heeft net een baby gekregen. Elena gaat op kraambezoek en krijgt een beschuit met witte en blauwe of roze suikerkorrels aangeboden.",
-    contextRu: "У коллеги Елены только что родился ребёнок. На визите ей предлагают сухарик с белыми и голубыми или розовыми сладкими зёрнышками.",
-    contextEn: "Elena's colleague has just had a baby. Elena goes on a maternity visit and is offered a rusk topped with white and blue or pink sugar sprinkles.",
+    contextNl: "De collega van Elena heeft net een baby gekregen. Elena gaat op kraambezoek en krijgt iets lekkers met witte en blauwe of roze korrels aangeboden.",
+    contextRu: "У коллеги Елены только что родился ребёнок. На визите ей предлагают угощение с белыми и голубыми или розовыми зёрнышками.",
+    contextEn: "Elena's colleague has just had a baby. Elena goes on a maternity visit and is offered a treat topped with white and blue or pink sprinkles.",
     questionNl: "Hoe heet deze typisch Nederlandse traditie bij een geboorte?",
     questionRu: "Как называется это традиционное нидерландское угощение по случаю рождения ребёнка?",
     questionEn: "What is this typically Dutch birth tradition called?",
@@ -988,16 +988,16 @@ window.KNM_QUESTIONS_VIDEO_EXTRA = [
   },
   {
     id: "k5_26", theme: 5, visual: "geschiedenis_nl", isNew2025: false,
-    contextNl: "Tijdens een bezoek aan het Rijksmuseum in Amsterdam ziet Maya schilderijen van Rembrandt en Vermeer uit de 17e eeuw, samen met kaarten van de VOC.",
-    contextRu: "В музее Рейксмюсеум в Амстердаме Майя видит картины Рембрандта и Вермеера XVII века и карты Ост-Индской компании (VOC).",
-    contextEn: "During a visit to the Rijksmuseum in Amsterdam, Maya sees 17th-century paintings by Rembrandt and Vermeer alongside maps of the Dutch East India Company (VOC).",
+    contextNl: "Tijdens een bezoek aan het Rijksmuseum in Amsterdam ziet Maya schilderijen van Rembrandt en Vermeer uit de 17e eeuw, samen met oude zeekaarten.",
+    contextRu: "В музее Рейксмюсеум в Амстердаме Майя видит картины Рембрандта и Вермеера XVII века и старинные морские карты.",
+    contextEn: "During a visit to the Rijksmuseum in Amsterdam, Maya sees 17th-century paintings by Rembrandt and Vermeer alongside old sea charts.",
     questionNl: "Waarom wordt de 17e eeuw in de Nederlandse geschiedenis vaak 'de Gouden Eeuw' genoemd?",
     questionRu: "Почему XVII век в истории Нидерландов часто называют «Золотым веком» (de Gouden Eeuw)?",
     questionEn: "Why is the 17th century often called 'the Golden Age' (de Gouden Eeuw) in Dutch history?",
     options: [
       { nl: "Omdat Nederland toen grote goudmijnen ontdekte in Limburg.", ru: "Потому что в Нидерландах тогда открыли крупные золотые прииски в Лимбурге.", en: "Because the Netherlands discovered large gold mines in Limburg." },
       { nl: "Omdat er in de 17e eeuw voor het eerst algemeen kiesrecht voor vrouwen kwam.", ru: "Потому что в XVII веке впервые ввели всеобщее избирательное право для женщин.", en: "Because universal women's suffrage was introduced for the first time in the 17th century." },
-      { nl: "Omdat handel (o.a. via de VOC), wetenschap en schilderkunst sterk bloeiden (met daarnaast ook armoede en koloniaal geweld).", ru: "Из-за бурного расцвета морской торговли (в т.ч. через VOC), науки и живописи (при этом на обратной стороне были бедность и колониальное насилие).", en: "Because overseas trade (including via the VOC), science, and painting flourished strongly (alongside poverty and colonial violence)." }
+      { nl: "Omdat handel, wetenschap en schilderkunst toen sterk bloeiden.", ru: "Потому что тогда бурно расцвели торговля, наука и живопись.", en: "Because trade, science, and painting flourished at that time." }
     ],
     correct: 2,
     explainNl: "In de 17e eeuw werd de Republiek der Zeven Verenigde Nederlanden rijk door wereldhandel (zoals de VOC in Azië), en bloeiden kunst (Rembrandt, Vermeer) en wetenschap. Tegenwoordig is er ook veel aandacht voor de keerzijde: armoede, koloniale oorlogen en slavernij.",

@@ -532,6 +532,12 @@ body.exam-active .trainer-subbar { position: static; }
   background: #fff; border: 1px solid var(--accent-border); border-radius: var(--radius-sm);
   padding: 0.85rem 1rem; font-size: 0.88rem;
 }
+/* AI feedback on the results screen */
+.result-feedback summary { cursor: pointer; padding: 0.4rem 0; font-weight: 700; font-size: 0.88rem; color: var(--accent); }
+.result-feedback .eval-box { margin-top: 0.4rem; padding: 0.85rem; animation: none; }
+.own-answer { display: grid; gap: 0.5rem; margin-top: 0.4rem; padding: 0.7rem 0.85rem; border-left: 3px solid var(--line-strong); font-size: 0.86rem; white-space: pre-line; overflow-wrap: anywhere; }
+.result-feedback .rubric-grid { grid-template-columns: minmax(0, 1fr); }
+
 .model-box-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.45rem; }
 
 .correction-item {

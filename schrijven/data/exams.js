@@ -1189,7 +1189,7 @@ window.SCHRIJVEN_EXAMS = [
         noteMeta: {
           title: "Briefje op de keukentafel",
           salutation: "Hoi Lisa,",
-          closing: "Alvast bedankt!\nGroetjes,"
+          closing: "Groetjes,"
         },
         minSentences: 3,
         bulletChecks: [
@@ -2136,9 +2136,9 @@ window.SCHRIJVEN_EXAMS = [
         titleNl: "Samen naar de voetbalclub",
         titleRu: "Записка маме подруги — подвезти на футбол",
         titleEn: "Note to a friend's mother — carpooling to football",
-        contextNl: "Uw dochter gaat zaterdag naar de voetbalclub. Haar vriendin Sara gaat ook. U gaat met de auto. U schrijft een briefje aan de moeder van Sara.",
-        contextRu: "В субботу ваша дочь едет в футбольный клуб, и её подруга Сара тоже едет туда. Вы едете на машине. Вы пишете записку маме Сары.",
-        contextEn: "On Saturday your daughter is going to the football club. Her friend Sara is going too. You are driving by car. You write a note to Sara's mother.",
+        contextNl: "Uw dochter gaat zaterdag naar de voetbalclub. Haar vriendin Sara gaat ook. U gaat met de auto. U schrijft een briefje aan Kim, de moeder van Sara.",
+        contextRu: "В субботу ваша дочь едет в футбольный клуб, и её подруга Сара тоже едет туда. Вы едете на машине. Вы пишете записку Ким, маме Сары.",
+        contextEn: "On Saturday your daughter is going to the football club. Her friend Sara is going too. You are driving by car. You write a note to Kim, Sara's mother.",
         bulletsNl: [
           "Schrijf waarom u het briefje schrijft.",
           "Vraag of Sara met u mee mag rijden.",
@@ -2572,12 +2572,12 @@ window.SCHRIJVEN_EXAMS = [
         instructionNl: "Vul het formulier in. Schrijf bij de open vragen in hele zinnen.",
         formTitleNl: "Inschrijfformulier Stadsbibliotheek",
         formFields: [
-          { id: "naam", labelNl: "Voor- en achternaam", labelRu: "Имя и фамилия", labelEn: "First and last name", kind: "text", validator: "name", placeholder: "bijv. Samira El Amrani" },
-          { id: "adres", labelNl: "Adres", labelRu: "Улица и номер дома", labelEn: "Street and house number", kind: "text", validator: "address", placeholder: "bijv. Lindenlaan 18" },
-          { id: "postcode", labelNl: "Postcode", labelRu: "Почтовый индекс", labelEn: "Postal code", kind: "text", validator: "postcode", placeholder: "bijv. 2514 AB" },
-          { id: "woonplaats", labelNl: "Woonplaats", labelRu: "Город", labelEn: "City / town", kind: "text", validator: "nonempty", placeholder: "bijv. Den Haag" },
-          { id: "telefoon", labelNl: "Telefoonnummer", labelRu: "Номер телефона", labelEn: "Phone number", kind: "text", validator: "phone", placeholder: "bijv. 06-12345678" },
-          { id: "email", labelNl: "E-mailadres", labelRu: "Электронная почта", labelEn: "Email address", kind: "text", validator: "email", placeholder: "bijv. samira@voorbeeld.nl" },
+          { id: "naam", labelNl: "Voor- en achternaam", labelRu: "Имя и фамилия", labelEn: "First and last name", kind: "text", validator: "name", placeholder: "" },
+          { id: "adres", labelNl: "Adres", labelRu: "Улица и номер дома", labelEn: "Street and house number", kind: "text", validator: "address", placeholder: "" },
+          { id: "postcode", labelNl: "Postcode", labelRu: "Почтовый индекс", labelEn: "Postal code", kind: "text", validator: "postcode", placeholder: "" },
+          { id: "woonplaats", labelNl: "Woonplaats", labelRu: "Город", labelEn: "City / town", kind: "text", validator: "nonempty", placeholder: "" },
+          { id: "telefoon", labelNl: "Telefoonnummer", labelRu: "Номер телефона", labelEn: "Phone number", kind: "text", validator: "phone", placeholder: "" },
+          { id: "email", labelNl: "E-mailadres", labelRu: "Электронная почта", labelEn: "Email address", kind: "text", validator: "email", placeholder: "" },
           {
             id: "abonnement",
             labelNl: "Welk abonnement kiest u?",
@@ -2602,7 +2602,7 @@ window.SCHRIJVEN_EXAMS = [
             validator: "open",
             minSentences: 1,
             printSize: "sm",
-            placeholder: "bijv. Ik wil graag makkelijke Nederlandse boeken lenen."
+            placeholder: "Schrijf uw antwoord in het Nederlands..."
           },
           {
             id: "wanneerWaarom",
@@ -2613,7 +2613,7 @@ window.SCHRIJVEN_EXAMS = [
             validator: "open",
             minSentences: 1,
             printSize: "sm",
-            placeholder: "bijv. Ik wil op zaterdag komen. Ik wil lid worden, want ik lees graag."
+            placeholder: "Schrijf uw antwoord in het Nederlands..."
           }
         ],
         aiCriteriaNote: "Library registration form (Formulier, max 7 pts): check that all personal details use plausible fictional Dutch formatting, that the chosen membership matches borrowing books ('Standaard (boeken lenen)'), that the first open field states what books the candidate wants to borrow, and that the second open field mentions coming on Saturday ('zaterdag') and a clear reason for becoming a member in full A2 sentences.",
@@ -2806,12 +2806,12 @@ window.SCHRIJVEN_EXAMS = [
         instructionNl: "Vul het formulier in. Schrijf bij de open vragen in hele zinnen.",
         formTitleNl: "Retourformulier webwinkel De Hoek",
         formFields: [
-          { id: "naam", labelNl: "Voor- en achternaam", labelRu: "Имя и фамилия", labelEn: "First and last name", kind: "text", validator: "name", placeholder: "bijv. Samira El Amrani" },
-          { id: "adres", labelNl: "Adres", labelRu: "Улица и номер дома", labelEn: "Street and house number", kind: "text", validator: "address", placeholder: "bijv. Lindenlaan 18" },
-          { id: "postcode", labelNl: "Postcode", labelRu: "Почтовый индекс", labelEn: "Postal code", kind: "text", validator: "postcode", placeholder: "bijv. 2514 AB" },
-          { id: "woonplaats", labelNl: "Woonplaats", labelRu: "Город", labelEn: "City / town", kind: "text", validator: "nonempty", placeholder: "bijv. Den Haag" },
-          { id: "email", labelNl: "E-mailadres", labelRu: "Электронная почта", labelEn: "Email address", kind: "text", validator: "email", placeholder: "bijv. samira@voorbeeld.nl" },
-          { id: "betaald", labelNl: "Hoe heeft u betaald?", labelRu: "Как вы оплатили?", labelEn: "How did you pay?", kind: "text", validator: "nonempty", placeholder: "bijv. met mijn creditcard" },
+          { id: "naam", labelNl: "Voor- en achternaam", labelRu: "Имя и фамилия", labelEn: "First and last name", kind: "text", validator: "name", placeholder: "" },
+          { id: "adres", labelNl: "Adres", labelRu: "Улица и номер дома", labelEn: "Street and house number", kind: "text", validator: "address", placeholder: "" },
+          { id: "postcode", labelNl: "Postcode", labelRu: "Почтовый индекс", labelEn: "Postal code", kind: "text", validator: "postcode", placeholder: "" },
+          { id: "woonplaats", labelNl: "Woonplaats", labelRu: "Город", labelEn: "City / town", kind: "text", validator: "nonempty", placeholder: "" },
+          { id: "email", labelNl: "E-mailadres", labelRu: "Электронная почта", labelEn: "Email address", kind: "text", validator: "email", placeholder: "" },
+          { id: "betaald", labelNl: "Hoe heeft u betaald?", labelRu: "Как вы оплатили?", labelEn: "How did you pay?", kind: "text", validator: "nonempty", placeholder: "" },
           {
             id: "wens",
             labelNl: "Wat wilt u van ons?",

@@ -79,6 +79,8 @@
       }
       localStorage.setItem(draftKey(ui.session.exam.id), JSON.stringify({
         examId: ui.session.exam.id,
+        attemptId: ui.session.attemptId,
+        finished: ui.session.finished,
         index: ui.session.index,
         answers: strippedAnswers,
         evals,
@@ -92,13 +94,23 @@
     try { localStorage.removeItem(draftKey(id)); } catch (e) {}
   }
 
+  const ownsDraft = r => !!r.attemptId && loadDraft(r.examId)?.attemptId === r.attemptId;
+
+  // Keeps a paid AI result even if a later check fails or the page is closed.
+  function saveDraftEval(r, ts) {
+    const d = loadDraft(r.examId);
+    if (d?.attemptId !== r.attemptId || ts.answer.photoDataUrl) return;
+    d.evals = { ...d.evals, [ts.task.id]: ts.eval };
+    try { localStorage.setItem(draftKey(r.examId), JSON.stringify(d)); } catch (e) {}
+  }
+
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const p = JSON.parse(raw);
         return {
-          showRu: p.showRu !== undefined ? p.showRu : true,
+          showRu: false, // Like the real exam: translation is off on every visit until switched on.
           history: Array.isArray(p.history) ? p.history : [],
           drillSolved: p.drillSolved || {},
           drillPicks: p.drillPicks && typeof p.drillPicks === "object" ? p.drillPicks : {}
@@ -106,7 +118,7 @@
       }
     } catch (e) {}
     return {
-      showRu: true,
+      showRu: false,
       history: [],
       drillSolved: {},
       drillPicks: {}
@@ -325,6 +337,7 @@
     window.SchrijvenAudio.stop();
     ui.session = null;
     ui.aiLoading = false;
+    if (ui.modal === "finish") ui.modal = null;
     document.getElementById("ih-ts-cancel")?.click();
     syncExamUrl(0, historyMode);
   }
@@ -340,9 +353,19 @@
     }
     window.SchrijvenAudio.stop();
     stopTimer();
+    if (ui.modal === "finish") ui.modal = null;
     const exam = getExamById(examId);
-    syncExamUrl(exam.id, historyMode);
     const resumeDraft = loadDraft(exam.id);
+    if (resumeDraft?.finished && finishedResults.has(resumeDraft.attemptId)) {
+      leaveExam({ historyMode: "none" });
+      syncExamUrl(exam.id, historyMode); // The address must keep pointing here: hashchange and popstate both fire.
+      ui.results = finishedResults.get(resumeDraft.attemptId);
+      ui.view = "results";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    syncExamUrl(exam.id, historyMode);
     const duration = (exam.durationMin || 40) * 60;
     const remainingSec = Number.isFinite(resumeDraft?.remainingSec)
       ? Math.min(duration, Math.max(0, resumeDraft.remainingSec)) : duration;
@@ -368,6 +391,8 @@
 
     ui.session = {
       exam,
+      attemptId: resumeDraft?.finished ? resumeDraft.attemptId : `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      checks: {}, // { [taskId]: promise of a running AI check }
       index: explicitTaskIndex !== null
         ? explicitTaskIndex
         : (resumeDraft ? Math.min(3, Math.max(0, Number(resumeDraft.index) || 0)) : 0),
@@ -377,6 +402,7 @@
       deadline: Date.now() + remainingSec * 1000,
       remainingSec
     };
+    if (resumeDraft?.finished) return finishExam(resumeDraft.finished.autoTimeout, { confirmed: true, reopened: true });
     saveDraft();
     if (typeof window.ihTrack === "function") {
       window.ihTrack("exam_start", {
@@ -411,10 +437,61 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function finishExam(autoTimeout = false) {
+  const finishedResults = new Map(); // { attemptId: results }, so a finished exam is graded and recorded once
+
+  const isScored = ev => !!(ev && ev.graded && typeof ev.total === "number");
+
+  function uncheckedTasks(s) {
+    return s.exam.tasks.filter(task => hasAnswer(s.answers[task.id]) && !isScored(s.evals[task.id]));
+  }
+
+  function requestFinish() {
+    if (!ui.session) return;
+    if (!uncheckedTasks(ui.session).length) return finishExam();
+    ui.modal = "finish";
+    render();
+    document.getElementById("finish-with-ai")?.focus();
+  }
+
+  // Bot check, server AI, quota and analytics for one task. Null when the answer is no longer current.
+  async function runAiCheck(task, ans, isWanted) {
+    const turnstileToken = await getTurnstileToken();
+    if (!isWanted()) return null;
+    let status = "api_error";
+    let quota = null;
+    try {
+      quota = await window.SchrijvenEvaluator.evaluateWithServerAi({
+        task,
+        answer: ans,
+        imageDataUrl: ans.photoDataUrl || "",
+        lang: getLang(),
+        turnstileToken
+      });
+      status = "ok";
+      return quota;
+    } catch (err) {
+      quota = err;
+      throw err;
+    } finally {
+      if (typeof quota?.remaining === "number") ui.aiRemaining = quota.remaining;
+      if (typeof quota?.limit === "number") ui.aiLimit = quota.limit;
+      if (typeof window.ihTrack === "function") {
+        window.ihTrack("ai_grade_submit", {
+          exam_type: "schrijven",
+          task_id: task.id,
+          task_type: task.type,
+          has_photo: !!ans.photoDataUrl,
+          status,
+          lang: getLang()
+        });
+      }
+    }
+  }
+
+  function finishExam(autoTimeout = false, { confirmed = false, withAi = false, reopened = false } = {}) {
     if (!ui.session) return;
     const s = ui.session;
-    if (!autoTimeout) {
+    if (!autoTimeout && !confirmed) {
       const empty = s.exam.tasks.filter(task => !hasAnswer(s.answers[task.id])).length;
       const warning = empty ? t(`Unanswered tasks: ${empty}. `, `Без ответа: ${empty}. `) : "";
       if (!window.confirm(warning + t(
@@ -422,65 +499,103 @@
         "Завершить экзамен? Черновик будет удалён, изменить ответы уже не получится."
       ))) return;
     }
-    leaveExam();
-    // Generate offline checklist for any unchecked tasks (never auto-assign scores!)
-    let earned = 0;
-    let maxTotal = 0;
-    let gradedCount = 0;
-    const taskSummaries = s.exam.tasks.map((task) => {
-      let ev = hasAnswer(s.answers[task.id]) ? s.evals[task.id] : null;
-      if (!ev) {
-        ev = window.SchrijvenEvaluator.evaluateOffline(task, s.answers[task.id], getLang());
-        s.evals[task.id] = ev;
-      }
-      maxTotal += ev.max;
-      if (ev.graded && typeof ev.total === "number") {
-        earned += ev.total;
-        gradedCount += 1;
-      }
-      return { task, answer: s.answers[task.id], eval: ev };
-    });
-
-    const allGraded = gradedCount === s.exam.tasks.length;
-    const bench = allGraded ? window.SchrijvenEvaluator.pointsToDuoGrade(earned, maxTotal) : { percent: null, passed: null };
-    const durationSec = (s.exam.durationMin || 40) * 60 - secondsLeft(s);
-
-    const record = {
+    // Unscored answers stay on this device until they are checked; the finished exam can no longer be edited.
+    s.finished = { autoTimeout };
+    const unscored = uncheckedTasks(s).length;
+    if (unscored) saveDraft();
+    leaveExam({ historyMode: reopened ? "none" : "replace" });
+    const r = ui.results = {
       date: new Date().toISOString(),
+      attemptId: s.attemptId,
+      checks: s.checks,
       examId: s.exam.id,
       title: s.exam.title,
-      earned: allGraded ? earned : null,
-      maxTotal,
-      gradedCount,
-      allGraded,
-      percent: bench.percent,
-      passed: bench.passed,
-      durationSec,
-      autoTimeout
+      durationSec: (s.exam.durationMin || 40) * 60 - secondsLeft(s),
+      autoTimeout,
+      // Offline checklist for any unchecked tasks (never auto-assign scores!)
+      taskSummaries: s.exam.tasks.map((task) => {
+        const answer = s.answers[task.id];
+        const ev = hasAnswer(answer) ? s.evals[task.id] : null;
+        return { task, answer, eval: ev || window.SchrijvenEvaluator.evaluateOffline(task, answer, getLang()) };
+      })
     };
-    if (allGraded) {
-      state.history.unshift(record);
-      if (state.history.length > 20) state.history = state.history.slice(0, 20);
+    finishedResults.set(r.attemptId, r);
+    ui.view = "results";
+    scoreResults(r);
+    if (!unscored) clearDraft(s.exam.id);
+    if (withAi && unscored) {
+      gradeResults(r).then(() => trackComplete(r));
+    } else {
+      if (!reopened) trackComplete(r);
+      render();
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function scoreResults(r) {
+    const scored = r.taskSummaries.filter(ts => isScored(ts.eval));
+    r.maxTotal = r.taskSummaries.reduce((sum, ts) => sum + ts.eval.max, 0);
+    r.gradedCount = scored.length;
+    r.allGraded = scored.length === r.taskSummaries.length;
+    r.earned = r.allGraded ? scored.reduce((sum, ts) => sum + ts.eval.total, 0) : null;
+    const bench = r.allGraded ? window.SchrijvenEvaluator.pointsToDuoGrade(r.earned, r.maxTotal) : { percent: null, passed: null };
+    r.percent = bench.percent;
+    r.passed = bench.passed;
+    if (r.allGraded && !r.recorded && ((ui.results === r && ui.view === "results") || ownsDraft(r))) {
+      r.recorded = true;
+      const { date, examId, title, earned, maxTotal, gradedCount, allGraded, percent, passed, durationSec, autoTimeout } = r;
+      state.history.unshift({ date, examId, title, earned, maxTotal, gradedCount, allGraded, percent, passed, durationSec, autoTimeout });
+      state.history = state.history.slice(0, 20);
       saveState();
     }
-    clearDraft(s.exam.id);
+  }
 
-    if (typeof window.ihTrack === "function") {
-      window.ihTrack("exam_complete", {
-        exam_type: "schrijven",
-        variant: "proefexamen_" + s.exam.id,
-        graded_count: gradedCount,
-        question_count: s.exam.tasks.length,
-        score_pct: allGraded ? bench.percent : undefined,
-        duration_sec: durationSec,
-        lang: getLang()
-      });
+  function trackComplete(r) {
+    if (typeof window.ihTrack !== "function") return;
+    window.ihTrack("exam_complete", {
+      exam_type: "schrijven",
+      variant: "proefexamen_" + r.examId,
+      graded_count: r.gradedCount,
+      question_count: r.taskSummaries.length,
+      score_pct: r.allGraded ? r.percent : undefined,
+      duration_sec: r.durationSec,
+      lang: getLang()
+    });
+  }
+
+  const uncheckedResults = r => r.taskSummaries.filter(ts => hasAnswer(ts.answer) && !isScored(ts.eval));
+
+  // Checks the answers left without a score, one by one: every request needs its own bot check.
+  async function gradeResults(r) {
+    const pending = uncheckedResults(r);
+    if (r.grading || !pending.length) return;
+    const isOpen = () => ui.results === r && ui.view === "results";
+    r.grading = { done: 0, total: pending.length };
+    r.gradeError = "";
+    try {
+      for (const ts of pending) {
+        if (!isOpen()) return;
+        render();
+        // A check started during the exam may still be running: use it instead of paying twice.
+        const running = r.checks[ts.task.id];
+        delete r.checks[ts.task.id];
+        const ev = (running && await running.catch(() => null)) || await runAiCheck(ts.task, ts.answer, isOpen);
+        if (!ev) return;
+        ts.eval = ev;
+        saveDraftEval(r, ts);
+        r.grading.done += 1;
+      }
+    } catch (err) {
+      r.gradeError = err.message || String(err);
+    } finally {
+      r.grading = null;
+      scoreResults(r);
+      if (!uncheckedResults(r).length && ownsDraft(r)) clearDraft(r.examId);
+      if (isOpen()) {
+        if (!uncheckedResults(r).length) syncExamUrl(0);
+        render();
+      }
     }
-
-    ui.results = { ...record, taskSummaries };
-    ui.view = "results";
-    render();
-    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function renderPrintBooklet(examId) {
@@ -694,13 +809,13 @@
       const typesLine = ex.tasks.map((tk, i) => `${i + 1}. ${tk.type === "form" ? "Formulier" : tk.type === "wijkkrant" ? "Wijkkrant" : tk.type === "note" ? "Briefje" : tk.type === "advert" ? "Advertentie" : "E-mail"}`).join(" • ");
       return `
         <div class="card">
-          ${badge || saved ? `<div class="card-meta-row">${badge}<span>${saved ? t("Draft", "Черновик") : ""}</span></div>` : ""}
+          ${badge || saved ? `<div class="card-meta-row">${badge}<span>${saved ? (saved.finished ? t("Not scored yet", "Ещё не оценено") : t("Draft", "Черновик")) : ""}</span></div>` : ""}
           <div style="font-weight:700; font-size:1.02rem;">${esc(ex.title)}</div>
           <div style="font-size:0.84rem; color:var(--ink-2); flex:1;">${esc(pickHint(ex.subtitleEn, ex.subtitleRu))}</div>
           <div style="font-size:0.75rem; color:var(--ink-3);">${esc(typesLine)}</div>
           ${ex.vocab && ex.vocab.length ? `<details class="exam-vocab" style="font-size:0.84rem;"><summary style="cursor:pointer; font-weight:600; padding:0.35rem 0;">${t(`Useful words (${ex.vocab.length})`, `Полезные слова (${ex.vocab.length})`)}</summary><p style="margin:0.2rem 0 0.4rem; color:var(--ink-2);">${t("Learn them before you start or review them afterwards.", "Выучите до начала или повторите после проверки.")}</p><ul style="margin:0; padding-left:1.1rem;">${ex.vocab.map((w) => `<li><b lang="nl">${esc(w.nl)}</b>: ${esc(pickHint(w.en, w.ru))}</li>`).join("")}</ul></details>` : ""}
           <div class="card-actions">
-            <button class="btn btn-outline btn-sm" style="flex:1;" data-action="start-exam" data-exam="${ex.id}">${saved ? t("Resume", "Продолжить") + " " + formatTimer(saved.remainingSec) : t("Start exam", "Начать экзамен")}</button>
+            <button class="btn btn-outline btn-sm" style="flex:1;" data-action="start-exam" data-exam="${ex.id}">${saved?.finished ? t("Get your score", "Узнать балл") : saved ? t("Resume", "Продолжить") + " " + formatTimer(saved.remainingSec) : t("Start exam", "Начать экзамен")}</button>
             ${saved ? discardButton(ex.id) : ""}
             <button class="btn btn-outline btn-sm print-action" data-action="print-exam" data-exam="${ex.id}" title="${esc(t("Print an A4 paper booklet to practice with pen and paper", "Распечатать бумажный буклет A4 для письма ручкой на бумаге"))}">${t("Print A4", "Бланк")}</button>
           </div>
@@ -751,11 +866,11 @@
     const draftBannerHtml = draft ? `
       <div class="paper-notice saved-work">
         <div>
-          <b>${t("Saved draft ·", "Черновик ·")}</b> ${esc(getExamById(draft.examId).title)} (${t(`${formatTimer(draft.remainingSec)} left`, `осталось ${formatTimer(draft.remainingSec)}`)}).
+          ${draft.finished ? `<b>${t("Finished, not scored yet ·", "Завершён, ещё не оценён ·")}</b> ${esc(getExamById(draft.examId).title)}.` : `<b>${t("Saved draft ·", "Черновик ·")}</b> ${esc(getExamById(draft.examId).title)} (${t(`${formatTimer(draft.remainingSec)} left`, `осталось ${formatTimer(draft.remainingSec)}`)}).`}
           ${t("Typed answers are saved. Photos are temporary.", "Текст сохраняется автоматически. Фото нужно прикрепить заново.")}
         </div>
         <div class="card-actions" style="margin-top:0;">
-          <button class="btn btn-accent btn-sm" data-action="resume-draft" data-exam="${draft.examId}">${t("Resume", "Продолжить")}</button>
+          <button class="btn btn-accent btn-sm" data-action="resume-draft" data-exam="${draft.examId}">${draft.finished ? t("Get your score", "Узнать балл") : t("Resume", "Продолжить")}</button>
           ${discardButton(draft.examId)}
         </div>
       </div>
@@ -818,7 +933,7 @@
     `;
   }
 
-  function renderRubricBox(task, ev) {
+  function renderRubricBox(task, ev, onResults = false) {
     if (!ev) return "";
     const isForm = task.type === "form";
     const isAi = ev.source === "ai";
@@ -856,10 +971,6 @@
         }).join("")
       : "";
 
-    const checksHtml = ev.checks && ev.checks.length
-      ? `<div class="check-list">${ev.checks.map((c) => `<div class="check-item ${c.level}">${esc(c.text)}</div>`).join("")}</div>`
-      : "";
-
     const aiBulletsHtml = ev.bulletResults && ev.bulletResults.length
       ? `<div class="check-list">${ev.bulletResults.map((b) => {
           const lvl = b.status === "ok" ? "ok" : b.status === "partial" ? "warn" : "err";
@@ -891,12 +1002,12 @@
     const headTitle = isLegacySaved
       ? `${t("Saved result (re-check with AI for an updated score)", "Сохранённая оценка (проверьте через AI для нового разбора)")}: <span style="color:${passTask ? "var(--ok)" : "var(--err)"};">${ev.total} / ${ev.max} ${t("pts", "баллов")}</span>`
       : isAi
-        ? `${t("AI Estimate (A2 criteria, not DUO)", "Оценка AI по критериям A2 (не DUO)")}: <span style="color:${passTask ? "var(--ok)" : "var(--err)"};">${ev.total} / ${ev.max} ${t("pts", "баллов")}</span>`
-        : t("✓ Self-Check Checklist (no auto-score)", "✓ Чек-лист самопроверки (без авто-баллов)");
+        ? `${t("AI estimate using DUO’s scoring table", "Оценка AI по таблице DUO")}: <span style="color:${passTask ? "var(--ok)" : "var(--err)"};">${ev.total} / ${ev.max} ${t("pts", "баллов")}</span>`
+        : t("Sample answer", "Пример ответа");
 
     const headTag = isGraded
       ? `<span class="tag ${passTask ? "tag-green" : "tag-red"}">${passTask ? t("≥ 65% study target", "Ориентир ≥ 65%") : t("Needs improvement", "Нужна доработка")}</span>`
-      : `<span class="tag tag-blue">${t("Compare with model or AI", "Сверьте с эталоном или AI")}</span>`;
+      : "";
 
     const duoPdfUrl = isForm
       ? "https://duo.nl/zakelijk/images/beoordelingsmodel-schrijven-a2-formulieren.pdf"
@@ -913,13 +1024,12 @@
         </div>
 
         ${ev.zeroedByPreconditie ? `<div class="check-item err">${t("<b>Preconditie rule:</b> Adequaatheid = 0 → all other criteria are automatically zeroed!", "<b>Правило Preconditie:</b> Adequaatheid = 0 → остальные критерии автоматически обнулены!")}</div>` : ""}
-        <div style="font-size:0.88rem; color:var(--ink);">${esc(ev.summaryRu)}</div>
+        ${isAi ? `<div style="font-size:0.88rem; color:var(--ink);">${esc(ev.summaryRu)}</div>` : ""}
 
         ${isGraded ? `<progress value="${ev.total}" max="${ev.max}" aria-label="${t("Task score", "Баллы за задание")}"></progress>` : ""}
         ${isAi ? `<div class="rubric-grid">${rubricCells}</div>` : ""}
         ${transcribedHtml}
         ${aiBulletsHtml}
-        ${checksHtml}
         ${correctionsHtml}
 
         <div class="model-box">
@@ -936,7 +1046,7 @@
             ${t("Official rubric reference:", "Официальная модель оценки:")}
             <a href="${duoPdfUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600;">${duoPdfLabel} ↗</a>
           </span>
-          <button class="btn btn-outline btn-sm" data-action="copy-ai-prompt">${ui.copyFeedback || t("Copy for external AI", "Скопировать для своего AI")}</button>
+          ${onResults ? "" : `<button class="btn btn-outline btn-sm" data-action="copy-ai-prompt">${ui.copyFeedback || t("Copy for external AI", "Скопировать для своего AI")}</button>`}
         </div>
       </div>
     `;
@@ -960,9 +1070,7 @@
       const typeLabel = tk.type === "form" ? "Formulier" : tk.type === "wijkkrant" ? "Wijkkrant" : tk.type === "note" ? "Briefje" : tk.type === "advert" ? "Advertentie" : "E-mail";
       const pillTag = hasScore
         ? `<span class="tag ${(te.total / te.max) >= 0.65 ? "tag-green" : "tag-red"}">${te.total}/${te.max}</span>`
-        : te
-          ? `<span class="tag tag-blue">✓</span>`
-          : `<span style="font-size:0.75rem; color:var(--ink-3);">—</span>`;
+        : `<span style="font-size:0.75rem; color:var(--ink-3);">—</span>`;
       return `
         <button class="${cls}" ${idx === s.index ? 'aria-current="step"' : ""} data-action="jump-task" data-idx="${idx}">
           <div>
@@ -1195,8 +1303,8 @@
             </div>
             <div style="font-size:0.76rem; color:var(--ink-3); margin-top:-0.25rem;">
               ${t(
-                "AI estimate by A2 criteria, not a DUO grade.",
-                "Оценка AI по критериям A2, не оценка DUO."
+                "AI estimate using DUO’s A2 scoring table. Not an official DUO result.",
+                "Оценка AI по таблице DUO для A2. Это не официальный результат DUO."
               )}
             </div>
 
@@ -1221,24 +1329,45 @@
     `;
   }
 
+  function ownAnswerHtml(task, answer) {
+    const photo = answer.photoDataUrl
+      ? `<img src="${answer.photoDataUrl}" alt="${esc(t("Handwritten sheet photo", "Фото рукописи"))}" style="max-width:100%; border-radius:8px;" />`
+      : "";
+    const text = task.type === "form"
+      ? task.formFields.map((f) => `<div><b>${esc(f.labelNl)}</b><br/>${esc(answer.fields[f.id]?.trim() || "—")}</div>`).join("")
+      : esc([answer.text?.trim(), answer.signature?.trim()].filter(Boolean).join("\n"));
+    return `<div class="own-answer" lang="nl">${photo}${text}</div>`;
+  }
+
   function renderResults() {
     const r = ui.results;
     if (!r) return renderHome();
     const bannerCls = !r.allGraded ? "neutral" : (r.passed ? "passed" : "failed");
-    const bannerTitle = !r.allGraded
-      ? t("Exam completed — review model answers or grade with AI", "Экзамен завершён — сверьте ответы с эталоном или через AI")
+    const pending = uncheckedResults(r).length;
+    const unanswered = r.taskSummaries.filter((ts) => !hasAnswer(ts.answer)).length;
+    const bannerTitle = r.grading
+      ? t("Checking your answers with AI…", "Проверяем ответы через AI…")
+      : !r.allGraded
+      ? (pending
+          ? t("Exam completed — no score yet", "Экзамен завершён — балл ещё не посчитан")
+          : t("Exam completed — not all tasks were answered", "Экзамен завершён — ответы есть не на все задания"))
       : (r.passed
           ? t("Study benchmark reached (≥ 65%)", "Учебный ориентир достигнут (≥ 65%)")
           : t("Below 65% study target — More practice needed", "Ниже ориентира 65% — Нужна ещё практика"));
-    const hasLegacySaved = !!(r.taskSummaries && r.taskSummaries.some((ts) => ts.evalRes && ts.evalRes.legacySaved));
+    const hasLegacySaved = !!(r.taskSummaries && r.taskSummaries.some((ts) => ts.eval.legacySaved));
     const bannerSub = r.allGraded
       ? t(
           `${hasLegacySaved ? "Saved rubric score" : "AI rubric estimate"}: <b>${r.earned} of ${r.maxTotal} points</b> (${r.percent}%) • Trainer target: <b>≥ 65%</b> (DUO does not publish exact cut scores) • Time: <b>${formatTimer(r.durationSec)}</b>`,
           `${hasLegacySaved ? "Сохранённый итог по рубрике" : "Оценка AI по рубрике"}: <b>${r.earned} из ${r.maxTotal} баллов</b> (${r.percent}%) • Учебный ориентир: <b>≥ 65%</b> (точную цезуру DUO не публикует) • Время: <b>${formatTimer(r.durationSec)}</b>`
         )
+      : r.grading
+      ? t(
+          `Checked: <b>${r.grading.done} of ${r.grading.total}</b>. Please keep this page open.`,
+          `Проверено: <b>${r.grading.done} из ${r.grading.total}</b>. Не закрывайте страницу.`
+        )
       : t(
-          `Time: <b>${formatTimer(r.durationSec)}</b> • Offline checklist does not calculate exam scores automatically. Compare each task against the model answer or use <b>Copy for AI</b> below.`,
-          `Время: <b>${formatTimer(r.durationSec)}</b> • Офлайн-проверка не выставляет экзаменационные баллы автоматически. Сверьте каждое задание с эталоном или нажмите <b>«Скопировать для AI»</b> ниже.`
+          `Time: <b>${formatTimer(r.durationSec)}</b>${pending ? ` • Tasks to check: <b>${pending}</b>` : ""}${unanswered ? ` • Unanswered: <b>${unanswered}</b>. The total score needs an answer to every task.` : ""}`,
+          `Время: <b>${formatTimer(r.durationSec)}</b>${pending ? ` • Осталось проверить заданий: <b>${pending}</b>` : ""}${unanswered ? ` • Без ответа: <b>${unanswered}</b>. Общий балл считается, только если есть ответ на каждое задание.` : ""}`
         );
     return `
       ${renderHeader()}
@@ -1250,28 +1379,32 @@
             <div style="font-size:0.92rem;">${bannerSub}</div>
           </div>
           <div style="text-align:right;">
-            <div class="big-grade">${r.allGraded ? `${r.percent}%` : `${r.gradedCount}/4`}</div>
-            <div style="font-size:0.9rem; font-weight:700;">${r.allGraded ? `${r.earned}/${r.maxTotal} ${t("pts", "баллов")}` : t("tasks scored", "оценено заданий")}</div>
-            <progress aria-label="${t("Exam result", "Результат экзамена")}" value="${r.allGraded ? r.percent : r.gradedCount}" max="${r.allGraded ? 100 : r.taskSummaries.length}"></progress>
+            <div class="big-grade">${r.allGraded ? `${r.percent}%` : r.grading ? `${r.grading.done}/${r.grading.total}` : r.gradedCount ? `${r.gradedCount}/4` : "—"}</div>
+            <div style="font-size:0.9rem; font-weight:700;">${r.allGraded ? `${r.earned}/${r.maxTotal} ${t("pts", "баллов")}` : r.grading ? t("checked", "проверено") : r.gradedCount ? t("tasks scored", "оценено заданий") : t("not scored yet", "ещё не оценено")}</div>
+            <progress aria-label="${t("Exam result", "Результат экзамена")}" value="${r.allGraded ? r.percent : r.grading ? r.grading.done : r.gradedCount}" max="${r.allGraded ? 100 : r.grading ? r.grading.total : r.taskSummaries.length}"></progress>
           </div>
         </section>
 
-        <div class="card-actions" style="margin-bottom:1.5rem;">
+        ${r.gradeError ? `<div class="check-item err" role="alert" style="margin-bottom:1rem;">${esc(r.gradeError)}</div>` : ""}
+
+        ${r.grading ? "" : `<div class="card-actions" style="margin-bottom:1.5rem;">
+          ${pending ? `<button class="btn btn-accent" data-action="check-results-ai">${t("Check with AI", "Проверить через AI")} (${pending})</button>` : ""}
           <button class="btn btn-primary" data-action="nav" data-view="home">${t("← All exams", "← Ко всем экзаменам")}</button>
-          <button class="btn btn-outline" data-action="start-exam" data-exam="${r.examId}">${t("Retake this exam", "Пройти этот вариант заново")}</button>
+          <button class="btn btn-outline" data-action="retake-exam">${t("Retake this exam", "Пройти этот вариант заново")}</button>
           <button class="btn btn-outline" data-action="print-exam" data-exam="${r.examId}">${t("Print A4 booklet", "Распечатать бланк A4")}</button>
           <a class="btn btn-outline" href="${langPrefix()}/guides/inburgering-exam-results" data-guide-cta="results_schrijven">${t("DUO results & retake guide →", "Сроки результатов DUO и пересдача →")}</a>
-        </div>
+        </div>`}
 
-        <div class="cards-grid">
+        <div class="cards-grid" style="align-items:start;">
           ${r.taskSummaries.map((ts, i) => {
+            const answered = hasAnswer(ts.answer);
             const graded = !!(ts.eval.graded && typeof ts.eval.total === "number");
             const ok = graded && (ts.eval.total / ts.eval.max) >= 0.65;
             const borderCol = !graded ? "var(--accent)" : (ok ? "var(--ok)" : "var(--err)");
             const tagHtml = graded
               ? `<span class="tag ${ok ? "tag-green" : "tag-red"}">Opdracht ${i + 1}: ${ts.eval.total}/${ts.eval.max}</span>`
-              : `<span class="tag tag-blue">Opdracht ${i + 1}: ${t("Checklist", "Чек-лист")}</span>`;
-            const srcLabel = ts.eval.source === "ai" ? "AI" : (graded ? t("Self-scored", "Самооценка") : t("Not scored", "Без оценки"));
+              : `<span class="tag tag-blue">Opdracht ${i + 1}</span>`;
+            const srcLabel = ts.eval.source === "ai" ? "AI" : (answered ? t("Not scored yet", "Ещё не оценено") : t("No answer", "Нет ответа"));
             return `
               <div class="card" style="border-left:4px solid ${borderCol};">
                 <div class="card-meta-row">
@@ -1279,14 +1412,24 @@
                   <span>${srcLabel}</span>
                 </div>
                 <div style="font-weight:700;">${esc(ts.task.titleNl)}</div>
-                <div style="font-size:0.84rem; color:var(--ink-2);">${esc(ts.eval.summaryRu)}</div>
-                <div class="card-actions" style="margin-top:0.2rem;">
-                  <button class="btn btn-accent btn-sm" data-action="copy-result-ai" data-idx="${i}">${t("Copy for AI", "Скопировать для AI")}</button>
-                </div>
+                ${graded ? `<div style="font-size:0.84rem; color:var(--ink-2);">${esc(ts.eval.summaryRu)}</div>` : ""}
+                ${answered && !graded && !r.grading ? `<div class="card-actions" style="margin-top:0.2rem;">
+                  <button class="btn btn-outline btn-sm" data-action="copy-result-ai" data-idx="${i}">${t("Copy for AI", "Скопировать для AI")}</button>
+                </div>` : ""}
+                ${answered ? `
+                <details class="result-feedback">
+                  <summary>${t("Your answer", "Ваш ответ")}</summary>
+                  ${ownAnswerHtml(ts.task, ts.answer)}
+                </details>` : ""}
+                ${ts.eval.source === "ai" ? `
+                <details class="result-feedback ai-feedback">
+                  <summary>${t("Mistakes and corrections", "Ошибки и исправления")}</summary>
+                  ${renderRubricBox(ts.task, ts.eval, true)}
+                </details>` : `
                 <div class="model-box" style="margin-top:0.25rem;">
                   <div style="font-size:0.75rem; font-weight:700; color:var(--accent); margin-bottom:0.2rem;">${t("Model A2 answer:", "Эталон A2:")}</div>
                   <div style="font-size:0.82rem; white-space:pre-line;">${esc(ts.task.modelAnswerNl)}</div>
-                </div>
+                </div>`}
               </div>
             `;
           }).join("")}
@@ -1640,9 +1783,43 @@
     `;
   }
 
+  function renderFinishModal() {
+    if (ui.modal !== "finish" || !ui.session) return "";
+    const s = ui.session;
+    const nums = uncheckedTasks(s).map(task => s.exam.tasks.indexOf(task) + 1);
+    const empty = s.exam.tasks.filter(task => !hasAnswer(s.answers[task.id])).map(task => s.exam.tasks.indexOf(task) + 1);
+    const one = nums.length === 1;
+    const formTask = s.exam.tasks.find(task => task.type === "form" && nums.includes(s.exam.tasks.indexOf(task) + 1) && !s.answers[task.id].photoDataUrl);
+    const blank = formTask ? formTask.formFields.filter(f => !String(s.answers[formTask.id].fields[f.id] || "").trim()).length : 0;
+    const low = typeof ui.aiRemaining === "number" && ui.aiRemaining < nums.length;
+    return `
+      <div class="modal-backdrop" data-action="close-modal">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="finish-title">
+          <div class="modal-head">
+            <h3 id="finish-title">${t("Finish the exam?", "Завершить экзамен?")}</h3>
+            <button class="btn btn-outline btn-sm" data-action="close-modal" aria-label="${t("Back to the exam", "Вернуться к экзамену")}">✕</button>
+          </div>
+          ${nums.length ? `<p style="margin:0 0 0.6rem;">${t(
+            `Not checked by AI yet: <b>task${one ? "" : "s"} ${nums.join(", ")}</b>. Without the check there will be no score.`,
+            `Ещё не ${one ? "проверено" : "проверены"} через AI: <b>${one ? "задание" : "задания"} ${nums.join(", ")}</b>. Без проверки балла не будет.`)}</p>` : ""}
+          ${empty.length ? `<p style="margin:0 0 0.6rem;">${t(
+            `No answer yet: <b>task${empty.length === 1 ? "" : "s"} ${empty.join(", ")}</b>. Only the other tasks will be scored, without a total score.`,
+            `Нет ответа: <b>${empty.length === 1 ? "задание" : "задания"} ${empty.join(", ")}</b>. Оценим только остальные, общего балла не будет.`)}</p>` : ""}
+          ${blank ? `<p style="margin:0 0 0.6rem;">${t(`Empty fields in the form: <b>${blank}</b>.`, `Пустых полей в бланке: <b>${blank}</b>.`)}</p>` : ""}
+          ${low ? `<p style="margin:0 0 0.6rem;">${t(`AI checks left today: <b>${ui.aiRemaining}</b>.`, `Проверок через AI на сегодня осталось: <b>${ui.aiRemaining}</b>.`)}</p>` : ""}
+          <p style="margin:0 0 1rem; font-size:0.85rem; color:var(--ink-2);">${t("You won’t be able to edit your answers afterwards. For the check, your answers are sent to Google Gemini.", "Изменить ответы потом не получится. Для проверки ответы отправляются в Google Gemini.")}</p>
+          <div style="display:flex; flex-direction:column; gap:0.55rem;">
+            <button class="btn btn-accent" id="finish-with-ai" data-action="finish-with-ai">${t("Check with AI and finish", "Проверить через AI и подвести итог")}</button>
+            <button class="btn btn-outline" data-action="finish-without-ai">${t("Finish without a score", "Завершить без оценки")}</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   function renderSyncModal() {
     if (ui.modal !== "sync") return "";
-    const exportObj = { showRu: state.showRu, history: state.history, drillSolved: state.drillSolved, drillPicks: state.drillPicks };
+    const exportObj = { history: state.history, drillSolved: state.drillSolved, drillPicks: state.drillPicks };
     const code = btoa(unescape(encodeURIComponent(JSON.stringify(exportObj))));
     return `
       <div class="modal-backdrop" data-action="close-modal">
@@ -1684,7 +1861,20 @@
     else if (ui.view === "phrases") html = renderPhrases();
     else if (ui.view === "guide") html = renderGuide();
     const footerHtml = ui.view !== "exam" ? renderFooter() : "";
-    app.innerHTML = html + footerHtml + renderSyncModal();
+    app.innerHTML = html + footerHtml + renderSyncModal() + renderFinishModal();
+  }
+
+  // An AI result may arrive while another task is being typed.
+  function renderKeepingFocus() {
+    const el = document.activeElement;
+    const id = el?.matches?.("textarea, input[type=text]") ? el.id : "";
+    const range = id ? [el.selectionStart, el.selectionEnd] : null;
+    render();
+    const next = id && document.getElementById(id);
+    if (next) {
+      next.focus({ preventScroll: true });
+      next.setSelectionRange(...range);
+    }
   }
 
   function updateLiveCounterDom() {
@@ -1709,6 +1899,9 @@
       saveDraft();
       e.preventDefault();
       e.returnValue = "";
+    } else if (ui.view === "results" && ui.results && (ui.results.grading || uncheckedResults(ui.results).some(ts => ts.answer.photoDataUrl))) {
+      e.preventDefault();
+      e.returnValue = "";
     }
   });
 
@@ -1717,6 +1910,7 @@
     const idx = s.exam.tasks.indexOf(task);
     document.querySelector(`.step-pill[data-idx="${idx}"]`)?.classList.toggle("answered", hasAnswer(s.answers[task.id]));
     s.revisions[task.id] = (s.revisions[task.id] || 0) + 1;
+    delete s.checks[task.id];
     if (s.evals[task.id]) {
       delete s.evals[task.id];
       // Keep focus, selection and the mobile keyboard while typing.
@@ -1853,7 +2047,6 @@
         if (Array.isArray(parsed.history)) state.history = parsed.history;
         if (parsed.drillSolved) state.drillSolved = parsed.drillSolved;
         if (parsed.drillPicks && typeof parsed.drillPicks === "object") state.drillPicks = parsed.drillPicks;
-        if (parsed.showRu !== undefined) state.showRu = !!parsed.showRu;
         saveState();
         ui.modal = null;
         render();
@@ -1961,56 +2154,38 @@
       ui.aiLoading = true;
       ui.aiError = "";
       render();
-      let apiCalled = false;
       try {
-        const turnstileToken = await getTurnstileToken();
-        if (!isCurrent()) return;
-        apiCalled = true;
-        const res = await window.SchrijvenEvaluator.evaluateWithServerAi({
-          task,
-          answer: ans,
-          imageDataUrl: ans.photoDataUrl || "",
-          lang: getLang(),
-          turnstileToken
-        });
-        if (typeof res.remaining === "number") ui.aiRemaining = res.remaining;
-        if (typeof res.limit === "number") ui.aiLimit = res.limit;
-        if (isCurrent()) {
+        const res = await (session.checks[task.id] = runAiCheck(task, ans, isCurrent));
+        if (res && isCurrent()) {
           session.evals[task.id] = res;
           saveDraft();
         }
-        if (typeof window.ihTrack === "function") {
-          window.ihTrack("ai_grade_submit", {
-            exam_type: "schrijven",
-            task_id: task.id,
-            task_type: task.type,
-            has_photo: !!ans.photoDataUrl,
-            status: "ok",
-            lang: getLang()
-          });
-        }
       } catch (err) {
-        if (isCurrent() && session.exam.tasks[session.index] === task) ui.aiError = err.message || String(err);
-        if (typeof err.remaining === "number") ui.aiRemaining = err.remaining;
-        if (typeof err.limit === "number") ui.aiLimit = err.limit;
-        if (apiCalled && typeof window.ihTrack === "function") {
-          window.ihTrack("ai_grade_submit", {
-            exam_type: "schrijven",
-            task_id: task.id,
-            task_type: task.type,
-            has_photo: !!ans.photoDataUrl,
-            status: "api_error",
-            lang: getLang()
-          });
+        if (isCurrent()) {
+          const n = session.exam.tasks.indexOf(task);
+          ui.aiError = (session.index === n ? "" : t(`Task ${n + 1}: `, `Задание ${n + 1}: `)) + (err.message || String(err));
         }
       } finally {
         if (ui.session === session) {
           ui.aiLoading = false;
-          render();
+          renderKeepingFocus();
         }
       }
     } else if (act === "finish-exam") {
-      finishExam(false);
+      requestFinish();
+    } else if (act === "finish-with-ai") {
+      finishExam(false, { confirmed: true, withAi: true });
+    } else if (act === "finish-without-ai") {
+      finishExam(false, { confirmed: true });
+    } else if (act === "retake-exam") {
+      if (!ui.results) return;
+      if (ownsDraft(ui.results)) {
+        if (!window.confirm(t("Start again? Your answers without a score will be deleted.", "Начать заново? Ответы без оценки будут удалены."))) return;
+        clearDraft(ui.results.examId);
+      }
+      startExam(ui.results.examId);
+    } else if (act === "check-results-ai") {
+      if (ui.results) gradeResults(ui.results);
     } else if (act === "speak-text") {
       const res = window.SchrijvenAudio.speak(btn.dataset.text || "", {
         onError: () => {

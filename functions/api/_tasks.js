@@ -747,7 +747,7 @@ export const TASKS_BY_ID = {
     "modelAnswerNl": "Bedankt dat je vanavond wilt oppassen!\nWil je ons kind om 18.00 uur warm eten geven?\nOm 20.00 uur moet hij naar bed gaan.\nWij zijn om 22.30 uur weer thuis.\n\n[Uw naam]",
     "minSentences": 3,
     "sheetSalutation": "Hoi Lisa,",
-    "sheetClosing": "Alvast bedankt!\nGroetjes,"
+    "sheetClosing": "Groetjes,"
   },
   "e8_t1": {
     "id": "e8_t1",
@@ -1220,7 +1220,7 @@ export const TASKS_BY_ID = {
     "id": "e12_t3",
     "type": "note",
     "titleNl": "Samen naar de voetbalclub",
-    "contextNl": "Uw dochter gaat zaterdag naar de voetbalclub. Haar vriendin Sara gaat ook. U gaat met de auto. U schrijft een briefje aan de moeder van Sara.",
+    "contextNl": "Uw dochter gaat zaterdag naar de voetbalclub. Haar vriendin Sara gaat ook. U gaat met de auto. U schrijft een briefje aan Kim, de moeder van Sara.",
     "instructionNl": "Schrijf het briefje. Schrijf in hele zinnen.",
     "bulletsNl": [
       "Schrijf waarom u het briefje schrijft.",
